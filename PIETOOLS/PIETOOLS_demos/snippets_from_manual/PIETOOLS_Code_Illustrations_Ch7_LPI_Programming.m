@@ -11,10 +11,10 @@
 %
 % For the example, we consider the following unstable reaction-diffusion
 % equation
-%  PDEs:     x_{t}(t,s1,s2) = x_{s1s1}(t,s1,s2) +x_{s2s2}(t,s1,s2) + 4x(t,s1,s2) 
+%  PDEs:     x_{t}(t,s1,s2) = x_{s1s1}(t,s1,s2) +x_{s2s2}(t,s1,s2) + 4x(t,s1,s2)
 %                                   + s1*(1-s1)*(s2+1)*(3-s2)*w(t);
 %  With BCs        x(t,0,s2) = 0;      x(t,1,s2) = 0;
-%                 x(t,s1,-1) = 0;      x_{s2}(t,s1,1) = 0; 
+%                 x(t,s1,-1) = 0;      x_{s2}(t,s1,1) = 0;
 %  and outputs          z(t) = int_{0}^{1} int_{-1}^{1} x(t,s1,s2) ds1 ds2 + w(t);
 %                    y(t,s1) = x(t,s1,1);
 % Letting v:=(d^2/ds1^2)(d^2/ds2^2)x, we derive an equivalent PIE of the form:
@@ -36,7 +36,7 @@
 %       [-D11,             -gam*I, C1                         ]
 %       [-T'*(P*B1+Z*D21), C1',    (P*A+Z*C2)'*T+T'*(P*A+Z*C2)]
 %
-% Then, using L = P^{-1}*Z, the L2 gain satisfies 
+% Then, using L = P^{-1}*Z, the L2 gain satisfies
 %   ||ztilde||_{L2}/||w||_{L2} <= gam
 % We show how this LPI can be solved here.
 
@@ -69,21 +69,14 @@
 % DJ, 12/28/2024: Initial coding;
 % DB, 12/29/2024: Use pde_var objects instead of sys and state;
 % DJ, 01/05/2025: Use 2D example;
-% DB, MMP, 11/21/2026: Changes since PIETOOLS 2025: the LPI is declared with
-%   'copvar' operators: the spaces of P, Z and the identities are read from
-%   T, C2, B1, C1 by copvar_space_list and declared on dom by poscopvar
-%   (multiplier term only), lpivar_cdopvar and eye_copvar_sop; D21 is put on
-%   the registry of Z; lpi_ineq_sop with like = P, dD = 2 and lpi_eq_sop
-%   replace lpi_ineq (psatz = 1) and lpi_eq; getsol_lpivar_sop,
-%   lpigetsol_sop and getObserver_sop read the solution and the gain; help
-%   text revised.
-% MMP, 11/23/2026: getObserver_sop called with method 'inv', as the comment
-%   of 7.6.1 states; the default 'qp' builds column selectors into R^ny, and
-%   y lies in L2[s1], so Z*Ej failed. The manual needs the same change.
-% MMP, 11/27/2026: copvar, cdopvar renamed opvar, dopvar, with the
-%   functions of the rename table; names only.
-% MMP, 11/28/2026: _sop dropped from the names of the executives, LPI
-%   and settings functions (2025 names where they exist); names only.
+% DB, MMP, DJ, 11/28/2026: Changes since PIETOOLS 2025: the operators of
+%   the PIE and the LPI are 'opvar' and 'dopvar' objects; P is declared on
+%   the output space of T by poslpivar(prog,T,...) (multiplier term only,
+%   by the option include), Z with the spaces of C2' by lpivar(prog,C2',...),
+%   the identities by eye_opvar, and R1, R2 on the output space of Q;
+%   lpi_ineq is called with like = P, dD = 2 and dw = 2; the solution is
+%   extracted with lpigetsol, and the gain with getObserver, with method
+%   'inv' since y lies in L2[s1]; help text revised.
 
 % Clear the workspace and figures
 clc; clear; close all; clear stateNameGenerator;
@@ -101,14 +94,10 @@ PDE = [diff(x,t) == diff(x,s1,2) +diff(x,s2,2) + 4*x + s1*(1-s1)*(s2+1)*(3-s2)*w
 
 % Convert to PIE and extract the relevant operators.
 PIE = convert(PDE,'pie');
-% T = PIE.T;                                                                % DB, MMP, 11/21/2026 (was)
-% A = PIE.A;    C1 = PIE.C1;    C2 = PIE.C2;                                % DB, MMP, 11/21/2026 (was)
-% B1 = PIE.B1;  D11 = PIE.D11;  D21 = PIE.D21;                              % DB, MMP, 11/21/2026 (was)
-% The operators of the PIE are 'opvar' objects, used directly below        % DB, MMP, 11/21/2026
-T = PIE.T;                                                                  % DB, MMP, 11/21/2026
-A = PIE.A;    C1 = PIE.C1;    C2 = PIE.C2;                                  % DB, MMP, 11/21/2026
-B1 = PIE.B1;  D11 = PIE.D11;  D21 = PIE.D21;                                % DB, MMP, 11/21/2026
-dom = struct('vars',{{'s1','s2'}},'dom',[0,1;-1,1]);                        % DB, MMP, 11/21/2026
+% The operators of the PIE are 'opvar' objects, used directly below
+T = PIE.T;
+A = PIE.A;    C1 = PIE.C1;    C2 = PIE.C2;
+B1 = PIE.B1;  D11 = PIE.D11;  D21 = PIE.D21;
 
 
 %% 7.1 Initializing an Optimization Program
@@ -117,9 +106,9 @@ dom = struct('vars',{{'s1','s2'}},'dom',[0,1;-1,1]);                        % DB
 % specified, and also allows decision variables to be declared (though
 % those can be added later as well)
 %pvar s1 s2;                            % Declare free (polynomial) variables
-%dom = [0,1;-1,1];                      % Declare domain 
+%dom = [0,1;-1,1];                      % Declare domain
 %dpvar d1 d2;                           % Initialize decision variables
-%prog = lpiprogram([s1;s2], dom, [d1;d2]);  
+%prog = lpiprogram([s1;s2], dom, [d1;d2]);
 % In our case
 prog = lpiprogram([s1;s2],[0,1;-1,1]);
 prog.vartable
@@ -142,83 +131,50 @@ PIE.vars
 %gam = 2;
 
 % % 7.2.2 poslpivar
-% "poslpivar" generates a positive semidefinite PI operator decision
-% variable, using monomials of degrees specified by Pdeg, and using
-% additional options opts.
-% Pdim = T.dim(:,1);                                                        % DB, MMP, 11/21/2026 (was)
-% Pdeg = 0;                                                                 % DB, MMP, 11/21/2026 (was)
-% P_opts.exclude = [1;                                                      % DB, MMP, 11/21/2026 (was)
-%                   1;1;1;                                                  % DB, MMP, 11/21/2026 (was)
-%                   1;1;1;                                                  % DB, MMP, 11/21/2026 (was)
-%                   0;1;1;1;1;1;1;1;1];                                     % DB, MMP, 11/21/2026 (was)
-% [prog,P] = poslpivar(prog,Pdim,Pdeg,P_opts);                              % DB, MMP, 11/21/2026 (was)
+% "poslpivar(prog,T,Pdeg,opts)" generates a positive semidefinite PI
+% operator decision variable on the output space of T, using monomials of
+% degrees specified by Pdeg, and using additional options opts. Here, we
+% keep only the multiplier term (multi-index [1 1]: a multiplier along
+% both s1 and s2), of degree 0.
+P_opts.include = {[1 1]};
+Pdeg = 0;
+[prog,P] = poslpivar(prog,T,Pdeg,P_opts);
 % NOTE: "poslpivar" only generates positive semidefinite operators. To
 % ensure strict positivity, add a positive operator eppos*I:
-% eppos = 1e-4;                                                             % DB, MMP, 11/21/2026 (was)
-% P = P +eppos*eye(size(P));                                                % DB, MMP, 11/21/2026 (was)
-% For 'opvar' objects, the spaces and dimensions of the state are read     % DB, MMP, 11/21/2026
-% from T, and "poslpivar(prog,Pdims,Pspaces,dom,Pdeg,opts)" declares P      % DB, MMP, 11/21/2026
-% on them. Here, we keep only the multiplier term (multi-index [1 1]).      % DB, MMP, 11/21/2026
-[Pspaces,Pdims] = opvar_space_list(T,'out');                                % DB, MMP, 11/21/2026
-Pdeg = 0;                                                                   % DB, MMP, 11/21/2026
-P_opts.include = {[1 1]};                                                   % DB, MMP, 11/21/2026
-[prog,P] = poslpivar(prog,Pdims,Pspaces,dom,Pdeg,P_opts);                   % DB, MMP, 11/21/2026
-eppos = 1e-4;                                                               % DB, MMP, 11/21/2026
-P = P + eppos*eye_opvar(Pdims,Pspaces,dom);                                 % DB, MMP, 11/21/2026
+eppos = 1e-4;
+P = P + eppos*eye_opvar(P);
 
 % % 7.2.3 lpivar
-% "lpivar" generates an indefinite PI operator decision variable,
-% using monomials of degrees specified by Zdeg.
-% Zdim = C2.dim(:,[2,1]);                                                   % DB, MMP, 11/21/2026 (was)
-% Zdeg = 2;                                                                 % DB, MMP, 11/21/2026 (was)
-% [prog,Z] = lpivar(prog,Zdim,Zdeg);                                        % DB, MMP, 11/21/2026 (was)
-% For 'opvar' objects, "lpivar" takes the output and input spaces  % DB, MMP, 11/21/2026
-% and dimensions of Z (here those of the input and output of C2).           % DB, MMP, 11/21/2026
-[Zout_sp,Zout_dm] = opvar_space_list(C2,'in');                              % DB, MMP, 11/21/2026
-[Zin_sp,Zin_dm] = opvar_space_list(C2,'out');                               % DB, MMP, 11/21/2026
-Zdeg = 2;                                                                   % DB, MMP, 11/21/2026
-[prog,Z] = lpivar(prog,struct('out',Zout_dm,'in',Zin_dm), ...       % DB, MMP, 11/21/2026
-                          struct('out',{Zout_sp},'in',{Zin_sp}),dom,Zdeg);  % DB, MMP, 11/21/2026
+% "lpivar(prog,C2',Zdeg)" generates an indefinite PI operator decision
+% variable with the output and input spaces of C2', i.e.
+% Z: L2[s1] --> L2[s1,s2], using monomials of degrees specified by Zdeg.
+Zdeg = 2;
+[prog,Z] = lpivar(prog,C2',Zdeg);
 
 
 %% 7.3 Imposing Constraints
 % % lpi_ineq
 % We impose negativity Q<=0 using lpi_ineq:
-% Iw = eye(size(B1,2));       Iz = eye(size(C1,1));                         % DB, MMP, 11/21/2026 (was)
-% Q = [-gam*Iw,           -D11',    -(P*B1+Z*D21)'*T;                       % DB, MMP, 11/21/2026 (was)
-%      -D11,              -gam*Iz,  C1;                                     % DB, MMP, 11/21/2026 (was)
-%      -T'*(P*B1+Z*D21),  C1',      (P*A+Z*C2)'*T+T'*(P*A+Z*C2)];           % DB, MMP, 11/21/2026 (was)
-% clear Q_opts                                                              % DB, MMP, 11/21/2026 (was)
-% Q_opts.psatz = 1;                                                         % DB, MMP, 11/21/2026 (was)
-% prog = lpi_ineq(prog,-Q,Q_opts);                                          % DB, MMP, 11/21/2026 (was)
-[Iw_sp,Iw_dm] = opvar_space_list(B1,'in');                                  % DB, MMP, 11/21/2026
-[Iz_sp,Iz_dm] = opvar_space_list(C1,'out');                                 % DB, MMP, 11/21/2026
-Iw = eye_opvar(Iw_dm,Iw_sp,dom);                                            % DB, MMP, 11/21/2026
-Iz = eye_opvar(Iz_dm,Iz_sp,dom);                                            % DB, MMP, 11/21/2026
-D21r = on_registry(D21,Z);          % D21 on the registry of Z              % DB, MMP, 11/21/2026
-Q = [-gam*Iw,           -D11',    -(P*B1+Z*D21r)'*T;                        % DB, MMP, 11/21/2026
-     -D11,              -gam*Iz,  C1;                                       % DB, MMP, 11/21/2026
-     -T'*(P*B1+Z*D21r), C1',      (P*A+Z*C2)'*T+T'*(P*A+Z*C2)];             % DB, MMP, 11/21/2026
-% "lpi_ineq" declares a positive slack, with monomial degrees read from % DB, MMP, 11/21/2026
-% the support of Q (lift degree and weight degree raised by dD, dw = 1)     % DB, MMP, 11/21/2026
-clear Q_opts                                                                % DB, MMP, 11/21/2026
-Q_opts.like = P;    Q_opts.dD = 2;                                          % DB, MMP, 11/21/2026
-prog = lpi_ineq(prog,-Q,Q_opts);                                            % DB, MMP, 11/21/2026
+% Identity operators on the spaces of w and z
+Iw = eye_opvar(B1');    Iz = eye_opvar(C1);
+Q = [-gam*Iw,           -D11',    -(P*B1+Z*D21)'*T;
+     -D11,              -gam*Iz,  C1;
+     -T'*(P*B1+Z*D21),  C1',      (P*A+Z*C2)'*T+T'*(P*A+Z*C2)];
+% "lpi_ineq" declares a positive slack R with -Q = R, with monomial degrees
+% read from the support of P (like = P): lift degree raised by dD = 2,
+% weight degree by dw = 2 (with the default dw = 1 the LPI is infeasible)
+clear Q_opts
+Q_opts.like = P;    Q_opts.dD = 2;    Q_opts.dw = 2;
+prog = lpi_ineq(prog,-Q,Q_opts);
 
 % % lpi_eq
 % Alternatively, we could impose negativity Q<=0 manually using lpi_eq,
-% with positive slacks R1 (degree Rdeg) and R2 (degree Rdeg-1, psatz 1):
-% Rdeg = 3;                                                                 % DB, MMP, 11/21/2026 (was)
-% [prog_alt,R1] = poslpivar(prog,Q.dim(:,1),Rdeg);                          % DB, MMP, 11/21/2026 (was)
-% R_opts.psatz = 1;                                                         % DB, MMP, 11/21/2026 (was)
-% [prog_alt,R2] = poslpivar(prog_alt,Q.dim(:,1),Rdeg-1,R_opts);             % DB, MMP, 11/21/2026 (was)
-% prog_alt = lpi_eq(prog_alt,Q+R1+R2,'symmetric');                          % DB, MMP, 11/21/2026 (was)
-Rdeg = 3;                                                                   % DB, MMP, 11/21/2026
-[Q_sp,Q_dm] = opvar_space_list(Q,'out');                                    % DB, MMP, 11/21/2026
-[prog_alt,R1] = poslpivar(prog,Q_dm,Q_sp,dom,Rdeg);                         % DB, MMP, 11/21/2026
-R_opts.psatz = 1;                                                           % DB, MMP, 11/21/2026
-[prog_alt,R2] = poslpivar(prog_alt,Q_dm,Q_sp,dom,Rdeg-1,R_opts);            % DB, MMP, 11/21/2026
-prog_alt = lpi_eq(prog_alt,Q+R1+R2,'symmetric');                            % DB, MMP, 11/21/2026
+% with positive slacks R1 (degree Rdeg) and R2 (degree Rdeg-1, psatz 1),
+% declared on the output space of Q:
+Rdeg = 3;       R_opts.psatz = 1;
+[prog_alt,R1] = poslpivar(prog,Q,Rdeg);
+[prog_alt,R2] = poslpivar(prog_alt,Q,Rdeg-1,R_opts);
+prog_alt = lpi_eq(prog_alt,Q+R1+R2,'symmetric');
 
 
 %% 7.4 Defining an Objective Function
@@ -238,23 +194,19 @@ prog_sol = lpisolve(prog,solve_opts);
 %% 7.6 Extracting the Solution
 % Extract solved (optimal) values of the decision variable gam and decision
 % variable operators P and Z;
-% gam_val = lpigetsol(prog_sol,gam)                                         % DB, MMP, 11/21/2026 (was)
-% Pval = lpigetsol(prog_sol,P);                                             % DB, MMP, 11/21/2026 (was)
-% Zval = lpigetsol(prog_sol,Z);                                             % DB, MMP, 11/21/2026 (was)
-gam_val = double(lpigetsol(prog_sol,gam))                                   % DB, MMP, 11/21/2026
-Pval = getsol_lpivar(prog_sol,P);                                           % DB, MMP, 11/21/2026
-Zval = getsol_lpivar(prog_sol,Z);                                           % DB, MMP, 11/21/2026
+gam_val = double(lpigetsol(prog_sol,gam))
+Pval = lpigetsol(prog_sol,P);
+Zval = lpigetsol(prog_sol,Z);
+% (equivalently, Pval = getsol_lpivar(prog_sol,P))
 
 % % 7.6.1 getObserver
 % Compute the (optimal) observer gain operator L=P^{-1}*Z
-% Lval = getObserver(Pval,Zval);                                            % DB, MMP, 11/21/2026 (was)
-% P is separable (a multiplier plus eppos*I), so P^{-1}*Z is computed exactly % DB, MMP, 11/21/2026
-% Lval = getObserver_sop(Pval,Zval);                                        % MMP, 11/23/2026 (was); DB, MMP, 11/21/2026
-% y lies in L2[s1]: method 'inv'; the default 'qp' needs y in R^ny          % MMP, 11/23/2026
-Lval = getObserver(Pval,Zval,struct('method','inv'));                       % MMP, 11/23/2026
+% P is separable (a multiplier plus eppos*I), so P^{-1}*Z is computed exactly
+% y lies in L2[s1]: method 'inv'; the default 'qp' needs y in R^ny
+Lval = getObserver(Pval,Zval,struct('method','inv'));
 
 % % 7.6.2 getController
-% Compute the (optimal) controller gain operator K=Z*P^{-1} 
+% Compute the (optimal) controller gain operator K=Z*P^{-1}
 % (not relevant here)
 %Kval = getController(Pval,Zval);
 
