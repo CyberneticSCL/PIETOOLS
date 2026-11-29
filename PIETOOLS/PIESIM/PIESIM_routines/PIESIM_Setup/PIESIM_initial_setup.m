@@ -73,6 +73,10 @@
 %   boundary inputs become finite-dimensional inputs placed first (psize.nw,
 %   nw0, nu, nu0 updated) and the spatial parts of the inputs are
 %   differentiated as the states they enter.
+% MMP, 11/29/2026: the time derivative of an input given as samples [t; w]
+%   is the spline of the differentiated coefficients (mkpp, core MATLAB),
+%   built once, in place of fnder (Curve Fitting Toolbox), without which a
+%   sampled input entering a boundary condition stopped PIESIM.
 
 function [uinput,psize]=PIESIM_initial_setup(uinput,psize,PIE,type)
 % Symbolic time and space variables
@@ -288,7 +292,10 @@ end % if not PIE
         tmin=min(uinput.w{k}(1,:));
         tmax=max(uinput.w{k}(1,:));
         uinput.w{k} = @(t) ppval(pp,t).* (t >= tmin & t<= tmax);
-        uinput.wdot{k} = @(t) ppval(fnder(pp),t).*(t >= tmin & t<= tmax);
+%       uinput.wdot{k} = @(t) ppval(fnder(pp),t).*(t >= tmin & t<= tmax);   % MMP, 11/29/2026 (was)
+        % d/dt of the spline pieces; fnder needs the Curve Fitting Toolbox  % MMP, 11/29/2026
+        dpp = mkpp(pp.breaks,pp.coefs(:,1:end-1).*(pp.order-1:-1:1));       % MMP, 11/29/2026
+        uinput.wdot{k} = @(t) ppval(dpp,t).*(t >= tmin & t<= tmax);         % MMP, 11/29/2026
             end
         end
          else
@@ -320,7 +327,10 @@ end % if not PIE
         tmin=min(uinput.u{k}(1,:));
         tmax=max(uinput.u{k}(1,:));
         uinput.u{k} = @(t) ppval(pp,t).* (t >= tmin & t<= tmax);
-        uinput.udot{k} = @(t) ppval(fnder(pp),t).*(t >= tmin & t<= tmax);
+%       uinput.udot{k} = @(t) ppval(fnder(pp),t).*(t >= tmin & t<= tmax);   % MMP, 11/29/2026 (was)
+        % d/dt of the spline pieces; fnder needs the Curve Fitting Toolbox  % MMP, 11/29/2026
+        dpp = mkpp(pp.breaks,pp.coefs(:,1:end-1).*(pp.order-1:-1:1));       % MMP, 11/29/2026
+        uinput.udot{k} = @(t) ppval(dpp,t).*(t >= tmin & t<= tmax);         % MMP, 11/29/2026
             end
         end
          else
