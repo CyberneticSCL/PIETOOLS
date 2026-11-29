@@ -64,6 +64,8 @@ function results = test_high_dim_pde(dims,names,nrep)
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding DJ - 11/25/2026
+% MMP - 11/29/2026: apply_cop tests isa(P,'opvar'); 'copvar' was renamed
+%   'opvar' on 11/27/2026, and the old test treated every operator as zero.
 
 if nargin<1 || isempty(dims),  dims = 4;  end
 if nargin<3 || isempty(nrep),  nrep = 1;  end
@@ -290,10 +292,11 @@ if ~isempty(uf), y = cellfun(@plus,y,apply_cop(PIE.(ops{3}),uf,M),'UniformOutput
 end
 
 function y = apply_cop(P,v,M)
-% Y = APPLY_COP(P,V,M) applies the 'copvar' P to the cell V of 'polynomial'
+% Y = APPLY_COP(P,V,M) applies the 'opvar' P to the cell V of 'polynomial'  % MMP, 11/29/2026
 % blocks, each block by its kernels: y{i} = sum_j P.C{i,j} v{j}. An absent
 % operator gives M scalar zeros.
-if isempty(P) || ~isa(P,'copvar') || isempty(P.C)
+% if isempty(P) || ~isa(P,'copvar') || isempty(P.C)                         % MMP, 11/29/2026 (was)
+if isempty(P) || ~isa(P,'opvar') || isempty(P.C)                            % MMP, 11/29/2026
     if nargin<3, M = 0; end
     y = repmat({polynomial(0)},M,1);
     return
