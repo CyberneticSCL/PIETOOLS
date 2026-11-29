@@ -1,28 +1,20 @@
 function Test_monopmat()
-% TEST_MONOPMAT tests monopmat, using assertions, for opts.otype(1)==1
-% (pointwise tensor-PI product, Parts A-D) and opts.otype(1)==2
-% (Kronecker/tensor product, Parts E-F). The case otype(2)==1 is not
-% exercised, as monopmat returns an error for it.
+% TEST_MONOPMAT tests monopmat, the basis of tensor-PI operators acting on
+% the entries of a basis Z of distributed monomials, with the factors of
+% each block read from Z, using assertions.
 %
-% Oracle, independent of the index arithmetic in monopmat:
-%  - Single-state (q=1, dj=1) cases: enumerate_channels lists every basis
-%    "channel" (multiplier/lower/upper integral active along each 3-PI
-%    direction, crossed with every output and input monomial) and builds
-%    its closed-form response to x=1 from the PI-operator definition with
-%    polynomial/int arithmetic. Channels are matched bijectively (exact
-%    count, no duplicates, no leftover rows) against apply_sopvar(Pop,1).
-%    This is insensitive to row order (immaterial for a basis), but a
-%    wrong selection or value fails to match any channel or collides with
-%    a claimed one;
-%  - Multi-factor (dj>1) and multi-state (q>1) cases check the composition
-%    (pointwise product via apply_op, blkdiag pattern) against the same
-%    single-state ground truth applied to each piece;
-%  - Parts E-F (otype(1)==2): each factor k is enumerated by
-%    enumerate_channels on a per-factor spec, its output variables are
-%    suffixed '_k' (the apply_op convention for otype(1)==2; all factors
-%    of a state share vars_tmp.out, so the suffix is the 1-based factor
-%    index), and the factors are combined by cartesian product (matching
-%    kron()).
+% Oracles:
+%  - Part A: for bases whose factors all depend on all variables of their
+%    entry (the bases the earlier monopmat represented by numbers of
+%    copies), the result must be identical (isequal) to that of
+%    monopmat_old, the copy of the earlier monopmat;
+%  - Parts B-C: for monomials of factors on different variables, e.g.
+%    x1(s1) o x2(s1,s2), and with ODE factors, the rows of Zop applied
+%    (apply_op) to a separable polynomial input are matched bijectively
+%    against the multiplier and integral terms of each factor, computed
+%    by hand in closed form, and multiplied over the factors, with the
+%    copies of the output variables numbered over the factors (otype 2);
+%  - Part D: the output space (opts.out), degs.out; Part E: errors.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % PIETOOLS - Test_monopmat
@@ -48,1216 +40,581 @@ function Test_monopmat()
 % If you modify this code, document all changes carefully and include date
 % authorship, and a brief description of modifications
 %
-% DJ (CC), 10/15/2026: Initial coding;
-% DJ (CC), 10/21/2026: 3 x 1 'exclude' with several variables is OR, not
-%                        AND (oracle changed, N3=2 sweep cases and J1-J2 added);
+% DJ (CC), 11/25/2026: Initial coding, as Test_monopmat_basis;
+% DJ (CC), 11/25/2026: Renamed Test_monopmat (monopmat_basis renamed
+%                        monopmat; the old test is Test_monopmat_old);
+%                        Part F (depmat2basis);
+% DJ (CC), 11/28/2026: Cases that compare with monopmat_old skipped if it
+%                        is not on the path (PIETOOLS);
+% DJ (CC), 11/28/2026: depmat2basis takes the basis as a struct: Part F
+%                        gives monopmat the struct of the space
+%                        (space2struct), with opts.out;
+% DJ (CC), 11/28/2026: case_B7: rows of a pointwise output with output
+%                        monomials on a variable of a later factor (they
+%                        were misplaced in the rows of that factor);
+% DJ (CC), 11/28/2026: PIETOOLS: monopmat takes only a 'polyopvar' basis:
+%                        Part F (the struct form, depmat2basis) deleted;
 
 % NOTES
-% - Needs apply_sopvar.m (sopvar/Testfolder) on the path; it is a test
-%   utility, not part of monopmat;
-% - Channel-level ground truth is derived at nj=1 only. For nj>1 and q>1
-%   blocks the test only checks equality with a standalone build at the
-%   same nj;
-% - Under otype=[2,2] a dj-factor state scales its rows and columns as
-%   nj^dj;
-% - Domains avoid 0 as an endpoint, so a lower integral of a constant
-%   cannot coincide with a monomial at the evaluation point x=1 (false-pass
-%   risk).
+% - Needs apply_sopvar (sopvar/misc of PIETOOLS) on the path, and
+%   monopmat_old, a copy of the earlier monopmat kept in the development
+%   copy of PIESOS only: without it, Part A and the comparisons of C1, C2
+%   are skipped.
+% - Domains avoid 0 as an endpoint, so that an integral term cannot
+%   coincide with a multiplier term by accident; states have size 1 in the
+%   hand-computed cases.
 
-nfail = 0;
-ntotal = 0;
-
-%% ---- Part A: regression cases (ZL/ZR swap, N=0 input variables) ----
-[ok,msg] = run_case('A1: ZL/ZR swap (asymmetric degs.in vs degs.out)', @case_A1);
-[nfail,ntotal] = tally(nfail,ntotal,ok,msg);
-
-[ok,msg] = run_case('A2: shipped example (N=0 input vars) no longer crashes', @case_A2);
-[nfail,ntotal] = tally(nfail,ntotal,ok,msg);
-
-%% ---- Part B: single-state (q=1,dj=1) structural sweep ----
-% Sweeps N (input var count), N3 (shared/3-PI var count), relative variable
-% ordering, exclude patterns, and separability, all at otype(1)=1.
-cases = build_sweep_cases();
-for i=1:numel(cases)
-    cs = cases{i};
-    [ok,msg] = run_case(sprintf('B%d: %s',i,cs.label), @() verify_single_state(cs));
-    [nfail,ntotal] = tally(nfail,ntotal,ok,msg);
+cases = {
+    'A1: x(s), [x;xox;xoxox], degs 0 and 2, otype 1 and 2',            @case_A1
+    'A2: x(s), otype 3, exclude upper, sep',                            @case_A2
+    'A3: x(s1,s2), degs per block and factor, otype 3, exclude, sep',   @case_A3
+    'A4: y(s) in R^2, otype 2',                                         @case_A4
+    'A5: [x1;x2;x1ox1], output-only s2, exclude per block',             @case_A5
+    'A6: opts.out with an output-only variable s3, degs.out',           @case_A6
+    'A7: opts.out without s2 (integrated out)',                         @case_A7
+    'A8: [xo;x1], ODE state mapped to s1',                              @case_A8
+    'B1: x1(s1)ox2(s1,s2), both orders: factors, copies, rows',         @case_B1
+    'B2: x1ox2, degs.in 1 split per variable, hand rows (otype 1, 2)',  @case_B2
+    'B3: x1ox2, exclude (3x3, 3x1, cell) per factor, hand rows',        @case_B3
+    'B4: x1ox2, sep along s1, hand rows',                               @case_B4
+    'B5: x2ox1, hand rows; composition with 2*Z',                       @case_B5
+    'B6: x1ox2ox2, three factors: factors, copies, otype 3',            @case_B6
+    'B7: pointwise, degs.out on later factors: products of factor rows', @case_B7    % DJ (CC), 11/28/2026
+    'C1: x1oxo (ODE factor): identity factor, rows as monopmat_old',        @case_C1
+    'C2: x1(s1)ox3(s2): two factors, rows as the 2D factor',            @case_C2
+    'D1: opts.out with s3: output variables and degs.out per factor',   @case_D1
+    'D2: x1oxo with opts.out: no copy of s3 for the ODE factor',        @case_D2
+    'E1: errors and warnings',                                          @case_E1
+    };
+% Cases whose oracle is monopmat_old: skipped without it                    % DJ (CC), 11/28/2026: start
+needs_old = {'A1','A2','A3','A4','A5','A6','A7','A8'};
+has_old = exist('monopmat_old','file')==2;
+nfail = 0;      nskip = 0;
+for i=1:size(cases,1)
+    if ~has_old && ismember(cases{i,1}(1:2),needs_old)
+        fprintf('%-68s SKIP (no monopmat_old)\n',cases{i,1});
+        nskip = nskip+1;
+        continue
+    end
+    if ~run_case(cases{i,1},cases{i,2})
+        nfail = nfail+1;
+    end
 end
-
-%% ---- Part C: multi-factor (dj>1, otype(1)=1 pointwise product) ----
-[ok,msg] = run_case('C1: dj=2 pointwise-product full bijection', @case_C1);
-[nfail,ntotal] = tally(nfail,ntotal,ok,msg);
-
-%% ---- Part D: multi-state (q=2) blkdiag structure ----
-[ok,msg] = run_case('D1: q=2 heterogeneous states: blkdiag + diagonal-block match', @case_D1);
-[nfail,ntotal] = tally(nfail,ntotal,ok,msg);
-
-%% ---- Part E: single-state (q=1,dj>1) Kronecker/tensor product sweep ----
-% opts.otype=[2,2]: tensor product of dj>1 factors, mirroring Part B's breadth
-% (dj, N3, an extra non-shared input var, exclude/sep, asymmetric degrees).
-[ok,msg] = run_case('E0: dj=1, otype(1)=1 vs otype(1)=2 agree (boundary case)', @case_E0);
-[nfail,ntotal] = tally(nfail,ntotal,ok,msg);
-
-tensor_cases = build_tensor_sweep_cases();
-for i=1:numel(tensor_cases)
-    cs = tensor_cases{i};
-    [ok,msg] = run_case(sprintf('E%d: %s',i,cs.label), @() verify_tensor_state(cs));
-    [nfail,ntotal] = tally(nfail,ntotal,ok,msg);
-end
-
-%% ---- Part F: multi-state (q=2) heterogeneous dj, otype(1)=2 ----
-[ok,msg] = run_case('F1: q=2, one dj=2 Kronecker state + one dj=1 state', @case_F1);
-[nfail,ntotal] = tally(nfail,ntotal,ok,msg);
-
-[ok,msg] = run_case('F2: q=2, both states dj>1, heterogeneous structure', @case_F2);
-[nfail,ntotal] = tally(nfail,ntotal,ok,msg);
-
-%% ---- Part G: states mapped to a common output space ----
-% Output-only variables for a state, also if shared with other states.
-[ok,msg] = run_case('G1: mixed dependence, all states mapped to the same output space', @case_G1);
-[nfail,ntotal] = tally(nfail,ntotal,ok,msg);
-
-%% ---- Part H: a state depending on the 2nd variable only ----
-[ok,msg] = run_case('H1: sep=true, state in s2 only (reported call, hand rows)', @case_H1);
-[nfail,ntotal] = tally(nfail,ntotal,ok,msg);
-[ok,msg] = run_case('H2: exclude + sep, state in s2 only (array and cell forms)', @case_H2);
-[nfail,ntotal] = tally(nfail,ntotal,ok,msg);
-[ok,msg] = run_case('H3: 3 variables, all dependence sets, sep and exclude', @case_H3);
-[nfail,ntotal] = tally(nfail,ntotal,ok,msg);
-[ok,msg] = run_case('H4: q=2 (s1 | s2), sep=true, own and common output space', @case_H4);
-[nfail,ntotal] = tally(nfail,ntotal,ok,msg);
-
-%% ---- Part J: 3 x 1 exclude over several variables (OR) ----
-[ok,msg] = run_case('J1: 3 x 1 exclude, states in 1 and 2 of 2 variables (hand rows, array/cell/full forms)', @case_J1);
-[nfail,ntotal] = tally(nfail,ntotal,ok,msg);
-[ok,msg] = run_case('J2: 3 x 1 exclude in 2D, kept terms by hand', @case_J2);
-[nfail,ntotal] = tally(nfail,ntotal,ok,msg);
-
-%% ---- Part I: omitted inputs ----
-[ok,msg] = run_case('I1: opts omitted (5 inputs), degs and opts omitted (4)', @case_I1);
-[nfail,ntotal] = tally(nfail,ntotal,ok,msg);
-
-fprintf('\n================ Test_monopmat: %d / %d cases passed ================\n', ntotal-nfail, ntotal);
+nrun = size(cases,1)-nskip;
+fprintf('\n================ Test_monopmat: %d / %d cases passed, %d skipped ================\n',nrun-nfail,nrun,nskip);
 if nfail>0
-    error('Test_monopmat: %d / %d cases FAILED.', nfail, ntotal);
-else
-    fprintf('Test_monopmat: ALL CASES PASSED (otype(1) in {1,2}).\n');
-end
+    error('Test_monopmat: %d / %d cases FAILED.',nfail,nrun);
+end                                                                         % DJ (CC), 11/28/2026: end
 
 end
 
 
 %% ========================================================================
-function [ok,msg] = run_case(name,fn)
+function ok = run_case(name,fn)
 % Run one test case, reporting PASS/FAIL without halting the whole suite.
 try
     fn();
-    ok = true; msg = 'OK';
+    ok = true;
+    fprintf('%-68s PASS\n',name);
 catch ME
-    ok = false; msg = ME.message;
+    ok = false;
+    fprintf('%-68s FAIL: %s\n',name,ME.message);
 end
-fprintf('%-62s %s\n', name, tern(ok,'PASS',['FAIL: ' msg]));
-end
-
-function [nfail,ntotal] = tally(nfail,ntotal,ok,~)
-ntotal = ntotal+1;
-if ~ok, nfail = nfail+1; end
 end
 
-function s = tern(c,a,b)
-if c, s=a; else, s=b; end
+function S = states()
+% States on s1 in [0.3,1.7], s2 in [-1.6,-0.4] (s3 in [2,3] only as an
+% output variable)
+S.dom = [0.3,1.7; -1.6,-0.4; 2,3];
+S.x  = polyopvar('x',polynomial({'s1'}),S.dom(1,:));
+S.x1 = polyopvar('x1',polynomial({'s1'}),S.dom(1,:));
+S.x2 = polyopvar('x2',polynomial({'s1','s2'}),S.dom(1:2,:));
+S.x3 = polyopvar('x3',polynomial({'s2'}),S.dom(2,:));
+S.y  = polyopvar('y',2,polynomial({'s1'}),S.dom(1,:));
+S.xo = polyopvar({'xo'},1,{'s1'},S.dom(1,:),false);
 end
 
 
-%% ========================================================================
+%% ======================== Part A: as monopmat_old =======================
+function Zm = monopmat_ref(Z,degs,opts)
+% monopmat_old for a basis Z whose factors all depend on all variables of
+% their entry: copies Z.C.depmat.out, every block mapping to all output
+% variables (those of Z used, or opts.out)
+C = Z.C;
+q = size(C.ops,1);
+vars_in = reshape(C.vars.out,1,[]);     dom_in = C.dom.out;
+dims = zeros(q,1);
+for i=1:q
+    blk = C.ops{i,find(~cellfun(@isempty,C.ops(i,:)),1)};
+    dims(i) = blk.dims(1,1);
+end
+depin = full(double(C.depmat.out));
+if isfield(opts,'out')
+    vars_out = opts.out.vars;   dom_out = opts.out.dom;
+    opts = rmfield(opts,'out');
+else
+    is_used = any(depin,1);
+    vars_out = vars_in(is_used);    dom_out = dom_in(is_used,:);
+end
+Zm = monopmat_old(dims,struct('in',{vars_in},'out',{vars_out}),struct('in',dom_in,'out',dom_out), ...
+    struct('in',depin,'out',true(q,numel(vars_out))),degs,opts);
+end
+
+function check_as_monopmat(Z,degs,opts)
+Zb = monopmat(Z,degs,opts);
+Zm = monopmat_ref(Z,degs,opts);
+assert(isequal(size(Zb),size(Zm)),'size %s differs from monopmat_old %s',mat2str(size(Zb)),mat2str(size(Zm)));
+assert(isequal(Zb,Zm),'monopmat differs from monopmat_old');
+end
+
 function case_A1()
-% ZL/ZR swap regression: equal cardinality (so no dimension-check can catch
-% a swap) but DIFFERENT degs.in vs degs.out, so a swap is visible in the
-% achievable output degree, not just the row count.
-cs = struct();
-cs.vars.in={'s1'}; cs.vars.out={'s1'};
-cs.dom.in=[0,2]; cs.dom.out=[0,2];
-cs.depmat.in=1; cs.depmat.out=1;
-cs.ZR={[0;1]}; cs.ZL={[0;3]};
-cs.exclude=false(3,1); cs.sep=false;
-[matched,total] = verify_single_state(cs);
-assert(matched==total && total==10, 'A1: expected 10/10, got %d/%d', matched, total);
+S = states();
+Z = dmonomials(S.x,(1:3)');
+check_as_monopmat(Z,0,struct());
+check_as_monopmat(Z,2,struct('otype',2));
 end
 
 function case_A2()
-% No-crash regression: N=0 input variables (rtn_in=[]), M=1 output variable
-% (a ZL/ZR swap fails on numel(ZL)=0 vs numel(vout)=1).
-rtn_in = []; rtn_out = 2;
-vars_in = {'s1','s2'}; vars_out = {'s1','s2'};
-vars = struct(); vars.in = vars_in(rtn_in); vars.out = vars_out(rtn_out);
-dom_in = [0,1;-1,0]; dom_out = [0,1;-1,0];
-dom = struct(); dom.in = dom_in(rtn_in,:); dom.out = dom_out(rtn_out,:);
-N3_idcs = intersect(rtn_in,rtn_out);
-depmat_in = [1,1]; depmat_out = [1,1];
-depmat = struct(); depmat.in = depmat_in(:,rtn_in); depmat.out = depmat_out(:,rtn_out);
-degs_in = {{(0:1)',(0:1)'}};
-for i=1:numel(degs_in), degs_in{i} = degs_in{i}(rtn_in); end
-degs_out = [2,3]; degs_out = degs_out(rtn_out);
-degs = struct(); degs.in = degs_in; degs.out = degs_out;
-opts.sep = [true,false]; opts.sep = opts.sep(N3_idcs);
-opts.exclude = logical([0,0,1;0,1,0;1,0,0]);
-if ~ismember(1,N3_idcs), opts.exclude = all(opts.exclude,2); end
-if ~ismember(2,N3_idcs), opts.exclude = all(opts.exclude,1); end
-opts.otype = 1;
-Zop = monopmat(2,vars,dom,depmat,degs,opts); %#ok<NASGU>
+S = states();
+Z = dmonomials(S.x,(1:3)');
+check_as_monopmat(Z,struct('in',3,'out',1),struct('otype',3,'exclude',[false;false;true],'sep',true));
+end
+
+function case_A3()
+S = states();
+Z = dmonomials(S.x2,[1;2]);
+E = false(3,3);     E(3,2) = true;
+check_as_monopmat(Z,struct('in',{{1,[1 1;0 1]}},'out',0),struct('otype',3,'exclude',E,'sep',[true false]));
+end
+
+function case_A4()
+S = states();
+Z = dmonomials(S.y,[1;2]);
+check_as_monopmat(Z,1,struct('otype',2));
+end
+
+function case_A5()
+S = states();
+Z = [S.x1; S.x2; otimes(S.x1,S.x1)];
+check_as_monopmat(Z,struct('in',1,'out',1),struct('otype',2, ...
+    'exclude',{{[false;false;true],false(3,3),[true;false;false]}}));
+end
+
+function case_A6()
+S = states();
+Z = dmonomials(S.x,[1;2]);
+out = struct('vars',{{'s1','s3'}},'dom',S.dom([1,3],:));
+check_as_monopmat(Z,struct('in',1,'out',[1 2]),struct('otype',2,'out',out));
+end
+
+function case_A7()
+S = states();
+Z = dmonomials(S.x2,[1;2]);
+out = struct('vars',{{'s1'}},'dom',S.dom(1,:));
+check_as_monopmat(Z,1,struct('otype',1,'out',out));
+end
+
+function case_A8()
+S = states();
+check_as_monopmat([S.xo; S.x1],1,struct('otype',2));
 end
 
 
-%% ========================================================================
-function cases = build_sweep_cases()
-% Structural sweep for the single-state (q=1,dj=1) verifier. Domains avoid 0 as
-% an endpoint: a nonzero lower bound distinguishes a lower integral of a
-% constant from a pure monomial at x=1, which could otherwise coincide.
-cases = {};
-
-c = struct(); c.label='N=0 (no input vars)';
-c.vars.in = {}; c.vars.out = {'y1'};
-c.dom.in = zeros(0,2); c.dom.out = [0.5,2.5];
-c.depmat.in = zeros(1,0); c.depmat.out = 1;
-c.ZR = {}; c.ZL = {[0;1;2]};
-c.exclude = false; c.sep = false(1,0);
-cases{end+1} = c;
-
-c = struct(); c.label='N=1,N3=0 (full integral)';
-c.vars.in = {'x1'}; c.vars.out = {'y1'};
-c.dom.in = [0.2,1.3]; c.dom.out = [-0.7,0.9];
-c.depmat.in = 1; c.depmat.out = 1;
-c.ZR = {[0;1;2]}; c.ZL = {[0;1]};
-c.exclude = false; c.sep = false(1,0);
-cases{end+1} = c;
-
-c = struct(); c.label='N=1,N3=1, all terms included';
-c.vars.in = {'s1'}; c.vars.out = {'s1'};
-c.dom.in = [0.4,2.1]; c.dom.out = [0.4,2.1];
-c.depmat.in = 1; c.depmat.out = 1;
-c.ZR = {[0;1]}; c.ZL = {[0;1;2]};
-c.exclude = false(3,1); c.sep = false;
-cases{end+1} = c;
-
-c = struct(); c.label='N=1,N3=1, multiplier excluded';
-c.vars.in = {'s1'}; c.vars.out = {'s1'};
-c.dom.in = [0.4,2.1]; c.dom.out = [0.4,2.1];
-c.depmat.in = 1; c.depmat.out = 1;
-c.ZR = {[0;1]}; c.ZL = {[0;1;2]};
-c.exclude = [true;false;false]; c.sep = false;
-cases{end+1} = c;
-
-c = struct(); c.label='N=1,N3=1, separable (upper==lower)';
-c.vars.in = {'s1'}; c.vars.out = {'s1'};
-c.dom.in = [0.4,2.1]; c.dom.out = [0.4,2.1];
-c.depmat.in = 1; c.depmat.out = 1;
-c.ZR = {[0;1]}; c.ZL = {[0;1;2]};
-c.exclude = false(3,1); c.sep = true;
-cases{end+1} = c;
-
-c = struct(); c.label='N=2,N3=1,N2=1, 3-PI var listed first';
-c.vars.in = {'s1','x1'}; c.vars.out = {'s1'};
-c.dom.in = [0.4,2.1; -1.3,-0.2]; c.dom.out = [0.4,2.1];
-c.depmat.in = [1,1]; c.depmat.out = 1;
-c.ZR = {[0;1],[0;1;2]}; c.ZL = {[0;3]};
-c.exclude = false(3,1); c.sep = false;
-cases{end+1} = c;
-
-c = struct(); c.label='N=2,N3=1,N2=1, 3-PI var listed last';
-c.vars.in = {'x1','s1'}; c.vars.out = {'s1'};
-c.dom.in = [-1.3,-0.2; 0.4,2.1]; c.dom.out = [0.4,2.1];
-c.depmat.in = [1,1]; c.depmat.out = 1;
-c.ZR = {[0;1;2],[0;1]}; c.ZL = {[0;3]};
-c.exclude = false(3,1); c.sep = false;
-cases{end+1} = c;
-
-c = struct(); c.label='N=2,N3=2, same relative order';
-c.vars.in = {'s1','s2'}; c.vars.out = {'s1','s2'};
-c.dom.in = [0.4,2.1; -1.3,-0.2]; c.dom.out = [0.4,2.1; -1.3,-0.2];
-c.depmat.in = [1,1]; c.depmat.out = [1,1];
-c.ZR = {[0;1],[0;1]}; c.ZL = {[0;2],[0;3]};
-c.exclude = false([3,3,1]); c.sep = [false,false];
-cases{end+1} = c;
-
-c = struct(); c.label='N=2,N3=2, crossed in/out order, partial exclude';
-c.vars.in = {'s1','s2'}; c.vars.out = {'s2','s1'};
-c.dom.in = [0.4,2.1; -1.3,-0.2]; c.dom.out = [-1.3,-0.2; 0.4,2.1];
-c.depmat.in = [1,1]; c.depmat.out = [1,1];
-c.ZR = {[0;1],[0;1;2]}; c.ZL = {[0;1;2;3],[0;5]};
-excl = false([3,3,1]); excl(1,1,1)=true; excl(3,3,1)=true;
-c.exclude = excl; c.sep = [false,false];
-cases{end+1} = c;
-
-% 3 x 1 exclude with several variables: OR over the variables (10/21/2026)
-for e = {[false;false;true],[false;true;false],[true;false;false],[false;true;true]}
-    c = struct(); c.label=sprintf('N=2,N3=2, 3 x 1 exclude %s (OR over variables)',mat2str(double(e{1}')));
-    c.vars.in = {'s1','s2'}; c.vars.out = {'s1','s2'};
-    c.dom.in = [0.4,2.1; -1.3,-0.2]; c.dom.out = [0.4,2.1; -1.3,-0.2];
-    c.depmat.in = [1,1]; c.depmat.out = [1,1];
-    c.ZR = {[0;1],[0;1]}; c.ZL = {[0;2],[0;3]};
-    c.exclude = e{1}; c.sep = [false,false];
-    cases{end+1} = c;
+%% ======================== Part B: mixed factors =========================
+function [Z12,Z21] = mixed_bases(S)
+% x1(s1) o x2(s1,s2) and x2(s1,s2) o x1(s1)
+Zf = dmonomials([S.x1;S.x2],[1 1],'full');
+Z12 = Zf{1,:};      Z21 = Zf{2,:};
+assert(isequal(coef_dep(Z12),[true false;true true]) && isequal(coef_dep(Z21),[true true;true false]), ...
+    'Test setup: the rows of dmonomials(...,''full'') are not x1ox2 and x2ox1.');
 end
 
-c = struct(); c.label='N1=1,N2=1,N3=1 mixed';
-c.vars.in = {'s1','x1'}; c.vars.out = {'s1','y1'};
-c.dom.in = [0.4,2.1; -1.3,-0.2]; c.dom.out = [0.4,2.1; 0.1,0.6];
-c.depmat.in = [1,1]; c.depmat.out = [1,1];
-c.ZR = {[0;1],[0;1;2]}; c.ZL = {[0;2],[0;1]};
-c.exclude = false(3,1); c.sep = false;
-cases{end+1} = c;
-
+function dep = coef_dep(Z)
+% Variables of each factor of the first coefficient of the first row of Z.C
+blk = Z.C.ops{1,find(~cellfun(@isempty,Z.C.ops(1,:)),1)};
+dep = logical(full(blk.depmat.out));
 end
 
-function [matched,total] = verify_single_state(cs)
-% Check monopmat's basis for this single-state case is bijective with the
-% independent channel enumeration below.
-vars = struct(); vars.in = cs.vars.in; vars.out = cs.vars.out;
-dom = struct(); dom.in = cs.dom.in; dom.out = cs.dom.out;
-depmat = struct(); depmat.in = cs.depmat.in; depmat.out = cs.depmat.out;
-degs = struct(); degs.in = {cs.ZR}; degs.out = {cs.ZL};
-opts = struct(); opts.otype = 1; opts.exclude = cs.exclude; opts.sep = cs.sep;
-
-Zop = monopmat(1,vars,dom,depmat,degs,opts);
-Pop = Zop.ops{1,1}.ops{1,1};
-
-[chans,texpect] = enumerate_channels(cs);
-nr = size(Pop,1);
-assert(nr==texpect, 'row count mismatch: monopmat=%d, independent=%d', nr, texpect);
-
-Px = cleanpoly(apply_sopvar(fill_empty_params(Pop),polynomial(1)),1e-12);
-row_used = false(nr,1);
-matched = 0;
-for c=1:numel(chans)
-    found = 0;
-    for r=1:nr
-        if ~row_used(r)
-            d = cleanpoly(Px(r)-chans{c},1e-10);
-            if nnz(full(d.coefficient))==0
-                found = r; break
-            end
-        end
-    end
-    if found>0
-        row_used(found) = true;
-        matched = matched+1;
-    end
+function rows = factor_rows(outvars,dom,expo,degR,keep,is_sep)
+% Hand responses of one factor (state size 1) to the separable input
+% prod_v t_v^expo(v): for each kept combination of term types along its
+% variables (multiplier, lower, upper integral; first variable fastest),
+% the products over the variables of
+%   multiplier: s^e (no kernel monomial),
+%   lower:      int_a^s t^(r+e) dt,     r in degR{v},
+%   upper:      int_s^b t^(r+e) dt,
+% or, along a separable variable, int_a^b t^(r+e) dt for lower and upper.
+% OUTVARS are the names the output variables have in the output of Zop.
+nv = numel(outvars);
+if nargin<5 || isempty(keep)
+    keep = true([3*ones(1,nv),1,1]);
 end
-total = numel(chans);
-assert(matched==total, 'only %d / %d channels matched a unique row', matched, total);
-assert(sum(row_used)==nr, 'only %d / %d rows accounted for by a channel', sum(row_used), nr);
+if nargin<6
+    is_sep = false(1,nv);
 end
-
-function [chans,total] = enumerate_channels(cs)
-% Independent (no monopmat/sopvar internals) enumeration of every basis
-% channel's closed-form response to input x=1, from the PI-operator definition:
-%   multiplier term:   y(s) += s^zl * x(s)             [x=1 -> just s^zl]
-%   lower integral:    y(s) += s^zl * int_a^s t^zr dt
-%   upper integral:    y(s) += s^zl * int_s^b t^zr dt
-%   N2 (input-only) variable: always fully, definitely integrated.
-vars_in = cs.vars.in; vars_out = cs.vars.out;
-M = numel(vars_out);
-shared = intersect(vars_in,vars_out,'stable');
-N3 = numel(shared);
-is3_out = ismember(vars_out,shared);
-is3_in  = ismember(vars_in,shared);
-n2_idx = find(~is3_in);    % input-only (non-shared) positions
-
-if M>0
-    pv_out = polynomial(vars_out(:));
-else
-    pv_out = polynomial(zeros(0,1));
-end
-
-shared_out_pos = zeros(1,N3); shared_in_pos = zeros(1,N3);
-for d=1:N3
-    shared_out_pos(d) = find(strcmp(vars_out,shared{d}));
-    shared_in_pos(d)  = find(strcmp(vars_in, shared{d}));
-end
-
-% Effective exclude array ([3,...,3,1]), after folding separability as monopmat
-% documents: sep(d) sets exclude(..,3,..) true and ORs it into exclude(..,2,..).
-if N3==0
-    excl = false;
-else
-    excl = logical(cs.exclude);
-    if numel(excl)==3
-        % 3 x 1 array e: a term is excluded if its type is excluded along
-        % ANY variable (type k_d in variable d: e(k_d) for some d)
-        e = excl(:);
-        tmp = false([3*ones(1,N3),1]);
-        for lin=1:3^N3
-            ks = cell(1,N3+1);
-            [ks{:}] = ind2sub([3*ones(1,N3),1],lin);
-            tmp(lin) = any(e(cell2mat(ks(1:N3))));
-        end
-        excl = tmp;
-    end
-    excl = reshape(excl,[3*ones(1,N3),1]);
-    sep = cs.sep;
-    for d=find(sep)
-        idx2 = repmat({1:3},1,N3); idx2{d}=2; idx2=[idx2,{1}];
-        idx3 = repmat({1:3},1,N3); idx3{d}=3; idx3=[idx3,{1}];
-        excl(idx2{:}) = excl(idx2{:}) | excl(idx3{:});
-        excl(idx3{:}) = true;
-    end
-end
-
-if N3==0
-    combos = {[]};
-else
-    combos = num2cell(idx_product(3*ones(1,N3)),2)';
-end
-
-chans = {};
-for ci = 1:numel(combos)
-    combo = combos{ci};
-    if N3>0
-        idx_full = num2cell(combo); idx_full = [idx_full,{1}];
-        if excl(idx_full{:}), continue; end
-    end
-
-    out_counts = cellfun(@numel,cs.ZL);
-    if M==0
-        out_combos = zeros(1,0);
+resp = cell(3,nv);
+for v=1:nv
+    s = polynomial(outvars(v));
+    a = dom(v,1);   b = dom(v,2);   e = expo(v);
+    pows = reshape(degR{v},1,[])+e+1;
+    resp{1,v} = {s^e};
+    if is_sep(v)
+        resp{2,v} = arrayfun(@(p) polynomial((b^p-a^p)/p),pows,'UniformOutput',false);
+        resp{3,v} = {};
     else
-        out_combos = idx_product(out_counts);
-    end
-
-    varying_in_pos = n2_idx;
-    varying_in_counts = cellfun(@numel,cs.ZR(n2_idx));
-    for d=1:N3
-        if combo(d)~=1
-            varying_in_pos(end+1) = shared_in_pos(d); %#ok<AGROW>
-            varying_in_counts(end+1) = numel(cs.ZR{shared_in_pos(d)}); %#ok<AGROW>
-        end
-    end
-    if isempty(varying_in_pos)
-        in_combos = zeros(1,0);
-    else
-        in_combos = idx_product(varying_in_counts);
-    end
-
-    for oi = 1:size(out_combos,1)
-        outmon = polynomial(1);
-        for v=1:M
-            outmon = outmon * pv_out(v)^cs.ZL{v}(out_combos(oi,v));
-        end
-        for ii = 1:size(in_combos,1)
-            expr = outmon;
-            for kk=1:numel(n2_idx)
-                vpos = n2_idx(kk);
-                col = find(varying_in_pos==vpos,1);
-                deg = cs.ZR{vpos}(in_combos(ii,col));
-                aB = cs.dom.in(vpos,1); bB = cs.dom.in(vpos,2);
-                expr = expr * (bB^(deg+1)-aB^(deg+1))/(deg+1);
-            end
-            % Separable direction: sopvar duplicates the "lower" parameter into
-            % the "upper" slot and apply_sopvar sums over all combo slots, so
-            % the row picks up int_a^s + int_s^b = int_a^b, independent of s.
-            for d=1:N3
-                if combo(d)==1
-                    continue   % multiplier: dummy pinned to degree 0, factor 1
-                end
-                vpos = shared_in_pos(d);
-                col = find(varying_in_pos==vpos,1);
-                deg = cs.ZR{vpos}(in_combos(ii,col));
-                sfree = pv_out(shared_out_pos(d));
-                aB = cs.dom.out(shared_out_pos(d),1); bB = cs.dom.out(shared_out_pos(d),2);
-                if numel(cs.sep)>=d && cs.sep(d)
-                    expr = expr * (bB^(deg+1)-aB^(deg+1))/(deg+1);
-                elseif combo(d)==2
-                    expr = expr * (sfree^(deg+1)-aB^(deg+1))/(deg+1);
-                else
-                    expr = expr * (bB^(deg+1)-sfree^(deg+1))/(deg+1);
-                end
-            end
-            chans{end+1} = cleanpoly(expr,1e-12); %#ok<AGROW>
-        end
+        resp{2,v} = arrayfun(@(p) (s^p-a^p)/p,pows,'UniformOutput',false);
+        resp{3,v} = arrayfun(@(p) (b^p-s^p)/p,pows,'UniformOutput',false);
     end
 end
-total = numel(chans);
+if nv==0
+    rows = {polynomial(1)};
+    return
+end
+rows = {};
+types = cell(1,nv);
+for c=reshape(find(keep(:)),1,[])
+    [types{:}] = ind2sub([3*ones(1,nv),1],c);
+    rows_c = {polynomial(1)};
+    for v=1:nv
+        rows_c = products(rows_c,resp{types{v},v});
+    end
+    rows = [rows,rows_c];                                                   %#ok<AGROW>
+end
+end
+
+function rows = products(A,B)
+% All products of an element of A with an element of B
+rows = cell(1,numel(A)*numel(B));
+for i=1:numel(A)
+    for j=1:numel(B)
+        rows{(i-1)*numel(B)+j} = A{i}*B{j};
+    end
+end
+end
+
+function rows = block_rows(fctr_rows)
+% Rows of a tensor product of factors: all products of a row of each
+rows = {polynomial(1)};
+for k=1:numel(fctr_rows)
+    rows = products(rows,fctr_rows{k});
+end
+end
+
+function Y = apply_block(blk,X)
+% Response of a block (tensopvar) to the factors X, with the empty
+% parameters of the excluded terms filled for apply_sopvar
+for k=1:size(blk.ops,2)
+    blk.ops{1,k} = fill_empty_params(blk.ops{1,k});
+end
+Y = cleanpoly(apply_op(blk,X),1e-12);
+end
+
+function match_rows(Y,expected,label)
+% Bijective match of the rows of Y with the expected responses
+nr = size(Y,1);
+assert(nr==numel(expected),'%s: %d rows, expected %d',label,nr,numel(expected));
+is_used = false(nr,1);
+for c=1:numel(expected)
+    is_found = false;
+    for r=reshape(find(~is_used),1,[])
+        d = cleanpoly(Y(r)-expected{c},1e-10);
+        if nnz(full(d.coefficient))==0
+            is_used(r) = true;      is_found = true;
+            break
+        end
+    end
+    assert(is_found,'%s: expected row %d matches no row (variables of Zop*X: %s)',label,c,strjoin(Y.varname,','));
+end
 end
 
 function Pop2 = fill_empty_params(Pop)
-% apply_sopvar (test utility in sopvar/Testfolder) does not handle the
-% '[]'-as-zero-block shorthand: monopmat leaves an excluded combo's params{k}
-% as a 0x0 double, and 'C*trm' then fails on the size mismatch. Expand empty
-% params to correctly shaped zero sparse matrices before evaluation.
+% Excluded terms have parameters [], which apply_sopvar cannot multiply:
+% replace them by zeros of the right size
 params = Pop.params;
 nL = prod(cellfun(@numel,Pop.ZL));
 nR = prod(cellfun(@numel,Pop.ZR));
-nrow = Pop.dims(1)*nL; ncol = Pop.dims(2)*nR;
 for k=1:numel(params)
     if isempty(params{k})
-        params{k} = sparse(nrow,ncol);
+        params{k} = sparse(Pop.dims(1)*nL,Pop.dims(2)*nR);
     end
 end
 Pop2 = sopvar(params,Pop.vars,Pop.ZL,Pop.ZR,Pop.dom,Pop.dims);
 end
 
-function P = idx_product(counts)
-% Returns prod(counts) x numel(counts) matrix of all 1-based index tuples.
-n = numel(counts);
-if n==0
-    P = zeros(1,0);
+function X = mixed_inputs(order)
+% Separable inputs x1 = s1, x2 = s1*s2^2, in the order of the factors
+s = polynomial({'s1','s2'});
+p1 = s(1);      p2 = s(1)*s(2)^2;
+if order==12
+    X = {p1,p2};
+else
+    X = {p2,p1};
+end
+end
+
+function case_B1()
+% Factor k depends on the variables of factor k of the monomial; otype 2
+% has a copy of s1 per factor and one of s2; 3*9 = 27 rows at degree 0
+S = states();
+[Z12,Z21] = mixed_bases(S);
+for Zc = {Z12,Z21}
+    Z = Zc{1};
+    depC = coef_dep(Z);
+    for ot = [1,2]
+        Zop = monopmat(Z,0,struct('otype',ot));
+        blk = Zop.ops{1,1};
+        assert(isequal(logical(full(blk.depmat.in)),depC),'otype %d: factors on %s, expected %s',ot,mat2str(full(blk.depmat.in)),mat2str(depC));
+        assert(isequal(size(blk),[27,1]),'otype %d: size %s, expected [27,1]',ot,mat2str(size(blk)));
+        copies = [1,1];
+        if ot==2
+            copies = sum(depC,1);
+        end
+        assert(isequal(full(Zop.depmat.out),copies),'otype %d: copies %s, expected %s',ot,mat2str(full(Zop.depmat.out)),mat2str(copies));
+        % Composes with the coefficients, factor by factor
+        P = Zop*Z.C;
+        assert(isequal(size(P),[27,1]),'otype %d: Zop*Z.C has size %s',ot,mat2str(size(P)));
+    end
+    % otype 3: a pointwise and a tensor-product block row on the entry
+    Zop = monopmat(Z,0,struct('otype',3));
+    assert(isequal(size(Zop.ops),[2,1]) && ~any(cellfun(@isempty,Zop.ops(:))),'otype 3: expected two block rows');
+    assert(isequal(Zop.ops{1,1}.otype,[1,2]) && isequal(Zop.ops{2,1}.otype,[2,2]),'otype 3: types of the block rows');
+    assert(isequal(full(Zop.depmat.out),[1,1;sum(depC,1)]),'otype 3: copies %s',mat2str(full(Zop.depmat.out)));
+end
+end
+
+function case_B2()
+% Total degree 1: s1 over the two factors as [1;0], s2 only in factor 2
+S = states();
+Z12 = mixed_bases(S);
+f1 = @(nm) factor_rows(nm(1),S.dom(1,:),1,{[0;1]});
+f2 = @(nm) factor_rows(nm(2:3),S.dom(1:2,:),[1,2],{0,[0;1]});
+for ot = [1,2]
+    if ot==1
+        names = {'s1','s1','s2'};       % pointwise: one copy of each
+    else
+        names = {'s1_1','s1_2','s2_1'};
+    end
+    Zop = monopmat(Z12,struct('in',1,'out',0),struct('otype',ot));
+    Y = apply_block(Zop.ops{1,1},mixed_inputs(12));
+    match_rows(Y,block_rows({f1(names),f2(names)}),sprintf('otype %d',ot));
+end
+end
+
+function case_B3()
+% A factor keeps a term kept by the block for some type along the 3-PI
+% variables it lacks
+S = states();
+Z12 = mixed_bases(S);
+X = mixed_inputs(12);
+E = false(3,3);     E(:,3) = true;          % no upper integral along s2
+expected = block_rows({factor_rows({'s1_1'},S.dom(1,:),1,{0},any(~E,2)), ...
+    factor_rows({'s1_2','s2_1'},S.dom(1:2,:),[1,2],{0,0},~E)});
+assert(numel(expected)==18,'Test setup: 3*6 rows expected');
+for excl = {E,{E}}
+    Zop = monopmat(Z12,0,struct('otype',2,'exclude',excl));
+    match_rows(apply_block(Zop.ops{1,1},X),expected,'exclude 3x3');
+end
+% 3 x 1: no multiplier along any variable of a factor
+e = [true;false;false];
+keep2 = ~(e|e');
+expected = block_rows({factor_rows({'s1_1'},S.dom(1,:),1,{0},~e), ...
+    factor_rows({'s1_2','s2_1'},S.dom(1:2,:),[1,2],{0,0},keep2)});
+Zop = monopmat(Z12,0,struct('otype',2,'exclude',e));
+match_rows(apply_block(Zop.ops{1,1},X),expected,'exclude 3x1');
+end
+
+function case_B4()
+% Separable along s1: lower and upper integral share their parameters
+S = states();
+Z12 = mixed_bases(S);
+expected = block_rows({factor_rows({'s1_1'},S.dom(1,:),1,{0},[],true), ...
+    factor_rows({'s1_2','s2_1'},S.dom(1:2,:),[1,2],{0,0},[],[true,false])});
+Zop = monopmat(Z12,0,struct('otype',2,'sep',[true,false]));
+match_rows(apply_block(Zop.ops{1,1},mixed_inputs(12)),expected,'sep');
+end
+
+function case_B5()
+% x2 o x1: factor 1 on (s1,s2) with copies s1_1, s2_1, factor 2 on s1_2.
+% Composed with the coefficients 2*I (not skipped as an identity), the
+% responses double
+S = states();
+[~,Z21] = mixed_bases(S);
+X = mixed_inputs(21);
+expected = block_rows({factor_rows({'s1_1','s2_1'},S.dom(1:2,:),[1,2],{0,0}), ...
+    factor_rows({'s1_2'},S.dom(1,:),1,{0})});
+Zop = monopmat(Z21,0,struct('otype',2));
+match_rows(apply_block(Zop.ops{1,1},X),expected,'x2ox1');
+Z2 = 2*Z21;
+P = Zop*Z2.C;
+match_rows(apply_block(P.ops{1,1},X),cellfun(@(p) 2*p,expected,'UniformOutput',false),'Zop*(2*Z).C');
+end
+
+function case_B6()
+% Three factors, x1(s1) o x2(s1,s2) o x2(s1,s2): 3*9*9 rows at degree 0,
+% copies [3,2] for otype 2
+S = states();
+Z = dmonomials([S.x1;S.x2],[1 2]);
+depC = coef_dep(Z);
+assert(isequal(depC,[true false;true true;true true]),'Test setup: x1ox2ox2 expected');
+Zop = monopmat(Z,0,struct('otype',3));
+assert(isequal(size(Zop.ops),[2,1]),'otype 3: expected two block rows');
+for r=1:2
+    blk = Zop.ops{r,1};
+    assert(isequal(logical(full(blk.depmat.in)),depC),'block row %d: factors on %s',r,mat2str(full(blk.depmat.in)));
+    assert(isequal(size(blk),[243,1]),'block row %d: size %s',r,mat2str(size(blk)));
+end
+assert(isequal(full(Zop.depmat.out),[1,1;3,2]),'copies %s',mat2str(full(Zop.depmat.out)));
+P = Zop*Z.C;
+assert(isequal(size(P),[486,1]),'Zop*Z.C has size %s',mat2str(size(P)));
+end
+
+
+function case_B7()
+% Pointwise output (otype 1) with output monomials (degs.out 1) on s2,
+% which a later factor maps to first (x2 in x1 o x2, x3 in x1 o x3): row
+% (r1,r2) of the pointwise block applied to X1, X2 must equal the product
+% of row r1 of factor 1 and row r2 of factor 2 of the tensor-product block,
+% each applied to its own input (DJ (CC), 11/28/2026: the rows of the
+% later factor were misplaced, by an offset without the number of its
+% output monomials)
+S = states();
+s = polynomial({'s1','s2'});
+X = {1+s(1)^2, 0.5+s(1)*s(2)-s(2)^2, 2-s(2)};
+cs = {{otimes(S.x1,S.x2),X([1 2])}, {otimes(S.x1,S.x3),X([1 3])}};
+dg = struct('in',1,'out',1);
+for c=1:numel(cs)
+    [Z,Xc] = cs{c}{:};
+    Zp = monopmat(Z,dg,struct('otype',1));
+    Zt = monopmat(Z,dg,struct('otype',2));
+    Y = apply_block(Zp.ops{1,1},Xc);
+    Yk = cell(1,2);
+    for k=1:2
+        Yk{k} = apply_sopvar(fill_empty_params(Zt.ops{1,1}.ops{1,k}),Xc{k});
+        % the tensor-product block maps to copies of the variables: back
+        % to s1, s2 for the pointwise product
+        vn = Yk{k}.varname;
+        for v=1:numel(vn)
+            Yk{k} = subs(Yk{k},polynomial(vn(v)),polynomial({regexprep(vn{v},'_\d+$','')}));
+        end
+    end
+    E = kron(Yk{1},Yk{2});
+    pts = [0.7 -0.9; 1.4 -0.5; 0.4 -1.2];
+    for p=1:size(pts,1)
+        err = max(abs(double(subs(Y,s,pts(p,:)'))-double(subs(E,s,pts(p,:)'))));
+        assert(err<1e-9,'case %d: a pointwise row differs from the product of the factor rows by %g',c,err);
+    end
+end
+end
+
+
+%% ======================== Part C: ODE and disjoint factors ==============
+function case_C1()
+% x1 o xo: the ODE factor is a factor without variables, the identity on
+% R; same rows as monopmat_old, which merges it into the x1 factor
+S = states();
+Z = otimes(S.x1,S.xo);
+s1 = polynomial({'s1'});
+dg = struct('in',1,'out',0);
+for ot = [1,2,3]
+    Zop = monopmat(Z,dg,struct('otype',ot));
+    assert(isequal(size(Zop.ops),[1,1]),'otype %d: one block row expected (no variable shared)',ot);
+    blk = Zop.ops{1,1};
+    assert(isequal(logical(full(blk.depmat.in)),[true;false]),'otype %d: factors on %s',ot,mat2str(full(blk.depmat.in)));
+    expected = factor_rows({'s1'},S.dom(1,:),1,{[0;1]});
+    if ot==2
+        expected = factor_rows({'s1_1'},S.dom(1,:),1,{[0;1]});
+    end
+    match_rows(apply_block(blk,{s1,polynomial(1)}),expected,sprintf('otype %d',ot));
+    P = Zop*Z.C;
+    assert(isequal(size(P),[5,1]),'otype %d: Zop*Z.C has size %s',ot,mat2str(size(P)));
+end
+if exist('monopmat_old','file')==2                                          % DJ (CC), 11/28/2026
+    Zm = monopmat_ref(Z,dg,struct());
+    match_rows(apply_block(Zm.ops{1,1},{s1}),factor_rows({'s1'},S.dom(1,:),1,{[0;1]}),'monopmat_old');
+end                                                                         % DJ (CC), 11/28/2026
+end
+
+function case_C2()
+% x1(s1) o x3(s2): two factors (one on s1, one on s2), the same rows as
+% the single factor on (s1,s2) of monopmat_old; otype 3 gives one block row
+S = states();
+Z = otimes(S.x1,S.x3);
+s = polynomial({'s1','s2'});
+expected = block_rows({factor_rows({'s1'},S.dom(1,:),1,{[0;1]}), ...
+    factor_rows({'s2'},S.dom(2,:),2,{[0;1]})});
+dg = struct('in',1,'out',0);
+Zop = monopmat(Z,dg,struct('otype',3));
+assert(isequal(size(Zop.ops),[1,1]),'otype 3: one block row expected');
+blk = Zop.ops{1,1};
+assert(isequal(logical(full(blk.depmat.in)),[true false;false true]),'factors on %s',mat2str(full(blk.depmat.in)));
+match_rows(apply_block(blk,{s(1),s(2)^2}),expected,'monopmat');
+if exist('monopmat_old','file')==2                                          % DJ (CC), 11/28/2026
+    Zm = monopmat_ref(Z,dg,struct());
+    match_rows(apply_block(Zm.ops{1,1},{s(1)*s(2)^2}),expected,'monopmat_old (2D factor)');
+end                                                                         % DJ (CC), 11/28/2026
+% Composes with coefficients that are not the identity
+Z2 = 2*Z;
+P = Zop*Z2.C;
+match_rows(apply_block(P.ops{1,1},{s(1),s(2)^2}),cellfun(@(p) 2*p,expected,'UniformOutput',false),'Zop*(2*Z).C');
+end
+
+
+%% ======================== Part D: output space ==========================
+function case_D1()
+% With s3 output-only, each factor maps to its own variables and to s3;
+% degs.out in the first factor mapping to each variable
+S = states();
+Z12 = mixed_bases(S);
+out = struct('vars',{{'s1','s2','s3'}},'dom',S.dom);
+Zop = monopmat(Z12,struct('in',0,'out',1),struct('otype',2,'out',out));
+blk = Zop.ops{1,1};
+% sopvar stores the output-only variables first: compare by name
+[vars1,ord1] = sort(blk.ops{1,1}.vars.out);     ZL1 = blk.ops{1,1}.ZL(ord1);
+[vars2,ord2] = sort(blk.ops{1,2}.vars.out);     ZL2 = blk.ops{1,2}.ZL(ord2);
+assert(isequal(sort(blk.ops{1,1}.vars.in),{'s1'}) && isequal(vars1,{'s1','s3'}),'factor 1: variables');
+assert(isequal(sort(blk.ops{1,2}.vars.in),{'s1','s2'}) && isequal(vars2,{'s1','s2','s3'}),'factor 2: variables');
+assert(isequal(cellfun(@(c) c(:)',ZL1,'UniformOutput',false),{[0 1],[0 1]}),'factor 1: degs.out');
+assert(isequal(cellfun(@(c) c(:)',ZL2,'UniformOutput',false),{0,[0 1],0}),'factor 2: degs.out');
+assert(isequal(full(Zop.depmat.out),[2,1,2]),'otype 2: copies %s',mat2str(full(Zop.depmat.out)));
+Zop = monopmat(Z12,0,struct('otype',1,'out',out));
+assert(isequal(full(Zop.depmat.out),[1,1,1]),'otype 1: copies %s',mat2str(full(Zop.depmat.out)));
+end
+
+function case_D2()
+% The ODE factor has no variables: no copy of the output-only s3
+S = states();
+out = struct('vars',{{'s1','s3'}},'dom',S.dom([1,3],:));
+Zop = monopmat(otimes(S.x1,S.xo),0,struct('otype',2,'out',out));
+blk = Zop.ops{1,1};
+assert(isempty(blk.ops{1,2}.vars.out),'ODE factor: no output variables expected');
+assert(isequal(full(Zop.depmat.out),[1,1]),'copies %s',mat2str(full(Zop.depmat.out)));
+end
+
+
+%% ======================== Part E: errors ================================
+function case_E1()
+S = states();
+[Z12,Z21] = mixed_bases(S);
+assert_err(@() monopmat(Z12+Z21,0),'same factors');
+assert_err(@() monopmat(S.x1.*S.x1,0),'elementwise');
+assert_err(@() monopmat(1,0),'polyopvar');
+assert_err(@() monopmat(struct('dims',1,'vars',{{'s1'}},'dom',[0 1]),0),'polyopvar'); % DJ (CC), 11/28/2026
+assert_err(@() monopmat(Z12,0,struct('out',struct('vars',{{'s1','s2'}},'dom',[0 1;0 1]))),'same domain');
+id = 'PIESOS:unknownOption';
+prev = warning('query',id);     warning('on',id);
+restore = onCleanup(@() warning(prev));
+lastwarn('');
+monopmat(Z12,0,struct('otyp',2));
+[~,wid] = lastwarn;
+assert(strcmp(wid,id),'Expected warning %s for an unknown option, got "%s".',id,wid);
+end
+
+function assert_err(fn,txt)
+try
+    fn();
+catch ME
+    assert(contains(ME.message,txt),'Error "%s" does not contain "%s".',ME.message,txt);
     return
 end
-grids = cell(1,n);
-[grids{:}] = ndgrid_cellcounts(counts);
-P = zeros(numel(grids{1}),n);
-for i=1:n
-    P(:,i) = grids{i}(:);
-end
-end
-
-function varargout = ndgrid_cellcounts(counts)
-ranges = cellfun(@(c)1:c,num2cell(counts),'UniformOutput',false);
-[varargout{1:numel(counts)}] = ndgrid(ranges{:});
-end
-
-
-%% ========================================================================
-function case_C1()
-% dj=2 (depmat.in=2), otype(1)=1 pointwise product of the 2 factors. The row
-% count must equal the product of the per-factor channel counts (10 and 7;
-% an index embedding, not a tensor product of values: Y(r)=Px1(r).*Px2(r)),
-% and each of the 10x7 (factor1,factor2) channel pairs occurs in exactly one row.
-vars = struct(); vars.in = {'s1'}; vars.out = {'s1'};
-dom = struct(); dom.in = [0.3,1.7]; dom.out = [0.3,1.7];
-depmat = struct(); depmat.in = 2; depmat.out = 1;
-degs = struct();
-degs.in = {{ [0;1]; [0;1;2] }};
-degs.out = [1];
-opts = struct(); opts.otype = 1; opts.exclude = {false(3,1)}; opts.sep = {false};
-
-Zop = monopmat(1,vars,dom,depmat,degs,opts);
-Zop_tv = Zop.ops{1,1};
-Pop1 = Zop_tv.ops{1,1}; Pop2 = Zop_tv.ops{1,2};
-
-s1 = polynomial({'s1'}); s1=s1(1);
-a=dom.in(1); b=dom.in(2);
-f1 = indep_leaf_channels(s1,a,b,[0;1],[0;1]);
-f2 = indep_leaf_channels(s1,a,b,0,[0;1;2]);
-
-X = {polynomial(1), polynomial(1)};
-Y = cleanpoly(apply_op(Zop_tv, X),1e-12);
-Px1 = cleanpoly(apply_sopvar(Pop1,polynomial(1)),1e-12);
-Px2 = cleanpoly(apply_sopvar(Pop2,polynomial(1)),1e-12);
-nr = size(Zop_tv,1);
-assert(nr==numel(f1)*numel(f2), 'row count mismatch');
-
-maxdiff=0;
-for r=1:nr
-    d = cleanpoly(Y(r)-Px1(r)*Px2(r),1e-10);
-    if ~isempty(d.degmat), maxdiff = max(maxdiff, max(abs(full(d.coefficient)))); end
-end
-assert(maxdiff<1e-8, 'apply_op pointwise-product sanity check failed');
-
-pair_hit = false(numel(f1),numel(f2));
-for r=1:nr
-    i1 = find_match_idx(Px1(r), f1);
-    i2 = find_match_idx(Px2(r), f2);
-    assert(i1>0 && i2>0, 'row %d did not match any independent factor channel', r);
-    assert(~pair_hit(i1,i2), 'duplicate pair (%d,%d) at row %d', i1, i2, r);
-    pair_hit(i1,i2) = true;
-end
-assert(all(pair_hit(:)), 'not all factor1xfactor2 pairs realized: %d/%d', sum(pair_hit(:)), numel(pair_hit));
-end
-
-function vals = indep_leaf_channels(s1,a,b,ZLdeg,ZRdeg)
-vals = {};
-for term=1:3
-    for zl=1:numel(ZLdeg)
-        outmon = s1^ZLdeg(zl);
-        if term==1
-            vals{end+1} = cleanpoly(outmon,1e-12); %#ok<AGROW>
-        else
-            for zr=1:numel(ZRdeg)
-                m = ZRdeg(zr);
-                if term==2, inner=(s1^(m+1)-a^(m+1))/(m+1); else, inner=(b^(m+1)-s1^(m+1))/(m+1); end
-                vals{end+1} = cleanpoly(outmon*inner,1e-12); %#ok<AGROW>
-            end
-        end
-    end
-end
-end
-
-function idx = find_match_idx(p, vals)
-idx = 0;
-for i=1:numel(vals)
-    d = cleanpoly(p-vals{i},1e-10);
-    if nnz(full(d.coefficient))==0
-        idx = i; return
-    end
-end
-end
-
-
-%% ========================================================================
-function case_D1()
-% q=2 states with different structure (nj, N, N3, degrees): blkdiag size, empty
-% off-diagonal blocks, and a diagonal block identical (apply_sopvar output) to
-% building that state alone.
-dims = [2;1];
-vars = struct(); vars.in={'s3','x1','x2'}; vars.out={'s3','y1'};
-dom = struct(); dom.in=[-1,2; 0.3,1.7; -2,-0.5]; dom.out=[-1,2; 0.2,0.9];
-depmat = struct();
-depmat.in  = [1,0,0; 0,1,1];
-depmat.out = [1,0; 0,1];
-degs = struct();
-degs.in = { {[0;1]}, {[0;1;2],[0;1]} };
-degs.out = { {[0;2]}, {[0;1]} };
-opts = struct();
-opts.otype = 1;
-opts.exclude = {false(3,1), false};
-opts.sep = {false, false(1,0)};
-
-Zop = monopmat(dims,vars,dom,depmat,degs,opts);
-assert(isequal(size(Zop),[32,3]), 'blkdiag size mismatch: got %s', mat2str(size(Zop)));
-assert(isempty(Zop.ops{1,2})||isequal(Zop.ops{1,2},0), 'off-diagonal block (1,2) should be empty');
-assert(isempty(Zop.ops{2,1})||isequal(Zop.ops{2,1},0), 'off-diagonal block (2,1) should be empty');
-
-vars1 = struct(); vars1.in = {'s3'}; vars1.out = {'s3'};
-dom1 = struct(); dom1.in = [-1,2]; dom1.out = [-1,2];
-depmat1 = struct(); depmat1.in = 1; depmat1.out = 1;
-degs1 = struct(); degs1.in = {{[0;1]}}; degs1.out = {{[0;2]}};
-opts1 = struct(); opts1.otype = 1; opts1.exclude = false(3,1); opts1.sep = false;
-Zop1_alone = monopmat(dims(1),vars1,dom1,depmat1,degs1,opts1);
-Pop1_alone = Zop1_alone.ops{1,1}.ops{1,1};
-Pop1_inblk = Zop.ops{1,1}.ops{1,1};
-assert(isequal(size(Pop1_alone),size(Pop1_inblk)), 'diagonal block size mismatch vs standalone build');
-Px_alone = cleanpoly(apply_sopvar(Pop1_alone,polynomial(eye(2))),1e-12);
-Px_inblk = cleanpoly(apply_sopvar(Pop1_inblk,polynomial(eye(2))),1e-12);
-d = cleanpoly(Px_alone-Px_inblk,1e-10);
-assert(nnz(full(d.coefficient))==0, 'diagonal block 1 does not match independent single-state build');
-end
-
-
-%% ========================================================================
-%  Part E-F support: opts.otype(1)==2 (Kronecker/tensor product, dj>1)
-%  ========================================================================
-function p2 = rename_output_vars(p,varnames,suffix)
-% Mirror the otype(1)==2 renaming of apply_op: every variable of this factor
-% in 'varnames' (the state's output vars) is suffixed '_<suffix>'. All factors
-% of a monopmat state share vars_tmp.out, so the suffix is the factor index.
-p2 = p;
-if isempty(p2.varname), return; end
-is_v = ismember(p2.varname,varnames);
-if any(is_v)
-    p2.varname(is_v) = cellfun(@(nm)[nm,'_',num2str(suffix)],p2.varname(is_v),'UniformOutput',false);
-end
-end
-
-function out = combine_factor_channels(chans_cell)
-% Cartesian product of dj per-factor channel lists, multiplying across
-% factors (matches the kron() over factors in apply_op).
-out = {polynomial(1)};
-for k=1:numel(chans_cell)
-    new_out = cell(1,numel(out)*numel(chans_cell{k}));
-    idx = 0;
-    for i=1:numel(out)
-        for j=1:numel(chans_cell{k})
-            idx = idx+1;
-            new_out{idx} = out{i}*chans_cell{k}{j};
-        end
-    end
-    out = new_out;
-end
-end
-
-function chans = tensor_ground_truth(cs)
-% Independent ground truth for a dj>=1, otype(1)==2 state. 'cs' is the spec of
-% enumerate_channels, except cs.ZR is dj x N (one row per factor) and cs.ZL is
-% 1 x M (factor 1 only; factors 2..dj get the constant monomial, as in
-% monopmat's "size(ZLj,1)==1 && dj>1" padding). Each factor is enumerated by
-% enumerate_channels, then renamed and combined.
-dj = size(cs.ZR,1);
-M = numel(cs.vars.out);
-chans_per_factor = cell(1,dj);
-for k=1:dj
-    cs_k = cs;
-    cs_k.ZR = cs.ZR(k,:);
-    if size(cs.ZL,1)>=k
-        cs_k.ZL = cs.ZL(k,:);
-    else
-        cs_k.ZL = num2cell(zeros(1,M));
-    end
-    chans_k = enumerate_channels(cs_k);
-    chans_k = cellfun(@(p)rename_output_vars(p,cs.vars.out,k),chans_k,'UniformOutput',false);
-    chans_per_factor{k} = chans_k;
-end
-chans = combine_factor_channels(chans_per_factor);
-end
-
-function [matched,total] = check_tensor_block(Zop_tv,cs)
-% Bijective match of a dj-factor otype(1)==2 tensopvar block against
-% 'tensor_ground_truth', via apply_op (kron() of factors).
-dj = size(cs.ZR,1);
-chans = tensor_ground_truth(cs);
-X = repmat({polynomial(1)},1,dj);
-% apply_op calls apply_sopvar per factor: fill empty params (see fill_empty_params).
-for k=1:size(Zop_tv.ops,2)
-    Zop_tv.ops{1,k} = fill_empty_params(Zop_tv.ops{1,k});
-end
-Y = cleanpoly(apply_op(Zop_tv,X),1e-12);
-nr = size(Zop_tv,1);
-assert(nr==numel(chans), 'row count mismatch: monopmat=%d, independent=%d', nr, numel(chans));
-row_used = false(nr,1);
-matched = 0;
-for c=1:numel(chans)
-    found = 0;
-    for r=1:nr
-        if ~row_used(r)
-            d = cleanpoly(Y(r)-chans{c},1e-10);
-            if nnz(full(d.coefficient))==0
-                found = r; break
-            end
-        end
-    end
-    if found>0
-        row_used(found) = true;
-        matched = matched+1;
-    end
-end
-total = numel(chans);
-assert(sum(row_used)==nr, 'only %d / %d rows accounted for by a channel', sum(row_used), nr);
-end
-
-function verify_block_matches_standalone(Zop_inblk,nj,cs,label)
-% Check an in-block (q>1) dj-factor tensopvar equals (via apply_op at matching
-% nj) a standalone (q=1) build with the same (nj,vars,dom,depmat,degs,exclude,
-% sep). Channel-level truth is not re-derived at nj>1 (enumerate_channels
-% assumes nj=1); it is established at nj=1 by verify_tensor_state(cs).
-vars = struct(); vars.in = cs.vars.in; vars.out = cs.vars.out;
-dom = struct(); dom.in = cs.dom.in; dom.out = cs.dom.out;
-depmat = struct(); depmat.in = cs.depmat.in; depmat.out = cs.depmat.out;
-degs = struct(); degs.in = {cs.ZR}; degs.out = {cs.ZL};
-opts = struct(); opts.otype = [2,2]; opts.exclude = cs.exclude; opts.sep = cs.sep;
-Zop_alone = monopmat(nj,vars,dom,depmat,degs,opts);
-Zop_alone_tv = Zop_alone.ops{1,1};
-
-assert(isequal(size(Zop_inblk),size(Zop_alone_tv)), '%s: size mismatch vs standalone build: %s vs %s', label, mat2str(size(Zop_inblk)), mat2str(size(Zop_alone_tv)));
-dj = size(Zop_inblk.ops,2);
-for k=1:dj
-    Zop_inblk.ops{1,k} = fill_empty_params(Zop_inblk.ops{1,k});
-    Zop_alone_tv.ops{1,k} = fill_empty_params(Zop_alone_tv.ops{1,k});
-end
-Xnj = repmat({polynomial(ones(nj,1))},1,dj);
-Y_inblk = cleanpoly(apply_op(Zop_inblk,Xnj),1e-12);
-Y_alone = cleanpoly(apply_op(Zop_alone_tv,Xnj),1e-12);
-d = cleanpoly(Y_inblk-Y_alone,1e-10);
-assert(nnz(full(d.coefficient))==0, '%s: in-block operator does not match standalone build', label);
-end
-
-function verify_tensor_state(cs)
-% Check monopmat's otype=[2,2] basis for a single dj>1 state against the
-% independent Kronecker ground truth.
-vars = struct(); vars.in = cs.vars.in; vars.out = cs.vars.out;
-dom = struct(); dom.in = cs.dom.in; dom.out = cs.dom.out;
-depmat = struct(); depmat.in = cs.depmat.in; depmat.out = cs.depmat.out;
-degs = struct(); degs.in = {cs.ZR}; degs.out = {cs.ZL};
-opts = struct(); opts.otype = [2,2]; opts.exclude = cs.exclude; opts.sep = cs.sep;
-
-Zop = monopmat(1,vars,dom,depmat,degs,opts);
-Zop_tv = Zop.ops{1,1};
-[matched,total] = check_tensor_block(Zop_tv,cs);
-assert(matched==total, 'only %d / %d channels matched a unique row', matched, total);
-end
-
-
-%% ========================================================================
-function case_E0()
-% At dj=1, otype=1 and otype=[2,2] take the same code path in monopmat and must
-% give identical operators. Reuses Part B's "crossed in/out order, partial
-% exclude" configuration.
-cs = struct();
-cs.vars.in = {'s1','s2'}; cs.vars.out = {'s2','s1'};
-cs.dom.in = [0.4,2.1; -1.3,-0.2]; cs.dom.out = [-1.3,-0.2; 0.4,2.1];
-cs.depmat.in = [1,1]; cs.depmat.out = [1,1];
-cs.ZR = {[0;1],[0;1;2]}; cs.ZL = {[0;1;2;3],[0;5]};
-excl = false([3,3,1]); excl(1,1,1)=true; excl(3,3,1)=true;
-cs.exclude = excl; cs.sep = [false,false];
-
-vars = struct(); vars.in = cs.vars.in; vars.out = cs.vars.out;
-dom = struct(); dom.in = cs.dom.in; dom.out = cs.dom.out;
-depmat = struct(); depmat.in = cs.depmat.in; depmat.out = cs.depmat.out;
-degs = struct(); degs.in = {cs.ZR}; degs.out = {cs.ZL};
-
-opts1 = struct(); opts1.otype = 1; opts1.exclude = cs.exclude; opts1.sep = cs.sep;
-opts2 = struct(); opts2.otype = [2,2]; opts2.exclude = cs.exclude; opts2.sep = cs.sep;
-Zop1 = monopmat(1,vars,dom,depmat,degs,opts1);
-Zop2 = monopmat(1,vars,dom,depmat,degs,opts2);
-Pop1 = Zop1.ops{1,1}.ops{1,1};
-Pop2 = Zop2.ops{1,1}.ops{1,1};
-assert(isequal(size(Pop1),size(Pop2)), 'dj=1: otype(1)=1 vs 2 size mismatch: %s vs %s', mat2str(size(Pop1)), mat2str(size(Pop2)));
-Pop1 = fill_empty_params(Pop1); Pop2 = fill_empty_params(Pop2);
-Px1 = cleanpoly(apply_sopvar(Pop1,polynomial(1)),1e-12);
-Px2 = cleanpoly(apply_sopvar(Pop2,polynomial(1)),1e-12);
-d = cleanpoly(Px1-Px2,1e-10);
-assert(nnz(full(d.coefficient))==0, 'dj=1: otype(1)=1 and otype(1)=2 built DIFFERENT operators');
-end
-
-
-%% ========================================================================
-function cases = build_tensor_sweep_cases()
-% Structural sweep for the single-state (q=1,dj>1) otype=[2,2] verifier.
-cases = {};
-
-c = struct(); c.label = 'dj=2, N=1,N3=1, all terms included';
-c.vars.in = {'s1'}; c.vars.out = {'s1'};
-c.dom.in = [0.3,1.7]; c.dom.out = [0.3,1.7];
-c.depmat.in = 2; c.depmat.out = 1;
-c.ZR = {[0;1]; [0;1;2]}; c.ZL = {[0;1]};
-c.exclude = false(3,1); c.sep = false;
-cases{end+1} = c;
-
-c = struct(); c.label = 'dj=2, N=2 (N3=1,N2=1), heterogeneous per-var degree';
-c.vars.in = {'s1','x1'}; c.vars.out = {'s1'};
-c.dom.in = [0.4,2.1; -1.3,-0.2]; c.dom.out = [0.4,2.1];
-c.depmat.in = [2,1]; c.depmat.out = 1;
-c.ZR = {[0;1],[0;1]; [0;1;2],[0]}; c.ZL = {[0;3]};
-c.exclude = false(3,1); c.sep = false;
-cases{end+1} = c;
-
-c = struct(); c.label = 'dj=2, N3=1, multiplier excluded';
-c.vars.in = {'s1'}; c.vars.out = {'s1'};
-c.dom.in = [0.3,1.7]; c.dom.out = [0.3,1.7];
-c.depmat.in = 2; c.depmat.out = 1;
-c.ZR = {[0;1]; [0;1;2]}; c.ZL = {[0;2]};
-c.exclude = [true;false;false]; c.sep = false;
-cases{end+1} = c;
-
-c = struct(); c.label = 'dj=2, N3=1, separable (upper==lower)';
-c.vars.in = {'s1'}; c.vars.out = {'s1'};
-c.dom.in = [0.3,1.7]; c.dom.out = [0.3,1.7];
-c.depmat.in = 2; c.depmat.out = 1;
-c.ZR = {[0;1]; [0;1;2]}; c.ZL = {[0;2]};
-c.exclude = false(3,1); c.sep = true;
-cases{end+1} = c;
-
-c = struct(); c.label = 'dj=2, N3=2 (two shared vars), asymmetric degrees';
-c.vars.in = {'s1','s2'}; c.vars.out = {'s1','s2'};
-c.dom.in = [0.4,2.1; -1.3,-0.2]; c.dom.out = [0.4,2.1; -1.3,-0.2];
-c.depmat.in = [2,2]; c.depmat.out = [1,1];
-c.ZR = {[0;1],[0;1]; [0;1;2],[0;1]}; c.ZL = {[0;2],[0;3]};
-c.exclude = false([3,3,1]); c.sep = [false,false];
-cases{end+1} = c;
-
-c = struct(); c.label = 'dj=3 (three factors), N=1,N3=1, asymmetric degrees';
-c.vars.in = {'s1'}; c.vars.out = {'s1'};
-c.dom.in = [0.3,1.7]; c.dom.out = [0.3,1.7];
-c.depmat.in = 3; c.depmat.out = 1;
-c.ZR = {[0;1]; [0;1;2]; [0;1;2;3]}; c.ZL = {[0;1]};
-c.exclude = false(3,1); c.sep = false;
-cases{end+1} = c;
-
-end
-
-
-%% ========================================================================
-function case_F1()
-% q=2: state1 dj=2 (shared var 's3' + N2 var 'x1'), state2 dj=1 (N2 var 'x2'
-% to a disjoint output 'y1'). blkdiag under mixed dj with otype(1)=2, empty
-% off-diagonal blocks, each diagonal block equal to a standalone build.
-dims = [2;1];
-vars = struct(); vars.in={'s3','x1','x2'}; vars.out={'s3','y1'};
-dom = struct(); dom.in=[-1,2; 0.3,1.7; -2,-0.5]; dom.out=[-1,2; 0.2,0.9];
-depmat = struct();
-depmat.in  = [2,1,0; 0,0,1];
-depmat.out = [1,0; 0,1];
-degs = struct();
-degs.in = { {[0;1],[0;1]; [0;1;2],[0]}, {[0;1]} };
-degs.out = { {[0;2]}, {[0;1]} };
-opts = struct();
-opts.otype = [2,2];
-opts.exclude = {false(3,1), false};
-opts.sep = {false, false(1,0)};
-
-Zop = monopmat(dims,vars,dom,depmat,degs,opts);
-
-cs1 = struct(); cs1.vars.in={'s3','x1'}; cs1.vars.out={'s3'};
-cs1.dom.in=[-1,2; 0.3,1.7]; cs1.dom.out=[-1,2];
-cs1.depmat.in=[2,1]; cs1.depmat.out=1;
-cs1.ZR = {[0;1],[0;1]; [0;1;2],[0]};
-cs1.ZL = {[0;2]};
-cs1.exclude=false(3,1); cs1.sep=false;
-
-cs2 = struct(); cs2.vars.in={'x2'}; cs2.vars.out={'y1'};
-cs2.dom.in=[-2,-0.5]; cs2.dom.out=[0.2,0.9];
-cs2.depmat.in=1; cs2.depmat.out=1;
-cs2.ZR = {[0;1]};
-cs2.ZL = {[0;1]};
-cs2.exclude=false; cs2.sep=false(1,0);
-
-% A dj-factor state under otype=[2,2] scales its block as nj^dj, not nj
-% (@tensopvar class doc: "(2,2): Rop: L2^{n^2} --> L2^{m^2}"): rows and
-% columns both Kronecker-combine across factors.
-dj1 = size(cs1.ZR,1); dj2 = size(cs2.ZR,1);
-nr1 = numel(tensor_ground_truth(cs1))*dims(1)^dj1;
-nr2 = numel(enumerate_channels(cs2))*dims(2)^dj2;
-ncol = dims(1)^dj1 + dims(2)^dj2;
-assert(isequal(size(Zop),[nr1+nr2,ncol]), 'blkdiag size mismatch: got %s, expected [%d,%d]', mat2str(size(Zop)), nr1+nr2, ncol);
-assert(isempty(Zop.ops{1,2})||isequal(Zop.ops{1,2},0), 'off-diagonal block (1,2) should be empty');
-assert(isempty(Zop.ops{2,1})||isequal(Zop.ops{2,1},0), 'off-diagonal block (2,1) should be empty');
-
-% Channel-level correctness of each state's own structure (nj=1); cs1's exact
-% domains differ from any Part E case.
-verify_tensor_state(cs1);
-verify_tensor_state(cs2);
-
-% In-block operators at the real nj match standalone builds at the same nj.
-verify_block_matches_standalone(Zop.ops{1,1},dims(1),cs1,'state1 (dj=2)');
-verify_block_matches_standalone(Zop.ops{2,2},dims(2),cs2,'state2 (dj=1)');
-end
-
-
-%% ========================================================================
-function case_F2()
-% q=2, both states dj>1 with different dj (2 vs 3), shared variables, exclude
-% patterns and per-factor degrees, under otype(1)=2.
-dims = [2;1];
-vars = struct(); vars.in={'s1','s2'}; vars.out={'s1','s2'};
-dom = struct(); dom.in=[0.3,1.7; -1.6,-0.4]; dom.out=[0.3,1.7; -1.6,-0.4];
-depmat = struct();
-depmat.in  = [2,0; 0,3];
-depmat.out = [1,0; 0,1];
-degs = struct();
-degs.in = { {[0;1]; [0;1;2]}, {[0;1]; [0;1]; [0;1;2;3]} };
-degs.out = { {[0;1]}, {[0;1;2]} };
-opts = struct();
-opts.otype = [2,2];
-opts.exclude = {false(3,1), [true;false;false]};
-opts.sep = {false, false};
-
-Zop = monopmat(dims,vars,dom,depmat,degs,opts);
-
-cs1 = struct(); cs1.vars.in={'s1'}; cs1.vars.out={'s1'};
-cs1.dom.in=[0.3,1.7]; cs1.dom.out=[0.3,1.7];
-cs1.depmat.in=2; cs1.depmat.out=1;
-cs1.ZR = {[0;1]; [0;1;2]};
-cs1.ZL = {[0;1]};
-cs1.exclude=false(3,1); cs1.sep=false;
-
-cs2 = struct(); cs2.vars.in={'s2'}; cs2.vars.out={'s2'};
-cs2.dom.in=[-1.6,-0.4]; cs2.dom.out=[-1.6,-0.4];
-cs2.depmat.in=3; cs2.depmat.out=1;
-cs2.ZR = {[0;1]; [0;1]; [0;1;2;3]};
-cs2.ZL = {[0;1;2]};
-cs2.exclude=[true;false;false]; cs2.sep=false;
-
-% Row/column scaling nj^dj: see case_F1.
-dj1 = size(cs1.ZR,1); dj2 = size(cs2.ZR,1);
-nr1 = numel(tensor_ground_truth(cs1))*dims(1)^dj1;
-nr2 = numel(tensor_ground_truth(cs2))*dims(2)^dj2;
-ncol = dims(1)^dj1 + dims(2)^dj2;
-assert(isequal(size(Zop),[nr1+nr2,ncol]), 'blkdiag size mismatch: got %s, expected [%d,%d]', mat2str(size(Zop)), nr1+nr2, ncol);
-assert(isempty(Zop.ops{1,2})||isequal(Zop.ops{1,2},0), 'off-diagonal block (1,2) should be empty');
-assert(isempty(Zop.ops{2,1})||isequal(Zop.ops{2,1},0), 'off-diagonal block (2,1) should be empty');
-
-% Channel-level correctness (nj=1) and consistency at the real nj (see case_F1).
-verify_tensor_state(cs1);
-verify_tensor_state(cs2);
-verify_block_matches_standalone(Zop.ops{1,1},dims(1),cs1,'state1 (dj=2)');
-verify_block_matches_standalone(Zop.ops{2,2},dims(2),cs2,'state2 (dj=3)');
-end
-
-
-%% ========================================================================
-function case_G1()
-% Mixed spatial dependence, all states mapped to the same output space
-% (depmat.out all true): a state's output may depend on variables its input
-% does not (output-only, constant extension, ZL monomials only). The diagonal
-% block of each state must equal the single-state operator built with that
-% state's variables alone (checked by verify_single_state), and the row count
-% a hand count: each output variable contributes its number of ZL monomials,
-% each input variable a further factor 1+2*(dR+1) (multiplier, lower, upper).
-vn = {'s1','s2'};
-dm = [0.4,2.1; -1.3,-0.2];
-dR = 1;         dL = [1,0];
-% input variables of each state
-cfgs = {{1,[1,2]}, {1,2}, {[],[1,2]}, {[],1}, {2,[1,2]}, {[1,2],[1,2]}};
-for c=1:numel(cfgs)
-    check_common_space(vn,dm,cfgs{c},dR,dL,c);
-end
-end
-
-function check_common_space(vn,dm,deps,dR,dL,c)
-q = numel(deps);    N = numel(vn);
-depin = zeros(q,N);
-for i=1:q
-    depin(i,deps{i}) = 1;
-end
-vars = struct('in',{vn},'out',{vn});
-dom = struct('in',dm,'out',dm);
-depmat = struct('in',depin,'out',true(q,N));
-degs = struct('in',dR,'out',dL);
-Zop = monopmat(ones(q,1),vars,dom,depmat,degs,struct('otype',1));
-assert(isequal(size(Zop.ops),[q,q]),'G1 case %d: wrong block structure.',c);
-for i=1:q
-    Ni = numel(deps{i});
-    nr = prod(dL+1)*(1+2*(dR+1))^Ni;
-    assert(Zop.dims.out(i)==nr,'G1 case %d, state %d: %d rows, expected %d.',c,i,Zop.dims.out(i),nr);
-    % the same state alone, with its own input variables
-    cs = struct();
-    cs.vars.in = vn(deps{i});       cs.vars.out = vn;
-    cs.dom.in = dm(deps{i},:);      cs.dom.out = dm;
-    cs.depmat.in = ones(1,Ni);      cs.depmat.out = ones(1,N);
-    cs.ZR = repmat({(0:dR)'},1,Ni);
-    cs.ZL = arrayfun(@(d) (0:d)',dL,'UniformOutput',false);
-    cs.exclude = false([3*ones(1,Ni),1]);   cs.sep = false(1,Ni);
-    [matched,total] = verify_single_state(cs);
-    assert(matched==total,'G1 case %d, state %d: standalone operator does not match the channels.',c,i);
-    vars_i = struct('in',{cs.vars.in},'out',{cs.vars.out});
-    dom_i = struct('in',cs.dom.in,'out',cs.dom.out);
-    dep_i = struct('in',cs.depmat.in,'out',cs.depmat.out);
-    degs_i = struct('in',{{cs.ZR}},'out',{{cs.ZL}});
-    Zi = monopmat(1,vars_i,dom_i,dep_i,degs_i,struct('otype',1,'exclude',cs.exclude,'sep',cs.sep));
-    Pi = Zi.ops{1,1}.ops{1,1};
-    Pblk = Zop.ops{i,i}.ops{1,1};
-    assert(isequal(size(Pi),size(Pblk)),'G1 case %d, state %d: block size differs from standalone build.',c,i);
-    Px_i = cleanpoly(apply_sopvar(fill_empty_params(Pi),polynomial(1)),1e-12);
-    Px_b = cleanpoly(apply_sopvar(fill_empty_params(Pblk),polynomial(1)),1e-12);
-    d = cleanpoly(Px_i-Px_b,1e-10);
-    assert(nnz(full(d.coefficient))==0,'G1 case %d, state %d: block differs from standalone build.',c,i);
-    % the variables of the tensor-PI operator are stored sorted, so that int accepts it
-    vo = Zop.ops{i,i}.vars.out;
-    assert(isequal(vo,sort(vo)),'G1 case %d, state %d: output variables are not sorted.',c,i);
-    Kop = int(Zop.ops{i,i});
-    assert(isequal(size(Kop),size(Zop.ops{i,i})),'G1 case %d, state %d: int gave wrong size.',c,i);
-end
-end
-
-
-%% ========================================================================
-% Part J: 3 x 1 exclude over several variables (OR)
-function case_J1()
-% States x1(s1), x2(s1,s2) in the list (s1,s2), dummy degree 1: per variable
-% the types give 1 (multiplier), 2 (lower), 2 (upper) rows. A 3 x 1 exclude
-% excludes a term if its type is excluded along ANY variable of the state, and
-% variables the state does not depend on are ignored: rows by hand
-vars = struct('in',{{'s1','s2'}},'out',{{'s1','s2'}});
-dom = struct('in',[0.4,2.1; -1.3,-0.2],'out',[0.4,2.1; -1.3,-0.2]);
-depmat = struct('in',[1,0;1,1],'out',[1,1;1,1]);
-degs = struct('in',1,'out',0);
-excls = {[0;0;1],[0;1;0],[1;0;0],[0;1;1],[1;1;0]};
-rows =  {[3,9],   [3,9],   [4,16],  [1,1],   [2,4]};
-for k=1:numel(excls)
-    e = logical(excls{k});
-    % x1: types allowed in s1; x2: product over s1,s2
-    Zop = monopmat([1;1],vars,dom,depmat,degs,struct('exclude',e));
-    assert(isequal(Zop.dims.out(:)',rows{k}),'exclude=%s: rows %s expected, got %s.',mat2str(e'),mat2str(rows{k}),mat2str(Zop.dims.out(:)'));
-    % Same for the cell form with the 3-vector for each state
-    Zop_c = monopmat([1;1],vars,dom,depmat,degs,struct('exclude',{{e,e}}));
-    assert(isequal(Zop_c.dims.out(:)',rows{k}),'cell exclude=%s: rows %s expected, got %s.',mat2str(e'),mat2str(rows{k}),mat2str(Zop_c.dims.out(:)'));
-    % Same as the explicit arrays, built from the allowed types per variable
-    al = double(~e);
-    Z1 = monopmat([1;1],vars,dom,depmat,degs,struct('exclude',{{~logical(al),~logical(al*al')}}));
-    assert(isequal(Z1.dims.out(:)',rows{k}),'full arrays, exclude=%s: rows %s expected, got %s.',mat2str(e'),mat2str(rows{k}),mat2str(Z1.dims.out(:)'));
-end
-end
-
-function case_J2()
-% One state in (s1,s2): the kept terms (rows: type in s1, columns: type in s2;
-% 1 multiplier, 2 lower, 3 upper) for a 3 x 1 exclude, by hand
-vars = struct('in',{{'s1','s2'}},'out',{{'s1','s2'}});
-dom = struct('in',[0.4,2.1; -1.3,-0.2],'out',[0.4,2.1; -1.3,-0.2]);
-depmat = struct('in',[1,1],'out',[1,1]);
-degs = struct('in',1,'out',0);
-excls = {[0;0;1],                  [0;1;0],                  [1;0;0]};
-kept  = {logical([1 1 0;1 1 0;0 0 0]), logical([1 0 1;0 0 0;1 0 1]), logical([0 0 0;0 1 1;0 1 1])};
-for k=1:numel(excls)
-    Zop = monopmat(1,vars,dom,depmat,degs,struct('exclude',excls{k}));
-    P = Zop.ops{1,1}.ops{1,1};
-    got = ~cellfun(@isempty,P.params);
-    assert(isequal(got,kept{k}),'exclude=%s: kept terms differ from the hand-derived pattern.',mat2str(excls{k}'));
-end
-end
-
-%% ========================================================================
-% Part H: state depending on the 2nd variable only
-function case_H1()
-% sep=true for a state that depends on the 2nd variable of the list only
-% (depmat.in=[0 1] for s1,s2), with own and common output space. Rows by hand:
-% per output monomial, a multiplier row and one integral of dR+1 rows
-% (upper == lower), 1+(dR+1) in all.
-vn = {'s1','s2'};   dm = [0.5,2; -1,0.7];
-% the call as reported (dR=1, dL=0: 1+2 = 3 rows)
-Zop = monopmat(1,struct('in',{vn},'out',{vn}),struct('in',dm,'out',dm),struct('in',[0 1],'out',logical([0 1])),struct('in',1,'out',0),struct('sep',true));
-assert(isequal(size(Zop),[3,1]),'H1: reported call gives size %s, expected [3 1].',mat2str(size(Zop)));
-for dR=0:2
-    for dL=0:1
-        for common=[false,true]
-            Zop = check_embedded_state(vn,dm,2,dR,dL,false(3,3),[false,true],common,'array');
-            Mi = 1+common;          % number of output variables, each with dL+1 monomials
-            nr_exp = (dL+1)^Mi*(1+(dR+1));
-            assert(nrows(Zop)==nr_exp,'H1: dR=%d, dL=%d, common=%d: %d rows, expected %d.',dR,dL,common,nrows(Zop),nr_exp);
-        end
-    end
-end
-end
-
-function case_H2()
-% Exclude for a state depending on the 2nd variable only, passed as the 3x3
-% array (the state takes slice (1,:), multiplier in s1; other rows are set true
-% to catch a wrong slice) and as the cell with its own 3-vector, with and
-% without sep. Rows by hand, per output monomial: multiplier 1, lower and upper
-% integral dR+1 each; sep excludes the upper integral, and the lower one too
-% if the upper was.
-vn = {'s1','s2'};   dm = [0.5,2; -1,0.7];
-pats = {[0;1;0], false, @(dR) 1+(dR+1);    % lower excluded: multiplier + upper
-        [1;0;0], false, @(dR) 2*(dR+1);    % multiplier excluded
-        [0;0;1], false, @(dR) 1+(dR+1);    % upper excluded
-        [1;0;1], false, @(dR) dR+1;
-        [0;1;1], false, @(dR) 1;
-        [0;1;0], true,  @(dR) 1;           % sep: lower excluded, so multiplier only
-        [0;0;1], true,  @(dR) 1;           % sep: upper excluded forces lower excluded
-        [1;0;0], true,  @(dR) dR+1};       % sep: one integral, used for both
-for form={'array','cell'}
-    for ip=1:size(pats,1)
-        e = pats{ip,1};     is_sep = pats{ip,2};
-        excl_full = true(3,3);
-        excl_full(1,:) = e';
-        for dRL=[1,0; 2,1]'
-            dR = dRL(1);    dL = dRL(2);
-            Zop = check_embedded_state(vn,dm,2,dR,dL,excl_full,[false,is_sep],false,form{1});
-            nr_exp = (dL+1)*pats{ip,3}(dR);
-            assert(nrows(Zop)==nr_exp,'H2 (%s), exclude %s, sep=%d, dR=%d, dL=%d: %d rows, expected %d.',form{1},mat2str(e'),is_sep,dR,dL,nrows(Zop),nr_exp);
-        end
-    end
-end
-end
-
-function case_H3()
-% Three variables, every nonempty dependence set, several separability
-% patterns, and an asymmetric 3x3x3 exclude array; blocks compared to the same
-% state built alone (check_embedded_state).
-vn = {'s1','s2','s3'};   dm = [0.5,2; -1,0.7; 0,1];
-[A,B,C] = ndgrid(1:3,1:3,1:3);
-excl_asym = mod(A+2*B+3*C,4)==0;    % entry (1,1,1) is not excluded: each slice keeps its multiplier
-excls = {false(3,3,3), excl_asym};
-seps = {[true,true,true], [false,true,false], [false,false,false]};
-subsets = {1,2,3,[1 2],[1 3],[2 3],[1 2 3]};
-for ie=1:numel(excls)
-    for is=1:numel(seps)
-        for id=1:numel(subsets)
-            deps = subsets{id};
-            dR = double(numel(deps)<3);     % keep the 3-variable states small
-            check_embedded_state(vn,dm,deps,dR,0,excls{ie},seps{is},false,'array');
-        end
-    end
-end
-end
-
-function case_H4()
-% Configuration of piesos_poslpivar: one state per variable, depmat.in=[1 0;0 1],
-% sep=true, own and common output space. Blocks must equal the single-state
-% operators and have the hand-counted sizes.
-vn = {'s1','s2'};   dm = [0.5,2; -1,0.7];   dR = 1;     dL = 1;
-for common=[false,true]
-    depin = [1 0; 0 1];
-    depout = depin>0;
-    if common, depout = true(2,2); end
-    Zop = monopmat([1;1],struct('in',{vn},'out',{vn}),struct('in',dm,'out',dm),struct('in',depin,'out',depout),struct('in',dR,'out',dL),struct('otype',1,'sep',true));
-    nr = (dL+1)^(1+common)*(1+(dR+1));
-    assert(isequal(size(Zop),[2*nr,2]),'H4: common=%d: size %s, expected [%d 2].',common,mat2str(size(Zop)),2*nr);
-    assert(isempty(Zop.ops{1,2})||isequal(Zop.ops{1,2},0),'H4: off-diagonal block (1,2) should be empty');
-    assert(isempty(Zop.ops{2,1})||isequal(Zop.ops{2,1},0),'H4: off-diagonal block (2,1) should be empty');
-    for i=1:2
-        Zi = check_embedded_state(vn,dm,i,dR,dL,false(3,3),[true,true],common,'array');
-        assert_same_sopvar(Zi.ops{1,1}.ops{1,1},Zop.ops{i,i}.ops{1,1},sprintf('H4: common=%d, state %d',common,i));
-    end
-end
-end
-
-function Zop = check_embedded_state(vn,dm,deps,dR,dL,excl_full,sep_full,common,form)
-% One state (dims 1) depending on vn(deps), built from the full list: excl_full
-% is the 3^N exclude array, sep_full the 1 x N separability; form 'array'
-% passes the exclude as that array, 'cell' as the cell with the state's own
-% array; common=true maps the state to all variables of vn, else to its own.
-% The block must equal the same state built alone, which in turn is matched to
-% the channel enumeration of verify_single_state.
-N = numel(vn);      Ni = numel(deps);
-depin = zeros(1,N);     depin(deps) = 1;
-if common, depout = true(1,N); else, depout = logical(depin); end
-ex_i = slice_exclude(excl_full,deps,N);
-sep_i = sep_full(deps);
-vars = struct('in',{vn},'out',{vn});
-dom = struct('in',dm,'out',dm);
-depmat = struct('in',depin,'out',depout);
-degs = struct('in',dR,'out',dL);
-opts = struct('otype',1,'sep',sep_full);
-if strcmp(form,'cell')
-    opts.exclude = {ex_i};
-else
-    opts.exclude = excl_full;
-end
-Zop = monopmat(1,vars,dom,depmat,degs,opts);
-if common, iout = 1:N; else, iout = deps; end
-cs = struct();
-cs.vars.in = vn(deps);      cs.vars.out = vn(iout);
-cs.dom.in = dm(deps,:);     cs.dom.out = dm(iout,:);
-cs.depmat.in = ones(1,Ni);  cs.depmat.out = ones(1,numel(iout));
-cs.ZR = repmat({(0:dR)'},1,Ni);
-cs.ZL = repmat({(0:dL)'},1,numel(iout));
-cs.exclude = ex_i;          cs.sep = sep_i;
-[matched,total] = verify_single_state(cs);
-assert(matched==total,'state in %s: standalone operator does not match the channels.',mat2str(deps));
-Zi = monopmat(1,struct('in',{cs.vars.in},'out',{cs.vars.out}),struct('in',cs.dom.in,'out',cs.dom.out), ...
-    struct('in',cs.depmat.in,'out',cs.depmat.out),struct('in',{{cs.ZR}},'out',{{cs.ZL}}),struct('otype',1,'exclude',cs.exclude,'sep',cs.sep));
-assert_same_sopvar(Zi.ops{1,1}.ops{1,1},Zop.ops{1,1}.ops{1,1},sprintf('state in %s (common=%d, %s exclude)',mat2str(deps),common,form));
-end
-
-function ex = slice_exclude(excl_full,deps,N)
-% Exclude array of a state that depends on the variables deps (of N): entries
-% of excl_full at all combinations of the indices in those variables, index 1
-% (multiplier) in all other variables.
-Ni = numel(deps);
-ex = false([3*ones(1,Ni),1,1]);
-combos = idx_product(3*ones(1,Ni));
-for r=1:size(combos,1)
-    full_idx = num2cell(ones(1,N));
-    full_idx(deps) = num2cell(combos(r,:));
-    sub = num2cell(combos(r,:));
-    ex(sub{:}) = excl_full(full_idx{:});
-end
-end
-
-function assert_same_sopvar(P1,P2,label)
-% Same size, and the same polynomial in each row for input 1.
-assert(isequal(size(P1),size(P2)),'%s: sizes differ (%s vs %s).',label,mat2str(size(P1)),mat2str(size(P2)));
-Px1 = cleanpoly(apply_sopvar(fill_empty_params(P1),polynomial(1)),1e-12);
-Px2 = cleanpoly(apply_sopvar(fill_empty_params(P2),polynomial(1)),1e-12);
-d = cleanpoly(Px1-Px2,1e-10);
-assert(nnz(full(d.coefficient))==0,'%s: operators differ.',label);
-end
-
-function nr = nrows(Zop)
-sz = size(Zop);
-nr = sz(1);
-end
-
-
-%% ========================================================================
-% Part I: omitted inputs
-function case_I1()
-% opts (6th input) and degs (5th) may be omitted. Defaults: no exclude, no sep,
-% degree 0 if degs is omitted too. Rows by hand, one state in both variables,
-% each with a multiplier and a lower and upper integral of dR+1 rows, and dL+1
-% output monomials: (dL+1)^2*(1+2*(dR+1))^2.
-vn = {'s1','s2'};   dm = [0.5,2; -1,0.7];
-vars = struct('in',{vn},'out',{vn});
-dom = struct('in',dm,'out',dm);
-depmat = struct('in',[1 1],'out',true(1,2));
-% 5 inputs: same as opts=struct()
-degs = struct('in',1,'out',0);
-Z0 = monopmat(1,vars,dom,depmat,degs,struct());
-Z5 = monopmat(1,vars,dom,depmat,degs);
-assert(nrows(Z5)==(0+1)^2*(1+2*(1+1))^2,'I1: 5 inputs: %d rows, expected %d.',nrows(Z5),25);
-assert_same_sopvar(Z0.ops{1,1}.ops{1,1},Z5.ops{1,1}.ops{1,1},'I1: opts omitted');
-% 4 inputs: degree 0
-Z0 = monopmat(1,vars,dom,depmat,struct('in',0,'out',0),struct());
-Z4 = monopmat(1,vars,dom,depmat);
-assert(nrows(Z4)==(0+1)^2*(1+2*(0+1))^2,'I1: 4 inputs: %d rows, expected %d.',nrows(Z4),9);
-assert_same_sopvar(Z0.ops{1,1}.ops{1,1},Z4.ops{1,1}.ops{1,1},'I1: degs and opts omitted');
+error('Expected an error containing "%s".',txt);
 end

@@ -75,6 +75,17 @@ function Test_piesos_quadvar()
 % DJ (CC), 11/20/2026: case_ode_state: the basis [x1*xo;xo*x1] with
 %                        opts.unique=false, and the default leaving xo*x1
 %                        out; dmonomials 'full' keeps an ODE factor in place;
+% DJ (CC), 11/28/2026: piesos_quadvar passes its bases to piesos_quadopvar:
+%                        monomials of states on different variables are
+%                        supported (case_mixed_monomials, replacing the
+%                        errors for Zbad in case_errors; check_V integrates
+%                        over copies for otype 2), and ODE states are
+%                        factors of Zop of their own (apply_side no longer
+%                        merges them); case_operator_options: the spaces
+%                        by hand as structs (space2struct), as
+%                        piesos_quadopvar takes only bases;
+% DJ (CC), 11/28/2026: PIETOOLS: case_operator_options, the spaces as
+%                        'polyopvar' bases (space2basis);
 
 % NOTES
 % - piesos_sosvar wraps piesos_quadvar, so the comparison with it only
@@ -92,7 +103,7 @@ tests ={@case_equals_sosvar, @case_general_equal_bases, @case_different_bases, .
          @case_operators_differ, @case_vector_valued, @case_basis_forms, ...
          @case_degs_forms, @case_operator_options, @case_wiring, ...
          @case_coefficients, @case_ode_state, @case_coefficient_errors, @case_errors, ...
-         @case_deg_renamed};                                                % DJ (CC), 11/07/2026
+         @case_deg_renamed, @case_mixed_monomials};                         % DJ (CC), 11/28/2026
 nfail = 0;
 for i=1:numel(tests)
     tstart = tic;
@@ -174,13 +185,16 @@ names = unique(names,'stable');
 d0map = containers.Map(names,num2cell(0.5+rand(numel(names),1)));
 end
 
-function [Vtrue,Vlib] = check_V(V,Pmat,ZopL,ZopR,ZL,ZR,X,d0map,rowsL,rowsR)
+function [Vtrue,Vlib] = check_V(V,Pmat,ZopL,ZopR,ZL,ZR,X,d0map,rowsL,rowsR,by_copies)
 % Direct evaluation of <ZopL*zL,Pmat*ZopR*zR> (polynomial arithmetic, no
 % int/intop) and of V through its kernels, at the states X (struct: state
 % name -> polynomial (vector)) and decision variable values d0map. The
 % entries of zL, zR are those of the monomial bases ZL, ZR (identity
 % coefficients), or, if rowsL, rowsR are given, the factors listed there, see
-% eval_rows
+% eval_rows. If by_copies (DJ (CC), 11/28/2026), the outputs of ZopL, ZopR
+% are functions of the copies si_j of the variables (a tensor-product output,
+% named by apply_op), integrated over si_1,...,si_D, D the largest number of
+% copies of si in a block row of ZopL or ZopR
 if nargin<9 || isempty(rowsL),  YL = apply_side(ZopL,ZL,X);     else,   YL = eval_rows(ZopL,rowsL);     end
 if nargin<10 || isempty(rowsR), YR = apply_side(ZopR,ZR,X);     else,   YR = eval_rows(ZopR,rowsR);     end
 [q1,q2] = size(Pmat);
@@ -193,41 +207,54 @@ for i=1:q1
     rows{i} = horzcat(blks{:});
 end
 F = YL.'*vertcat(rows{:})*YR;
+if nargin>=11 && by_copies                                                  % DJ (CC), 11/28/2026: start
+    % integrate over the copies of each output variable of Zop
+    ncop = max([full(ZopL.depmat.out);full(ZopR.depmat.out)],[],1);
+    for k=1:numel(ZopL.vars.out)
+        for j=1:ncop(k)
+            sk = polynomial({sprintf('%s_%d',ZopL.vars.out{k},j)});
+            F = int(F,sk,ZopL.dom.out(k,1),ZopL.dom.out(k,2));
+        end
+    end
+else
 % integrate over the variables on which some monomial depends
 [vn,dm] = used_vars(ZL,ZR);
 for k=1:numel(vn)
     sk = polynomial(vn(k));
     F = int(F,sk(1),dm(k,1),dm(k,2));
 end
+end                                                                         % DJ (CC), 11/28/2026: end
 Vtrue = double(F);
 Vd = eval_V_generic(V,X,double(V.depmat.in)>0,V.vars.in);
 Vlib = double(eval_dpvar_at(Vd,d0map));
 end
 
-function run_check(label,S,ZL,ZR,opts,seed,vs_sosvar,rowsL,rowsR)
+function run_check(label,S,ZL,ZR,opts,seed,vs_sosvar,rowsL,rowsR,by_copies)
 % Declare V for the bases ZL, ZR (ZR=[]: same basis) and compare its value with
 % the direct evaluation at random decision variable values. If vs_sosvar
 % (ZL=ZR, opts.pos), also compare with piesos_sosvar (opts without pos). For
 % coefficients other than the identity, the factors in each row of ZL, ZR are
-% given in rowsL, rowsR, see eval_rows
+% given in rowsL, rowsR, see eval_rows. by_copies (DJ (CC), 11/28/2026): for
+% a tensor-product output (otype 2), see check_V
 if nargin<7,    vs_sosvar = false;      end
 if nargin<8,    rowsL = [];     end
 if nargin<9,    rowsR = [];     end
+if nargin<10,   by_copies = false;      end                                 % DJ (CC), 11/28/2026
 try
-    run_check_body(label,S,ZL,ZR,opts,seed,vs_sosvar,rowsL,rowsR);
+    run_check_body(label,S,ZL,ZR,opts,seed,vs_sosvar,rowsL,rowsR,by_copies);   % DJ (CC), 11/28/2026
 catch err
     fprintf('        FAILED: %s\n',label);
     rethrow(err);
 end
 end
 
-function run_check_body(label,S,ZL,ZR,opts,seed,vs_sosvar,rowsL,rowsR)
+function run_check_body(label,S,ZL,ZR,opts,seed,vs_sosvar,rowsL,rowsR,by_copies)
 prog0 = piesos_program(S.all);
 [prog,V,Pmat,ZopL,ZopR] = piesos_quadvar(prog0,ZL,ZR,opts);
 if isempty(ZR),     ZR = ZL;    rowsR = rowsL;      end
 rng(seed);
 d0map = random_decvars(Pmat);
-[Vt,Vl] = check_V(V,Pmat,ZopL,ZopR,ZL,ZR,S.X,d0map,rowsL,rowsR);
+[Vt,Vl] = check_V(V,Pmat,ZopL,ZopR,ZL,ZR,S.X,d0map,rowsL,rowsR,by_copies);  % DJ (CC), 11/28/2026
 assert(abs(Vt-Vl)<=1e-9*(1+abs(Vt)),'%s: V(x)=%.10g differs from <ZopL*zL,Pmat*ZopR*zR>=%.10g.',label,Vl,Vt);
 assert(abs(Vt)>1e-6,'%s: the value %g of V is too small to test.',label,Vt);
 if vs_sosvar
@@ -239,7 +266,7 @@ if vs_sosvar
         assert(isequal(Pmat{k}.C,Ps{k}.C) && isequal(Pmat{k}.dvarname,Ps{k}.dvarname),'%s: Pmat{%d} differs from that of piesos_sosvar.',label,k);
     end
     assert(isequal(ZopL,Zs) && isequal(ZopR,Zs),'%s: Zop differs from that of piesos_sosvar.',label);
-    [~,Vls] = check_V(Vs,Ps,Zs,Zs,ZL,ZL,S.X,d0map,rowsL,rowsL);
+    [~,Vls] = check_V(Vs,Ps,Zs,Zs,ZL,ZL,S.X,d0map,rowsL,rowsL,by_copies);  % DJ (CC), 11/28/2026
     assert(abs(Vls-Vt)<=1e-9*(1+abs(Vt)),'%s: V of piesos_sosvar (%.10g) differs from %.10g.',label,Vls,Vt);
 end
 end
@@ -259,19 +286,10 @@ for i=1:nr
         Xc{i} = {1};
     else
         Xc{i} = cellfun(@(nm) X.(nm),reshape(Z.varname(idc),1,[]),'UniformOutput',false);
-        % A state without spatial variables (ODE state) has no copy of a variable on
-        % which a factor of Zop acts: it is merged into the next state of the monomial
-        % (the previous, if last), acting on their Kronecker product, as in combine_factors
-        isode = ~any(Z.depmat.in(idc,:),2)';                                            % DJ (CC), 11/08/2026
-        while any(isode) && numel(Xc{i})>1                                              % DJ (CC), 11/08/2026
-            kk = find(isode,1);                                                         % DJ (CC), 11/08/2026
-            jj = kk+1;                                                                  % DJ (CC), 11/08/2026
-            if jj>numel(Xc{i}),     jj = kk-1;      end                                 % DJ (CC), 11/08/2026
-            if jj>kk,   Xc{i}{jj} = kron(Xc{i}{kk},Xc{i}{jj});                          % DJ (CC), 11/08/2026
-            else,       Xc{i}{jj} = kron(Xc{i}{jj},Xc{i}{kk});     end                  % DJ (CC), 11/08/2026
-            isode(jj) = isode(jj) && isode(kk);                                         % DJ (CC), 11/08/2026
-            Xc{i}(kk) = [];     isode(kk) = [];                                         % DJ (CC), 11/08/2026
-        end                                                                             % DJ (CC), 11/08/2026
+        % A state without spatial variables (ODE state) is a factor of Zop of its   % DJ (CC), 11/28/2026
+        % own (the identity), as monopmat reads the factors from the basis: no
+        % merge. Deleted: the merge of an ODE state into the next state of the
+        % monomial (DJ (CC), 11/08/2026), for a Zop built from numbers of copies
     end
 end
 Y = apply_op(fix_empty_params_zop(Zop),Xc);
@@ -723,7 +741,9 @@ for c=1:numel(cs)
     dom = struct('L',ZL.C.dom.in,'R',ZR.C.dom.in);
     depmat = struct('L',mL,'R',mR);
     op2 = rmfield(opts,'degs');
-    [p2,P2,ZL2,ZR2] = piesos_quadopvar(prog0,dims,vars,dom,depmat,opts.degs,op2);
+%   [p2,P2,ZL2,ZR2] = piesos_quadopvar(prog0,dims,vars,dom,depmat,opts.degs,op2); % DJ (CC), 11/28/2026 (was)
+    [SL,SR] = space2basis(dims,vars,dom,depmat);   % the spaces as bases   % DJ (CC), 11/28/2026
+    [p2,P2,ZL2,ZR2] = piesos_quadopvar(prog0,SL,SR,opts.degs,op2);          % DJ (CC), 11/28/2026
     assert(isequal(A{1},p2),'Case %d: program differs from piesos_quadopvar.',c);
     assert(isequal(size(A{3}),size(P2)),'Case %d: Pmat has another size than that of piesos_quadopvar.',c);
     for k=1:numel(P2)
@@ -855,8 +875,8 @@ run_check('[xo;x1]',S,[xo;S.x1],[],dg(0,1),140);
 %assert_err(@() piesos_quadvar(piesos_program(S.all),[xo;otimes(xo,xo);S.x1],[],dg(0,1)),'without spatial variables');   % DJ (CC), 11/08/2026 (was)
 %[~,Vode] = piesos_quadvar(piesos_program(S.all),[xo;otimes(xo,xo);S.x1],[],dg(0,1));                                      % DJ (CC), 11/08/2026 (was)
 %assert(isa(Vode,'polyopvar') && any(sum(full(Vode.Z),2)==4),'ODE state products: expected a polynomial with a degree-4 monomial.');   % DJ (CC), 11/08/2026 (was)
-% Verified against the direct evaluation (apply_side merges the inputs of ODE states, as above): products of
-% ODE states, ODE states times PDE states, and ODE states between PDE states
+% Verified against the direct evaluation (apply_side gives each ODE state a factor of Zop, as monopmat does; % DJ (CC), 11/28/2026
+% it merged them before 11/28): products of ODE states, ODE states times PDE states, and ODE states between PDE states
 run_check('[xo;xo^2;x1]',S,[xo;otimes(xo,xo);S.x1],[],dg(0,1),150);                                                                   % DJ (CC), 11/08/2026
 run_check('[xo^2;xo^3]',S,[otimes(xo,xo);otimes(otimes(xo,xo),xo)],[],dg(0,0),151);                                                   % DJ (CC), 11/08/2026
 run_check('[xo;xo*x1]',S,[xo;otimes(xo,S.x1)],[],dg(0,1),152);                                                                        % DJ (CC), 11/08/2026
@@ -887,18 +907,25 @@ run_check('[y o yo;yo o y;y]',S3,[otimes(S.y,yo);otimes(yo,S.y);S.y],[],setfield
 run_check('[y o xo o y], scalar ODE state between vector PDE states',S3,otimes(otimes(S.y,xo),S.y),[],dg(0,1),163);                   % DJ (CC), 11/08/2026
 run_check('[xo o y o y;y o y o xo]',S3,[otimes(otimes(xo,S.y),S.y);otimes(otimes(S.y,S.y),xo)],[],setfield(dg(0,1),'unique',false),164);    %#ok<SFLD> DJ (CC), 11/20/2026
 % with coefficients: a matrix on the vector ODE state and an operator on the vector PDE state, for which the
-% Kronecker product of the two depends on the order (the input of the merged factor is kron(.,.))
+% Kronecker product of the two depends on the order. Zop has a factor for each, the identity on R^2 for the   % DJ (CC), 11/28/2026
+% ODE state, so the outputs of the coefficients are its two inputs (was: kron(.,.), one merged input)
 Tm = rand_sopvar([2,2],vars,dom,1);     fm = apply_sopvar(Tm,S.X.y);
 Mo = [1 2;0 3];                         Mx = Mo*S3.X.yo;
-run_check('Tm*y o Mo*yo, coefficients',S3,otimes(Tm*S.y,Mo*yo),[],dg(0,1),165,false,{{{kron(fm,Mx)}}});                              % DJ (CC), 11/08/2026
-run_check('Mo*yo o Tm*y, coefficients',S3,otimes(Mo*yo,Tm*S.y),[],dg(0,1),166,false,{{{kron(Mx,fm)}}});                              % DJ (CC), 11/08/2026
+%run_check('Tm*y o Mo*yo, coefficients',S3,otimes(Tm*S.y,Mo*yo),[],dg(0,1),165,false,{{{kron(fm,Mx)}}});                             % DJ (CC), 11/28/2026 (was)
+%run_check('Mo*yo o Tm*y, coefficients',S3,otimes(Mo*yo,Tm*S.y),[],dg(0,1),166,false,{{{kron(Mx,fm)}}});                             % DJ (CC), 11/28/2026 (was)
+run_check('Tm*y o Mo*yo, coefficients',S3,otimes(Tm*S.y,Mo*yo),[],dg(0,1),165,false,{{{fm,Mx}}});                                      % DJ (CC), 11/28/2026
+run_check('Mo*yo o Tm*y, coefficients',S3,otimes(Mo*yo,Tm*S.y),[],dg(0,1),166,false,{{{Mx,fm}}});                                      % DJ (CC), 11/28/2026
 % a non-square matrix: R^3 --> R^2 on a vector ODE state of size 3
 yo3 = polyopvar({'yo3'},3,{'s1'},S.dom(1,:),false);
 S4 = S3;    S4.all = [S.y;yo3];     S4.X.yo3 = [0.9;-1.2;0.4];
 Mr = [1 2 3;0 1 4];                     Mrx = Mr*S4.X.yo3;
-run_check('Tm*y o Mr*yo3, coefficients, R^3 to R^2',S4,otimes(Tm*S.y,Mr*yo3),[],dg(0,1),167,false,{{{kron(fm,Mrx)}}});               % DJ (CC), 11/08/2026
-run_check('Mr*yo3 o Tm*y, coefficients, R^3 to R^2',S4,otimes(Mr*yo3,Tm*S.y),[],dg(0,1),168,false,{{{kron(Mrx,fm)}}});               % DJ (CC), 11/08/2026
-run_check('Mr*yo3 o Mr*yo3, coefficients',S4,otimes(Mr*yo3,Mr*yo3),[],dg(0,0),169,false,{{{kron(Mrx,Mrx)}}});                          % DJ (CC), 11/08/2026
+% (a factor of Zop for each state, as above: two inputs, not their kron)    % DJ (CC), 11/28/2026
+%run_check('Tm*y o Mr*yo3, coefficients, R^3 to R^2',S4,otimes(Tm*S.y,Mr*yo3),[],dg(0,1),167,false,{{{kron(fm,Mrx)}}});              % DJ (CC), 11/28/2026 (was)
+%run_check('Mr*yo3 o Tm*y, coefficients, R^3 to R^2',S4,otimes(Mr*yo3,Tm*S.y),[],dg(0,1),168,false,{{{kron(Mrx,fm)}}});              % DJ (CC), 11/28/2026 (was)
+%run_check('Mr*yo3 o Mr*yo3, coefficients',S4,otimes(Mr*yo3,Mr*yo3),[],dg(0,0),169,false,{{{kron(Mrx,Mrx)}}});                         % DJ (CC), 11/28/2026 (was)
+run_check('Tm*y o Mr*yo3, coefficients, R^3 to R^2',S4,otimes(Tm*S.y,Mr*yo3),[],dg(0,1),167,false,{{{fm,Mrx}}});                       % DJ (CC), 11/28/2026
+run_check('Mr*yo3 o Tm*y, coefficients, R^3 to R^2',S4,otimes(Mr*yo3,Tm*S.y),[],dg(0,1),168,false,{{{Mrx,fm}}});                       % DJ (CC), 11/28/2026
+run_check('Mr*yo3 o Mr*yo3, coefficients',S4,otimes(Mr*yo3,Mr*yo3),[],dg(0,0),169,false,{{{Mrx,Mrx}}});                                % DJ (CC), 11/28/2026
 % factors of different sizes after merging are rejected
 assert_err(@() piesos_quadvar(piesos_program(S3.all),otimes(otimes(S.y,yo),S.y),[],dg(0,1)),'same size');                            % DJ (CC), 11/08/2026
 run_check('3*xo, scaling',S,3*xo,[],dg(0,0),142,false,{{{3*S.X.xo}}});
@@ -945,10 +972,12 @@ assert_err(@() piesos_quadvar(prog0,S.x1,Zm,opts),'must have the same size');
 Zb = T*S.x1;
 Zb.C.ops{1,1} = T;                              Zb.chkval = true;    Zb.C.chkval = true;
 assert_err(@() piesos_quadvar(prog0,Zb,[],opts),'must be tensor-PI operators');
-% a row with blocks acting on functions of different variables
+% a row with blocks acting on functions of different variables: one basis
+% operator cannot act on both (monopmat reads the factors of each row)       % DJ (CC), 11/28/2026
 Zs = [S.x1;S.x2];
 Zs.C.ops{1,2} = Zs.C.ops{2,2};                  Zs.chkval = true;    Zs.C.chkval = true;
-assert_err(@() piesos_quadvar(prog0,Zs,[],opts),'must match that of output');
+%assert_err(@() piesos_quadvar(prog0,Zs,[],opts),'must match that of output'); % DJ (CC), 11/28/2026 (was)
+assert_err(@() piesos_quadvar(prog0,Zs,[],opts),'must have the same factors'); % DJ (CC), 11/28/2026
 end
 
 function case_errors()
@@ -959,11 +988,9 @@ assert_err(@() piesos_quadvar(prog0,S.x1,5),"'polyopvar'");
 assert_err(@() piesos_quadvar(prog0,5,S.x1),"'polyopvar'");
 assert_err(@() piesos_quadvar(prog0,S.x1,[],5),"'struct'");
 assert_err(@() piesos_quadvar(prog0,S.x1,S.x1,5),"'struct'");
-% a monomial of states depending on different variables (in ZL or in ZR)
-Zbad = [S.x1;S.x2;otimes(S.x1,S.x2)];
-assert_err(@() piesos_quadvar(prog0,Zbad,[],struct('sep',true)),'different variables');
-assert_err(@() piesos_quadvar(prog0,Zbad,S.x1,struct('sep',true)),'different variables');
-assert_err(@() piesos_quadvar(prog0,S.x1,Zbad,struct('sep',true)),'different variables');
+% a monomial of states depending on different variables (in ZL or in ZR):   % DJ (CC), 11/28/2026
+% supported, see case_mixed_monomials. Deleted: the errors for Zbad =
+% [S.x1;S.x2;otimes(S.x1,S.x2)], as ZL, as ZR, and as both
 % degrees specified twice for the same basis
 dg = struct('in',1,'out',0);
 assert_err(@() piesos_quadvar(prog0,S.x1,[],struct('degs',struct('L',dg),'L',struct('degs',dg))),'cannot be specified both');
@@ -981,4 +1008,45 @@ yy = polyopvar('x1',2,polynomial({'s1'}),S.dom(1,:));
 assert_err(@() piesos_quadvar(prog0,S.x1,yy),'must match');
 xx = polyopvar('x1',polynomial({'s1'}),[0 1]);
 assert_err(@() piesos_quadvar(prog0,S.x1,xx),'same domain');
+end
+
+function case_mixed_monomials()
+% Monomials of states on different variables, x1(s1) o x2(s1,s2) (DJ (CC),
+% 11/28/2026): each factor of Zop acts on the variables of its state (3*9
+% rows at degree 0, not 9*9), and V equals the direct evaluation
+% <ZopL*zL,Pmat*ZopR*zR> (apply_op of Zop on the states, Pmat at random
+% decision variable values, polynomial integration):
+% - [x1 o x1; x1 o x2], degs.in 1 (split over the factors per variable),
+%   otype 1, and otype 2 (integration over the copies s1_1, s1_2, s2_1,
+%   s2_2: x1 o x1 maps to two copies of the output-only s2), also SOS
+%   (otype 2 with psatz [0 1]), and compared with piesos_sosvar;
+% - both orders of the factors, x2 o x1; the basis with linear monomials,
+%   [x1;x2;x1 o x2], with sep, and as ZL or ZR only;
+% - an ODE state between the factors, x1 o xo o x2.
+% Kernel degree 1 only for the first (otype 1), else 0: the construction of
+% V (int, the composition of an intop with Cop) takes minutes, e.g. 150 s
+% for [x1 o x1;x1 o x2] with degs (1,1), 780 s for x2 o x1 with otype 2 and
+% degs (0,1), and ran out of memory for otype 2 with degs (1,1) (laptop,
+% other jobs running, 11/26/2026)
+S = make_states();
+dg = @(i,o) struct('degs',struct('in',i,'out',o));
+Z12 = [otimes(S.x1,S.x1);otimes(S.x1,S.x2)];
+[~,~,~,ZopL] = piesos_quadvar(piesos_program(S.all),otimes(S.x1,S.x2),[],dg(0,0));
+assert(size(ZopL,1)==27,'x1 o x2: Zop must have 3*9 = 27 rows at degree 0, got %d.',size(ZopL,1));
+run_check('[x1ox1;x1ox2], otype 1',S,Z12,[],dg(1,1),170);
+run_check('[x1ox1;x1ox2], otype 2',S,Z12,[],setfield(dg(0,1),'otype',2),171,false,[],[],true);              %#ok<SFLD>
+run_check('[x1ox1;x1ox2], otype 2, SOS, psatz',S,Z12,[],struct('degs',struct('in',0,'out',1),'otype',2,'pos',true,'psatz',[0 1]),172,false,[],[],true);
+run_check('[x1ox1;x1ox2], otype 1, SOS',S,Z12,[],struct('degs',struct('in',0,'out',1),'pos',true),173,true);
+Z21 = otimes(S.x2,S.x1);
+run_check('x2ox1, otype 1',S,Z21,[],dg(0,1),174);
+run_check('x2ox1, otype 2',S,Z21,[],setfield(dg(0,0),'otype',2),175,false,[],[],true);                    %#ok<SFLD>
+Zb = [S.x1;S.x2;otimes(S.x1,S.x2)];
+run_check('[x1;x2;x1ox2], sep',S,Zb,[],struct('sep',true),176);
+run_check('ZL=[x1;x2;x1ox2], ZR=x1',S,Zb,S.x1,struct('sep',true),177);
+run_check('ZL=x1, ZR=[x1;x2;x1ox2]',S,S.x1,Zb,struct('sep',true),178);
+% an ODE state between the factors: a factor of Zop without variables
+xo = polyopvar({'xo'},1,{'s1'},S.dom(1,:),false);
+So = S;     So.all = [S.all;xo];    So.X.xo = polynomial(1.3);
+run_check('x1oxoox2, otype 1',So,otimes(otimes(S.x1,xo),S.x2),[],dg(0,1),179);
+run_check('x1oxoox2, otype 2',So,otimes(otimes(S.x1,xo),S.x2),[],setfield(dg(0,1),'otype',2),180,false,[],[],true); %#ok<SFLD>
 end

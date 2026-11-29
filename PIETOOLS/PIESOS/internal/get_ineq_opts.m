@@ -18,12 +18,11 @@ function [Z,opts,kst] = get_ineq_opts(f,opts)
 % OUTPUTS
 % - Z:      nZ x 1 'polyopvar' object, the distributed monomial basis of g:
 %           the monomials of half the degrees of those of f, within half
-%           the Newton polytope of f, without monomials mixing states that
-%           depend on different spatial variables (discarded with a
-%           warning, id PIESOS:ineq:mixedDependence). With tensor-product
-%           rows (otype 2 or 3), each monomial of different states also in
-%           each other order of its factors (dmonomials with 'full'). [] if
-%           no monomial remains;
+%           the Newton polytope of f, also of states that depend on
+%           different spatial variables (e.g. x1(s1) o x2(s1,s2)). With
+%           tensor-product rows (otype 2 or 3), each monomial of different
+%           states also in each other order of its factors (dmonomials with
+%           'full'). [] if no monomial remains;
 % - opts:   'struct', OPTS with the fields
 %    otype:   1, 2 or 3 if OPTS.otype was 'auto', see NOTES;
 %    degs:    if neither degs nor deg is specified: 'struct' with fields
@@ -100,7 +99,7 @@ function [Z,opts,kst] = get_ineq_opts(f,opts)
 % authorship, and a brief description of modifications
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
-% DJ, 11/22/2026: Initial coding;
+% DJ, 11/28/2026: Initial coding;
 
 if ~isa(f,'polyopvar')
     error("Distributed polynomial functional must be specified as object of type 'polyopvar'.")
@@ -347,7 +346,7 @@ end
 function Z = ineq_monomials(f,opts)
 % Z = INEQ_MONOMIALS(F,OPTS) returns the distributed monomial basis of g:
 % the monomials of half the degrees of those of F within half its Newton
-% polytope, without those mixing states with different spatial dependence.
+% polytope.
 % With tensor-product rows, each monomial of different states also in
 % each other order of its factors (dmonomials with 'full'): the pointwise
 % rows of otype 3 couple only with the first factor of a tensor-product
@@ -390,29 +389,6 @@ if ~isempty(Z_degmat)
     Z2 = f_degmat/2;
     Z_degmat = inconvhull(full(Z_degmat),full(Z2));
     Z_degmat = makesparse(Z_degmat);
-    % Discard monomials of states with different spatial dependence: the
-    % degree of a monomial in each variable is the sum over its factors of
-    % the dependence of the states, and piesos_sosvar errors if these differ
-    % along the variables on which it depends
-    dep_mon = Z_degmat*double(f.depmat.in);         % nZ x N
-    is_mixed = false(size(Z_degmat,1),1);
-    for i=1:size(Z_degmat,1)
-        is_mixed(i) = numel(unique(nonzeros(dep_mon(i,:))))>1;
-    end
-    % A certificate of f>=0 may need the square of a discarded monomial,
-    % e.g. f = int (x1*x2)^2 for x1(s1), x2(s1,s2): f>=0 is then
-    % conservative, and f=0 is imposed by piesos_ineq if none remain
-    if any(is_mixed)
-        msg = '%d of %d monomials in the basis for g mix states';
-        msg = [msg,' depending on different variables (not supported)'];
-        msg = [msg,' and are discarded: f>=0 may be conservative.'];
-        if all(is_mixed)
-            msg = [msg,' No monomials remain: f=0 is imposed.'];
-        end
-        warning('PIESOS:ineq:mixedDependence',msg, ...
-            nnz(is_mixed),numel(is_mixed));
-    end
-    Z_degmat = Z_degmat(~is_mixed,:);
 end
 if isempty(Z_degmat)
     Z = [];

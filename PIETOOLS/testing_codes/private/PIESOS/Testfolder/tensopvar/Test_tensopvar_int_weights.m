@@ -60,6 +60,8 @@ function Test_tensopvar_int_weights()
 %                        edge cases: case_var_limits_edge; a limit must be
 %                        named as in vars;
 % DJ (CC), 11/22/2026: The form int(Cop,W,intmat): case_intmat_input;
+% DJ (CC), 11/28/2026: monopmat takes the basis x o x instead of dims,
+%                        vars, dom, depmat;
 
 % NOTES
 % - The test needs eval_polyopvar (Testfolder/polyopvar), and
@@ -314,7 +316,9 @@ function case_var_limits_PI()
 pvar s s_1 s_2
 vars = struct('in',{{'s'}},'out',{{'s'}});
 dom = struct('in',[0,2],'out',[0,2]);
-Zop = monopmat(1,vars,dom,struct('in',2,'out',true),struct('in',[1;1],'out',0),struct('otype',3));
+%Zop = monopmat(1,vars,dom,struct('in',2,'out',true),struct('in',[1;1],'out',0),struct('otype',3)); % DJ (CC), 11/28/2026 (was)
+xb = polyopvar('xb',s,[0,2]);       % the basis xb o xb of monopmat         % DJ (CC), 11/28/2026
+Zop = monopmat(dmonomials(xb,2),struct('in',[1;1],'out',0),struct('otype',3)); % DJ (CC), 11/28/2026
 assert(isequal(full(Zop.depmat.out(:)),[1;2]),'expected a pointwise and a tensor-product row');
 ZP = fix_empty_params(Zop.ops{1,1});        ZT = fix_empty_params(Zop.ops{2,1});
 X = {1+2*s-s^2, s+3*s^3, 2-s, 1+s^2};       % a different state per factor
@@ -448,8 +452,9 @@ check(apply_val(int(Cop2,W2,[s_1;s_2],[0,2;0,s_1]),X),orc,'matrix weight');
 % no weight: a tensor-product basis operator with integral terms of degree 0
 vars = struct('in',{{'s'}},'out',{{'s'}});
 dom = struct('in',[0,2],'out',[0,2]);
-Zop = monopmat(1,vars,dom,struct('in',2,'out',true),struct('in',[0;0],'out',0),struct('otype',2));
-ZT = fix_empty_params(Zop.ops{1,1});
+%Zop = monopmat(1,vars,dom,struct('in',2,'out',true),struct('in',[0;0],'out',0),struct('otype',2)); % DJ (CC), 11/28/2026 (was)
+Zop = monopmat(dmonomials(x1,2),struct('in',[0;0],'out',0),struct('otype',2)); % DJ (CC), 11/28/2026
+ZT =fix_empty_params(Zop.ops{1,1});
 YT = apply_op(ZT,X);
 assert(size(YT,1)>1,'expected a basis operator with several rows');
 check(apply_val(int(ZT,[],[s_1;s_2],[0,2;0,s_1]),X),double(int(int(YT,s_2,0,s_1),s_1,0,2)),'no weight, vector output, lower triangle');
@@ -505,8 +510,9 @@ x1 = polyopvar('x1',s,[0,2]);       x2 = polyopvar('x2',s,[0,2]);
 x3 = polyopvar('x3',s,[0,2]);
 u = otimes(x1,x2,2);                u3 = otimes(u,x3,2);
 Xs = {1+2*s-s^2, s+3*s^3, 2-s+s^2};
-Zop = monopmat(1,struct('in',{{'s'}},'out',{{'s'}}),struct('in',[0,2],'out',[0,2]), ...
-               struct('in',2,'out',true),struct('in',[1;1],'out',0),struct('otype',2));
+%Zop = monopmat(1,struct('in',{{'s'}},'out',{{'s'}}),struct('in',[0,2],'out',[0,2]), ...
+%               struct('in',2,'out',true),struct('in',[1;1],'out',0),struct('otype',2)); % DJ (CC), 11/28/2026 (was)
+Zop = monopmat(dmonomials(x1,2),struct('in',[1;1],'out',0),struct('otype',2)); % DJ (CC), 11/28/2026
 Cops = {u.C.ops{1,1}, u3.C.ops{1,1}, fix_empty_params(Zop.ops{1,1})};
 ncps = [2,3,2];         ntrials = [15,15,6];
 for c=1:numel(Cops)
@@ -600,8 +606,9 @@ u = otimes(x1,x2,2);                u3 = otimes(u,x3,2);
 Cop2 = u.C.ops{1,1};                Cop3 = u3.C.ops{1,1};
 Cop1 = x1.C.ops{1,1};               Cop1p = otimes(Cop1,Cop1,[1,2]);    % x1(s)^2
 Xs = {1+2*s-s^2, s+3*s^3, 2-s+s^2};
-Zop = monopmat(1,struct('in',{{'s'}},'out',{{'s'}}),struct('in',[0,2],'out',[0,2]), ...
-               struct('in',2,'out',true),struct('in',[1;1],'out',0),struct('otype',2));
+%Zop = monopmat(1,struct('in',{{'s'}},'out',{{'s'}}),struct('in',[0,2],'out',[0,2]), ...
+%               struct('in',2,'out',true),struct('in',[1;1],'out',0),struct('otype',2)); % DJ (CC), 11/28/2026 (was)
+Zop = monopmat(dmonomials(x1,2),struct('in',[1;1],'out',0),struct('otype',2)); % DJ (CC), 11/28/2026
 Cops = {Cop2, Cop3, Cop1p, fix_empty_params(Zop.ops{1,1})};
 Xc = {Xs(1:2), Xs, Xs([1,1]), Xs(1:2)};
 ds = [2,3,1,2];         ntrials = [12,12,12,4];

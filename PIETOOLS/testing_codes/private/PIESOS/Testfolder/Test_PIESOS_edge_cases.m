@@ -54,8 +54,8 @@ function Test_PIESOS_edge_cases(only)
 %                           state y, [y;u]*u, [V;V]*V for V = u'*u),
 %                           against values computed by hand; y.*[u;u]
 %                           (different row-blocks) gives a clear error;
-%   case_quadopvar_order    piesos_quadopvar with vars = {'s2','s1'}:
-%                           opts.intmat = {'steps','full'} follows this
+%   case_quadopvar_order    piesos_quadopvar with a basis on (s1,s2):
+%                           opts.intmat = {'full','steps'} follows this
 %                           order as psatz does (steps in s2), and the
 %                           returned intmat is in the order (s1,s2) of Zop;
 %   case_apply_poly_checks  apply_poly with a tensor-product output errors
@@ -82,6 +82,10 @@ function Test_PIESOS_edge_cases(only)
 % - only:   (optional) cellstr of names of the cases to run. Defaults to all.
 %
 % DJ (CC), 11/24/2026: Initial coding;
+% DJ (CC), 11/28/2026: case_quadopvar_order: piesos_quadopvar takes the
+%                        basis, here as a struct (space2struct);
+% DJ (CC), 11/28/2026: PIETOOLS: case_quadopvar_order with a 'polyopvar'
+%                        basis (space2basis), its variables sorted;
 
 here = fileparts(mfilename('fullpath'));
 addpath(fullfile(here,'intop'),fullfile(here,'tensopvar'),fullfile(here,'polyopvar'));
@@ -402,18 +406,26 @@ end
 function case_quadopvar_order()
 x1 = polyopvar('x1',polynomial({'s1';'s2'}),[0 1;0 1]);
 prog = piesos_program(x1);
-% Variables listed as (s2,s1), a monomial of 2 factors with tensor-product
-% output (2 copies of each variable): intmat {'steps','full'} gives steps
-% (2 regions) in s2 and the full domain in s1, as psatz [1 0] would act in s2
-opts = struct('otype',2,'intmat',{{'steps','full'}});
-[~,~,ZL,~,intmat] = piesos_quadopvar(prog,1,{'s2','s1'},[0 1;0 1],[2 2],0,opts);
+% The basis x o x on (s1,s2), a monomial of 2 factors with tensor-product
+% output (2 copies of each variable): intmat {'full','steps'} gives the
+% full domain in s1 and steps (2 regions) in s2, as psatz [0 1] would act
+% in s2 (DJ (CC), 11/28/2026, PIETOOLS: the variables of a basis are
+% sorted; was: listed as (s2,s1), with intmat {'steps','full'})
+opts = struct('otype',2,'intmat',{{'full','steps'}});
+[~,~,ZL,~,intmat] = piesos_quadopvar(prog,space2basis(1,{'s1','s2'},[0 1;0 1],[2 2]),[],0,opts);
 assert(isequal(ZL.vars.out(:)',{'s1','s2'}),'Zop output variables are not (s1,s2).');
 assert(size(intmat{1},1)==1 && size(intmat{2},1)==2,'intmat has %d regions in s1 and %d in s2, expected 1 and 2.', ...
     size(intmat{1},1),size(intmat{2},1));
-% A region in a variable on which no state depends: clear error
+% A region for a variable that the basis does not have (no state depends
+% on s2): clear error (DJ (CC), 11/28/2026, PIETOOLS: the basis has no
+% such variable; was: the error 'no state depends')
 msg = '';
-try, piesos_quadopvar(prog,1,{'s1','s2'},[0 1;0 1],[2 0],0,struct('otype',2,'intmat',{{'full','steps'}})); catch err, msg = err.message; end
-assert(contains(msg,'no state depends'),'intmat in an unused variable gave "%s".',msg);
+try
+    piesos_quadopvar(prog,space2basis(1,{'s1','s2'},[0 1;0 1],[2 0]),[],0,struct('otype',2,'intmat',{{'full','steps'}}));
+catch err
+    msg = err.message;
+end
+assert(contains(msg,'1 x N cell'),'intmat for a variable the basis does not have gave "%s".',msg);
 end
 
 function case_apply_poly_checks()

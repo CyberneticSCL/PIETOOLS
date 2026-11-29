@@ -1,8 +1,9 @@
 function Test_piesos_poslpivar()
 % TEST_PIESOS_POSLPIVAR tests, using assertions, piesos_poslpivar,
-%   [prog,Pmat,Zop] = ...
-%               piesos_poslpivar(prog,dims,vars,dom,depmat,degs,opts),
-% which declares Pop = Zop'*Pmat*Zop, with Zop a basis of tensor-PI
+%   [prog,Pmat,Zop] = piesos_poslpivar(prog,Z,degs,opts),
+% for Z a basis ('polyopvar'; the cases give a function space dims, vars,
+% dom, depmat, as a basis by poslpivar_space), which declares
+% Pop = Zop'*Pmat*Zop, with Zop a basis of tensor-PI
 % operators whose kernels depend only on the dummy variables, and Pmat a
 % q x q cell of SOS matrices in the primary variables (one row/column per
 % row of Zop.ops).
@@ -85,6 +86,21 @@ function Test_piesos_poslpivar()
 %                        (nrows_nd, case_mixed_exclude_sep);
 % DJ (CC), 11/10/2026: case_errors: otype [2 2] with numeric psatz is accepted,
 %                        see piesos_quadopvar;
+% DJ (CC), 11/25/2026: Reference monopmat_old (ref_exponents, the dummy
+%                        monomials), as monopmat now takes a basis Z;
+% DJ (CC), 11/28/2026: The reference by monopmat_depmat: monopmat_old if
+%                        on the path, else depmat2basis and monopmat
+%                        (PIETOOLS, which has no monopmat_old);
+% DJ (CC), 11/28/2026: piesos_poslpivar takes a basis Z (polyopvar or
+%                        struct): its calls renamed poslpivar_space (same
+%                        arguments, the space as a struct by space2struct);
+%                        the errors for differing in/out fields deleted;
+% DJ (CC), 11/28/2026: PIETOOLS: piesos_poslpivar takes only a 'polyopvar'
+%                        basis: the space as a basis by space2basis (sorted
+%                        variables, each used by a state); the cases of
+%                        unsorted or unused variables deleted
+%                        (case_unsorted_variables, and in case_errors,
+%                        case_positive_form, case_mixed_*);
 
 % NOTES
 % - The SDP cases (case_sdp_feasibility,
@@ -92,9 +108,8 @@ function Test_piesos_poslpivar()
 % - The innerprod route (innerprod_functional) is used for scalar states
 %   in <=2 variables only: innerprod fails for mixed states in 3
 %   variables;
-% - case_unsorted_variables uses dummy degree 0 and does not check Zop:
-%   for a positive degree, monopmat returns a different operator than for
-%   alphabetical order (warning 'sopvar:noncanonicalMultiplier');
+% - case_unused_variable: the basis of space2basis has no variable on
+%   which no state depends, so this checks only that s2 is left out;
 % - nrows_nd: monopmat applies a 3-vector exclude along the variables of
 %   each state, and excludes a term if its kind is excluded in any of them.
 
@@ -102,7 +117,7 @@ tests = {@case_split_1D, @case_defaults, @case_degs_formats, ...
          @case_struct_inputs, @case_2D, @case_3D, @case_two_states, ...
          @case_distributed_deg2, @case_exclude_sep, @case_psatz, ...
          @case_psatz_logical, @case_unused_variable, ...
-         @case_unsorted_variables, @case_sequential, @case_no_variables, ...
+         @case_sequential, @case_no_variables, ...
          @case_positive_form, @case_sdp_feasibility, @case_errors, ...
          @case_mixed_structure, @case_mixed_exclude_sep, ...
          @case_mixed_psatz, @case_mixed_sdp};
@@ -202,15 +217,18 @@ end
 
 function E = ref_exponents(dims,varnames,dom,depmat_in,degs,opts)
 % Exponents of the monomials in the primary variables, as interpreted by
-% monopmat itself: ZL of an unsplit call with every state mapped to the
-% variables on which some state depends. E{i}{k}: kth USED variable
+% monopmat_old (the earlier monopmat): ZL of an unsplit call with every   % DJ (CC), 11/25/2026
+% state mapped to the variables on which some state depends. E{i}{k}: kth
+% USED variable. Without monopmat_old, by space2basis and monopmat        % DJ (CC), 11/28/2026
+% (monopmat_depmat)
 vars = struct('in',{varnames},'out',{varnames});
 doms = struct('in',dom,'out',dom);
 q = numel(dims);
 used = any(depmat_in>0,1);
 dep = struct('in',depmat_in,'out',repmat(used,q,1));
 if nargin<6, opts = struct(); end
-Zref = monopmat(dims,vars,doms,dep,degs,opts);
+%Zref = monopmat_old(dims,vars,doms,dep,degs,opts);                         % DJ (CC), 11/28/2026 (was)
+Zref = monopmat_depmat(dims,vars,doms,dep,degs,opts);                      % DJ (CC), 11/28/2026
 vused = varnames(used);
 E = cell(1,q);
 for i=1:q
@@ -354,6 +372,22 @@ end
 error('Expected an error containing "%s", none thrown.',needle);
 end
 
+function varargout = poslpivar_space(prog,dims,vars,dom,depmat,varargin)
+% [PROG,PMAT,ZOP] = POSLPIVAR_SPACE(PROG,DIMS,VARS,DOM,DEPMAT,DEGS,OPTS)
+% calls piesos_poslpivar with the function space of its earlier input
+% form (before 11/28/2026) as a basis (space2basis), for the cases written
+% for that form (DJ (CC), 11/28/2026).
+%
+% INPUTS
+% - prog, degs, opts: as piesos_poslpivar;
+% - dims, vars, dom, depmat: the function space, see space2basis (the
+%           fields 'in', if structs);
+%
+% OUTPUTS: those of piesos_poslpivar
+[~,S] = space2basis(dims,vars,dom,depmat);     % the input space (R, in)
+[varargout{1:max(1,nargout)}] = piesos_poslpivar(prog,S,varargin{:});
+end
+
 function E = uniform_E(q,N,degs)
 % Same exponents (0:degs(k))' in variable k, for each of q blocks
 E = cell(1,q);
@@ -378,7 +412,7 @@ rng(1);
 for r=[0,1,3]
     for d=[0,1,2]
         prog0 = new_prog({'s1'});
-        [prog,Pmat,Zop] = piesos_poslpivar(prog0,1,{'s1'},[0.5 2],1,struct('in',r,'out',d),struct());
+        [prog,Pmat,Zop] = poslpivar_space(prog0,1,{'s1'},[0.5 2],1,struct('in',r,'out',d),struct()); % DJ (CC), 11/28/2026
         m = nrows_3pi(r,false(1,3));
         check_Zop(Zop,m,{{(0:r)'}},{'s1'});
         spec = struct('varnames',{{'s1'}},'dom',[0.5 2],'E',{uniform_E(1,1,d)},'g',{no_multiplier()});
@@ -395,14 +429,14 @@ function case_defaults()
 % Omitted degs and opts: degree 0 in the primary and dummy variables
 rng(2);
 prog0 = new_prog({'s1'});
-[prog,Pmat,Zop] = piesos_poslpivar(prog0,1,{'s1'},[0 1],1);
+[prog,Pmat,Zop] = poslpivar_space(prog0,1,{'s1'},[0 1],1);                  % DJ (CC), 11/28/2026
 check_Zop(Zop,3,{{0}},{'s1'});
 spec = struct('varnames',{{'s1'}},'dom',[0 1],'E',{uniform_E(1,1,0)},'g',{no_multiplier()});
 check_sos(prog,Pmat,Zop,spec,prog0);
 assert(isempty(Pmat{1}.degmat) || all(Pmat{1}.degmat(:)==0),'Pmat must be constant for degree 0.');
 % Scalar degs: the same degree for the primary and dummy variables
 prog0 = new_prog({'s1'});
-[prog,Pmat,Zop] = piesos_poslpivar(prog0,1,{'s1'},[0 1],1,2);
+[prog,Pmat,Zop] = poslpivar_space(prog0,1,{'s1'},[0 1],1,2);                % DJ (CC), 11/28/2026
 check_Zop(Zop,nrows_3pi(2,false(1,3)),{{(0:2)'}},{'s1'});
 spec.E = uniform_E(1,1,2);
 check_sos(prog,Pmat,Zop,spec,prog0);
@@ -447,12 +481,14 @@ for c=1:numel(cases)
     q = numel(dims);
     used = any(depmat>0,1);
     prog0 = new_prog(vn);
-    [prog,Pmat,Zop] = piesos_poslpivar(prog0,dims,vn,dm,depmat,degs,struct());
+    [prog,Pmat,Zop] = poslpivar_space(prog0,dims,vn,dm,depmat,degs,struct()); % DJ (CC), 11/28/2026
     E = ref_exponents(dims,vn,dm,depmat,degs);
     % dummy monomials and row counts, from the unsplit reference
     if isstruct(degs), din = degs.in; else, din = degs; end
-    Zref = monopmat(dims,struct('in',{vn},'out',{vn}),struct('in',dm,'out',dm),...
-        struct('in',depmat,'out',repmat(used,q,1)),struct('in',{din},'out',0),struct());
+%   Zref = monopmat_old(dims,struct('in',{vn},'out',{vn}),struct('in',dm,'out',dm),...
+%       struct('in',depmat,'out',repmat(used,q,1)),struct('in',{din},'out',0),struct()); % DJ (CC), 11/28/2026 (was)
+    Zref = monopmat_depmat(dims,struct('in',{vn},'out',{vn}),struct('in',dm,'out',dm),...
+        struct('in',depmat,'out',repmat(used,q,1)),struct('in',{din},'out',0),struct()); % DJ (CC), 11/28/2026
     for i=1:q
         facs = Zop.ops{i,i}.ops;     facr = Zref.ops{i,i}.ops;
         assert(isequal(size(Zop.ops{i,i}),size(Zref.ops{i,i})),'Case %d: block %d has wrong size.',c,i);
@@ -471,19 +507,19 @@ function case_struct_inputs()
 % struct-valued dims/vars/dom/depmat accepted; vector-valued state (n=2)
 rng(4);
 prog0 = new_prog({'s1'});
-[prog,Pmat,Zop] = piesos_poslpivar(prog0,struct('in',2,'out',2),...
-    struct('in',{{'s1'}}),struct('in',[0 1]),struct('in',1),struct('in',1,'out',1),struct());
+[prog,Pmat,Zop] = poslpivar_space(prog0,struct('in',2,'out',2),...
+    struct('in',{{'s1'}}),struct('in',[0 1]),struct('in',1),struct('in',1,'out',1),struct()); % DJ (CC), 11/28/2026
 m = 2*nrows_3pi(1,false(1,3));
 check_Zop(Zop,m,{{(0:1)'}},{'s1'});
 spec = struct('varnames',{{'s1'}},'dom',[0 1],'E',{uniform_E(1,1,1)},'g',{no_multiplier()});
 check_sos(prog,Pmat,Zop,spec,prog0);
 % Equivalent to the direct specification
 prog1 = new_prog({'s1'});
-[prog1,Pmat1] = piesos_poslpivar(prog1,2,{'s1'},[0 1],1,1);
+[prog1,Pmat1] = poslpivar_space(prog1,2,{'s1'},[0 1],1,1);                  % DJ (CC), 11/28/2026
 assert(isequal(prog1.var.idx,prog.var.idx) && isequal(Pmat1{1}.C,Pmat{1}.C),'struct input differs from direct input.');
 % Column cellstr of variables
 prog1 = new_prog({'s1'});
-[prog1,Pmat1] = piesos_poslpivar(prog1,2,{'s1'}',[0 1],1,1);
+[prog1,Pmat1] = poslpivar_space(prog1,2,{'s1'}',[0 1],1,1);                 % DJ (CC), 11/28/2026
 assert(isequal(prog1.var.idx,prog.var.idx) && isequal(Pmat1{1}.C,Pmat{1}.C),'column variable list differs from row list.');
 end
 
@@ -495,7 +531,7 @@ dcases = {{[1 1],[1 1]},{[2 1],[1 0]},{[1 2],[0 1]}};
 for c=1:numel(dcases)
     r = dcases{c}{1};   d = dcases{c}{2};
     prog0 = new_prog({'s1','s2'});
-    [prog,Pmat,Zop] = piesos_poslpivar(prog0,1,{'s1','s2'},dom,[1 1],struct('in',r,'out',d),struct());
+    [prog,Pmat,Zop] = poslpivar_space(prog0,1,{'s1','s2'},dom,[1 1],struct('in',r,'out',d),struct()); % DJ (CC), 11/28/2026
     m = nrows_3pi(r(1),false(1,3))*nrows_3pi(r(2),false(1,3));
     check_Zop(Zop,m,{{(0:r(1))',(0:r(2))'}},{'s1','s2'});
     spec = struct('varnames',{{'s1','s2'}},'dom',dom,'E',{uniform_E(1,2,d)},'g',{no_multiplier()});
@@ -513,7 +549,7 @@ dom = [0.5 2; -1 0.7; 1 3];
 for dc={[0 0 0],[1 0 0]}
     d = dc{1};
     prog0 = new_prog({'s1','s2','s3'});
-    [prog,Pmat,Zop] = piesos_poslpivar(prog0,1,{'s1','s2','s3'},dom,[1 1 1],struct('in',[1 1 0],'out',d),struct());
+    [prog,Pmat,Zop] = poslpivar_space(prog0,1,{'s1','s2','s3'},dom,[1 1 1],struct('in',[1 1 0],'out',d),struct()); % DJ (CC), 11/28/2026
     m = nrows_3pi(1,false(1,3))^2*nrows_3pi(0,false(1,3));
     check_Zop(Zop,m,{{(0:1)',(0:1)',0}},{'s1','s2','s3'});
     spec = struct('varnames',{{'s1','s2','s3'}},'dom',dom,'E',{uniform_E(1,3,d)},'g',{no_multiplier()});
@@ -528,7 +564,7 @@ rng(7);
 dom = [0.5 2];
 prog0 = new_prog({'s1'});
 degs = struct('in',{{1,2}},'out',{{2,1}});
-[prog,Pmat,Zop] = piesos_poslpivar(prog0,[1;2],{'s1'},dom,[1;1],degs,struct());
+[prog,Pmat,Zop] = poslpivar_space(prog0,[1;2],{'s1'},dom,[1;1],degs,struct()); % DJ (CC), 11/28/2026
 m = [nrows_3pi(1,false(1,3)); 2*nrows_3pi(2,false(1,3))];
 check_Zop(Zop,m,{{(0:1)'},{(0:2)'}},{'s1'});
 spec = struct('varnames',{{'s1'}},'dom',dom,'E',{{{(0:2)'},{(0:1)'}}},'g',{no_multiplier()});
@@ -546,7 +582,7 @@ assert(prog.var.num==1,'Expected a single declared SOS variable.');
 % Three states in two variables
 prog0 = new_prog({'s1','s2'});
 dom2 = [0.5 2; -1 0.7];
-[prog,Pmat,Zop] = piesos_poslpivar(prog0,[1;1;1],{'s1','s2'},dom2,[1 1;1 1;1 1],struct('in',0,'out',[1 0]),struct());
+[prog,Pmat,Zop] = poslpivar_space(prog0,[1;1;1],{'s1','s2'},dom2,[1 1;1 1;1 1],struct('in',0,'out',[1 0]),struct()); % DJ (CC), 11/28/2026
 assert(isequal(size(Pmat),[3,3]) && isequal(size(Zop.ops),[3,3]),'Pmat and Zop.ops must be 3 x 3.');
 spec = struct('varnames',{{'s1','s2'}},'dom',dom2,'E',{uniform_E(3,2,[1 0])},'g',{no_multiplier()});
 check_sos(prog,Pmat,Zop,spec,prog0);
@@ -563,7 +599,7 @@ for r=[1,2,3]
     rk = [ceil(r/2),r-ceil(r/2)];
     d = 1;
     prog0 = new_prog({'s1'});
-    [prog,Pmat,Zop] = piesos_poslpivar(prog0,1,{'s1'},dom,2,struct('in',r,'out',d),struct());
+    [prog,Pmat,Zop] = poslpivar_space(prog0,1,{'s1'},dom,2,struct('in',r,'out',d),struct()); % DJ (CC), 11/28/2026
     m = prod(1+2*(rk+1));
     assert(size(Zop,1)==m,'depmat=2, r=%d: m=%d expected, got %d.',r,m,size(Zop,1));
     facs = Zop.ops{1,1}.ops;
@@ -587,7 +623,7 @@ for k=1:numel(excls)
     for r=[1,2]
         prog0 = new_prog({'s1'});
         opts = struct('exclude',logical(excls{k}(:)));
-        [prog,Pmat,Zop] = piesos_poslpivar(prog0,1,{'s1'},dom,1,struct('in',r,'out',1),opts);
+        [prog,Pmat,Zop] = poslpivar_space(prog0,1,{'s1'},dom,1,struct('in',r,'out',1),opts); % DJ (CC), 11/28/2026
         m = nrows_3pi(r,logical(excls{k}));
         assert(size(Zop,1)==m,'exclude=%s, r=%d: m=%d expected, got %d.',mat2str(excls{k}),r,m,size(Zop,1));
         spec = struct('varnames',{{'s1'}},'dom',dom,'E',{uniform_E(1,1,1)},'g',{no_multiplier()});
@@ -596,7 +632,7 @@ for k=1:numel(excls)
 end
 % Separable: the upper integral shares the parameter of the lower one
 prog0 = new_prog({'s1'});
-[prog,Pmat,Zop] = piesos_poslpivar(prog0,1,{'s1'},dom,1,struct('in',2,'out',1),struct('sep',true));
+[prog,Pmat,Zop] = poslpivar_space(prog0,1,{'s1'},dom,1,struct('in',2,'out',1),struct('sep',true)); % DJ (CC), 11/28/2026
 assert(size(Zop,1)==nrows_3pi(2,[false false true]),'sep: wrong row count.');
 spec = struct('varnames',{{'s1'}},'dom',dom,'E',{uniform_E(1,1,1)},'g',{no_multiplier()});
 check_sos(prog,Pmat,Zop,spec,prog0);
@@ -610,14 +646,14 @@ rng(10);
 a = 0.5;    b = 2;
 % psatz=0 is the same as no psatz
 prog0 = new_prog({'s1'});
-[prog,Pmat,Zop] = piesos_poslpivar(prog0,1,{'s1'},[a b],1,struct('in',1,'out',2),struct('psatz',0));
+[prog,Pmat,Zop] = poslpivar_space(prog0,1,{'s1'},[a b],1,struct('in',1,'out',2),struct('psatz',0)); % DJ (CC), 11/28/2026
 spec = struct('varnames',{{'s1'}},'dom',[a b],'E',{uniform_E(1,1,2)},'g',{no_multiplier()});
 check_sos(prog,Pmat,Zop,spec,prog0);
 % 1D, order q=1,2,3: terms j=0..q, primary degree d reduced by ceil(q/2)
 for q=1:3
     d = 4;
     prog0 = new_prog({'s1'});
-    [prog,Pmat,Zop] = piesos_poslpivar(prog0,1,{'s1'},[a b],1,struct('in',1,'out',d),struct('psatz',q));
+    [prog,Pmat,Zop] = poslpivar_space(prog0,1,{'s1'},[a b],1,struct('in',1,'out',d),struct('psatz',q)); % DJ (CC), 11/28/2026
     g = cell(1,q+1);
     for j=0:q
         g{j+1} = @(s) (s(1)-a)^j*(b-s(1))^(q-j);
@@ -630,7 +666,7 @@ end
 % 2D, orders [1 2]: 2*3 terms, first variable fastest, vector psatz
 dom = [a b; -1 0.7];
 prog0 = new_prog({'s1','s2'});
-[prog,Pmat,Zop] = piesos_poslpivar(prog0,1,{'s1','s2'},dom,[1 1],struct('in',[1 0],'out',[2 3]),struct('psatz',[1 2]));
+[prog,Pmat,Zop] = poslpivar_space(prog0,1,{'s1','s2'},dom,[1 1],struct('in',[1 0],'out',[2 3]),struct('psatz',[1 2])); % DJ (CC), 11/28/2026
 g = cell(1,6);
 for l=1:6
     [j1,j2] = ind2sub([2,3],l);     j1 = j1-1;      j2 = j2-1;
@@ -640,7 +676,7 @@ spec = struct('varnames',{{'s1','s2'}},'dom',dom,'E',{uniform_E(1,2,[2-1,3-1])},
 check_sos(prog,Pmat,Zop,spec,prog0);
 % scalar psatz: the same order in all variables
 prog0 = new_prog({'s1','s2'});
-[prog,Pmat,Zop] = piesos_poslpivar(prog0,1,{'s1','s2'},dom,[1 1],struct('in',[0 0],'out',[1 1]),struct('psatz',1));
+[prog,Pmat,Zop] = poslpivar_space(prog0,1,{'s1','s2'},dom,[1 1],struct('in',[0 0],'out',[1 1]),struct('psatz',1)); % DJ (CC), 11/28/2026
 g = cell(1,4);
 for l=1:4
     [j1,j2] = ind2sub([2,2],l);     j1 = j1-1;      j2 = j2-1;
@@ -658,7 +694,7 @@ a = 0.5;    b = 2;
 % 1D, q=2 (size 3), terms j=0 and j=2: (b-s)^2 and (s-a)^2
 for psatz = {[true;false;true],[true false true]}
     prog0 = new_prog({'s1'});
-    [prog,Pmat,Zop] = piesos_poslpivar(prog0,1,{'s1'},[a b],1,struct('in',0,'out',3),struct('psatz',psatz{1}));
+    [prog,Pmat,Zop] = poslpivar_space(prog0,1,{'s1'},[a b],1,struct('in',0,'out',3),struct('psatz',psatz{1})); % DJ (CC), 11/28/2026
     g = {@(s) (b-s(1))^2, @(s) (s(1)-a)^2};
     spec = struct('varnames',{{'s1'}},'dom',[a b],'E',{uniform_E(1,1,3-1)},'g',{g});
     check_sos(prog,Pmat,Zop,spec,prog0);
@@ -667,7 +703,7 @@ end
 dom = [a b; -1 0.7];
 L = false(2,3);     L(1,1) = true;      L(2,2) = true;      L(1,3) = true;
 prog0 = new_prog({'s1','s2'});
-[prog,Pmat,Zop] = piesos_poslpivar(prog0,1,{'s1','s2'},dom,[1 1],struct('in',[0 0],'out',[2 2]),struct('psatz',L));
+[prog,Pmat,Zop] = poslpivar_space(prog0,1,{'s1','s2'},dom,[1 1],struct('in',[0 0],'out',[2 2]),struct('psatz',L)); % DJ (CC), 11/28/2026
 lin = find(L)';
 g = cell(1,numel(lin));
 for t=1:numel(lin)
@@ -679,7 +715,7 @@ check_sos(prog,Pmat,Zop,spec,prog0);
 assert(prog.var.num==3,'Expected one SOS variable for each selected multiplier.');
 % Logical array with only the first element true: no multiplier
 prog0 = new_prog({'s1'});
-[prog,Pmat,Zop] = piesos_poslpivar(prog0,1,{'s1'},[a b],1,1,struct('psatz',true));
+[prog,Pmat,Zop] = poslpivar_space(prog0,1,{'s1'},[a b],1,1,struct('psatz',true)); % DJ (CC), 11/28/2026
 spec = struct('varnames',{{'s1'}},'dom',[a b],'E',{uniform_E(1,1,1)},'g',{no_multiplier()});
 check_sos(prog,Pmat,Zop,spec,prog0);
 end
@@ -691,28 +727,12 @@ rng(12);
 a = 0.5;    b = 2;
 dom = [a b; -1 0.7];
 prog0 = new_prog({'s1','s2'});
-[prog,Pmat,Zop] = piesos_poslpivar(prog0,1,{'s1','s2'},dom,[1 0],struct('in',1,'out',1),struct('psatz',1));
+[prog,Pmat,Zop] = poslpivar_space(prog0,1,{'s1','s2'},dom,[1 0],struct('in',1,'out',1),struct('psatz',1)); % DJ (CC), 11/28/2026
 check_Zop(Zop,nrows_3pi(1,false(1,3)),{{(0:1)'}},{'s1'});
 g = {@(s) (b-s(1)), @(s) (s(1)-a)};
 spec = struct('varnames',{{'s1'}},'dom',[a b],'E',{uniform_E(1,1,1-1)},'g',{g});
 check_sos(prog,Pmat,Zop,spec,prog0);
 assert(~ismember('s2',Pmat{1}.varname),'Pmat must not depend on the unused variable s2.');
-end
-
-function case_unsorted_variables()
-% Variables listed in non-alphabetical order, with their own domains: the
-% psatz multipliers and monomials of Pmat must follow the variable names.
-% The dummy degree is 0: for a positive dummy degree, monopmat (sopvar) does
-% not return the same operator as for the alphabetical order (it warns
-% 'sopvar:noncanonicalMultiplier'); Zop is not checked here.
-rng(13);
-dom = [-1 0.7; 0.5 2];          % s2 in [-1,0.7], s1 in [0.5,2]
-vn = {'s2','s1'};
-prog0 = new_prog(vn);
-[prog,Pmat,Zop] = piesos_poslpivar(prog0,1,vn,dom,[1 1],struct('in',[0 0],'out',[2 1]),struct('psatz',[1 0]));
-g = {@(s) (dom(1,2)-s(1)), @(s) (s(1)-dom(1,1))};      % s(1) is the value of s2
-spec = struct('varnames',{vn},'dom',dom,'E',{uniform_E(1,2,[2-1,1])},'g',{g});
-check_sos(prog,Pmat,Zop,spec,prog0);
 end
 
 function case_positive_form()
@@ -754,8 +774,6 @@ cs{end+1} = struct('dims',[2;3],'vn',{{'s1','s2'}},'dom',dm2,'dep',[1 0;1 1],...
     'degs',struct('in',[1 0],'out',[1 1]),'opts',struct(),'g',{gn});
 cs{end+1} = struct('dims',[1;2],'vn',{{'s1','s2'}},'dom',dm2,'dep',[0 0;1 1],...
     'degs',struct('in',[1 1],'out',[1 0]),'opts',struct(),'g',{gn});
-cs{end+1} = struct('dims',[1;1],'vn',{{'s1','s2','s3'}},'dom',dm3,'dep',[1 0 0;1 1 0],...
-    'degs',struct('in',[1 1 1],'out',[1 1 1]),'opts',struct(),'g',{gn});
 cs{end+1} = struct('dims',[1;1],'vn',{{'s1','s2','s3'}},'dom',dm3,'dep',[1 1 0;1 1 1],...
     'degs',struct('in',[1 0 1],'out',[0 0 0]),'opts',struct(),'g',{gn});
 cs{end+1} = struct('dims',[1;1;1],'vn',{{'s1','s2','s3'}},'dom',dm3,'dep',[1 0 0;0 1 1;1 0 1],...
@@ -763,7 +781,7 @@ cs{end+1} = struct('dims',[1;1;1],'vn',{{'s1','s2','s3'}},'dom',dm3,'dep',[1 0 0
 for c=1:numel(cs)
     cc = cs{c};
     prog0 = new_prog(cc.vn);
-    [prog,Pmat,Zop] = piesos_poslpivar(prog0,cc.dims,cc.vn,cc.dom,cc.dep,cc.degs,cc.opts);
+    [prog,Pmat,Zop] = poslpivar_space(prog0,cc.dims,cc.vn,cc.dom,cc.dep,cc.degs,cc.opts); % DJ (CC), 11/28/2026
     q = numel(cc.dims);     N = numel(cc.vn);       T = numel(cc.g);
     used = any(cc.dep>0,1);
     m = Zop.dims.out(:);
@@ -972,9 +990,9 @@ function case_sequential()
 rng(16);
 a = 0.5;    b = 2;
 prog0 = new_prog({'s1'});
-[prog1,P1,Z1] = piesos_poslpivar(prog0,1,{'s1'},[a b],1,struct('in',1,'out',2));
+[prog1,P1,Z1] = poslpivar_space(prog0,1,{'s1'},[a b],1,struct('in',1,'out',2)); % DJ (CC), 11/28/2026
 opts = struct('psatz',1,'exclude',[true;false;false]);
-[prog2,P2,Z2] = piesos_poslpivar(prog1,1,{'s1'},[a b],1,struct('in',2,'out',3),opts);
+[prog2,P2,Z2] = poslpivar_space(prog1,1,{'s1'},[a b],1,struct('in',2,'out',3),opts); % DJ (CC), 11/28/2026
 assert(prog2.var.num==3,'Expected 1+2 declared SOS variables.');
 assert(size(Z2,1)==nrows_3pi(2,[true false false]),'Wrong row count of the second Zop.');
 spec1 = struct('varnames',{{'s1'}},'dom',[a b],'E',{uniform_E(1,1,2)},'g',{no_multiplier()});
@@ -988,7 +1006,7 @@ function case_no_variables()
 % No spatial variables: states in R^2 and R, and Pmat a constant PSD matrix
 rng(17);
 prog0 = new_prog({'s1'});
-[prog,Pmat,Zop] = piesos_poslpivar(prog0,[2;1],{},zeros(0,2),zeros(2,0));
+[prog,Pmat,Zop] = poslpivar_space(prog0,[2;1],{},zeros(0,2),zeros(2,0));    % DJ (CC), 11/28/2026
 assert(isequal(size(Pmat),[2,2]),'Pmat must be a 2 x 2 cell.');
 assert(isequal(Zop.dims.out(:),[2;1]),'Zop must be the identity on the states.');
 spec = struct('varnames',{cell(1,0)},'dom',zeros(0,2),'E',{{cell(1,0),cell(1,0)}},'g',{no_multiplier()});
@@ -1013,21 +1031,21 @@ g = (s-a)*(b-s);
 Z = [polynomial(1);s];
 % (a) plain SOS in one variable
 prog0 = new_prog({'s1'});
-[prog,Pmat,Zop] = piesos_poslpivar(prog0,1,{'s1'},[a b],1,struct('in',0,'out',1));
+[prog,Pmat,Zop] = poslpivar_space(prog0,1,{'s1'},[a b],1,struct('in',0,'out',1)); % DJ (CC), 11/28/2026
 m = size(Zop,1);
 IZ = kron_IZ(m,Z);
 Q0 = random_psd(2*m);
 assert(is_feasible(prog,{Pmat{1,1}-IZ.'*Q0*IZ}),'A target built from a Gram matrix must be feasible.');
 assert(~is_feasible(prog,{Pmat{1,1}+eye(m)}),'The target -I is not an SOS matrix, and must be infeasible.');
 % (b) psatz multipliers
-[progP,PmatP,ZopP] = piesos_poslpivar(prog0,1,{'s1'},[a b],1,struct('in',0,'out',2),struct('psatz',2));
+[progP,PmatP,ZopP] = poslpivar_space(prog0,1,{'s1'},[a b],1,struct('in',0,'out',2),struct('psatz',2)); % DJ (CC), 11/28/2026
 mP = size(ZopP,1);
 assert(is_feasible(progP,{PmatP{1,1}-g*eye(mP)}),'g*I must be feasible with a psatz multiplier.');
 assert(~is_feasible(progP,{PmatP{1,1}+g*eye(mP)}),'-g*I must be infeasible with a psatz multiplier.');
-[progN,PmatN,ZopN] = piesos_poslpivar(prog0,1,{'s1'},[a b],1,struct('in',0,'out',2));
+[progN,PmatN,ZopN] = poslpivar_space(prog0,1,{'s1'},[a b],1,struct('in',0,'out',2)); % DJ (CC), 11/28/2026
 assert(~is_feasible(progN,{PmatN{1,1}-g*eye(size(ZopN,1))}),'g*I is not positive on the real line: infeasible without psatz.');
 % (c) two states, one joint PSD constraint
-[prog2,Pmat2,Zop2] = piesos_poslpivar(prog0,[1;1],{'s1'},[a b],[1;1],struct('in',0,'out',1));
+[prog2,Pmat2,Zop2] = poslpivar_space(prog0,[1;1],{'s1'},[a b],[1;1],struct('in',0,'out',1)); % DJ (CC), 11/28/2026
 m2 = Zop2.dims.out(:);
 IZ2 = blkdiag_poly(kron_IZ(m2(1),Z),kron_IZ(m2(2),Z));
 Pt = IZ2.'*random_psd(2*sum(m2))*IZ2;
@@ -1041,7 +1059,7 @@ assert(~is_feasible(prog2,{Pmat2{1,1}-T(r1,r1),Pmat2{1,2}-T(r1,r2),Pmat2{2,1}-T(
 dom = [a b;-1 0.7];
 x2 = polyopvar('x1',polynomial({'s1','s2'}),dom);
 progD = piesos_program(x2);
-[progD,PmatD,ZopD] = piesos_poslpivar(progD,1,{'s1','s2'},dom,[1 1],struct('in',[0 0],'out',[2 2]),struct('psatz',[2 2]));
+[progD,PmatD,ZopD] = poslpivar_space(progD,1,{'s1','s2'},dom,[1 1],struct('in',[0 0],'out',[2 2]),struct('psatz',[2 2])); % DJ (CC), 11/28/2026
 mD = size(ZopD,1);
 sv = polynomial({'s1','s2'});
 g2 = (sv(1)-dom(1,1))*(dom(1,2)-sv(1))*(sv(2)-dom(2,1))*(dom(2,2)-sv(2));
@@ -1051,54 +1069,55 @@ end
 
 function case_errors()
 prog = new_prog({'s1'});
-assert_err(@() piesos_poslpivar(prog,1,struct('in',{{'s1'}},'out',{{'s2'}}),[0 1],1,1,struct()),...
-    'must match');
-assert_err(@() piesos_poslpivar(prog,1,{'s1'},struct('in',[0 1],'out',[0 2]),1,1,struct()),...
-    'must match');
-assert_err(@() piesos_poslpivar(prog,1,{'s1'},[0 1],struct('in',1,'out',2),1,struct()),...
-    'must match');
+% Deleted: the errors for input and output fields of vars, dom, depmat    % DJ (CC), 11/28/2026
+% that differ (piesos_poslpivar takes a basis Z, not the function space)
+%assert_err(@() piesos_poslpivar(prog,1,struct('in',{{'s1'}},'out',{{'s2'}}),[0 1],1,1,struct()),...
+%    'must match');
+%assert_err(@() piesos_poslpivar(prog,1,{'s1'},struct('in',[0 1],'out',[0 2]),1,1,struct()),...
+%    'must match');
+%assert_err(@() piesos_poslpivar(prog,1,{'s1'},[0 1],struct('in',1,'out',2),1,struct()),...
+%    'must match');                                                         % DJ (CC), 11/28/2026 (was)
 %assert_err(@() piesos_poslpivar(prog,1,{'s1'},[0 1],1,1,struct('psatz',1,'otype',[2 2])),...   % DJ (CC), 11/10/2026 (was)
 %    'currently not supported');                                            % DJ (CC), 11/10/2026 (was)
 % otype(1)=2 supports a numeric psatz (see Test_piesos_tensor_gram), not a logical one
-piesos_poslpivar(prog,1,{'s1'},[0 1],1,1,struct('psatz',1,'otype',[2 2]));  % DJ (CC), 11/10/2026
-assert_err(@() piesos_poslpivar(prog,1,{'s1'},[0 1],1,1,struct('psatz',true(2,1),'otype',[2 2])),...   % DJ (CC), 11/10/2026
+poslpivar_space(prog,1,{'s1'},[0 1],1,1,struct('psatz',1,'otype',[2 2]));  % DJ (CC), 11/10/2026
+assert_err(@() poslpivar_space(prog,1,{'s1'},[0 1],1,1,struct('psatz',true(2,1),'otype',[2 2])),...   % DJ (CC), 11/10/2026
     'currently not supported');
 % Wrong sizes are rejected by monopmat
-assert_err(@() piesos_poslpivar(prog,[1;1],{'s1'},[0 1],1,1,struct()),'');
-assert_err(@() piesos_poslpivar(prog,1,{'s1'},[0 1;0 1],1,1,struct()),'');
+assert_err(@() poslpivar_space(prog,[1;1],{'s1'},[0 1],1,1,struct()),'');   % DJ (CC), 11/28/2026
+assert_err(@() poslpivar_space(prog,1,{'s1'},[0 1;0 1],1,1,struct()),'');   % DJ (CC), 11/28/2026
 % Invalid degrees
-assert_err(@() piesos_poslpivar(prog,1,{'s1'},[0 1],1,struct('in',1,'out',-1),struct()),'nonnegative integers');
-assert_err(@() piesos_poslpivar(prog,1,{'s1'},[0 1],1,struct('in',1,'out',1.5),struct()),'nonnegative integers');
-assert_err(@() piesos_poslpivar(prog,1,{'s1'},[0 1],1,struct('in',1),struct()),'fields ''in'' and ''out''');
-assert_err(@() piesos_poslpivar(prog,1,{'s1'},[0 1],1,struct('in',1,'out',[1 2]),struct()),'1 x M');
+assert_err(@() poslpivar_space(prog,1,{'s1'},[0 1],1,struct('in',1,'out',-1),struct()),'nonnegative integers'); % DJ (CC), 11/28/2026
+assert_err(@() poslpivar_space(prog,1,{'s1'},[0 1],1,struct('in',1,'out',1.5),struct()),'nonnegative integers'); % DJ (CC), 11/28/2026
+assert_err(@() poslpivar_space(prog,1,{'s1'},[0 1],1,struct('in',1),struct()),'fields ''in'' and ''out'''); % DJ (CC), 11/28/2026
+assert_err(@() poslpivar_space(prog,1,{'s1'},[0 1],1,struct('in',1,'out',[1 2]),struct()),'1 x M'); % DJ (CC), 11/28/2026
 % Invalid psatz
-assert_err(@() piesos_poslpivar(prog,1,{'s1'},[0 1],1,1,struct('psatz',-1)),'nonnegative integers');
-assert_err(@() piesos_poslpivar(prog,1,{'s1'},[0 1],1,1,struct('psatz',1.5)),'nonnegative integers');
-assert_err(@() piesos_poslpivar(prog,1,{'s1'},[0 1],1,1,struct('psatz',[1 2])),'1 x N array');
-assert_err(@() piesos_poslpivar(prog,1,{'s1'},[0 1],1,1,struct('psatz','a')),'1 x N array');
-assert_err(@() piesos_poslpivar(prog,1,{'s1'},[0 1],1,1,struct('psatz',[false;false])),'must be true');
+assert_err(@() poslpivar_space(prog,1,{'s1'},[0 1],1,1,struct('psatz',-1)),'nonnegative integers'); % DJ (CC), 11/28/2026
+assert_err(@() poslpivar_space(prog,1,{'s1'},[0 1],1,1,struct('psatz',1.5)),'nonnegative integers'); % DJ (CC), 11/28/2026
+assert_err(@() poslpivar_space(prog,1,{'s1'},[0 1],1,1,struct('psatz',[1 2])),'1 x N array'); % DJ (CC), 11/28/2026
+assert_err(@() poslpivar_space(prog,1,{'s1'},[0 1],1,1,struct('psatz','a')),'1 x N array'); % DJ (CC), 11/28/2026
+assert_err(@() poslpivar_space(prog,1,{'s1'},[0 1],1,1,struct('psatz',[false;false])),'must be true'); % DJ (CC), 11/28/2026
 prog2 = new_prog({'s1','s2'});
-assert_err(@() piesos_poslpivar(prog2,1,{'s1','s2'},[0 1;0 1],[1 0],1,struct('psatz',[1 1])),'no state depends');
-assert_err(@() piesos_poslpivar(prog2,1,{'s1','s2'},[0 1;0 1],[1 1],1,struct('psatz',true(2,2,2))),'1 x N array');
+assert_err(@() poslpivar_space(prog2,1,{'s1','s2'},[0 1;0 1],[1 1],1,struct('psatz',true(2,2,2))),'1 x N array'); % DJ (CC), 11/28/2026
 % States depending on different variables are accepted: see case_mixed_*
-piesos_poslpivar(prog2,[1;1],{'s1','s2'},[0 1;0 1],[1 0;1 1],1,struct());
-piesos_poslpivar(prog2,[1;1],{'s1','s2'},[0 1;0 1],[1 1;0 0],1,struct());
+poslpivar_space(prog2,[1;1],{'s1','s2'},[0 1;0 1],[1 0;1 1],1,struct());    % DJ (CC), 11/28/2026
+poslpivar_space(prog2,[1;1],{'s1','s2'},[0 1;0 1],[1 1;0 0],1,struct());    % DJ (CC), 11/28/2026
 % Operators on the left and right with equal dimensions, that differ: exclude the
 % lower vs the upper integral, or dummy monomials 1,s vs 1,s^2 (same row count)
 exL = struct('exclude',[false;true;false]);
 exR = struct('exclude',[false;false;true]);
 dL = struct('in',{{{[0;1]}}},'out',{{{[0;1]}}});
 dR = struct('in',{{{[0;2]}}},'out',{{{[0;1]}}});
-assert_err(@() piesos_poslpivar(prog,1,{'s1'},[0 1],1,1,1),'must be specified as a');
-assert_err(@() piesos_poslpivar(prog,1,{'s1'},[0 1],1,1,struct('L',exL,'R',exR)),'same operators');
-assert_err(@() piesos_poslpivar(prog,1,{'s1'},[0 1],1,struct('L',dL,'R',dR),struct()),'same operators');
+assert_err(@() poslpivar_space(prog,1,{'s1'},[0 1],1,1,1),'must be specified as a'); % DJ (CC), 11/28/2026
+assert_err(@() poslpivar_space(prog,1,{'s1'},[0 1],1,1,struct('L',exL,'R',exR)),'same operators'); % DJ (CC), 11/28/2026
+assert_err(@() poslpivar_space(prog,1,{'s1'},[0 1],1,struct('L',dL,'R',dR),struct()),'same operators'); % DJ (CC), 11/28/2026
 % Equal operators are accepted, and give the same result as common options
-[progA,PmatA,ZopA] = piesos_poslpivar(prog,1,{'s1'},[0 1],1,1,struct('L',exL,'R',exL));
-[progB,PmatB,ZopB] = piesos_poslpivar(prog,1,{'s1'},[0 1],1,1,exL);
+[progA,PmatA,ZopA] = poslpivar_space(prog,1,{'s1'},[0 1],1,1,struct('L',exL,'R',exL)); % DJ (CC), 11/28/2026
+[progB,PmatB,ZopB] = poslpivar_space(prog,1,{'s1'},[0 1],1,1,exL);          % DJ (CC), 11/28/2026
 assert(isequal(progA,progB) && isequal(ZopA,ZopB) && isequal(PmatA{1}.C,PmatB{1}.C),...
     'opts.L=opts.R must give the same result as common options.');
-[progA,PmatA,ZopA] = piesos_poslpivar(prog,1,{'s1'},[0 1],1,struct('L',dL,'R',dL),struct());
-[progB,PmatB,ZopB] = piesos_poslpivar(prog,1,{'s1'},[0 1],1,dL,struct());
+[progA,PmatA,ZopA] = poslpivar_space(prog,1,{'s1'},[0 1],1,struct('L',dL,'R',dL),struct()); % DJ (CC), 11/28/2026
+[progB,PmatB,ZopB] = poslpivar_space(prog,1,{'s1'},[0 1],1,dL,struct());    % DJ (CC), 11/28/2026
 assert(isequal(progA,progB) && isequal(ZopA,ZopB) && isequal(PmatA{1}.C,PmatB{1}.C),...
     'degs.L=degs.R must give the same result as common degrees.');
 end
@@ -1143,7 +1162,6 @@ cs{end+1} = {[1;2;1],    [0 0;1 0;1 1],                    [1 1 0],   [1 0 0]}; 
 cs{end+1} = {[2;3],      [1 0;1 1],                        [1 0 0],   [1 0 0]};     % vector-valued
 cs{end+1} = {[1;1],      [1 1 0;1 1 1],                    [1 0 1],   [1 0 0]};     % 3 variables
 cs{end+1} = {[1;1;1],    [1 0 0;0 1 1;1 0 1],              [1 0 1],   [1 0 0]};     % 3 variables
-cs{end+1} = {[1;1],      [1 0 0;1 1 0],                    [1 1 1],   [1 1 1]};     % s3 unused
 cs{end+1} = {[1;1],      [0 1;1 0],                        [1 1 0],   [0 2 0]};     % swapped
 for c=1:numel(cs)
     [dims,dep,r,d] = cs{c}{:};
@@ -1151,7 +1169,7 @@ for c=1:numel(cs)
     [vn,dom] = mixed_vars(N);
     used = any(dep>0,1);
     prog0 = new_prog(vn);
-    [prog,Pmat,Zop] = piesos_poslpivar(prog0,dims,vn,dom,dep,struct('in',r(1:N),'out',d(1:N)),struct());
+    [prog,Pmat,Zop] = poslpivar_space(prog0,dims,vn,dom,dep,struct('in',r(1:N),'out',d(1:N)),struct()); % DJ (CC), 11/28/2026
     m = zeros(q,1);     ZR = cell(q,1);
     for i=1:q
         own = find(dep(i,:)>0);
@@ -1180,7 +1198,7 @@ end
 % and the product of the factors' rows for the second
 dom = [0.5 2;-1 0.7];
 prog0 = new_prog({'s1','s2'});
-[prog,Pmat,Zop] = piesos_poslpivar(prog0,[1;1],{'s1','s2'},dom,[1 0;2 2],struct('in',[1 1],'out',[1 0]),struct());
+[prog,Pmat,Zop] = poslpivar_space(prog0,[1;1],{'s1','s2'},dom,[1 0;2 2],struct('in',[1 1],'out',[1 0]),struct()); % DJ (CC), 11/28/2026
 m2 = (nrows_3pi(1,false(1,3))^2)*(nrows_3pi(0,false(1,3))^2);
 assert(isequal(Zop.dims.out(:),[nrows_3pi(1,false(1,3));m2]),'depmat [1 0;2 2]: wrong row counts %s.',mat2str(Zop.dims.out(:)'));
 assert(numel(Zop.ops{1,1}.ops)==1 && numel(Zop.ops{2,2}.ops)==2,'Expected 1 and 2 factors.');
@@ -1207,8 +1225,8 @@ for dep = {[1 0;1 1],[0 0;1 1],[1 0;0 1]}
     for excl = {[1 0 0],[0 1 0],[0 0 1],[0 1 1],[1 1 0]}
         excl = logical(excl{1});                                        %#ok<FXSET>
         prog0 = new_prog({'s1','s2'});
-        [prog,Pmat,Zop] = piesos_poslpivar(prog0,ones(q,1),{'s1','s2'},dom,dep,struct('in',r,'out',[1 1]),...
-            struct('exclude',excl(:)));
+        [prog,Pmat,Zop] = poslpivar_space(prog0,ones(q,1),{'s1','s2'},dom,dep,struct('in',r,'out',[1 1]),...
+            struct('exclude',excl(:)));                                     % DJ (CC), 11/28/2026
         m = zeros(q,1);
         for i=1:q
             m(i) = nrows_nd(r(dep(i,:)>0),excl,2);
@@ -1224,7 +1242,7 @@ for dep = {[1 0;1 1],[0 0;1 1],[1 0;0 1]}
     % separable: the upper integral shares the parameter of the lower one,
     % in each variable of the state, also for a state that depends on s2 only
     prog0 = new_prog({'s1','s2'});
-    [prog,Pmat,Zop] = piesos_poslpivar(prog0,ones(q,1),{'s1','s2'},dom,dep,struct('in',r,'out',[1 1]),struct('sep',true));
+    [prog,Pmat,Zop] = poslpivar_space(prog0,ones(q,1),{'s1','s2'},dom,dep,struct('in',r,'out',[1 1]),struct('sep',true)); % DJ (CC), 11/28/2026
     m = zeros(q,1);
     for i=1:q
         m(i) = prod(arrayfun(@(rk) nrows_3pi(rk,[false false true]),r(dep(i,:)>0)));
@@ -1256,7 +1274,7 @@ rng(20);
 dom = [0.5 2;-1 0.7];
 % (a) multiplier in s2 only, on the state that depends on s1 only and on both
 prog0 = new_prog({'s1','s2'});
-[prog,Pmat,Zop] = piesos_poslpivar(prog0,[1;1],{'s1','s2'},dom,[1 0;1 1],struct('in',[1 0],'out',[1 2]),struct('psatz',[0 1]));
+[prog,Pmat,Zop] = poslpivar_space(prog0,[1;1],{'s1','s2'},dom,[1 0;1 1],struct('in',[1 0],'out',[1 2]),struct('psatz',[0 1])); % DJ (CC), 11/28/2026
 spec = struct('varnames',{{'s1','s2'}},'dom',dom,'E',{uniform_E(2,2,[1,2-1])},...
     'g',{psatz_terms(dom,[0 1],1:2)});
 check_sos(prog,Pmat,Zop,spec,prog0);
@@ -1264,34 +1282,22 @@ assert(prog.var.num==2,'Expected 2 SOS variables.');
 assert(any(strcmp(Pmat{1,1}.varname,'s2')),'Pmat{1,1} must depend on s2, on which state 1 does not depend.');
 % (b) orders [1 2] in both variables, 6 terms
 prog0 = new_prog({'s1','s2'});
-[prog,Pmat,Zop] = piesos_poslpivar(prog0,[1;1],{'s1','s2'},dom,[1 0;1 1],struct('in',[1 0],'out',[2 3]),struct('psatz',[1 2]));
+[prog,Pmat,Zop] = poslpivar_space(prog0,[1;1],{'s1','s2'},dom,[1 0;1 1],struct('in',[1 0],'out',[2 3]),struct('psatz',[1 2])); % DJ (CC), 11/28/2026
 spec = struct('varnames',{{'s1','s2'}},'dom',dom,'E',{uniform_E(2,2,[2-1,3-1])},'g',{psatz_terms(dom,[1 2],1:6)});
 check_sos(prog,Pmat,Zop,spec,prog0);
 assert(prog.var.num==6,'Expected 6 SOS variables.');
 % (c) logical array, 2 x 3: selected terms only
 L = false(2,3);     L(1,1) = true;      L(2,2) = true;      L(1,3) = true;
 prog0 = new_prog({'s1','s2'});
-[prog,Pmat,Zop] = piesos_poslpivar(prog0,[1;1;1],{'s1','s2'},dom,[1 0;0 1;1 1],struct('in',[0 0],'out',[2 2]),struct('psatz',L));
+[prog,Pmat,Zop] = poslpivar_space(prog0,[1;1;1],{'s1','s2'},dom,[1 0;0 1;1 1],struct('in',[0 0],'out',[2 2]),struct('psatz',L)); % DJ (CC), 11/28/2026
 spec = struct('varnames',{{'s1','s2'}},'dom',dom,'E',{uniform_E(3,2,[2-1,2-1])},'g',{psatz_terms(dom,[1 2],find(L)')});
 check_sos(prog,Pmat,Zop,spec,prog0);
 assert(prog.var.num==3,'Expected one SOS variable for each selected multiplier.');
-% (d) scalar psatz with an unused variable: applied to the used variables only
+% (e) 3 variables, multiplier in s3 on which the first state does not depend
 dom3 = [0.5 2;-1 0.7;1 3];
 prog0 = new_prog({'s1','s2','s3'});
-[prog,Pmat,Zop] = piesos_poslpivar(prog0,[1;1],{'s1','s2','s3'},dom3,[1 0 0;1 1 0],struct('in',[1 1 1],'out',[2 2 0]),struct('psatz',1));
-spec = struct('varnames',{{'s1','s2'}},'dom',dom3(1:2,:),'E',{uniform_E(2,2,[2-1,2-1])},'g',{psatz_terms(dom3(1:2,:),[1 1],1:4)});
-check_sos(prog,Pmat,Zop,spec,prog0);
-assert(prog.var.num==4 && ~ismember('s3',Pmat{1}.varname),'Expected 4 SOS variables and no dependence on s3.');
-% (e) 3 variables, multiplier in s3 on which the first state does not depend
-prog0 = new_prog({'s1','s2','s3'});
-[prog,Pmat,Zop] = piesos_poslpivar(prog0,[1;1],{'s1','s2','s3'},dom3,[1 1 0;1 1 1],struct('in',[1 0 0],'out',[0 0 1]),struct('psatz',[0 0 1]));
+[prog,Pmat,Zop] = poslpivar_space(prog0,[1;1],{'s1','s2','s3'},dom3,[1 1 0;1 1 1],struct('in',[1 0 0],'out',[0 0 1]),struct('psatz',[0 0 1])); % DJ (CC), 11/28/2026
 spec = struct('varnames',{{'s1','s2','s3'}},'dom',dom3,'E',{uniform_E(2,3,[0 0 1-1])},'g',{psatz_terms(dom3,[0 0 1],1:2)});
-check_sos(prog,Pmat,Zop,spec,prog0);
-% (f) variables in non-alphabetical order, mixed (dummy degree 0, see case_unsorted_variables)
-vn = {'s2','s1'};   dm = dom([2 1],:);
-prog0 = new_prog(vn);
-[prog,Pmat,Zop] = piesos_poslpivar(prog0,[1;1],vn,dm,[0 1;1 1],struct('in',[0 0],'out',[2 1]),struct('psatz',[1 0]));
-spec = struct('varnames',{vn},'dom',dm,'E',{uniform_E(2,2,[2-1,1])},'g',{psatz_terms(dm,[1 0],1:2)});
 check_sos(prog,Pmat,Zop,spec,prog0);
 end
 
@@ -1313,7 +1319,7 @@ for dep = {[1 0;1 1],[1 0;0 1]}
     dep = dep{1};                                                       %#ok<FXSET>
     % (a) one Gram matrix over both blocks
     prog0 = new_prog({'s1','s2'});
-    [prog,Pmat,Zop] = piesos_poslpivar(prog0,[1;1],{'s1','s2'},dom,dep,struct('in',[0 0],'out',[1 1]),struct());
+    [prog,Pmat,Zop] = poslpivar_space(prog0,[1;1],{'s1','s2'},dom,dep,struct('in',[0 0],'out',[1 1]),struct()); % DJ (CC), 11/28/2026
     m = Zop.dims.out(:);
     E = {(0:1)',(0:1)'};
     Z = zvec_poly(E,{'s1','s2'});
@@ -1334,7 +1340,7 @@ for dep = {[1 0;1 1],[1 0;0 1]}
         gk = g2;    ps = [0 2];
         if kvar==1, gk = g1;    ps = [2 0]; end
         prog0 = new_prog({'s1','s2'});
-        [progP,PmatP,ZopP] = piesos_poslpivar(prog0,[1;1],{'s1','s2'},dom,dep,struct('in',[0 0],'out',[2 2]),struct('psatz',ps));
+        [progP,PmatP,ZopP] = poslpivar_space(prog0,[1;1],{'s1','s2'},dom,dep,struct('in',[0 0],'out',[2 2]),struct('psatz',ps)); % DJ (CC), 11/28/2026
         mm = ZopP.dims.out(:);
         rr = {1:mm(1),mm(1)+(1:mm(2))};
         Gt = gk*eye(sum(mm));
@@ -1342,7 +1348,7 @@ for dep = {[1 0;1 1],[1 0;0 1]}
             num2cell(repelem(1:2,2)),num2cell(repmat(1:2,1,2)),'UniformOutput',false)]);
         assert(feas(1),'dep=%s: g(s%d)*I must be feasible with psatz %s.',mat2str(dep),kvar,mat2str(ps));
         assert(~feas(-1),'dep=%s: -g(s%d)*I must be infeasible with psatz %s.',mat2str(dep),kvar,mat2str(ps));
-        [progN,PmatN,ZopN] = piesos_poslpivar(prog0,[1;1],{'s1','s2'},dom,dep,struct('in',[0 0],'out',[2 2]),struct());
+        [progN,PmatN,ZopN] = poslpivar_space(prog0,[1;1],{'s1','s2'},dom,dep,struct('in',[0 0],'out',[2 2]),struct()); % DJ (CC), 11/28/2026
         mn = ZopN.dims.out(:);
         rn = {1:mn(1),mn(1)+(1:mn(2))};
         assert(~is_feasible(progN,cellfun(@(i,j) PmatN{i,j}-Gt(rn{i},rn{j}),...

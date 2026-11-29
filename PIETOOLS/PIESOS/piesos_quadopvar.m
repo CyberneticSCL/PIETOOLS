@@ -1,52 +1,37 @@
-function [prog,Pmat,ZopL,ZopR,intmat] = piesos_quadopvar(prog,dims,vars,dom,depmat,degs,opts)
-% [PROG,PMAT,ZOPL,ZOPR,INTMAT] = PIESOS_QUADOPVAR(PROG,DIMS,VARS,DOM,
-% DEPMAT,DEGS,OPTS) declares an operator variable of the form
+function [prog,Pmat,ZopL,ZopR,intmat] = piesos_quadopvar(prog,ZL,ZR,degs,opts)
+% [PROG,PMAT,ZOPL,ZOPR,INTMAT] = PIESOS_QUADOPVAR(PROG,ZL,ZR,DEGS,OPTS)
+% declares an operator variable of the form
 %   Pop = ZOPL'*PMAT*ZOPR
 % where PMAT(s) is a polynomial or SOS function in primary variables s,
-% and ZOPL and ZOPR are bases of tensor-PI operators, acting on the
-% function spaces
-%   L2^{m1}[OmegaL_1] x ... x L2^{mp}[OmegaL_p]
-%   L2^{n1}[OmegaR_1] x ... x L2^{nq}[OmegaR_q]
-% defined by DIMS, VARS, DOM, and DEPMAT. (The operator Pop itself is not
-% returned, since it cannot be represented by a 'tensopmat'.)
+% and ZOPL and ZOPR are bases of tensor-PI operators acting on the entries
+% of ZL and ZR, vectors of distributed polynomials (e.g. bases of
+% distributed monomials), with the factors of their monomials (see
+% `monopmat`). (The operator Pop itself is not returned, since it cannot
+% be represented by a 'tensopmat'.)
 %
 % INPUTS
 % - prog:   'struct' specifying a PIESOS program in which to declare the
 %           operator variable;
-% - dims:   struct with fields
-%  L/out:   p x 1 array specifying the number of coupled state variables
-%           (mi) on which each of the blocks in ZopL acts;
-%   R/in:   q x 1 array specifying the number of coupled state variables
-%           (ni) on which each of the blocks in ZopR acts;
-% - vars:   struct with fields
-%  L/out:   1 x M cellstr specifying the names of the spatial variables
-%           in terms of which the outputs are defined;
-%   R/in:   1 x N cellstr specifying the names of the spatial variables
-%           in terms of which the inputs are defined;
-% - dom:    struct with fields
-%  L/out:   M x 2 array specifying the intervals on which the output
-%           spatial variables are defined;
-%   R/in:   N x 2 array specifying the intervals on which the input spatial
-%           variables are defined;
-% - depmat: struct with fields
-%  L/out:   p x M integer array specifying the degree to which each of the
-%           states depends on each of the output variables, i.e. the
-%           distributed monomial degree of the state;
-%   R/in:   q x N integer array specifying the degree to which each of the
-%           states depends on each of the input variables (d_in), i.e. the
-%           distributed monomial degree of the state;
+% - ZL, ZR: 'polyopvar' objects, the vectors on whose entries ZopL and
+%           ZopR act (block i on the output of row i of ZL.C, ZR.C), see
+%           `monopmat`. A monomial may combine states on different
+%           variables, e.g. x1(s1) o x2(s1,s2). degs.in, exclude and sep
+%           refer to the variables of ZL.C (ZR.C), in sorted order, as in
+%           `monopmat`. ZR=ZL if omitted or empty;
 % - degs:   (optional) struct with fields L and R, specifying the monomial
 %           degrees defining the operators ZopL and ZopR. Each field is
 %           itself a struct with the following fields:
-%   L/R.in: 1 x (p or q) cell, specifying the degrees of the input
-%           variables in each operator block, as degs.in of `monopmat`.
-%           Element in{i} can be a di x (M or N) cell, for di the number
-%           of factors, max(depmat.L/R(i,:)), specifying the monomial
-%           degrees (including 0) in each factor of each input variable
-%           in block i, a single row being used for all factors. It can
-%           also be a di x (M or N) array of maximal monomial degrees,
-%           where a single row (or a scalar, for all variables) gives the
-%           maximal degrees summed over the factors, split over them;
+%   L/R.in: 1 x (p or q) cell, for p and q the numbers of entries of ZL
+%           and ZR, specifying the degrees of the input variables in each
+%           operator block, as degs.in of `monopmat`. Element in{i} can be
+%           a di x (M or N) cell, for di the number of factors of entry i
+%           and M, N the numbers of variables of ZL, ZR, specifying the
+%           monomial degrees (including 0) in each factor of each input
+%           variable in block i, a single row being used for all factors.
+%           It can also be a di x (M or N) array of maximal monomial
+%           degrees, where a single row (or a scalar, for all variables)
+%           gives the maximal degrees summed over the factors, split over
+%           them;
 %  L/R.out: 1 x (p or q) cell, specifying the degrees of the primary
 %           variables in each operator block. Each element degs.out{i}
 %           can be a 1 x P cell of column vectors, specifying the
@@ -143,10 +128,9 @@ function [prog,Pmat,ZopL,ZopR,intmat] = piesos_quadopvar(prog,dims,vars,dom,depm
 %           Pmat{k1,...,kN} for rows k1,...,kN of intmat, each with its
 %           own decision variables (and psatz terms);
 % - ZopL/ZopR:  rtot x (m or n) 'tensopmat' object representing a basis of
-%           operators of specified degrees on the declared function space,
-%           where m/n = sum_i dims.L/R(i)^di, for di the number of factors
-%           of block i (sum(dims.L/R) if every di=1), and rtot depends on
-%           the monomial degrees. The kernels of the operators depend
+%           operators of specified degrees on the entries of ZL/ZR, where
+%           m/n is the sum of the sizes of these entries, and rtot depends
+%           on the monomial degrees. The kernels of the operators depend
 %           only on the dummy variables;
 % - intmat: 1 x N cell, the regions of opts.intmat, with presets replaced
 %           by their rows, for the output variables of Zop
@@ -154,20 +138,25 @@ function [prog,Pmat,ZopL,ZopR,intmat] = piesos_quadopvar(prog,dims,vars,dom,depm
 %           name), the order of the dimensions of a cell Pmat;
 %
 % NOTES
-% - For dims, vars, dom, depmat and degs, if specified as an array, or if
-%   only one of the fields L, R is specified, the same value is used for
-%   ZopL and ZopR.
+% - For degs, if specified as an array, or if only one of the fields L, R
+%   is specified, the same value is used for ZopL and ZopR.
 % - For states depending on different variables, the operators ZopL and
 %   ZopR map to a function space in all of the variables appearing in
 %   any state of ZopL or ZopR (the primary variables). For example, for
 %   state x(s1) in ZopL and y(s1,s2) in ZopR, both map to functions of s1
-%   and s2. The primary variables are ordered as vars.L, followed by those
-%   of vars.R not in vars.L; degs.L/R.out, psatz and opts.intmat refer to
-%   this order.
+%   and s2. The primary variables are ordered as the variables of ZL.C
+%   (sorted), followed by those of ZR.C not in ZL.C; degs.L/R.out, psatz
+%   and opts.intmat refer to this order.
+% - A function space of states x_i, each with di copies of the variables
+%   on which it depends, is the basis with entry i the monomial
+%   x_i o ... o x_i of di factors, one per state.
 % - With otype(1)=2, Zop has a tensor-product (Kronecker) output: a block
 %   acting on a monomial of d factors maps to d copies of each primary
 %   variable si, named si_1,...,si_d, and V=<Zop*Z,Pmat*Zop*Z>
-%   integrates over all copies. The field degs.out gives the degrees of
+%   integrates over all copies. For a monomial of factors on different
+%   variables, a block maps to a copy of si for each factor
+%   that depends on si (see `monopmat`), and Pmat of its block row depends
+%   on these copies only. The field degs.out gives the degrees of
 %   the basis Zs in each copy, as a scalar, a 1 x P array (for all
 %   copies of a variable), or a d x P array (a row per copy, for the
 %   largest d: blocks with fewer factors use the first rows), and a
@@ -217,32 +206,36 @@ function [prog,Pmat,ZopL,ZopR,intmat] = piesos_quadopvar(prog,dims,vars,dom,depm
 % authorship, and a brief description of modifications
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
-% DJ, 11/24/2026: Initial coding;
+% DJ, 11/28/2026: Initial coding;
 
-% Check that the inputs are appropriate
-% ZopL acts on the space (L.dims,L.vars,L.dom,L.depmat), ZopR on that of R
-L = struct();       R = struct();
-[L.dims,R.dims] = split_LR(dims,'dims');
-[L.vars,R.vars] = split_LR(vars,'vars');
-[L.dom,R.dom] = split_LR(dom,'dom');
-[L.depmat,R.depmat] = split_LR(depmat,'depmat');
-L.vars = reshape(L.vars,1,[]);      R.vars = reshape(R.vars,1,[]);
-% The function spaces must be specified, so that the primary variables can
-% be combined by name below
-side_names = {'left','right'};
-for k=1:2
-    if k==1,    S = L;
-    else,       S = R;
-    end
-    Nk = numel(S.vars);
-    if ~iscellstr(S.vars) || numel(unique(S.vars))~=Nk
-        error("Variable names of the %s operator must be specified as cellstr of distinct names.",side_names{k})
-    elseif ~isequal(size(S.dom),[Nk,2])
-        error("Domains of the %s operator must be specified as N x 2 array, for N variables.",side_names{k})
-    elseif ~isequal(size(S.depmat),[numel(S.dims),Nk])
-        error("Dependency array of the %s operator must be specified as p x N array, for p states and N variables.",side_names{k})
-    end
+
+% The bases ZL, ZR ('polyopvar' objects): ZopL, ZopR act on their entries,
+% the outputs of the rows of ZL.C, ZR.C. L and R hold the size of each
+% entry, the variables (sorted), their domains and the copies of each
+% variable in each entry; ZopL, ZopR are built on ZL, ZR themselves (below)
+if nargin<=2 || (~isa(ZR,'polyopvar') && isempty(ZR))
+    ZR = ZL;            % the same basis on the left and the right
 end
+if nargin<=3
+    degs = 0;
+end
+if nargin<=4
+    opts = struct();    % defaults of monopmat
+end
+sides = {ZL,ZR};
+for k=1:2
+    Zk = sides{k};
+    if ~isa(Zk,'polyopvar')
+        error("The bases ZL and ZR must be specified as 'polyopvar' objects.")
+    end
+    if ~Zk.chkval
+        Zk = initialize(Zk);
+    end
+    Ck = Zk.C;
+    sides{k} = struct('Z',Zk,'dims',Ck.dims.out(:),'vars',{reshape(Ck.vars.out,1,[])},...
+                        'dom',Ck.dom.out,'depmat',full(double(Ck.depmat.out)));
+end
+[L,R] = sides{:};
 % Primary variables: those of ZopL, then the new ones of ZopR
 [vars_out,idcs_first,idcs_all] = unique([L.vars,R.vars],'stable');
 dom_all = [L.dom;R.dom];
@@ -257,14 +250,6 @@ is_used = false(1,N);       % variables on which some state depends
 is_used(idcs_all([any(L.depmat,1),any(R.depmat,1)])) = true;
 L.depmat_out = repmat(is_used,numel(L.dims),1);
 R.depmat_out = repmat(is_used,numel(R.dims),1);
-
-% Set default monomial degrees of 0 in the independent variables
-if nargin<=5
-    degs = 0;
-end
-if nargin<=6
-    opts = struct();    % defaults of monopmat
-end
 
 % Pmat is a general matrix by default, symmetric if opts.sym, and positive
 % semidefinite (so symmetric) if opts.pos
@@ -375,16 +360,17 @@ end
 
 % Declare a basis of operators on this domain
 % Both map to the space of the primary variables. If the inputs of the two
-% coincide, ZopR=ZopL
-Zop_of = @(S) monopmat(S.dims,struct('in',{S.vars},'out',{out.vars}),...
-                    struct('in',S.dom,'out',out.dom),...
-                    struct('in',S.depmat,'out',S.depmat_out),S.degs_Zop,S.opts);
-ZopL = Zop_of(L);
-if isequal({L.dims,L.vars,L.dom,L.depmat,L.degs_Zop,L.opts},...
-            {R.dims,R.vars,R.dom,R.depmat,R.degs_Zop,R.opts})
+% coincide, ZopR=ZopL.
+% The bases ZL, ZR themselves, every block mapping to the primary
+% variables on which some state depends
+out_Z = struct('vars',{out.vars(is_used)},'dom',out.dom(is_used,:));
+ZopL = monopmat(L.Z,L.degs_Zop,setfield(L.opts,'out',out_Z));
+% The same basis, degrees and options give the same operator (the bases
+% themselves are compared: x1 o x2 and x2 o x1 have the same depmat)
+if isequal({L.Z,L.degs_Zop,L.opts},{R.Z,R.degs_Zop,R.opts})
     ZopR = ZopL;
 else
-    ZopR = Zop_of(R);
+    ZopR = monopmat(R.Z,R.degs_Zop,setfield(R.opts,'out',out_Z));
 end
 % For each block row of ZopL and ZopR, the block (state) on which
 % it acts, and its number of copies of the primary variables (1 for a
@@ -395,6 +381,15 @@ L.nfac = max([full(ZopL.depmat.out),ones(numel(ridcs),1)],[],2);
 [ridcs,cidcs] = find(~cellfun(@isempty,ZopR.ops));
 R.blk_idcs(ridcs,1) = cidcs;
 R.nfac = max([full(ZopR.depmat.out),ones(numel(ridcs),1)],[],2);
+% ... and the number of copies of each primary variable (out.vars order),
+% per variable: for a monomial of factors on different variables, the
+% factors depending on the variable (0 if the block row does not map to it)
+[~,locL] = ismember(ZopL.vars.out,out.vars);
+L.copies = zeros(size(ZopL.ops,1),N);
+L.copies(:,locL) = full(ZopL.depmat.out);
+[~,locR] = ismember(ZopR.vars.out,out.vars);
+R.copies = zeros(size(ZopR.ops,1),N);
+R.copies(:,locR) = full(ZopR.depmat.out);
 % A tensor-product block row (otype(1)=2) maps to several copies of the
 % primary variables, which are then the variables of Pmat, Zs and psatz.
 % Taken from the block rows, not opts.otype: for otype 3, a block of one
@@ -560,52 +555,6 @@ end
 
 
 %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %%
-function [XL,XR] = split_LR(X,name)
-% [XL,XR] = SPLIT_LR(X,NAME) extracts the variables, or dimensions,
-% or domains, or depmats for the left and right operator from the array or
-% struct X, with fields L (or out) and/or R (or in). If X is an array, or
-% if only one of the fields is specified, the same value is used for both.
-% NAME is used in error messages.
-%
-% INPUTS
-% - X:      array, or 'struct' with fields L (or out) and/or R (or in);
-% - name:   char, the name of the input, for error messages;
-%
-% OUTPUTS
-% - XL, XR: the values for the left and right operator.
-
-% An array is used for both
-if ~isstruct(X)
-    XL = X;     XR = X;
-    return
-end
-% Each side given at most once, by either name
-isL = isfield(X,{'L','out'});       isR = isfield(X,{'R','in'});
-if ~any(isL) && ~any(isR)
-    error("Input '%s' must be specified as an array, or as a struct with fields L/out and/or R/in.",name)
-elseif all(isL) || all(isR)
-    error("Input '%s' must specify each of the left (L/out) and right (R/in) values only once.",name)
-end
-fnamesL = {'L','out'};              fnamesR = {'R','in'};
-if any(isL)
-    XL = X.(fnamesL{isL});
-end
-if any(isR)
-    XR = X.(fnamesR{isR});
-end
-% A side not given takes the value of the other
-if ~any(isL)
-    XL = XR;
-elseif ~any(isR)
-    XR = XL;
-end
-
-end
-% % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % %
-
-
-
-%% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %%
 function Zs = declare_Zs(degs_out,is_dep_out,varnames,red_deg)
 % ZS = DECLARE_ZS(DEGS_OUT,IS_DEP_OUT,VARNAMES,RED_DEG) declares for each
 % block row i of an operator basis a basis Zs{i} of monomials in the
@@ -688,8 +637,8 @@ function vars_P = getvars_tensor(out,L,R,npsatz)
 % VARS_P = GETVARS_TENSOR(OUT,L,R,NPSATZ) declares the primary variables
 % of Pmat for a tensor-product output of Zop (otype(1)=2): the copies si_j,
 % j=1,...,d, of each output variable si, with d the largest number of
-% copies of a block row. A block row with di copies depends on the copies
-% 1,...,di of the output variables on which it depends.
+% copies of a block row. A block row with ci copies of si depends on the
+% copies si_1,...,si_ci.
 %
 % INPUTS
 % - out:    struct with fields 'vars' (1 x N cellstr, the names of the
@@ -700,6 +649,9 @@ function vars_P = getvars_tensor(out,L,R,npsatz)
 %     nfac:       r x 1 array, the number of copies of each block row: the
 %                 number of factors for a tensor-product output, and 1 for
 %                 a pointwise output, or a block without spatial variables;
+%     copies:     r x N array, the number of copies ci of each output
+%                 variable in each block row (Zop.depmat.out), 0 if it
+%                 does not map to the variable, at most nfac;
 %     depmat_out: p x N logical array, on which output variables each
 %                 block depends;
 %     degs:       monomial degrees, as specified in piesos_quadopvar, with
@@ -743,8 +695,9 @@ vars_P = struct('names',{names},'dom',dom,'npsatz',npsatz_copies, ...
     'psatz',true([npsatz_copies,1,1]));
 for k=1:2
     S = sides{k};
-    % A row per block row of Zop, with the dependence of its block
-    dep = S.depmat_out(S.blk_idcs,copies.var) & (copies.copy<=nfac{k});
+    % A row per block row of Zop: copy j of a variable if the block row
+    % has j or more copies of it
+    dep = copies.copy<=S.copies(:,copies.var);
     degs_out = copy_degs(S.degs,S.depmat_out,nfac{k},dep,copies,S.blk_idcs);
     side = struct('dep',dep,'degs_out',{degs_out});
     if k==1

@@ -1,36 +1,26 @@
-function [prog,Pmat,Zop] = piesos_poslpivar(prog,dims,vars,dom,depmat,degs,opts)
-% [PROG,PMAT,ZOP] = PIESOS_POSLPIVAR(PROG,DIMS,VARS,DOM,DEPMAT,DEGS,OPTS)
-% declares a positive semidefinite matrix variable PMAT(s), SOS in the
-% primary variables s, parameterizing the positive tensor-PI operator
+function [prog,Pmat,Zop] = piesos_poslpivar(prog,Z,degs,opts)
+% [PROG,PMAT,ZOP] = PIESOS_POSLPIVAR(PROG,Z,DEGS,OPTS) declares a positive
+% semidefinite matrix variable PMAT(s), SOS in the primary variables s,
+% parameterizing the positive tensor-PI operator
 %   Pop = Zop'*Pmat*Zop
-% on the function space
-%   L2^{n1}[Omega1] x ... x L2^{nq}[Omegaq]
-% defined by DIMS, VARS, DOM, and DEPMAT. (The operator Pop itself is not
-% returned, since it cannot be represented by a 'tensopmat'.)
+% for Zop a basis of tensor-PI operators acting on the entries of Z, a
+% vector of distributed polynomials (e.g. a basis of distributed
+% monomials). (The operator Pop itself is not returned, since it cannot be
+% represented by a 'tensopmat'.)
 %
 % INPUTS
 % - prog:   'struct' specifying a PIESOS program in which to declare the
 %           operator variable;
-% - dims:   q x 1 array specifying the number of coupled state variables
-%           (ni) on which each of the blocks in Zop acts. Can also be
-%           specified as struct with field 'in' containing this array;
-% - vars:   1 x N cellstr specifying the names of the spatial variables
-%           in terms of which the states are defined. Can also be
-%           specified as struct with fields 'in' and 'out', which must
-%           be equal;
-% - dom:    N x 2 array specifying the intervals on which the spatial
-%           variables are defined. Can also be specified as struct with
-%           fields 'in' and 'out', which must be equal;
-% - depmat: q x N integer array specifying the degree to which each of the
-%           states depends on each of the spatial variables, i.e. the
-%           distributed monomial degree of the state. Can also be
-%           specified as struct with fields 'in' and 'out', which must
-%           be equal;
+% - Z:      'polyopvar' object, the vector on whose entries Zop acts (block
+%           i on the output of row i of Z.C), see `monopmat`. degs.in,
+%           exclude, sep and psatz refer to the variables of Z.C, in
+%           sorted order;
 % - degs:   (optional) struct with fields
-%       'in':   1 x q cell, specifying the degrees of the input variables
-%               in each operator block, as degs.in of `monopmat`. Element
-%               degs.in{i} can be a di x N cell, for di the number of
-%               factors, max(depmat(i,:)), specifying the monomial
+%       'in':   1 x q cell, for q the number of entries of Z, specifying
+%               the degrees of the input variables in each operator block,
+%               as degs.in of `monopmat`. Element degs.in{i} can be a
+%               di x N cell, for di the number of factors of entry i and N
+%               the number of variables of Z, specifying the monomial
 %               degrees (including 0) in each factor of each variable in
 %               block i, a single row being used for all factors. It can
 %               also be a di x N array of maximal monomial degrees, where
@@ -75,7 +65,7 @@ function [prog,Pmat,Zop] = piesos_poslpivar(prog,dims,vars,dom,depmat,degs,opts)
 %               element k along direction j set to true to exclude the
 %               multiplier term (k=1), lower integral term (k=2), or
 %               upper integral term (k=3), along spatial variable j in
-%               the list of 3-PI variables (intersect(vars.in,vars.out)).
+%               the list of 3-PI variables (those of Z).
 %               A single 3^N3 logical array, for the N3 variables on
 %               which some state depends, may also be specified, for all
 %               blocks. If exclude is a 3 x 1 array, it is applied in
@@ -97,7 +87,8 @@ function [prog,Pmat,Zop] = piesos_poslpivar(prog,dims,vars,dom,depmat,degs,opts)
 %               of the 3-PI operators in constructing the tensor-PI
 %               operator basis, as in `monopmat`. Defaults to 1. For
 %               otype 2, Pmat is a matrix in the d copies si_1,...,si_d
-%               of each variable si, for d the largest max(depmat(i,:));
+%               of each variable si, for d the largest number of factors of
+%               an entry of Z depending on si;
 %       Other options of `piesos_quadopvar` (e.g. 'intmat') can be used,
 %       but the operators on the left and right must be the same;
 %
@@ -113,9 +104,8 @@ function [prog,Pmat,Zop] = piesos_poslpivar(prog,dims,vars,dom,depmat,degs,opts)
 %           is of the form Zs'*Qk*Zs, with Qk >= 0 and Zs a basis of
 %           monomials in the primary variables;
 % - Zop:    m x n 'tensopmat' object representing a basis of operators of
-%           specified degrees on the declared function space, where
-%           n = sum_i dims(i)^di, for di the number of factors of block i
-%           (n = sum(dims) if every di=1), and m depends on the monomial
+%           specified degrees on the entries of Z, where n is the sum of
+%           the sizes of these entries, and m depends on the monomial
 %           degrees. The kernels of the operators depend only on the
 %           dummy variables;
 %
@@ -130,8 +120,11 @@ function [prog,Pmat,Zop] = piesos_poslpivar(prog,dims,vars,dom,depmat,degs,opts)
 %   For example, for state x(s1) and y(s1,s2), Zop maps x to a function
 %   of both s1 and s2.
 % - The operator is declared by `piesos_quadopvar`, with opts.pos=true,
-%   for the same function space and operators on the left and right.
+%   for the same basis and operators on the left and right.
 % - Unrecognized fields of opts give a warning (PIESOS:unknownOption).
+% - A function space of states x_i, each with di copies of the variables
+%   on which it depends, is the basis Z with entry i the monomial
+%   x_i o ... o x_i of di factors, one per state.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % PIETOOLS - piesos_poslpivar
@@ -158,42 +151,13 @@ function [prog,Pmat,Zop] = piesos_poslpivar(prog,dims,vars,dom,depmat,degs,opts)
 % authorship, and a brief description of modifications
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
-% DJ, 11/24/2026: Initial coding;
-
-% Check that the inputs are appropriate
-if isstruct(dims) && isfield(dims,'in')
-    dims = dims.in;     % monopmat needs only the input dimensions
-end
-% Variables and domains as structs with field 'in'; output fields, if
-% given, must equal the input fields
-if isa(vars,'struct')
-    if isfield(vars,'out') && ~isequal(vars.in,vars.out)
-        error("Input and output variables must match for self-adjoint positive semidefinite operator.")
-    end
-else
-    vars = struct('in',{vars});
-end
-if isa(dom,'struct')
-    if isfield(dom,'out') && ~isequal(dom.in,dom.out)
-        error("Input and output domains must match for self-adjoint positive semidefinite operator.")
-    end
-else
-    dom = struct('in',dom);
-end
-% Function spaces likewise
-if isa(depmat,'struct')
-    if isfield(depmat,'out') && ~isequal(depmat.in,depmat.out)
-        error("Input and output function spaces must match for self-adjoint positive semidefinite operator.")
-    end
-else
-    depmat = struct('in',depmat);
-end
+% DJ, 11/28/2026: Initial coding;
 
 % Set default monomial degrees of 0 in the independent variables
-if nargin<=5
+if nargin<=2
     degs = 0;
 end
-if nargin<=6
+if nargin<=3
     opts = struct();    % defaults of monopmat
 end
 if ~isstruct(opts)
@@ -204,7 +168,7 @@ check_opts(opts,'piesos_poslpivar');
 % Use piesos_quadopvar with 'pos' option to declare positive semidefinite
 % operator
 opts.pos = true;
-[prog,Pmat,ZopL,ZopR] = piesos_quadopvar(prog,dims,vars.in,dom.in,depmat.in,degs,opts);
+[prog,Pmat,ZopL,ZopR] = piesos_quadopvar(prog,Z,Z,degs,opts);
 
 % Zop'*Pmat*Zop is positive only if the operators on the left and right are
 % the same, which opts.L, opts.R, degs.L, degs.R may violate

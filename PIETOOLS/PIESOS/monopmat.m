@@ -1,108 +1,112 @@
-function Zop = monopmat(dims,vars,dom,depmat,degs,opts)
-% ZOP = MONOPMAT(DIMS,VARS,DOM,DEPMAT,DEGS,OPTS) constructs a basis of
-% tensor-PI operators in the specified variables,
+function Zop = monopmat(Z,degs,opts)
+% ZOP = MONOPMAT(Z,DEGS,OPTS) constructs a basis of tensor-PI operators
+% acting on the entries of a vector Z of distributed polynomials,
 %       ZOP = blkdiag(Zop{1},...,Zop{q})
-% where each Zop{i} is a tensor-PI operator,
-%   Zop{i}: L2^{ni^di}[Omega_in{i}] --> L2^{mi}[Omega_out{i}]
-% for di = max(d_in(i,:)) factors (di = 1 if this is 0), and
-%   Omega_in{i} = [a1,b1]^{d_in(i,1)} x ... x [aN,bN]^{d_in(i,N)}
-%   Omega_out{i} = [a1,b1]^{d_out(i,1)} x ... x [aM,bM]^{d_out(i,M)}
+% where Zop{i} acts on the output of row i of the coefficients Z.C (entry i
+% of Z, for a basis of monomials). If the monomials in row i are tensor
+% products of di factors, Zop{i} is a tensor product of di PI operators,
+%   Zop{i} = Zop{i,1} o ... o Zop{i,di},
+%   Zop{i,k}: L2^{nik}[Omega_in{i,k}] --> L2^{mik}[Omega_out{i,k}],
+% factor k acting on the output of factor k of these monomials: nik is its
+% size, and Omega_in{i,k} the domain of the variables it depends on.
 %
 % INPUTS
-% - dims:   q x 1 array specifying the number of state variables (ni) on
-%           which each of the blocks in Zop acts. May also be a struct
-%           with field 'in' containing this array;
-% - vars:   struct with fields
-%       'in':   1 x N cellstr (or 'polynomial') specifying the distinct
-%               names of the input spatial variables to the operator;
-%       'out':  1 x M cellstr (or 'polynomial') specifying the distinct
-%               names of the output spatial variables to the operator;
-% - dom:    struct with fields
-%       'in':   N x 2 array specifying the intervals on which the input
-%               variables are defined;
-%       'out':  M x 2 array specifying the intervals on which the output
-%               variables are defined;
-% - depmat: struct with fields
-%       'in':   q x N integer array specifying the degree to which each of
-%               the states depends on each of the input variables (d_in);
-%       'out':  q x M logical array specifying whether or not each of the
-%               outputs depends on each of the output variables (d_out
-%               for otype 1, see opts.otype). A state may map to output
-%               variables on which its input does not depend: its output
-%               is constant in these variables, and only the monomials in
-%               degs.out depend on them;
+% - Z:      q x 1 'polyopvar' object, a vector of distributed polynomials,
+%           e.g. a basis of distributed monomials (see `dmonomials`). The
+%           coefficients in Z.C must be tensor-PI operators with a
+%           Kronecker product of the outputs of their factors
+%           (otype(1)=2, or a single factor), without nested factors, and
+%           the monomials in a row of Z.C must have the same factors:
+%           number, sizes and variables. The N variables of Z are those of
+%           Z.C.vars.out (sorted), to which degs.in, exclude and sep refer;
 % - degs:   (optional) struct with fields
 %       'in':   1 x q cell, specifying the degrees of the input variables
 %               in each operator block. Element degs.in{i} can be a
-%               di x N cell, specifying the monomial degrees (including
-%               0) in each factor of each input variable in block i, a
-%               single row being used for all factors. It can also be a
-%               di x N array of maximal monomial degrees, where a single
-%               row (or a scalar, for all variables) gives the maximal
-%               degrees summed over the factors, split over them (e.g. 3
-%               over 2 factors as [2;1]);
+%               di x N cell, specifying the monomial degrees (including 0)
+%               in each factor of each of the N variables of Z, a single
+%               row being used for all factors. It can also be a di x N
+%               array of maximal monomial degrees, where a single row (or a
+%               scalar, for all variables) gives the maximal degree of each
+%               variable summed over the factors that depend on it, split
+%               over these (e.g. 3 over 2 factors as [2;1]). Entries for a
+%               variable on which a factor does not depend are ignored;
 %       'out':  1 x q cell, specifying the degrees of the output variables
 %               in each operator block. Each element degs.out{i} can be a
 %               1 x M cell, specifying the degrees of the monomial basis
-%               in each of the output variables in block i, or a 1 x M
-%               array (or a scalar) specifying the maximal monomial degree
-%               in each of the variables.
+%               in each of the M output variables, or a 1 x M array (or a
+%               scalar) specifying the maximal degree in each. They are
+%               used in the first factor mapping to each variable.
 %       A numeric array or 1 x 1 cell is used for all blocks, and the N
 %       (M) columns may be restricted to the variables on which the block
-%       depends. If DEGS is not a struct, but a numeric array or a cell,
-%       the same DEGS is used for 'in' and 'out'. Defaults to 0;
+%       depends (all M, for the output). If DEGS is not a struct, but a
+%       numeric array or a cell, the same DEGS is used for 'in' and 'out'.
+%       Defaults to 0;
 % - opts:   (optional) struct with fields
 %       'exclude':  1 x q cell, specifying for each of the operator blocks
 %               whether any terms need to be excluded. Element
-%               opts.exclude{i} can be a 3^N3(i) logical array, where
-%               N3(i) is the number of 3-PI variables (appearing both in
-%               the input and output) of the operator block i, with
+%               opts.exclude{i} can be a 3^N3(i) logical array, for N3(i)
+%               the number of 3-PI variables of block i (the variables of
+%               Z on which it depends that are output variables), with
 %               element k along direction j set to true to exclude the
 %               multiplier term (k=1), lower integral term (k=2), or upper
-%               integral term (k=3), along spatial variable j in the list
-%               of 3-PI variables (intersect(vars.in,vars.out)). A single
-%               3^N3 logical array, for all N3 3-PI variables, may also
-%               be specified, to be used for all blocks. A 3 x 1 array e
-%               may be specified instead of the full array, to exclude
-%               every term of which the type is excluded along any of the
-%               3-PI variables of the block, e.g. e = [0;0;1] excludes
-%               every term with an upper integral, so that for N3=2 the
-%               full array is [0,0,1;0,0,1;1,1,1]. By default, no terms
-%               are excluded;
+%               integral term (k=3), along 3-PI variable j of the block. A
+%               single 3^N3 logical array, for all N3 3-PI variables, may
+%               also be specified, to be used for all blocks. A 3 x 1
+%               array e may be specified instead of the full array, to
+%               exclude every term of which the type is excluded along
+%               any of the 3-PI variables of the block. By default, no
+%               terms are excluded;
 %       'sep':  1 x q cell, specifying for each of the operator blocks
-%               whether to enforce separability along each of the
-%               variables. Element opts.sep{i} is a 1 x N3(i) logical
-%               array, specifying for each of the 3-PI variables whether
-%               the operator is separable along that variable, meaning
-%               that the kernel in the upper and lower integrals is the
-%               same. A single 1 x N3 logical array (or scalar) may also
-%               be specified, to be used for all blocks. By default, no
+%               whether to enforce separability along each of its 3-PI
+%               variables (1 x N3(i) logical array), meaning that the
+%               kernel in the upper and lower integrals is the same. A
+%               single 1 x N3 logical array (or scalar) may also be
+%               specified, to be used for all blocks. By default, no
 %               separability is enforced;
-%       'otype':  q x 1 array specifying for each block i the type of
-%               product of the 3-PI operators in the tensor-PI operator:
-%               1 for the pointwise product, with d_out(i,:) =
-%               depmat.out(i,:), 2 for the proper tensor product, with
-%               d_out(i,:) = di*depmat.out(i,:), or 3 for both, splitting
-%               block i into a block row of type 1 followed by one of
-%               type 2, acting on the same input (a single block row of
-%               type 1 if di = 1, as the types then coincide). A scalar
-%               otype is used for all blocks. Defaults to 1. A 1 x 2
-%               array [otype,2], or a q x 2 array, also specifies the
-%               product along the input, which must be 2;
+%       'otype':  q x 1 array specifying for each block the type of
+%               product of the PI operators of its factors: 1 for the
+%               pointwise product, 2 for the proper tensor product, or 3
+%               for both, splitting the block into a block row of type 1
+%               followed by one of type 2, acting on the same entry. A
+%               scalar otype is used for all blocks. Defaults to 1. A
+%               1 x 2 array [otype,2], or a q x 2 array, also specifies
+%               the product along the input, which must be 2;
+%       'out':  struct with fields 'vars' (1 x M cellstr or 'polynomial')
+%               and 'dom' (M x 2 array), the output variables of Zop and
+%               their domains. Each block maps to functions of all of them:
+%               variables of Z not listed are integrated out, and listed
+%               variables on which a block does not depend are output-only
+%               variables of the block (its output is constant in them,
+%               but for the monomials of degs.out). Defaults to the
+%               variables of Z on which some entry depends;
 %
 % OUTPUTS
-% - Zop:    m x n 'tensopmat' object representing a basis of operators of
-%           specified degrees on the declared function space, where
-%           n = sum_i dims(i)^di and m depends on the monomial degrees.
-%           Block column i acts on input i, in block row i, or, if
+% - Zop:    'tensopmat' object representing a basis of operators of
+%           specified degrees on the outputs of the rows of Z.C. Block
+%           column i acts on the output of row i, in block row i, or, if
 %           blocks are split (otype 3), in the one or two block rows of
-%           block i, in the order of the blocks, so that Zop may have
-%           more than q block rows;
+%           block i, in the order of the blocks;
 %
 % NOTES
-% - Block i is the tensor product of its di factors, each acting on
-%   L2^{dims(i)}: its column dimension is dims(i)^di, and its row
-%   dimension is a product over the di factors.
+% - Factor k of a block depends on the variables of factor k of the
+%   monomials, and maps to these (the 3-PI variables of the factor) and to
+%   the output-only variables of the block. With otype 2, the output has a
+%   copy of a variable for each factor mapping to it, numbered over the
+%   factors in order (as in `apply_op`): for x1(s1) o x2(s1,s2), the copies
+%   s1_1, s1_2 and s2_1. The output-only variables are mapped to by each
+%   factor that has variables (by the first factor if none has any).
+% - A factor without variables (e.g. an ODE state) gives a factor without
+%   variables in the block: the identity on R^nik.
+% - The types of output coincide if no variable is shared by two factors:
+%   otype 3 then gives a single block row of otype 1.
+% - Option 'exclude' of a block, for a factor that does not depend on some
+%   3-PI variables of the block: a term of the factor is kept if the block
+%   keeps it for some type along these variables. Integral terms along a
+%   variable on which the factor does not depend would only multiply its
+%   multiplier term by polynomials in that variable.
+% - A function space of states x_i, each with di copies of the variables
+%   on which it depends, is the basis Z with entry i the monomial
+%   x_i o ... o x_i of di factors (row [i,...,i] of Z.Z), one per state.
 % - Unrecognized fields of opts give a warning (PIESOS:unknownOption).
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -130,175 +134,132 @@ function Zop = monopmat(dims,vars,dom,depmat,degs,opts)
 % authorship, and a brief description of modifications
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
-% DJ, 11/24/2026: Initial coding;
+% DJ, 11/28/2026: Initial coding;
 
 
 %% Process the inputs
-% Check that the state sizes are properly specified
-if isstruct(dims) && isfield(dims,'in')
-    % For monomial basis operator, only input dimensions are relevant
-    dims = dims.in;
-end
-if ~isnumeric(dims) || any(round(abs(dims))~=dims)
-    error("Input dimensions of the operator should be specified as q x 1 array of nonnegative integers.")
-end
-q = numel(dims);
-
-% Check that the variables are properly specified
-if ~isstruct(vars) || ~isfield(vars,'in') || ~isfield(vars,'out')
-    error("Variables to use in the operator should be specified as a struct with fields 'in' and 'out'.")
-end
-vars_in = vars.in;          vars_out = vars.out;
-if isa(vars_in,'polynomial')
-    vars_in = pvar2varname(vars_in);
-elseif ~iscellstr(vars_in)
-    error("Input variable names should be specified as 1 x N cellstr array.")
-end
-if isa(vars_out,'polynomial')
-    vars_out = pvar2varname(vars_out);
-elseif ~iscellstr(vars_out)
-    error("Output variable names should be specified as 1 x M cellstr array.")
-end
-vars_in = reshape(vars_in,1,[]);    vars_out = reshape(vars_out,1,[]);
-if numel(unique(vars_in))~=numel(vars_in) || numel(unique(vars_out))~=numel(vars_out)
-    error("Variable names should be distinct.")
-end
-N = numel(vars_in);         M = numel(vars_out);
-% Keep track of how many variables map from input to output
-[vars_shared,N3_idcs_in,N3_idcs_out] = intersect(vars_in,vars_out,'stable');
-N3 = numel(vars_shared);
-
-% Check that the domains are properly specified
-if ~isstruct(dom) || ~isfield(dom,'in') || ~isfield(dom,'out')
-    error("Domains of the variables should be specified as a struct with fields 'in' and 'out'.")
-end
-dom_in = dom.in;            dom_out = dom.out;
-if ~all(size(dom_in)==[N,2]) || ~all(size(dom_out)==[M,2])
-    error("Number of intervals should match number of variables.")
-end
-
-% Check that the dependency array is appropriate
-if ~isstruct(depmat) || ~isfield(depmat,'in') || ~isfield(depmat,'out')
-    error("Dependency array should be specified as a struct with fields 'in' and 'out'.")
-end
-depmat_in = depmat.in;      depmat_out = depmat.out;
-if (~isnumeric(depmat_in) && ~islogical(depmat_in)) || ~all(size(depmat_in)==[q,N])
-    error("Input dependency matrix should be specified as q x N array of integers, for q inputs and N variables.")
-elseif (~isnumeric(depmat_out) && ~islogical(depmat_out)) || ~all(size(depmat_out)==[q,M])
-    error("Output dependency matrix should be specified as q x M array of integers, for q outputs and M variables.")
-elseif any(depmat_out(:)>1)
-    error("Output dependency matrix must be boolean; distributed output degree will be determined by input degree and type of tensor product used.")
-end
-% Create logical array indicating on what vars each input/output depends
-is_dep_in = logical(depmat_in);     is_dep_out = logical(depmat_out);
-% Keep track of number of vars on which each input/output depends
-N_arr = sum(is_dep_in,2);           M_arr = sum(is_dep_out,2);
-% Also keep track of for which vars a 3-PI operator is used
-is_dep3 = depmat_in(:,N3_idcs_in) & depmat_out(:,N3_idcs_out);
-N3_arr = sum(is_dep3,2);
-
-% Check that the monomial degrees are appropriate
-if nargin<=4
+if nargin<=1
     degs = 0;
 end
+if nargin<=2
+    opts = struct();
+end
+if ~isa(Z,'polyopvar')
+    error("The basis must be specified as a 'polyopvar' object.")
+end
+if ~Z.chkval
+    Z = initialize(Z);
+end
+% Block i acts on the output of row i of Z.C: the factors of that output,
+% the variables on which each depends and its size
+C = Z.C;
+q = size(C.ops,1);
+vars_in = reshape(C.vars.out,1,[]);
+dom_in = C.dom.out;
+N = numel(vars_in);
+[fdep_in,fdims] = basis_factors(C,vars_in);
+% Variables on which each block depends
+is_dep_in = false(q,N);
+for j=1:q
+    is_dep_in(j,:) = any(fdep_in{j},1);
+end
+
 if isnumeric(degs) || isa(degs,'cell')
     % Assume the same maximal degree is used for input and output
-    degval = degs;
-    degs = struct();
-    degs.in = degval;       degs.out = degval;
+    degs = struct('in',{degs},'out',{degs});
 elseif ~isa(degs,'struct') || ~isfield(degs,'in') || ~isfield(degs,'out')
     error("Options 'degs' must be specified as a struct with fields 'in' and 'out'.")
 end
+check_opts(opts,'monopmat',struct('exclude',[],'sep',[],'otype',[], ...
+    'out',struct('vars',[],'dom',[])));
 
-
-
-%% Process the options
-% Extract exclude options
-% opts is the 6th input: use the defaults if it is omitted
-if nargin<=5
-    opts = struct();
-end
-check_opts(opts,'monopmat');
-if ~isfield(opts,'exclude')
-    % Include all types of operators by default
-    exclude_arr = false([3*ones(1,N3),1]);
-else
-    exclude_arr = opts.exclude;
-end
-if N3>0
-    is_excl_log = islogical(exclude_arr) || (isnumeric(exclude_arr) && all(ismember(exclude_arr(:),[0;1])));
-    if is_excl_log && numel(exclude_arr)==3
-        % Exclude a term if its type is excluded along ANY 3-PI variable of
-        % the state; variables the state does not depend on are skipped
-        exclude_arr = logical(exclude_arr(:));
-        exclude_cell = cell(1,q);
-        for j=1:q
-            Ni = N3_arr(j);
-            excl_j = exclude_arr;
-            new_shape = ones(1,Ni+1);
-            for i=2:Ni
-                new_shape(i) = 3;
-                excl_j = excl_j | reshape(exclude_arr,new_shape);
-                new_shape(i) = 1;
-            end
-            if Ni==0
-                % State without 3-PI variables: its only term is a multiplier
-                excl_j = exclude_arr(1);
-            end
-            exclude_cell{j} = reshape(excl_j,[3*ones(1,Ni),1,1]);
-        end
-    elseif is_excl_log
-        if numel(exclude_arr)~=3^N3
-            error("Option 'exclude' must be specified as 3^N = 3 x ... x 3 logical array for N spatial variables.")
-        end
-        exclude_arr = reshape(exclude_arr,[3*ones(1,N3),1]);
-        % Assume same exclude array for each state
-        exclude_cell = cell(1,q);
-        indcs_full = repmat({1:3},1,N3);
-        for j=1:q
-            indcs_tmp = indcs_full;
-            indcs_tmp(~is_dep3(j,:)) = {1};
-            indcs_tmp = [indcs_tmp,{1}];
-            % Column of size 3^Ni, one dimension per 3-PI variable of the state;
-            % squeeze would give a 1 x 3 row for Ni=1 at position 2, which the sep
-            % update below cannot index
-            exclude_cell{j} = reshape(exclude_arr(indcs_tmp{:}),[3*ones(1,N3_arr(j)),1,1]);
-        end
-    elseif isa(exclude_arr,'cell')
-        if numel(exclude_arr)~=q
-            error("Option 'exclude' should be specified as a 1 x q cell for q coupled states.")
-        end
-        exclude_cell = exclude_arr;
-        for j=1:q
-            Ni = N3_arr(j);
-            exclude_arr = exclude_cell{j};
-            if ~islogical(exclude_arr) || (numel(exclude_arr)~=3 && numel(exclude_arr)~=3^Ni)
-                error("Each element of the option 'exclude' must be specified as a 3 x 1 or 3 x ... x 3 logical array, corresponding to the spatial dimensionality of the state.")
-            end
-            if numel(exclude_arr)==3
-                % Assume same exclude along all dimensions
-                exclude_arr = exclude_arr(:);
-                excludeL = exclude_arr;
-                new_shape = ones(1,Ni+1);
-                for i=2:Ni 
-                    new_shape(i) = 3;
-                    exclude_arr = exclude_arr | reshape(excludeL,new_shape);
-                    new_shape(i) = 1;
-                end
-            end
-            % One dimension of size 3 per variable (false without variables)
-            if Ni==0
-                exclude_cell{j} = false;
-            else
-                exclude_cell{j} = reshape(exclude_arr,[3*ones(1,Ni),1]);
-            end
-        end
-    else
-        error("Option 'exclude' must be specified as cell or logical array.")
+% The output variables: all variables of Z used, unless specified
+if isfield(opts,'out')
+    if ~isstruct(opts.out) || ~isfield(opts.out,'vars') || ~isfield(opts.out,'dom')
+        error("Option 'out' must be a struct with fields 'vars' and 'dom'.")
+    end
+    vars_out = opts.out.vars;       dom_out = opts.out.dom;
+    if isa(vars_out,'polynomial')
+        vars_out = pvar2varname(vars_out);
+    elseif ~iscellstr(vars_out)
+        error("Output variable names should be specified as 1 x M cellstr array.")
+    end
+    vars_out = reshape(vars_out,1,[]);
+    if numel(unique(vars_out))~=numel(vars_out)
+        error("Variable names should be distinct.")
+    elseif ~isequal(size(dom_out),[numel(vars_out),2])
+        error("Number of intervals should match number of variables.")
     end
 else
-    % Default: exclude no terms
-    exclude_cell = repmat({false},1,q);
+    is_used = any(is_dep_in,1);
+    vars_out = vars_in(is_used);    dom_out = dom_in(is_used,:);
+end
+M = numel(vars_out);
+% Keep track of how many variables map from input to output
+[vars_shared,N3_idcs_in,N3_idcs_out] = intersect(vars_in,vars_out,'stable');
+N3 = numel(vars_shared);
+if any(any(dom_in(N3_idcs_in,:)~=dom_out(N3_idcs_out,:)))
+    error("Output variables that are variables of Z must have the same domain.")
+end
+% Each block maps to all output variables: its 3-PI variables are those of
+% its input that are output variables
+is_dep3 = is_dep_in(:,N3_idcs_in);
+N3_arr = sum(is_dep3,2);
+
+
+
+%% Process the options, per block
+% Terms to exclude: per block a 3^Ni logical array over its Ni 3-PI
+% variables, from a 3 x 1 array (a term excluded if its type is excluded
+% along any of them), a 3^N3 array over all 3-PI variables (sliced to those
+% of the block), or a 1 x q cell of either, one per block
+if isfield(opts,'exclude')
+    excl = opts.exclude;
+else
+    excl = false(3,1);
+end
+is_cell = iscell(excl);
+if N3>0
+    if is_cell && numel(excl)~=q
+        error("Option 'exclude' should be specified as a 1 x q cell for q coupled states.")
+    elseif ~is_cell && ~(islogical(excl) || (isnumeric(excl) && all(ismember(excl(:),[0;1]))))
+        error("Option 'exclude' must be specified as cell or logical array.")
+    elseif ~is_cell && numel(excl)~=3 && numel(excl)~=3^N3
+        error("Option 'exclude' must be specified as 3^N = 3 x ... x 3 logical array for N spatial variables.")
+    end
+end
+exclude_cell = cell(1,q);
+for j=1:q
+    Ni = N3_arr(j);
+    if is_cell && N3>0
+        e = excl{j};
+        if ~islogical(e) || (numel(e)~=3 && numel(e)~=3^Ni)
+            error("Each element of the option 'exclude' must be specified as a 3 x 1 or 3 x ... x 3 logical array, corresponding to the spatial dimensionality of the state.")
+        end
+    elseif ~is_cell && N3>0 && numel(excl)~=3
+        % The array over all 3-PI variables, at the multiplier term along
+        % those on which the block does not depend
+        idcs = repmat({1:3},1,N3);
+        idcs(~is_dep3(j,:)) = {1};
+        e = reshape(excl,[3*ones(1,N3),1]);
+        e = e(idcs{:});
+    else
+        e = excl;
+    end
+    if Ni==0
+        % The only term is the multiplier: excluded if an array for all
+        % blocks excludes the multiplier, never by a cell
+        exclude_cell{j} = ~is_cell && N3>0 && logical(e(1));
+    elseif numel(e)==3
+        % Excluded if its type is excluded along any 3-PI variable
+        E = logical(e(:));
+        for i=2:Ni
+            E = E | reshape(logical(e),[ones(1,i-1),3,1]);
+        end
+        exclude_cell{j} = reshape(E,[3*ones(1,Ni),1,1]);
+    else
+        exclude_cell{j} = reshape(logical(e),[3*ones(1,Ni),1,1]);
+    end
 end
 
 % Extract separability options
@@ -341,7 +302,7 @@ for j=1:q
     indcs_full = [repmat({1:3},1,N3_arr(j)),{1}];
     for i=find(sep_cell{j})
         % If upper integral is excluded, lower integral must be too
-        indcs_tmp2 = indcs_full;    indcs_tmp2{i} = 2;   
+        indcs_tmp2 = indcs_full;    indcs_tmp2{i} = 2;
         indcs_tmp3 = indcs_full;    indcs_tmp3{i} = 3;
         exclude_arr(indcs_tmp2{:}) = exclude_arr(indcs_tmp2{:}) | exclude_arr(indcs_tmp3{:});
         % Exclude upper integral if we enforce separability
@@ -377,261 +338,273 @@ end
 if any(otype(:,2)==1)
     error("Pointwise product of the inputs is not supported.")
 end
+% Both types of product (otype 3): a block row of type 1 and one of type 2,
+% acting on the same block. If no variable is shared by two factors, the
+% two types coincide (as for a single factor): a block row of type 1 only
+is_shared = cellfun(@(D) any(sum(D,1)>1),fdep_in);
+otype(otype(:,1)==3 & ~is_shared,1) = 1;
 
-% Both types of product (otype 3): split each such block into a
-% block of type 1 and one of type 2, by a second call with the augmented
-% inputs, and merge the block columns of the two, so that both block rows
-% act on the same input. A block with one factor is not split, as otype 1
-% and otype 2 are the same for linear operators
-nfctrs_arr = max([depmat_in,ones(q,1)],[],2);   % number of factors per block
-is_both = otype(:,1)==3;
-otype(is_both & nfctrs_arr==1,1) = 1;
-is_split = is_both & nfctrs_arr>1;
-if any(is_split)
-    % The original block of each new block, with otype 1 and 2 for a split
-    new2old_idcs = repelem((1:q)',1+is_split);
-    otype_new = otype(new2old_idcs,:);
-    otype_new(otype_new(:,1)==3,1) = repmat([1;2],nnz(is_split),1);
-    dims_new = dims(new2old_idcs);
-    depmat_new = struct('in',depmat_in(new2old_idcs,:),'out',depmat_out(new2old_idcs,:));
-    % Options given per block (a 1 x q cell) are repeated for the new blocks
-    degs_new = degs;
-    for fname = {'in','out'}
-        if iscell(degs.(fname{1})) && numel(degs.(fname{1}))==q
-            degs_new.(fname{1}) = degs.(fname{1})(new2old_idcs);
-        end
-    end
-    opts_new = opts;
-    for fname = {'exclude','sep'}
-        if isfield(opts,fname{1}) && iscell(opts.(fname{1})) && numel(opts.(fname{1}))==q
-            opts_new.(fname{1}) = opts.(fname{1})(new2old_idcs);
-        end
-    end
-    opts_new.otype = otype_new;
-    Zop_new = monopmat(dims_new,vars,dom,depmat_new,degs_new,opts_new);
-    % Block (i,i) of Zop_new acts on input new2old_idcs(i)
-    ops = cell(numel(new2old_idcs),q);
-    for i=1:numel(new2old_idcs)
-        ops{i,new2old_idcs(i)} = Zop_new.ops{i,i};
-    end
-    Zop = tensopmat(ops);
-    return
-end
+% Extract the full list of monomials to use in defining the operator: per
+% factor of each block for the input, a single row for the output
+degs_in = process_degs(degs.in,fdep_in);
+degs_out = process_degs(degs.out,repmat({true(1,M)},q,1));
+
 
 
 %% Declare the actual operator
-
-% Extract the full list of monomials to use in defining the operator
-degs.in = process_degs(degs.in,N_arr,depmat_in,is_dep_in,otype(:,2));
-degs.out = process_degs(degs.out,M_arr,depmat_out,is_dep_out,otype(:,1));
-
-% Declare a tensor-PI operator acting on each input
-Zop = tensopmat();
+ops = cell(0,q);
 for j=1:q
-    
-    % Set the input and output domains of each of the PI operators in the
-    % tensor-PI operator j
-    % --> they act on the same state, and have the same input/output space
-    vars_tmp = struct();
-    vars_tmp.in = vars_in(is_dep_in(j,:));           
-    vars_tmp.out = vars_out(is_dep_out(j,:));
-    dom_tmp = struct();
-    dom_tmp.in = dom_in(is_dep_in(j,:),:);
-    dom_tmp.out = dom_out(is_dep_out(j,:),:);
-    var_out_idcs = find(is_dep_out(j,:));
-    var_in_idcs = find(is_dep_in(j,:));
-    % Positions, in the input and output variables of this state, of the
-    % 3-PI variables (in input order), of the output-only and of the
-    % input-only variables, from the dependence of this state,
-    % NOT the global lists
-    [~,N3_idcs_j_in,N3_idcs_j_out] = intersect(vars_tmp.in,vars_tmp.out,'stable');
-    N1_idcs_j = setdiff(1:numel(vars_tmp.out),N3_idcs_j_out);
-    N2_idcs_j = setdiff(1:numel(vars_tmp.in),N3_idcs_j_in);
-
-
-    % Extract monomials in terms of which each of the operators is defined
-    ZRj = degs.in{j};               ZLj = degs.out{j};
-    dj = size(ZRj,1);
-    if size(ZLj,1)==1 && dj>1
-        % Use primary monomial only for first factor
-        ZLj = [ZLj;num2cell(zeros(dj-1,M_arr(j)))];
+    dj = size(fdep_in{j},1);
+    % Output-only variables of the block, mapped to by each factor with
+    % variables, or by the first factor if none has any
+    is_out_only = true(1,M);
+    is_out_only(N3_idcs_out(is_dep3(j,:))) = false;
+    has_vars = any(fdep_in{j},2);
+    if ~any(has_vars)
+        has_vars(1) = true;
     end
-    % Check the number of monomials included in the operators
-    nZL_arr = zeros(size(ZLj));
-    nZR_arr = zeros(size(ZRj));
-    for k=1:numel(ZLj)
-        nZL_arr(k) = numel(ZLj{k});
-    end
-    for k=1:numel(ZRj)
-        nZR_arr(k) = numel(ZRj{k});
-        if ~ismember(0,ZRj{k})
-            error("Monomial basis in independent variables must include constant monomial.")
-        end
-        % Make sure constant monomial is in first index
-        ZRj{k} = sort([ZRj{k}]);
-    end
-    nZL_list = prod(nZL_arr,2);     % total number of monomials in all vars
-    nZR_list = prod(nZR_arr,2);
-    
-    % Initialize empty parameters for the operators
-    nj = dims(j);
-    params = cell([3*ones(1,N3_arr(j)),1]);
+    % 3-PI variables of each factor, among those of the block: the
+    % dimensions of exclude_cell{j}, in the order of the 3-PI variables
+    fdep3 = fdep_in{j}(:,N3_idcs_in(is_dep3(j,:)));
 
-    % Keep track of which parameters we exclude, which parameters are
-    % multipliers, and which parameters are equal due to separability
-    include_j = ~exclude_cell{j};
-    is_sep_j = sep_cell{j};
-    is_mult_params = false(numel(params),N3_arr(j));
-    params_rtn = params(include_j);     % excluded parameters will be set to 0
-    rtn2full_idcs = reshape(1:3^N3_arr(j),size(params));
-    for i=1:N3_arr(j)
-        if is_sep_j(i)
-            % Set parameter of upper integral equal to that of lower
-            % integral
-            idx_old = [repmat({1:3},1,N3_arr(j)),{1}];
-            idx_old{i} = 3;
-            idx_new = [repmat({1:3},1,N3_arr(j)),{1}];
-            idx_new{i} = 2;
-            rtn2full_idcs(idx_old{:}) = rtn2full_idcs(idx_new{:});
-        end
-        % Indicate which parameters are multiplier along variable i
-        mult_idcs = (1:3^(i-1))' + (0:3^(N3_arr(j)-i)-1)*3^i;
-        is_mult_params(mult_idcs,i) = true;
-    end
-    is_mult_params = is_mult_params(include_j(:),:);    
-
-    % Get the total row dimension of the operator and the parameters
-    nr_op_list = zeros(dj,1);                       % number of rows in each operator
-    nr_term_arr = zeros(dj,numel(params_rtn));      % number of rows in each term (distinct integral) in each operator
+    % Each factor: its function space, monomials and terms, and its
+    % parameters for a tensor-product output (rows of its own); those of a
+    % pointwise output are taken from these below
+    fctrs = struct('vars',cell(dj,1),'dom',[],'ZL',[],'ZR',[],'nZL',[],'params',[]);
+    nr_op_list = zeros(dj,1);           % number of rows in each operator
+    is_mapped = false(1,M);             % output variables of earlier factors
     for k=1:dj
-        nr_term_arr(k,:) = prod(nZL_arr(k,N1_idcs_j),2)*prod(nZL_arr(k,N3_idcs_j_out).*(nZR_arr(k,N3_idcs_j_in).^(1-is_mult_params)),2)*prod(nZR_arr(k,N2_idcs_j),2);
-        nr_op_list(k) = nj*sum(nr_term_arr(k,:));
-    end
-    nr_op_tot = prod(nr_op_list);
-    if otype(j,1)==1 && dj>1
-        nr_sopvar_rows = repmat(nr_op_tot,dj,1);
-    else
-        nr_sopvar_rows = nr_op_list;
-    end
-    nr_param_list = nr_sopvar_rows.*nZL_list;
+        nj = fdims{j}(k);
+        % Input: the variables of factor k; output: those that are output
+        % variables (3-PI), and the output-only variables of the block
+        is_in_k = fdep_in{j}(k,:);
+        is_out_k = false(1,M);
+        is_out_k(N3_idcs_out(is_in_k(N3_idcs_in))) = true;
+        is_out_k = is_out_k | (is_out_only & has_vars(k));
+        vars_k = struct('in',{vars_in(is_in_k)},'out',{vars_out(is_out_k)});
+        dom_k = struct('in',dom_in(is_in_k,:),'out',dom_out(is_out_k,:));
+        Nk = numel(vars_k.in);
+        % Positions, in the input and output variables of this factor, of
+        % the 3-PI variables (in input order), of the output-only and of
+        % the input-only variables
+        [~,N3_idcs_k_in,N3_idcs_k_out] = intersect(vars_k.in,vars_k.out,'stable');
+        N1_idcs_k = setdiff(1:numel(vars_k.out),N3_idcs_k_out);
+        N2_idcs_k = setdiff(1:Nk,N3_idcs_k_in);
+        N3_k = numel(N3_idcs_k_in);
 
-    % Set the operator in each factor
-    for k=1:dj
-        % Determine the number of monomials in each parameter
-        nZL_k = nZL_list(k);       
-        nZR_k = nZR_list(k);
+        % Monomials in terms of which the operator is defined; the output
+        % monomials of a variable only in the first factor mapping to it
+        ZR_k = degs_in{j}(k,is_in_k(is_dep_in(j,:)));
+        ZL_k = degs_out{j}(1,is_out_k);     % 1 x 0 (not 0 x 0) if none
+        ZL_k(is_mapped(is_out_k)) = {0};
+        is_mapped = is_mapped | is_out_k;
+        for v=1:numel(ZR_k)
+            if ~ismember(0,ZR_k{v})
+                error("Monomial basis in independent variables must include constant monomial.")
+            end
+            % Make sure constant monomial is in first index
+            ZR_k{v} = sort(ZR_k{v});
+        end
+        nZL_arr = cellfun(@numel,ZL_k);         nZL_k = prod(nZL_arr);
+        nZR_arr = cellfun(@numel,ZR_k);         nZR_k = prod(nZR_arr);
 
-        % Determine the row dimension of the preceding, current and
-        % following operators
-        sz_prev = prod([1;nr_op_list(1:k-1)]);
-        sz_post = prod([1;nr_op_list(k+1:end)]);
-        sz_now = nr_op_list(k);
+        % Terms of the factor: those kept in the block for some type along
+        % the 3-PI variables of the block on which it does not depend
+        include_k = ~exclude_cell{j};
+        for d=find(~fdep3(k,:))
+            include_k = any(include_k,d);
+        end
+        include_k = reshape(include_k,[3*ones(1,N3_k),1,1]);
+        is_sep_k = sep_cell{j}(fdep3(k,:));
 
-        % Set indices for all right-monomials, excluding potentially
-        % introduced constant monomial
-        if any(nZR_arr(k,:))
-            zr_idcs_full = permute(reshape(1:nZR_list(k),[nZR_arr(k,end:-1:1),1]),[N_arr(j):-1:1,N_arr(j)+1]);
-            rtn_idcs_ZR = [cellfun(@(a)1:a,num2cell(nZR_arr(k,:)),'UniformOutput',false),{1}];
+        % Keep track of which parameters are multipliers, and which
+        % parameters are equal due to separability
+        nparams = 3^N3_k;
+        is_mult_params = false(nparams,N3_k);
+        rtn2full_idcs = reshape(1:nparams,[3*ones(1,N3_k),1,1]);
+        for i=1:N3_k
+            if is_sep_k(i)
+                % Set parameter of upper integral equal to that of lower
+                % integral
+                idx_old = [repmat({1:3},1,N3_k),{1}];
+                idx_old{i} = 3;
+                idx_new = [repmat({1:3},1,N3_k),{1}];
+                idx_new{i} = 2;
+                rtn2full_idcs(idx_old{:}) = rtn2full_idcs(idx_new{:});
+            end
+            % Indicate which parameters are multiplier along variable i
+            mult_idcs = (1:3^(i-1))' + (0:3^(N3_k-i)-1)*3^i;
+            is_mult_params(mult_idcs,i) = true;
+        end
+        is_mult_params = is_mult_params(include_k(:),:);
+
+        % Number of rows in each term (distinct integral), excluding right-
+        % monomials in multiplier directions, and in the operator. Indexed
+        % as (1,idcs): the empty column idcs of a factor without variables
+        % would otherwise give a 0 x 0 product, and no term
+        nr_term = prod(nZL_arr(1,N1_idcs_k),2)*prod(nZL_arr(1,N3_idcs_k_out).*(nZR_arr(1,N3_idcs_k_in).^(1-is_mult_params)),2)*prod(nZR_arr(1,N2_idcs_k),2);
+        nr_op_list(k) = nj*sum(nr_term);
+
+        % Set indices for all right-monomials
+        if any(nZR_arr)
+            zr_idcs_full = permute(reshape(1:nZR_k,[nZR_arr(end:-1:1),1]),[Nk:-1:1,Nk+1]);
+            rtn_idcs_ZR = [cellfun(@(a)1:a,num2cell(nZR_arr),'UniformOutput',false),{1}];
         else
             zr_idcs_full = 1;
             rtn_idcs_ZR = {1,1};
         end
-
-        % Declare all the parameters to include
+        % Declare all the parameters to include, term ll in the rows after
+        % those of the terms before it
+        params = cell([3*ones(1,N3_k),1]);
+        params_rtn = params(include_k);     % excluded parameters will be set to 0
         r_strt = 0;
         for ll=1:numel(params_rtn)
             % Set row and column indices to include all monomials that
             % appear in the parameters, accounting for exclusion of
             % right-monomials in multiplier terms
-            is_mult_ll = is_mult_params(ll,:);
-            mult_mask = false(1,N_arr(j));
-            mult_mask(N3_idcs_j_in(is_mult_ll)) = true;
+            mult_mask = false(1,Nk);
+            mult_mask(N3_idcs_k_in(is_mult_params(ll,:))) = true;
             rtn_idcs_ZR_ll = rtn_idcs_ZR;
             rtn_idcs_ZR_ll([mult_mask,false]) = {1};     % Keep only first monomial
             zr_idcs_ll = zr_idcs_full(rtn_idcs_ZR_ll{:});
-            zl_idcs_ll = (1:nZL_k)';        % Include all left monomials
             % Set row and column indices of sparse matrix C, defining a
             % vector of monomials as
             %   Zfull = kron(eye(nZ),ZL)' * C * ZR
             c_idcs_ll = repmat(zr_idcs_ll(:),nZL_k,1);
-            r_idcs_ll = (0:numel(c_idcs_ll)-1)'*nZL_k + repelem(zl_idcs_ll,numel(zr_idcs_ll),1);
+            r_idcs_ll = (0:numel(c_idcs_ll)-1)'*nZL_k + repelem((1:nZL_k)',numel(zr_idcs_ll),1);
             % Account for number of state variables
             %   kron(n,Zfull) = kron(eye(n*nZ),ZL)' * C * kron(eye(n),ZR)
-            c_idcs0 = repmat(c_idcs_ll,nj,1) + repelem((0:nj-1)'*nZR_k,numel(c_idcs_ll),1);
-            r_idcs0 = repmat(r_idcs_ll,nj,1) + repelem((0:nj-1)'*nr_term_arr(k,ll)*nZL_k,numel(r_idcs_ll),1);
-            
-            % Account for elementwise product of operators
-            if otype(j,1)==1 && dj>1
-                % Keep track of row index and left monomial associated with
-                % each coefficient
-                rr_idcs0 = ceil(r_idcs0(:)./nZL_k);       
-                zL_idcs0 = r_idcs0(:) - (rr_idcs0-1)*nZL_k;
-                % Repeat the column indices to match the total size
-                c_idcs = repmat(c_idcs0,sz_post*sz_prev,1);
-                % Perform repetition along the row direction
-                rr_idcs = rr_idcs0 + r_strt/nZL_k;
-                rr_idcs = (rr_idcs-1)*sz_post + (1:sz_post);
-                zL_idcs = repmat(zL_idcs0(:),1,sz_post);
-                r_idcs = (rr_idcs(:)-1)*nZL_k + zL_idcs(:);
-                r_idcs = repmat(r_idcs,sz_prev,1) + repelem((0:sz_prev-1)'*sz_now*sz_post,numel(r_idcs),1);
-            else
-                % Account for the vertical concatenation of the parameters
-                r_idcs = r_idcs0 + r_strt;
-                c_idcs = c_idcs0;
-            end
-            r_strt = r_strt + r_idcs0(end);
-            % Set the actual parameter
-            params_rtn{ll} = sparse(r_idcs,c_idcs,1,nr_param_list(k),nj*nZR_k);
+            c_idcs = repmat(c_idcs_ll,nj,1) + repelem((0:nj-1)'*nZR_k,numel(c_idcs_ll),1);
+            r_idcs = repmat(r_idcs_ll,nj,1) + repelem((0:nj-1)'*nr_term(ll)*nZL_k,numel(r_idcs_ll),1);
+            params_rtn{ll} = sparse(r_strt+r_idcs,c_idcs,1,nr_op_list(k)*nZL_k,nj*nZR_k);
+            r_strt = r_strt + r_idcs(end);
         end
-        
-        % Declare the jth operator in the factor
-        params(include_j) = params_rtn;
+        params(include_k) = params_rtn;
         params(:) = params(rtn2full_idcs);      % account for separability
-        Zop_k = sopvar(params,vars_tmp,ZLj(k,:),ZRj(k,:),dom_tmp,[nr_sopvar_rows(k),nj]);
 
-        % Take tensor product of the operators to match distributed
-        % monomial degree of state
-        if k==1
-            % Cell route, so that the variables are stored sorted
-            Zop_j = tensopvar({Zop_k});
-            Zop_j.otype = otype(j,:);
-        else
-            Zop_j = otimes(Zop_j,Zop_k,otype(j,:));
-        end
+        fctrs(k) = struct('vars',vars_k,'dom',dom_k,'ZL',{ZL_k},'ZR',{ZR_k}, ...
+            'nZL',nZL_k,'params',{params});
     end
-    % Take block-diagonal cocatenation to obtain the full operator
-    Zop = blkdiag(Zop,tensopmat(Zop_j));
-end
 
+    % A block row for each type of product (two for otype 3)
+    if otype(j,1)==3
+        otypes_j = [1,2;2,2];
+    else
+        otypes_j = otype(j,:);
+    end
+    for t=1:size(otypes_j,1)
+        for k=1:dj
+            F = fctrs(k);
+            params = F.params;
+            nr = nr_op_list(k);
+            if otypes_j(t,1)==1 && dj>1
+                % Pointwise product: row (r_prev,r_k,r_post) of the product
+                % is row r_k of factor k, with the same left monomial: the
+                % rows of its parameters, repeated over the rows of the
+                % preceding and following factors (selected as columns of
+                % the transpose, sparse arrays being stored by column)
+                rmap = repmat(reshape(1:nr*F.nZL,F.nZL,1,nr),[1,prod(nr_op_list(k+1:end)),1,prod(nr_op_list(1:k-1))]);
+                for ii=find(~cellfun(@isempty,params(:)))'
+                    Pt = params{ii}.';
+                    params{ii} = Pt(:,rmap(:)).';
+                end
+                nr = prod(nr_op_list);
+            end
+            % Declare the operator in factor k
+            Zop_k = sopvar(params,F.vars,F.ZL,F.ZR,F.dom,[nr,fdims{j}(k)]);
+
+            % Take tensor product of the operators of the factors
+            if k==1
+                % Cell route, so that the variables are stored sorted
+                Zop_j = tensopvar({Zop_k});
+                Zop_j.otype = otypes_j(t,:);
+            else
+                Zop_j = otimes(Zop_j,Zop_k,otypes_j(t,:));
+            end
+        end
+        % A block row acting on block j
+        ops(end+1,:) = cell(1,q);                                           %#ok<AGROW> at most 2q rows
+        ops{end,j} = Zop_j;
+    end
+end
+Zop = tensopmat(ops);
 
 end
 % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % %
 
 
 
-%% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% 
-function degs = process_degs(degs,N_arr,depmat,is_deps,otype)
-% DEGS = PROCESS_DEGS(DEGS,N_ARR,DEPMAT,IS_DEPS,OTYPE) checks the monomial
-% degrees DEGS of MONOPMAT, and expands them to the full list of monomial
-% degrees in each factor and each variable of each block.
+%% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %%
+function [fdep,fdims] = basis_factors(C,vars)
+% [FDEP,FDIMS] = BASIS_FACTORS(C,VARS) returns the factors of the output of
+% each row of the coefficients C of a vector of distributed polynomials, on
+% which the blocks of the basis operator act: the variables on which each
+% factor depends, and its size.
 %
 % INPUTS
-% - degs:     numeric array, or 1 x q (or scalar) cell, of monomial
-%             degrees, as degs.in or degs.out of MONOPMAT;
-% - N_arr:    q x 1 array, the number of variables of each block;
-% - depmat:   q x N array, the degree of dependence of each block on each
-%             of the N variables;
-% - is_deps:  q x N logical array, logical(depmat);
-% - otype:    q x 1 array, the type of product of each block;
+% - C:      q x nZ 'tensopmat', the coefficients Z.C;
+% - vars:   1 x N cellstr, the output variables of C, C.vars.out;
 %
 % OUTPUTS
-% - degs:     1 x q cell; degs{j} is a dj x N_arr(j) cell of vectors of
-%             monomial degrees, for dj = max(depmat(j,:))^(otype(j)-1)
-%             factors (a 1 x 0 cell for a block without variables);
+% - fdep:   q x 1 cell; fdep{i} is a di x N logical array, row k the
+%           variables on which factor k of the output of row i depends;
+% - fdims:  q x 1 cell; fdims{i} is a di x 1 array, the size of each
+%           factor of the output of row i;
 
-[q,N] = size(depmat);
-% Largest number of rows of the degrees of a block, over the blocks
-nfctrs_max = max(max(depmat,[],2).^(otype(:)-1));
+q = size(C.ops,1);
+fdep = cell(q,1);       fdims = cell(q,1);
+for i=1:q
+    cols = find(~cellfun(@isempty,C.ops(i,:)));
+    if isempty(cols)
+        error("Row %d of Z.C is zero: the entries of Z must be nonzero.",i)
+    end
+    for j=cols
+        blk = C.ops{i,j};
+        if ~isa(blk,'tensopvar')
+            error("The coefficients of Z must be tensor-PI operators (row %d, column %d is not).",i,j)
+        elseif any(cellfun(@(f) isa(f,'tensopvar'),blk.ops(:)))
+            error("Coefficients of Z with nested factors, e.g. a pointwise product of states in a tensor product, are not supported (row %d, column %d).",i,j)
+        elseif blk.otype(1)==1 && size(blk.ops,2)>1
+            error("The monomials of Z must be tensor products of the variables, as in dmonomials, not elementwise products (row %d, column %d).",i,j)
+        end
+        % Columns of depmat.out follow blk.vars.out
+        [~,loc] = ismember(blk.vars.out,vars);
+        dep_ij = false(size(blk.ops,2),numel(vars));
+        dep_ij(:,loc) = logical(blk.depmat.out);
+        if j==cols(1)
+            fdep{i} = dep_ij;       fdims{i} = blk.dims(:,1);
+        elseif ~isequal(dep_ij,fdep{i}) || ~isequal(blk.dims(:,1),fdims{i})
+            % One block acts on all monomials of the row, factor by factor
+            error("The monomials in row %d of Z.C must have the same factors (number, sizes and variables), e.g. not both x1 o x2 and x2 o x1.",i)
+        end
+    end
+end
+
+end
+% % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % %
+
+
+
+%% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %%
+function degs = process_degs(degs,fdep)
+% DEGS = PROCESS_DEGS(DEGS,FDEP) checks the monomial degrees DEGS of
+% MONOPMAT, and expands them to the full list of monomial degrees in each
+% factor and each variable of each block.
+%
+% INPUTS
+% - degs:   numeric array, or 1 x q (or scalar) cell, of monomial degrees,
+%           as degs.in or degs.out of MONOPMAT;
+% - fdep:   q x 1 cell; fdep{j} is a dj x N logical array, the variables on
+%           which each of the dj factors of block j depends;
+%
+% OUTPUTS
+% - degs:   1 x q cell; degs{j} is a dj x Nj cell of vectors of monomial
+%           degrees in each factor and each of the Nj variables of block j
+%           (0 for a variable on which the factor does not depend);
+
+q = numel(fdep);
+% Largest number of factors of a block, over the blocks
+nfctrs_max = max([0;cellfun(@(D) size(D,1),fdep(:))]);
 
 % If degrees are specified for only one state, repeat for all states
 if isnumeric(degs)
@@ -644,50 +617,57 @@ elseif ~isa(degs,'cell') || numel(degs)~=q
     error("Degrees must be specified as integer array or 1 x q cell for q inputs.")
 end
 
-% Check the monomial degrees for each of the state variables
+% Check the monomial degrees for each of the states
 for j=1:q
     degval = degs{j};
-    if ~any(depmat(j,:))
-        degs{j} = cell(1,0);
+    N = size(fdep{j},2);
+    is_dep = any(fdep{j},1);
+    fdep_j = fdep{j}(:,is_dep);         % factors x variables of the block
+    [nfctrs,Nj] = size(fdep_j);
+    if Nj==0
+        degs{j} = cell(nfctrs,0);
         continue
-    else
-        nfctrs = max(depmat(j,:))^(otype(j)-1);
     end
     if isnumeric(degval)
         % The maximal monomial degrees are specified
         if isscalar(degval)
-            % Same cumulative degree for each of the N variables
-            degval = degval*ones(1,N_arr(j));
+            % Same cumulative degree for each of the variables
+            degval = degval*ones(1,Nj);
         elseif size(degval,2)==N
             % Retain only cumulative degree for relevant variables
-            degval = degval(:,is_deps(j,:));
-        elseif size(degval,2)~=N_arr(j)
+            degval = degval(:,is_dep);
+        elseif size(degval,2)~=Nj
             error("Column dimension of maximal degree array must match total number of spatial variables.")
         end
         % Make sure monomial degrees are specified for each factor
         if size(degval,1)==1
-            % Set monomial degree adding up to cumulative degree
+            % Split the degree of each variable over the factors that
+            % depend on it, the larger parts first
             deg_max = degval;
-            degval = zeros(nfctrs,N_arr(j));
-            for k=1:nfctrs
-                degval(k,:) = ceil(deg_max./(nfctrs-(k-1)));
-                deg_max = deg_max - degval(k,:);
+            degval = zeros(nfctrs,Nj);
+            for v=1:Nj
+                fidcs = find(fdep_j(:,v));
+                for t=1:numel(fidcs)
+                    degval(fidcs(t),v) = ceil(deg_max(v)/(numel(fidcs)-(t-1)));
+                    deg_max(v) = deg_max(v) - degval(fidcs(t),v);
+                end
             end
         elseif size(degval,1)==nfctrs_max
-            % Discard rows exceeding the degree of this monomial
+            % Discard rows exceeding the number of factors of this block
             degval = degval(1:nfctrs,:);
         elseif size(degval,1)~=nfctrs
-            error("Row dimension of maximal degree array must match the distributed monomial degree of the factors.")
+            error("Row dimension of maximal degree array must match the number of factors of the block.")
         end
         % Convert to true monomial degrees
+        degval(~fdep_j) = 0;
         degs{j} = cellfun(@(a)(0:a)',num2cell(degval),'UniformOutput',false);
 
     else
         % The actual monomial degrees are specified
         if size(degval,2)==N
             % Retain only relevant monomials
-            degval = degval(:,is_deps(j,:));
-        elseif size(degval,2)~=N_arr(j)
+            degval = degval(:,is_dep);
+        elseif size(degval,2)~=Nj
             error("Number of monomial vectors should match number of variables in terms of which the operator is defined.")
         end
         % Make sure monomials are specified for each factor
@@ -695,11 +675,12 @@ for j=1:q
             % Same monomials for each of the factors
             degval = repmat(degval,nfctrs,1);
         elseif size(degval,1)==nfctrs_max
-            % Discard monomials exceeding degree of the factor
+            % Discard monomials beyond the number of factors of the block
             degval = degval(1:nfctrs,:);
         elseif size(degval,1)~=nfctrs
             error("Number of monomial vectors should match number of factors in the tensor-PI operator.")
         end
+        degval(~fdep_j) = {0};
         degs{j} = degval;
     end
 end

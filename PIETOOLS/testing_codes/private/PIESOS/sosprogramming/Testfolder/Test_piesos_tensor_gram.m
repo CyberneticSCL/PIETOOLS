@@ -110,6 +110,8 @@ function Test_piesos_tensor_gram()
 % DJ (CC), 11/20/2026: Default otype of piesos_ineq 'auto' (was 3): the
 %                        checks of otype 3 in case_certification pass it
 %                        (for p1*<x,x> + 0.1 int x^4 'auto' gives otype 1);
+% DJ (CC), 11/25/2026: case_monopmat_otype: monopmat takes the basis
+%                        [x; x o x] instead of dims, vars, dom, depmat;
 
 % NOTES
 % - A scalar degs.in applies to the first factor of a monomial only: the
@@ -443,11 +445,14 @@ function case_monopmat_otype()                                              % DJ
 % the block rows of a q x 1 otype are those of separate calls with a single
 % type, and otype=3 gives the rows of type 1 and 2 of a block, both acting on
 % its input (block column), one row for the single factor
-vars = struct('in',{{'s'}},'out',{{'s'}});
-dom = struct('in',[0,1],'out',[0,1]);
-depmat = struct('in',[1;2],'out',[true;true]);
+%vars = struct('in',{{'s'}},'out',{{'s'}});                                % DJ (CC), 11/25/2026 (was)
+%dom = struct('in',[0,1],'out',[0,1]);                                     % DJ (CC), 11/25/2026 (was)
+%depmat = struct('in',[1;2],'out',[true;true]);                            % DJ (CC), 11/25/2026 (was)
+x = polyopvar('x',polynomial({'s'}),[0,1]);                                 % DJ (CC), 11/25/2026
+Z = dmonomials(x,[1;2]);            % the basis [x; x o x]                  % DJ (CC), 11/25/2026
 degs = struct('in',[1;1],'out',0);
-mono = @(otype) monopmat([1;1],vars,dom,depmat,degs,struct('otype',otype));
+%mono = @(otype) monopmat([1;1],vars,dom,depmat,degs,struct('otype',otype)); % DJ (CC), 11/25/2026 (was)
+mono = @(otype) monopmat(Z,degs,struct('otype',otype));                     % DJ (CC), 11/25/2026
 Zop1 = mono(1);     Zop2 = mono(2);
 % a type per block
 Zop = mono([1;2]);

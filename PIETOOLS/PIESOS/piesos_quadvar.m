@@ -108,7 +108,9 @@ function [prog,V,Pmat,ZopL,ZopR] = piesos_quadvar(prog,ZL,ZR,opts)
 %   variables (x1 o x1); elementwise products, as in x1.*x1, are not
 %   supported. A factor that is itself a pointwise product, nested in a
 %   tensor product, is not supported either. The factors of a monomial
-%   must have the same size, and its states depend on the same variables.
+%   must have the same size; its states may depend on different
+%   variables, e.g. x1(s1) o x2(s1,s2), each factor of ZopL, ZopR then
+%   acting on the variables of its state (see `monopmat`).
 % - The states in ZL and ZR are matched by name, and must have the same
 %   size and domain in both.
 % - For full generality, a basis should include distributed monomials in
@@ -143,7 +145,7 @@ function [prog,V,Pmat,ZopL,ZopR] = piesos_quadvar(prog,ZL,ZR,opts)
 % authorship, and a brief description of modifications
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
-% DJ, 11/24/2026: Initial coding;
+% DJ, 11/28/2026: Initial coding;
 
 % Verify that the monomials are appropriately specified
 is_eqZLR = false;
@@ -167,14 +169,13 @@ if ~is_eqZLR
     is_eqZLR = isequal(ZL,ZR);
 end
 % The operators ZopL, ZopR act on the output of the coefficients ZL.C, ZR.C
-% (e.g. T*x): extract the function space of the output of each row, and its
-% nonzero columns
+% (e.g. T*x): check these, and find the nonzero columns of each row
 CL = ZL.C;      CR = ZR.C;
-[dimsL,depmatL,colsL] = coefficient_blocks(CL,'L');
+[~,~,colsL] = coefficient_blocks(CL,'L');
 if is_eqZLR
-    dimsR = dimsL;      depmatR = depmatL;      colsR = colsL;
+    colsR = colsL;
 else
-    [dimsR,depmatR,colsR] = coefficient_blocks(CR,'R');
+    [~,~,colsR] = coefficient_blocks(CR,'R');
 end
 % Declare default monomial degree if not specified
 if nargin<=3
@@ -306,11 +307,11 @@ if ~isfield(opts,'unique') || opts.unique
             % Block rows ({}): '()' would index inside the coefficients, which
             % fails for Kronecker products, e.g. with an ODE factor
             Zs = Zs{find(is_kept),:};   % numeric indices: polyopvar      %#ok<FNDSB>
-            [dims_s,depmat_s,cols] = coefficient_blocks(Zs.C,side);
+            [~,~,cols] = coefficient_blocks(Zs.C,side);
             if side=='L'
-                ZL = Zs;    CL = Zs.C;  dimsL = dims_s;     depmatL = depmat_s;     colsL = cols;
+                ZL = Zs;    CL = Zs.C;  colsL = cols;
             else
-                ZR = Zs;    CR = Zs.C;  dimsR = dims_s;     depmatR = depmat_s;     colsR = cols;
+                ZR = Zs;    CR = Zs.C;  colsR = cols;
             end
         end
         % Both opts.L and opts.R, as piesos_quadopvar uses one given alone
@@ -328,22 +329,15 @@ if ~isfield(opts,'unique') || opts.unique
     is_eqZLR = is_eqZLR && isequal(ZL,ZR);
 end
 
-% Extract the domains. The operators act on the output of the coefficients,
-% the output spaces of the rows of CL, CR
-dims = struct('R',dimsR,'L',dimsL);
-vars = struct('R',{CR.vars.out},'L',{CL.vars.out});
-dom = struct('R',CR.dom.out,'L',CL.dom.out);
-depmat = struct('R',depmatR,'L',depmatL);
-if any(arrayfun(@(i) numel(unique(nonzeros(depmat.L(i,:))))>1,1:size(depmat.L,1))) || ...
-        any(arrayfun(@(i) numel(unique(nonzeros(depmat.R(i,:))))>1,1:size(depmat.R,1)))
-    error("Distributed monomials of states depending on different variables are not supported.")
-end
-
+% The operators act on the output of the coefficients, the output spaces of
+% the rows of CL, CR: piesos_quadopvar takes them from the bases ZL, ZR,
+% with the factors of their monomials, so that a monomial may combine
+% states on different variables, e.g. x1(s1) o x2(s1,s2).
 % Declare a basis of operators on this domain, and a matrix Pmat(s) in the
 % primary variables (nL x nR cell, a block row for each entry of ZL and
 % a block column for each of ZR), so that Pop = ZopL'*Pmat*ZopR; or one
 % Pmat for each region of opts.intmat, Pregs{k}
-[prog,Pmat,ZopL,ZopR,intmat] = piesos_quadopvar(prog,dims,vars,dom,depmat,degs,opts);
+[prog,Pmat,ZopL,ZopR,intmat] = piesos_quadopvar(prog,ZL,ZR,degs,opts);
 Pregs = Pmat;
 if ~iscell(Pmat{1})
     Pregs = {Pmat};     % the whole domain

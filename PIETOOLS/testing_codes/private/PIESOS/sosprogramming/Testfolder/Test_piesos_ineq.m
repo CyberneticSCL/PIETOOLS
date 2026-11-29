@@ -18,10 +18,12 @@ function Test_piesos_ineq()
 %  - uncombined f (case_uncombined_f): duplicate monomial rows with
 %    cancelling kernels, and a monomial left with a zero operator, must
 %    give the same basis size as f written without redundancy;
-%  - basis monomials mixing states of different dependence
-%    (case_mixed_basis_warning): warning issued only for them; the
-%    conservatism (int int (x1*x2)^2 infeasible if x1, x2 depend on
-%    different variables, feasible otherwise) is pinned;
+%  - basis monomials of states of different dependence (case_mixed_basis,
+%    case_mixed_bounds): kept, without warning; int int (x1*x2)^2 is
+%    feasible for x1(s1), x2(s1,s2), and the largest c, solved, for
+%    int int (1-c*s2)*(x1*x2)^2 >= 0 is 1 with psatz in s2 and 0 without
+%    (1-c*s2 must then be SOS in s2), and for the Cauchy-Schwarz bound
+%    int int x1^2*x2^2 - c*int x1^2*(int x2 ds2)^2 >= 0 it is 1;
 %  - kernel degrees (case_kernel_degrees, case_option_types): f SOS by
 %    construction with known degrees and term types of Zop.
 %  - state variables that do not appear in any monomial, as returned by
@@ -61,11 +63,13 @@ function Test_piesos_ineq()
 % DJ, 11/02/2026: Call the new convert function;
 % DJ (CC), 11/07/2026: Add case_deg_renamed: the old option 'deg' is renamed to
 %   'degs' with a warning, not overwritten by the default degrees;
+% DJ (CC), 11/28/2026: monopmat takes a basis (make_sos_f1, make_sos_f2);
+%   monomials of states on different variables are kept in the basis:
+%   case_mixed_basis_warning, which pinned their removal (f=0 imposed for
+%   int int (x1*x2)^2), replaced by case_mixed_basis; case_mixed_bounds
+%   (solved bounds);
 
 % NOTES
-% - case_mixed_basis_warning pins a known limitation: a basis monomial
-%   mixing states of different dependence is discarded, so f=0 is imposed;
-%   the test must be updated when mixed monomials are supported;
 % - A cross term of Gram matrix [1 -.75;-.75 1] is used in
 %   case_two_states: a perfect square (c=-2) is on the boundary of the
 %   cone, where SeDuMi reports both pinf and dinf;
@@ -82,7 +86,7 @@ tests ={@case_input_errors, @case_sweep_1var, @case_certificate_values, ...
          @case_nonlocal_kernel, @case_user_options, @case_zero_basis, ...
          @case_constants, @case_psatz, @case_two_states, @case_mixed_dependence, ...
          @case_two_variables, @case_uncombined_f, ...
-         @case_mixed_basis_warning, @case_kernel_degrees, @case_option_types, ...
+         @case_mixed_basis, @case_mixed_bounds, @case_kernel_degrees, @case_option_types, ...
          @case_psatz_degree, @case_symbolic_f, @case_vector_states, ...
          @case_unused_states, @case_deg_renamed};                           % DJ (CC), 11/07/2026
 nfail = 0;
@@ -533,15 +537,14 @@ function sz = block_sizes(Qmat)
 sz = cellfun(@(q) size(q,1),Qmat);
 end
 
-function case_mixed_basis_warning()
-% A monomial in the basis for g cannot mix states depending on different variables
-% (piesos_quadvar): piesos_ineq discards it and must warn, as f>=0 is then conservative.
-% The cross term between the basis monomials x1 and x2 does not mix (only a product of two
-% basis monomials does): no warning.
-% (a) f = int int (x1*x2)^2 for x1(s1), x2(s1,s2): the only basis monomial x1*x2 mixes, so
-%     f=0 is imposed (infeasible, although f is a square): the known limitation
-% (b) f = int x1^2 + int int (x1*x2)^2: basis [x1; x1*x2], only the latter mixes
-% (c) no warning: x1 and x2 in the same variable, or basis [x1;x2]
+function case_mixed_basis()
+% A monomial in the basis for g may combine states depending on different variables
+% (piesos_quadvar builds its Zop factor by factor): kept, without warning (DJ (CC),
+% 11/28/2026; it was discarded with warning PIESOS:ineq:mixedDependence, and f=0 imposed
+% if no monomial remained, pinned by case_mixed_basis_warning)
+% (a) f = int int (x1*x2)^2 for x1(s1), x2(s1,s2): basis [x1*x2], feasible
+% (b) f = int x1^2 + int int (x1*x2)^2: basis [x1; x1*x2], feasible
+% (c) x1 and x2 in the same variable, or basis [x1;x2]
 id = 'PIESOS:ineq:mixedDependence';
 prev = warning('query',id);  warning('on',id);
 restore = onCleanup(@() warning(prev));
@@ -549,26 +552,25 @@ x1 = polyopvar('x1',polynomial({'s1'}),[0,1]);
 x2 = polyopvar('x2',polynomial({'s1','s2'}),[0,1;0,1]);
 prog = piesos_program([x1;x2]);
 
-% (a) Only monomial mixes
+% (a) The only monomial combines x1(s1) and x2(s1,s2)
 f = innerprod(x1.*x2,x1.*x2);
 assert(isequal(full(f.degmat),[2,2]),'Test setup: f must be of degree [2,2] in [x1,x2].');
 lastwarn('');
-evalc('[progk,~,Qmat] = piesos_ineq(prog,f);');
-[msg,wid] = lastwarn;
-assert(strcmp(wid,id),'(a) Expected warning %s, got "%s".',id,wid);
-assert(contains(msg,'1 of 1') && contains(msg,'f=0 is imposed'),'(a) Warning must state that no monomial remains: "%s".',msg);
-assert(isempty(Qmat),'(a) Basis must be empty.');
-assert(~feasible(progk),'(a) f=0 is imposed, so int int (x1*x2)^2 must be infeasible (known limitation).');
+evalc('[progk,~,Qmat,~,Z] = piesos_ineq(prog,f);');
+[~,wid] = lastwarn;
+assert(~strcmp(wid,id),'(a) No warning expected for the basis [x1*x2].');
+assert(isequal(full(Z.Z),[1,2]) && ~isempty(Qmat),'(a) Basis must be [x1*x2].');
+assert(feasible(progk),'(a) int int (x1*x2)^2 must be feasible.');
 
-% (b) One of two monomials mixes
+% (b) One of two monomials combines them
 f = innerprod(x1,x1) + innerprod(x1.*x2,x1.*x2);
 assert(isequal(sortrows(full(f.degmat)),[2,0;2,2]),'Test setup: f must have the monomials x1^2 and x1^2*x2^2.');
 lastwarn('');
-evalc('[~,~,Qmat,~,Z] = piesos_ineq(prog,f);');
-[msg,wid] = lastwarn;
-assert(strcmp(wid,id),'(b) Expected warning %s, got "%s".',id,wid);
-assert(contains(msg,'1 of 2') && ~contains(msg,'f=0 is imposed'),'(b) Warning must state that 1 of 2 monomials is discarded: "%s".',msg);
-assert(isequal(full(Z.Z),1) && numel(Z.varname)==1 && isequal(size(Qmat),[1,1]),'(b) Basis must be [x1].');
+evalc('[progk,~,~,~,Z] = piesos_ineq(prog,f);');
+[~,wid] = lastwarn;
+assert(~strcmp(wid,id),'(b) No warning expected for the basis [x1; x1*x2].');
+assert(isequal(sortrows(full(Z.Z)),[1,0;1,2]),'(b) Basis must be [x1; x1*x2].');
+assert(feasible(progk),'(b) int x1^2 + int int (x1*x2)^2 must be feasible.');
 
 % (c) No warning for monomials that do not mix
 y1 = polyopvar('y1',polynomial({'s'}),[0,1]);
@@ -585,6 +587,47 @@ evalc('[~,~,~,~,Z] = piesos_ineq(prog,innerprod(x1,x1)+innerprod(x2,x2));');
 [~,wid] = lastwarn;
 assert(~strcmp(wid,id),'(c) No warning expected for the basis [x1;x2].');
 assert(numel(Z.varname)==2,'(c) Basis must involve both states.');
+end
+
+function case_mixed_bounds()
+% The largest c, solved with SeDuMi, for x1(s1), x2(s1,s2) on [0,1]^2
+% (DJ (CC), 11/28/2026):
+% (a) int int (1-c*s2)*(x1*x2)^2 >= 0: c=1 with psatz [0 1] (1-c*s2 >= 0 on
+%     [0,1] iff c <= 1), c=0 without (then 1-c*s2 must be SOS in s2);
+% (b) int int x1^2*x2^2 - c*int x1^2*(int x2 ds2)^2 >= 0 (Cauchy-Schwarz):
+%     c=1. (T x2)(s1) = int_0^1 x2(s1,s2) ds2 is a 'sopvar' with a
+%     multiplier along s1 and s2 an input variable only
+x1 = polyopvar('x1',polynomial({'s1'}),[0,1]);
+x2 = polyopvar('x2',polynomial({'s1','s2'}),[0,1;0,1]);
+sv = polynomial({'s1','s2'});
+T = sopvar({sparse(1);sparse(1,1);sparse(1,1)},struct('in',{{'s1','s2'}},'out',{{'s1'}}), ...
+    {0},{0,0},struct('in',[0 1;0 1],'out',[0 1]),[1 1]);
+Tx = cleanpoly(apply_sopvar(T,sv(1)*sv(2))-sv(1)/2,1e-12);
+assert(nnz(full(Tx.coefficient))==0,'Test setup: T must integrate over s2.');
+u = T*x2;
+labels = {'(a) psatz [0 1]','(a) no psatz','(b) Cauchy-Schwarz'};
+c_exp = [1,0,1];
+for k=1:3
+    dpvar c
+    prog = piesos_program([x1;x2],c);
+    prog = piesos_setobj(prog,-c);          % maximize c
+    opts = struct();
+    if k<=2
+        f = innerprod(x1.*x2,1-c*sv(2),x1.*x2);
+    else
+        f = innerprod(x1.*x2,x1.*x2) - c*innerprod(x1.*u,x1.*u);
+    end
+    if k==1
+        opts.psatz = [0 1];
+    end
+    prog = piesos_ineq(prog,f,opts);
+    [prog,~] = sosposmatr(prog,1);
+    evalc('prog_sol = piesos_solve(prog,struct(''solver'',''sedumi'',''simplify'',true));');
+    info = prog_sol.solinfo.info;
+    assert(~info.pinf && ~info.dinf,'%s: program infeasible.',labels{k});
+    cval = double(piesos_getsol(prog_sol,c));
+    assert(abs(cval-c_exp(k))<1e-5,'%s: c=%.8g, expected %g.',labels{k},cval,c_exp(k));
+end
 end
 
 function case_kernel_degrees()
@@ -720,8 +763,9 @@ function [f,x] = make_sos_f1(dd0,dp0,excl,seed)
 pvar s
 rng(seed);
 x = polyopvar('x1',s,[0,1]);
-Zop = monopmat(1,struct('in',{{'s'}},'out',{{'s'}}),struct('in',[0 1],'out',[0 1]), ...
-    struct('in',1,'out',true),struct('in',dd0,'out',0),struct('exclude',excl(:)));
+%Zop = monopmat(1,struct('in',{{'s'}},'out',{{'s'}}),struct('in',[0 1],'out',[0 1]), ...
+%    struct('in',1,'out',true),struct('in',dd0,'out',0),struct('exclude',excl(:))); % DJ (CC), 11/28/2026 (was)
+Zop = monopmat(x,struct('in',dd0,'out',0),struct('exclude',excl(:)));      % DJ (CC), 11/28/2026
 r = size(Zop,1);
 W = polynomial(zeros(r,r));
 for k=0:dp0
@@ -739,8 +783,9 @@ rng(seed);
 y = polyopvar('y1',polynomial({'s1','s2'}),[0,1;0,1]);
 ex = true(3,3);
 ex(allowed{1},allowed{2}) = false;
-Zop = monopmat(1,struct('in',{{'s1','s2'}},'out',{{'s1','s2'}}),struct('in',[0 1;0 1],'out',[0 1;0 1]), ...
-    struct('in',[1 1],'out',[true true]),struct('in',dd0(:)','out',[0 0]),struct('exclude',ex));
+%Zop = monopmat(1,struct('in',{{'s1','s2'}},'out',{{'s1','s2'}}),struct('in',[0 1;0 1],'out',[0 1;0 1]), ...
+%    struct('in',[1 1],'out',[true true]),struct('in',dd0(:)','out',[0 0]),struct('exclude',ex)); % DJ (CC), 11/28/2026 (was)
+Zop = monopmat(y,struct('in',dd0(:)','out',[0 0]),struct('exclude',ex));  % DJ (CC), 11/28/2026
 r = size(Zop,1);
 W = polynomial(zeros(r,r));
 for k1=0:dp0(1)

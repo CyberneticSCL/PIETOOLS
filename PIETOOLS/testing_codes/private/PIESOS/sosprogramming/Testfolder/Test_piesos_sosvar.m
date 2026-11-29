@@ -55,6 +55,14 @@ function Test_piesos_sosvar()
 %                        of Z (rows of Z.C), not by the rows of Z.Z;
 % DJ (CC), 10/23/2026: Bases from otimes (tensor products), not x1.*x1, which
 %                        piesos_quadvar rejects;
+% DJ (CC), 11/28/2026: monopmat takes a basis Z: the reference Zop by
+%                        monopmat_depmat (independent_prefix); case_A4: a
+%                        monomial of states on different variables is
+%                        accepted (was: the error of piesos_quadvar);
+%                        piesos_poslpivar takes the basis, here as a
+%                        struct (space2struct);
+% DJ (CC), 11/28/2026: PIETOOLS: the basis of piesos_poslpivar as a
+%                        'polyopvar' (space2basis);
 
 % NOTES
 % - piesos_sosvar declares V by piesos_quadvar: the loop and kernels are
@@ -211,15 +219,21 @@ assert_err_contains(@() piesos_sosvar(prog,x1,struct('psatz',1.5)), ...
 end
 
 function case_A4()
-% A monomial of states depending on different variables: monopmat gives all
-% factors both variables, so V would have too many dummy variables (the guard
-% errors before the loop). Same variables, or linear monomials, are accepted (Part G)
+% A monomial of states depending on different variables (DJ (CC), 11/28/2026:
+% accepted; it was rejected by a guard of piesos_quadvar): each factor of Zop
+% acts on the variables of its state, y1 o y2 with sep giving 2*4 = 8 rows
+% (multiplier and one integral per variable), and V is a functional of the
+% basis. Its values are checked in Test_piesos_quadvar (case_mixed_monomials)
 y1 = polyopvar('y1',polynomial({'s1'}),[0 1]);
 y2 = polyopvar('y2',polynomial({'s1','s2'}),[0 1;0 1]);
 Z = [y1;y2;otimes(y1,y2)];
 prog = piesos_program([y1;y2]);
-% sep: few rows, so without the guard the error would come only from combine_terms
-assert_err_contains(@() piesos_sosvar(prog,Z,struct('sep',true)), 'different variables', 'A4');
+%assert_err_contains(@() piesos_sosvar(prog,Z,struct('sep',true)), 'different variables', 'A4'); % DJ (CC), 11/28/2026 (was)
+[~,V,~,Zop] = piesos_sosvar(prog,Z,struct('sep',true));
+blk = Zop.ops{3,3};
+assert(isequal(logical(full(blk.depmat.in)),[true false;true true]) && size(blk,1)==8, ...
+    'A4: the block of y1 o y2 must have factors on s1 and on (s1,s2), and 8 rows.');
+assert(isa(V,'polyopvar') && any(ismember(full(V.Z),[1 1 2 2],'rows')),'A4: V must have the monomial y1^2*y2^2.');
 end
 
 function case_A5()
@@ -307,6 +321,8 @@ end
 
 function [prefix,Zop_expected] = independent_prefix(Z,opts)
 % Ground truth: expected Zop from monopmat called directly (not via piesos_sosvar)
+% with the function space as input: the earlier monopmat, monopmat_old, if  % DJ (CC), 11/28/2026
+% on the path, else space2basis and monopmat (monopmat_depmat)
 if ~Z.chkval
     Z = initialize(Z);
 end
@@ -315,7 +331,8 @@ dims = Z.C.dims; vars = Z.C.vars; dom = Z.C.dom; depmat = Z.C.depmat;
 % degrees (degs.out) split off from the kernels of Zop (set to 0)
 depmat.out = repmat(any(depmat.in,1),numel(dims.in),1);
 if ~isfield(opts,'degs'), degs = 0; else, degs = opts.degs; end
-Zop_expected = monopmat(dims.in,vars,dom,depmat,struct('in',degs,'out',0),opts);
+%Zop_expected = monopmat(dims.in,vars,dom,depmat,struct('in',degs,'out',0),opts); % DJ (CC), 11/28/2026 (was)
+Zop_expected = monopmat_depmat(dims.in,vars,dom,depmat,struct('in',degs,'out',0),opts); % DJ (CC), 11/28/2026
 prefix = struct('Z',Z,'dims',dims,'nZ_expected',numel(dims.in));
 end
 
@@ -1036,7 +1053,9 @@ end
 
 dims = Z.C.dims; vars = Z.C.vars; dom = Z.C.dom; depmat = Z.C.depmat;
 
-[~,Pmat,Zop] = piesos_poslpivar(prog,dims.in,vars.in,dom.in,depmat.in,degs,opts);
+%[~,Pmat,Zop] = piesos_poslpivar(prog,dims.in,vars.in,dom.in,depmat.in,degs,opts); % DJ (CC), 11/28/2026 (was)
+[~,S] = space2basis(dims.in,vars.in,dom.in,depmat.in);    % as a basis     % DJ (CC), 11/28/2026
+[~,Pmat,Zop] = piesos_poslpivar(prog,S,degs,opts);                          % DJ (CC), 11/28/2026
 
 nZ = numel(dims.in);
 Z_full = [repelem(Z.Z,nZ,1), repmat(Z.Z,nZ,1)];

@@ -1,10 +1,11 @@
 function Test_piesos_quadopvar()
 % TEST_PIESOS_QUADOPVAR tests, using assertions, piesos_quadopvar,
-%   [prog,Pmat,ZopL,ZopR] = ...
-%               piesos_quadopvar(prog,dims,vars,dom,depmat,degs,opts),
+%   [prog,Pmat,ZopL,ZopR] = piesos_quadopvar(prog,ZL,ZR,degs,opts),
 % which declares Pop = ZopL'*Pmat*ZopR, with ZopL and ZopR bases of
-% tensor-PI operators (kernels in the dummy variables only) on a left
-% (L/out) and a right (R/in) function space, and Pmat a p x q cell of
+% tensor-PI operators (kernels in the dummy variables only) on the entries
+% of the bases ZL and ZR ('polyopvar' objects; most cases give function
+% spaces dims, vars, dom, depmat, as bases by quadopvar_space), and Pmat a
+% p x q cell of
 % matrices in the primary variables: general, symmetric (opts.sym) or SOS
 % (opts.pos).
 %
@@ -26,8 +27,8 @@ function Test_piesos_quadopvar()
 %    evaluated at random points s, is compared with
 %        sum_k g_k(s) * (I x ZsL(s))' * Qk * (I x ZsR(s)),
 %    and the declared decision variables with those of the direct call;
-%  - the forms of the inputs (arrays, structs with fields L/R or out/in, a
-%    single field for both), and the errors for inappropriate inputs.
+%  - the forms of the inputs (ZR omitted or empty, which side is which),
+%    and the errors for inappropriate inputs.
 % No programs are solved.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -60,6 +61,21 @@ function Test_piesos_quadopvar()
 % DJ (CC), 11/19/2026: case_errors: otype(1)=2 for one operator only is
 %                        accepted (mixed otype); case_degs_opts_forms: a
 %                        top-level exclude fills in for opts.L, opts.R;
+% DJ (CC), 11/28/2026: Bases ZL, ZR as input: case_basis_form (as the
+%                        function spaces for uniform bases),
+%                        case_basis_mixed (x1(s1) o x2(s1,s2));
+% DJ (CC), 11/28/2026: piesos_quadopvar takes only the bases ZL, ZR
+%                        (polyopvar or struct): the calls of the earlier
+%                        form renamed quadopvar_space (same arguments,
+%                        the spaces as structs by space2struct), and
+%                        piesos_poslpivar likewise poslpivar_space;
+%                        case_input_forms tests the struct form instead of
+%                        the forms of the function spaces;
+% DJ (CC), 11/28/2026: PIETOOLS: piesos_quadopvar takes only 'polyopvar'
+%                        bases: the spaces as bases by space2basis (sorted
+%                        variables, each used by a state); the cases of
+%                        unsorted or unused variables and of structs
+%                        deleted, case_input_forms on bases;
 
 % NOTES
 % - piesos_poslpivar wraps piesos_quadopvar, so case_equals_poslpivar only
@@ -71,7 +87,8 @@ function Test_piesos_quadopvar()
 tests ={@case_equals_poslpivar, @case_input_forms, @case_degs_opts_forms, ...
          @case_structure_1D, @case_structure_blocks, @case_structure_spaces, ...
          @case_swap, @case_modes_same_dims, @case_psatz_LR, ...
-         @case_sequential, @case_no_variables, @case_errors};
+         @case_sequential, @case_no_variables, @case_errors, ...
+         @case_basis_form, @case_basis_mixed};                              % DJ (CC), 11/28/2026
 nfail = 0;
 for i=1:numel(tests)
     tstart = tic;
@@ -412,9 +429,9 @@ if isfield(cc,'xL')
     xL = logical(cc.xL);    xR = logical(cc.xR);
     opts.L = struct('exclude',xL(:));       opts.R = struct('exclude',xR(:));
 end
-[prog,Pmat,ZL,ZR] = piesos_quadopvar(prog0,struct('L',cc.dL,'R',cc.dR),...
+[prog,Pmat,ZL,ZR] = quadopvar_space(prog0,struct('L',cc.dL,'R',cc.dR),...
     struct('L',{cc.vL},'R',{cc.vR}),struct('L',cc.mL,'R',cc.mR),struct('L',cc.pL,'R',cc.pR),...
-    struct('L',struct('in',cc.rL,'out',cc.oL),'R',struct('in',cc.rR,'out',cc.oR)),opts);
+    struct('L',struct('in',cc.rL,'out',cc.oL),'R',struct('in',cc.rR,'out',cc.oR)),opts); % DJ (CC), 11/28/2026
 [mLx,ZRL] = expected_rows(cc.dL,cc.pL,cc.rL,cc.vL,vout,xL);
 [mRx,ZRR] = expected_rows(cc.dR,cc.pR,cc.rR,cc.vR,vout,xR);
 check_Zop(ZL,mLx,ZRL,vout,vout(used));
@@ -480,11 +497,9 @@ cs{end+1} = {1,{'s1'},d1,1,struct('in',1,'out',4),struct('psatz',2)};
 cs{end+1} = {1,{'s1'},d1,1,struct('in',0,'out',3),struct('psatz',[true;false;true])};
 cs{end+1} = {1,{'s1','s2'},d2,[1 1],struct('in',[1 0],'out',[2 3]),struct('psatz',[1 2])};
 cs{end+1} = {1,{'s1','s2'},d2,[1 0],struct('in',1,'out',1),struct('psatz',1)};
-cs{end+1} = {1,{'s2','s1'},d2([2 1],:),[1 1],struct('in',[0 0],'out',[2 1]),struct('psatz',[1 0])};
 cs{end+1} = {[1;1],{'s1','s2'},d2,[1 0;1 1],struct('in',[1 1],'out',[1 2]),struct('psatz',[0 1])};
 cs{end+1} = {[1;2;1],{'s1','s2'},d2,[0 0;1 0;1 1],struct('in',[1 1],'out',[1 0]),struct()};
 cs{end+1} = {[1;1],{'s1','s2'},d2,[1 0;0 1],struct('in',[1 1],'out',[1 1]),struct('exclude',[false;true;false])};
-cs{end+1} = {[1;1],{'s1','s2','s3'},d3,[1 0 0;1 1 0],struct('in',[1 1 1],'out',[1 1 1]),struct()};
 cs{end+1} = {[2;1],{},zeros(0,2),zeros(2,0)};
 for c=1:numel(cs)
     args = cs{c};
@@ -495,65 +510,91 @@ for c=1:numel(cs)
     else
         prog0 = new_prog(reshape(vn,1,[]));
     end
-    [p1,P1,Z1] = piesos_poslpivar(prog0,args{:});
+    [p1,P1,Z1] = poslpivar_space(prog0,args{:});                            % DJ (CC), 11/28/2026
     % same inputs for left and right, with opts.pos
     if numel(args)<5, args{5} = 0; end
     if numel(args)<6, args{6} = struct(); end
     args{6}.pos = true;
-    [p2,P2,ZL2,ZR2] = piesos_quadopvar(prog0,args{:});
+    [p2,P2,ZL2,ZR2] = quadopvar_space(prog0,args{:});                       % DJ (CC), 11/28/2026
     assert_same_output({p1,P1,Z1,Z1},{p2,P2,ZL2,ZR2},sprintf('Case %d',c));
 end
 end
 
 function case_input_forms()
-% The inputs for the left (L/out) and right (R/in) operator: a struct with
-% fields L, R or the aliases out, in; an array, or a struct with only one
-% field, applies to both
+% The bases ZL, ZR (DJ (CC), 11/28/2026; before, the forms of the function
+% spaces, structs with fields L/R or out/in, were tested here):
+% (a) ZR omitted or empty: the same output as ZR=ZL;
+% (b) exclude and sep on the basis [x1; x1 o x2], x1(s1,s2), x2(s2): an
+%     effect (exclude), and the same output for exclude over all 3-PI
+%     variables and per block;
+% (c) which side is which: a vector-valued state on the left only
 rng(2);
 a = 0.5;    b = 2;
 d2 = [a b;-1 0.7];
 prog0 = new_prog({'s1','s2'});
-% (a) different left and right spaces: aliases of the fields
-dL = [1;2];     dR = 1;
-vL = {'s1'};    vR = {'s1','s2'};
-mL = [a b];     mR = d2;
-pL = [1;1];     pR = [1 1];
-degs = struct('L',struct('in',{{1,2}},'out',{{1,0}}),'R',struct('in',[1 2],'out',[0 1]));
-ref = cell(1,4);
-[ref{:}] = piesos_quadopvar(prog0,struct('L',dL,'R',dR),struct('L',{vL},'R',{vR}),...
-    struct('L',mL,'R',mR),struct('L',pL,'R',pR),degs,struct());
-assert(isequal(Zdims(ref{3}),[5;2*7]) && isequal(Zdims(ref{4}),5*7),'Left and right spaces are mixed up.');
-vars = {struct('out',{vL},'in',{vR}),struct('L',{vL},'in',{vR}),struct('out',{vL},'R',{vR})};
-for k=1:numel(vars)
-    out = cell(1,4);
-    [out{:}] = piesos_quadopvar(prog0,struct('out',dL,'in',dR),vars{k},struct('out',mL,'in',mR),...
-        struct('L',pL,'in',pR),degs,struct());
-    assert_same_output(ref,out,sprintf('(a) variant %d',k));
-end
-% (b) the same space for left and right
-v = {2,{'s1'},[a b],1,struct('in',1,'out',2),struct()};
-prog1 = new_prog({'s1'});
-ref = cell(1,4);
-[ref{:}] = piesos_quadopvar(prog1,v{:});
-forms = {@(x) struct('L',{x}),@(x) struct('R',{x}),@(x) struct('in',{x}),@(x) struct('out',{x}),...
-         @(x) struct('in',{x},'out',{x}),@(x) struct('L',{x},'R',{x}),@(x) struct('R',{x},'out',{x})};
-for k=1:numel(forms)
-    f = forms{k};
-    out = cell(1,4);
-    [out{:}] = piesos_quadopvar(prog1,f(v{1}),f(v{2}),f(v{3}),f(v{4}),v{5},v{6});
-    assert_same_output(ref,out,sprintf('(b) variant %d',k));
-end
-assert(isequal(ref{3},ref{4}),'The same inputs must give ZopL=ZopR.');
+x1 = polyopvar('x1',polynomial({'s1','s2'}),d2);
+x2 = polyopvar('x2',polynomial({'s2'}),d2(2,:));
+Z = [x1;otimes(x1,x2)];
+deg12 = struct('in',{{[1 0],[2 1;0 1]}},'out',[2 1]);
+% (a) ZR omitted or empty
+A = cell(1,4);      B = cell(1,4);
+[A{:}] = piesos_quadopvar(prog0,Z,Z,deg12,struct('pos',true));
+[B{:}] = piesos_quadopvar(prog0,Z,[],deg12,struct('pos',true));
+assert_same_output(A,B,'(a) ZR empty');
+[A{:}] = piesos_quadopvar(prog0,Z,Z);
+[B{:}] = piesos_quadopvar(prog0,Z);
+assert_same_output(A,B,'(a) ZR omitted');
+% (b) E(3,1) excludes the upper integral along s1 with the multiplier
+% along s2: fewer rows than without exclude
+E = false(3,3);     E(3,1) = true;
+o12 = struct('pos',true,'psatz',[1 0],'exclude',E,'sep',[false true]);
+[A{:}] = piesos_quadopvar(prog0,Z,[],deg12,o12);
+[~,~,ZL0] = piesos_quadopvar(prog0,Z,[],deg12,rmfield(o12,'exclude'));
+assert(size(A{3},1)<size(ZL0,1),'(b) exclude has no effect.');
+o12c = o12;     o12c.exclude = {E,E};       o12c.sep = {[false true],[false true]};
+[B{:}] = piesos_quadopvar(prog0,Z,[],deg12,o12c);
+assert_same_output(A,B,'(b) options per block');
 % (c) which side is which: vector-valued state on the left only
-[~,P,ZL,ZR] = piesos_quadopvar(prog1,struct('L',2,'R',1),{'s1'},[a b],1,1);
-assert(isequal(Zdims(ZL),2*5) && isequal(Zdims(ZR),5) && isequal(size(P{1}),[10,5]),'dims.L and dims.R are mixed up.');
-[~,P,ZL,ZR] = piesos_quadopvar(prog1,struct('out',2,'in',1),{'s1'},[a b],1,1);
-assert(isequal(Zdims(ZL),2*5) && isequal(Zdims(ZR),5) && isequal(size(P{1}),[10,5]),'dims.out and dims.in are mixed up.');
+prog1 = new_prog({'s1'});
+ZL = space2basis(2,{'s1'},[a b],1);
+ZR = space2basis(1,{'s1'},[a b],1);
+[~,P,ZopL,ZopR] = piesos_quadopvar(prog1,ZL,ZR,1);
+assert(isequal(Zdims(ZopL),2*5) && isequal(Zdims(ZopR),5) && isequal(size(P{1}),[10,5]),'ZL and ZR are mixed up.');
+end
+
+function varargout = quadopvar_space(prog,dims,vars,dom,depmat,varargin)
+% [PROG,PMAT,ZOPL,ZOPR,INTMAT] = QUADOPVAR_SPACE(PROG,DIMS,VARS,DOM,DEPMAT,
+% DEGS,OPTS) calls piesos_quadopvar with the function spaces of its
+% earlier input form (before 11/28/2026) as bases (space2basis), for the
+% cases written for that form (DJ (CC), 11/28/2026).
+%
+% INPUTS
+% - prog, degs, opts: as piesos_quadopvar;
+% - dims, vars, dom, depmat: the function spaces, see space2basis;
+%
+% OUTPUTS: those of piesos_quadopvar
+[SL,SR] = space2basis(dims,vars,dom,depmat);
+[varargout{1:max(1,nargout)}] = piesos_quadopvar(prog,SL,SR,varargin{:});
+end
+
+function varargout = poslpivar_space(prog,dims,vars,dom,depmat,varargin)
+% [PROG,PMAT,ZOP] = POSLPIVAR_SPACE(PROG,DIMS,VARS,DOM,DEPMAT,DEGS,OPTS)
+% calls piesos_poslpivar with the function space of its earlier input
+% form (before 11/28/2026) as a basis (space2basis), for
+% case_equals_poslpivar (DJ (CC), 11/28/2026).
+%
+% INPUTS
+% - prog, degs, opts: as piesos_poslpivar;
+% - dims, vars, dom, depmat: the function space, see space2basis;
+%
+% OUTPUTS: those of piesos_poslpivar
+[~,S] = space2basis(dims,vars,dom,depmat);     % the input space (R, in)
+[varargout{1:max(1,nargout)}] = piesos_poslpivar(prog,S,varargin{:});
 end
 
 function r = rows_LR(prog0,degs,opts)
 % Row counts [rows of ZopL, rows of ZopR] for one scalar state in s1
-[~,~,ZL,ZR] = piesos_quadopvar(prog0,1,{'s1'},[0.5 2],1,degs,opts);
+[~,~,ZL,ZR] = quadopvar_space(prog0,1,{'s1'},[0.5 2],1,degs,opts);          % DJ (CC), 11/28/2026
 r = [size(ZL,1),size(ZR,1)];
 end
 
@@ -563,7 +604,7 @@ function case_degs_opts_forms()
 rng(3);
 a = 0.5;    b = 2;
 prog0 = new_prog({'s1'});
-call = @(degs,opts) piesos_quadopvar(prog0,1,{'s1'},[a b],1,degs,opts);
+call = @(degs,opts) quadopvar_space(prog0,1,{'s1'},[a b],1,degs,opts);      % DJ (CC), 11/28/2026
 % degs: the same for L and R if an array, cell, struct in/out, or one of L, R
 D = {2,struct('in',2,'out',2),struct('L',2),struct('R',2),struct('L',struct('in',2,'out',2)),...
      struct('R',struct('in',2,'out',2)),struct('L',2,'R',2),{{(0:2)'}},struct('L',{{{(0:2)'}}},'R',{{{(0:2)'}}})};
@@ -637,7 +678,7 @@ prog0 = new_prog({'s1'});
 dims = struct('L',[1;2;1],'R',[2;1]);
 dep = struct('L',[1;1;1],'R',[1;1]);
 degs = struct('L',struct('in',{{1,2,0}},'out',{{1,0,2}}),'R',struct('in',{{0,1}},'out',{{1,1}}));
-[prog,Pmat,ZL,ZR] = piesos_quadopvar(prog0,dims,{'s1'},[a b],dep,degs,struct());
+[prog,Pmat,ZL,ZR] = quadopvar_space(prog0,dims,{'s1'},[a b],dep,degs,struct()); % DJ (CC), 11/28/2026
 mLx = [nrows_3pi(1,f3); 2*nrows_3pi(2,f3); nrows_3pi(0,f3)];
 mRx = [2*nrows_3pi(0,f3); nrows_3pi(1,f3)];
 check_Zop(ZL,mLx,{{(0:1)'},{(0:2)'},{0}},{'s1'},{'s1'});
@@ -650,8 +691,7 @@ end
 function case_structure_spaces()
 % Left and right states in different variables: both map to the space of all
 % variables on which some state depends (left variables first). Mixed
-% (nested), reversed, disjoint, three variables, an unused variable, and
-% variables in different order
+% (nested), reversed, disjoint, three variables
 rng(6);
 a = 0.5;    b = 2;    dm2 = [-1 0.7];     dm3 = [1 3];
 cs = {};
@@ -668,15 +708,9 @@ cs{end+1} = cfg('vL',{'s2'},'vR',{'s1'},'mL',dm2,'mR',[a b],'rL',1,'rR',2,'oL',[
 % three variables, a shared one: (s1,s3) on the left, (s2,s3) on the right
 cs{end+1} = cfg('vL',{'s1','s3'},'vR',{'s2','s3'},'mL',[a b;dm3],'mR',[dm2;dm3],'pL',[1 1],'pR',[1 1],...
                 'rL',[1 0],'rR',[1 1],'oL',[1 0 0],'oR',[0 1 1]);
-% an unused variable in the left list: s4 does not appear
-cs{end+1} = cfg('vL',{'s1','s4'},'vR',{'s1'},'mL',[a b;0 1],'mR',[a b],'pL',[1 0],'pR',1,...
-                'rL',[1 0],'rR',2,'oL',[1 0],'oR',[2 0]);
 % blocks of different dependence on both sides, one state without variables
 cs{end+1} = cfg('dL',[1;1;1],'dR',2,'vL',{'s1','s2'},'vR',{'s2'},'mL',[a b;dm2],'mR',dm2,...
                 'pL',[0 0;1 0;1 1],'pR',1,'rL',[1 1],'rR',1,'oL',[1 0],'oR',[1 1]);
-% variables in different order on the left and right (dummy degree 0)
-cs{end+1} = cfg('vL',{'s2','s1'},'vR',{'s1','s2'},'mL',[dm2;a b],'mR',[a b;dm2],'pL',[1 1],'pR',[1 1],...
-                'rL',[0 0],'rR',[0 0],'oL',[2 1],'oR',[1 2]);
 for c=1:numel(cs)
     cc = cs{c};
     [prog,Pmat,ZL,ZR,prog0,spec] = run_structure(cc,'gen');
@@ -699,8 +733,8 @@ dep = struct('L',[1;1],'R',[1 1]);
 degs = struct('L',struct('in',{{1,2}},'out',{{1,0}}),'R',struct('in',[1 2],'out',[0 1]));
 sw = @(s) struct('L',{s.R},'R',{s.L});
 prog0 = new_prog({'s1','s2'});
-[p1,P1,ZL1,ZR1] = piesos_quadopvar(prog0,dims,vars,dom,dep,degs,struct());
-[p2,P2,ZL2,ZR2] = piesos_quadopvar(prog0,sw(dims),sw(vars),sw(dom),sw(dep),sw(degs),struct());
+[p1,P1,ZL1,ZR1] = quadopvar_space(prog0,dims,vars,dom,dep,degs,struct());   % DJ (CC), 11/28/2026
+[p2,P2,ZL2,ZR2] = quadopvar_space(prog0,sw(dims),sw(vars),sw(dom),sw(dep),sw(degs),struct()); % DJ (CC), 11/28/2026
 assert(isequal(ZL1,ZR2) && isequal(ZR1,ZL2),'Exchanging L and R must exchange ZopL and ZopR.');
 assert(isequal(size(P1),fliplr(size(P2))),'Exchanging L and R must transpose the block structure.');
 for i=1:size(P1,1)
@@ -774,14 +808,6 @@ cc = cfg('vL',{'s1'},'vR',{'s1','s2'},'mL',[a b],'mR',[a b;dm2],'pL',1,'pR',[1 1
 spec.g = psatz_terms(dout,[1 1],1:4);
 spec.EL = cut_E(spec.EL,[1 1]);         spec.ER = cut_E(spec.ER,[1 1]);
 check_sos_LR(prog,Pmat,ZL,ZR,spec,prog0);
-% an unused primary variable: a scalar psatz is applied to the used one only
-cc = cfg('vL',{'s1','s2'},'vR',{'s1'},'mL',[a b;dm2],'mR',[a b],'pL',[1 0],'pR',1,...
-         'rL',[1 0],'rR',1,'oL',[2 0],'oR',[2 0]);
-[prog,Pmat,ZL,ZR,prog0,spec] = run_structure(cc,'pos',struct('psatz',1));
-spec.g = psatz_terms([a b],1,1:2);
-spec.EL = cut_E(spec.EL,1);             spec.ER = cut_E(spec.ER,1);
-check_sos_LR(prog,Pmat,ZL,ZR,spec,prog0);
-assert(~ismember('s2',Pmat{1}.varname),'Pmat must not depend on the unused variable s2.');
 end
 
 function case_sequential()
@@ -791,8 +817,8 @@ rng(12);
 a = 0.5;    b = 2;
 prog0 = new_prog({'s1'});
 degs1 = struct('L',struct('in',1,'out',1),'R',struct('in',2,'out',2));
-[prog1,P1,ZL1,ZR1] = piesos_quadopvar(prog0,1,{'s1'},[a b],1,degs1,struct());
-[prog2,P2,ZL2,ZR2] = piesos_quadopvar(prog1,1,{'s1'},[a b],1,struct('in',1,'out',3),struct('pos',true,'psatz',1));
+[prog1,P1,ZL1,ZR1] = quadopvar_space(prog0,1,{'s1'},[a b],1,degs1,struct()); % DJ (CC), 11/28/2026
+[prog2,P2,ZL2,ZR2] = quadopvar_space(prog1,1,{'s1'},[a b],1,struct('in',1,'out',3),struct('pos',true,'psatz',1)); % DJ (CC), 11/28/2026
 assert(prog1.var.num==1 && prog2.var.num==3,'Expected 1+2 declared variables.');
 spec1 = struct('vused',{{'s1'}},'dom',[a b],'EL',{{{(0:1)'}}},'ER',{{{(0:2)'}}},'g',{no_multiplier()},'mode','gen');
 spec2 = struct('vused',{{'s1'}},'dom',[a b],'EL',{{{(0:2)'}}},'ER',{{{(0:2)'}}},'g',{{@(s) b-s(1),@(s) s(1)-a}},'mode','pos');
@@ -806,11 +832,11 @@ function case_no_variables()
 % a constant matrix
 rng(13);
 prog0 = new_prog({'s1'});
-[prog,Pmat,ZL,ZR] = piesos_quadopvar(prog0,struct('L',[2;1],'R',1),{},zeros(0,2),struct('L',zeros(2,0),'R',zeros(1,0)));
+[prog,Pmat,ZL,ZR] = quadopvar_space(prog0,struct('L',[2;1],'R',1),{},zeros(0,2),struct('L',zeros(2,0),'R',zeros(1,0))); % DJ (CC), 11/28/2026
 assert(isequal(Zdims(ZL),[2;1]) && isequal(Zdims(ZR),1),'ZopL and ZopR must be the identity on the states.');
 spec = struct('vused',{cell(1,0)},'dom',zeros(0,2),'EL',{{cell(1,0),cell(1,0)}},'ER',{{cell(1,0)}},'g',{no_multiplier()},'mode','gen');
 check_sos_LR(prog,Pmat,ZL,ZR,spec,prog0);
-[prog,Pmat,ZL,ZR] = piesos_quadopvar(prog0,[2;1],{},zeros(0,2),zeros(2,0),0,struct('pos',true));
+[prog,Pmat,ZL,ZR] = quadopvar_space(prog0,[2;1],{},zeros(0,2),zeros(2,0),0,struct('pos',true)); % DJ (CC), 11/28/2026
 spec = struct('vused',{cell(1,0)},'dom',zeros(0,2),'EL',{{cell(1,0),cell(1,0)}},'ER',{{cell(1,0),cell(1,0)}},'g',{no_multiplier()},'mode','pos');
 check_sos_LR(prog,Pmat,ZL,ZR,spec,prog0);
 end
@@ -818,8 +844,8 @@ end
 function case_errors()
 prog = new_prog({'s1'});
 dg = struct('in',1,'out',1);
-q1 = @(dims,degs,opts) piesos_quadopvar(prog,dims,{'s1'},[0 1],1,degs,opts);
-q2 = @(dims,dep,degs,opts) piesos_quadopvar(prog,dims,{'s1'},[0 1],dep,degs,opts);
+q1 = @(dims,degs,opts) quadopvar_space(prog,dims,{'s1'},[0 1],1,degs,opts); % DJ (CC), 11/28/2026
+q2 = @(dims,dep,degs,opts) quadopvar_space(prog,dims,{'s1'},[0 1],dep,degs,opts); % DJ (CC), 11/28/2026
 degsLR = struct('L',struct('in',1,'out',1),'R',struct('in',2,'out',1));
 % symmetric and positive: block dimensions and primary monomials must match
 assert_err(@() q1(1,degsLR,struct('pos',true)),'Output dimensions');
@@ -835,17 +861,14 @@ q1(1,degsLR,struct());
 q2(struct('L',[1;1],'R',1),struct('L',[1;1],'R',1),dg,struct());
 q1(1,dg,struct('psatz',0));                             % order 0: no multiplier
 % the same name must have the same domain
-assert_err(@() piesos_quadopvar(prog,1,{'s1'},struct('L',[0 1],'R',[0 2]),1,dg,struct()),'same domain');
-% the inputs for left and right
-assert_err(@() piesos_quadopvar(prog,struct('x',1),{'s1'},[0 1],1,dg,struct()),'array, or as a struct');
-assert_err(@() piesos_quadopvar(prog,struct('L',1,'out',1),{'s1'},[0 1],1,dg,struct()),'only once');
-assert_err(@() piesos_quadopvar(prog,1,struct('R',{{'s1'}},'in',{{'s1'}}),[0 1],1,dg,struct()),'only once');
-assert_err(@() piesos_quadopvar(prog,1,5,[0 1],1,dg,struct()),'cellstr');
-assert_err(@() piesos_quadopvar(prog,1,{'s1','s1'},[0 1;0 1],[1 1],dg,struct()),'distinct');
-assert_err(@() piesos_quadopvar(prog,1,{'s1'},[0 1;0 1],1,dg,struct()),'Domains');
-assert_err(@() piesos_quadopvar(prog,struct('L',1,'R',[1;1]),{'s1'},[0 1],1,dg,struct()),'Dependency array');
-assert_err(@() piesos_quadopvar(prog,1,{'s1'},[0 1],[1 1],dg,struct()),'Dependency array');
-assert_err(@() piesos_quadopvar(prog,1,{'s1'},[0 1],struct('L',1,'R',[1 1]),dg,struct()),'Dependency array');
+assert_err(@() quadopvar_space(prog,1,{'s1'},struct('L',[0 1],'R',[0 2]),1,dg,struct()),'same domain'); % DJ (CC), 11/28/2026
+% the bases ZL, ZR: 'polyopvar' objects only (deleted: the errors of the
+% function spaces as input, DJ (CC), 10/15/2026, and of the struct form,
+% DJ (CC), 11/28/2026)
+x1 = space2basis(1,{'s1'},[0 1],1);
+assert_err(@() piesos_quadopvar(prog,5),'polyopvar');
+assert_err(@() piesos_quadopvar(prog,x1,5),'polyopvar');
+assert_err(@() piesos_quadopvar(prog,struct('dims',1,'vars',{{'s1'}},'dom',[0 1]),[],dg),'polyopvar');
 % options
 assert_err(@() q1(1,dg,5),'struct');
 assert_err(@() q1(1,dg,struct('L',5)),'must be specified as');
@@ -874,7 +897,79 @@ assert_err(@() q1(1,dg,struct('pos',true,'psatz',[1 2])),'1 x N array');
 assert_err(@() q1(1,dg,struct('pos',true,'psatz','a')),'1 x N array');
 assert_err(@() q1(1,dg,struct('pos',true,'psatz',[false;false])),'must be true');
 prog2 = new_prog({'s1','s2'});
-assert_err(@() piesos_quadopvar(prog2,1,{'s1','s2'},[0 1;0 1],[1 0],1,struct('pos',true,'psatz',[1 1])),'no state depends');
 % a variable that only the right operator uses is used for the psatz too
-piesos_quadopvar(prog2,1,struct('L',{{'s1'}},'R',{{'s2'}}),[0 1],1,1,struct('pos',true,'psatz',[1 1]));
+quadopvar_space(prog2,1,struct('L',{{'s1'}},'R',{{'s2'}}),[0 1],1,1,struct('pos',true,'psatz',[1 1])); % DJ (CC), 11/28/2026
+end
+
+
+%% ---- bases as input (DJ (CC), 11/28/2026) ------------------------------
+function case_basis_form()
+% Bases ZL, ZR whose monomials have factors on all variables of their entry
+% (x_i o ... o x_i): the output equals that of the function spaces with the
+% same numbers of copies (whole program, Pmat, ZopL, ZopR, regions), for
+% ZL=ZR, ZL~=ZR, otype 3, psatz and regions. ZR omitted or [] is ZR=ZL
+dom = [0 1;0 2];                    % the domains of new_prog
+xa = polyopvar('xa',polynomial({'s1'}),dom(1,:));
+xb = polyopvar('xb',polynomial({'s1','s2'}),dom);
+prog1 = new_prog({'s1'});           prog2 = new_prog({'s1','s2'});
+cs = {};
+% [x; x o x] on s1, both sides, SOS with psatz, otype 3
+cs{end+1} = {prog1,dmonomials(xa,[1;2]),[],{[1;1],{'s1'},dom(1,:),[1;2]}, ...
+    struct('in',[1;1],'out',1),struct('pos',true,'psatz',1,'otype',3)};
+% [xa; xb] (output-only s2 for xa) left, xb o xb right, general Pmat
+cs{end+1} = {prog2,[xa;xb],otimes(xb,xb), ...
+    {struct('L',[1;1],'R',1),{'s1','s2'},dom,struct('L',[1 0;1 1],'R',[2 2])}, ...
+    1,struct('otype',2)};
+% x o x on s1, tensor-product output, regions, SOS with psatz
+cs{end+1} = {prog1,dmonomials(xa,2),[],{1,{'s1'},dom(1,:),2}, ...
+    struct('in',[0;0],'out',1),struct('otype',2,'intmat','steps','pos',true,'psatz',1)};
+for c=1:numel(cs)
+    [prog0,ZL,ZR,space,degs,opts] = cs{c}{:};
+    A = cell(1,5);      B = cell(1,5);
+    [A{:}] = quadopvar_space(prog0,space{:},degs,opts);                     % DJ (CC), 11/28/2026
+    [B{:}] = piesos_quadopvar(prog0,ZL,ZR,degs,opts);
+    if iscell(A{2}{1})
+        % regions: compare the Pmat of each region
+        for r=1:numel(A{2})
+            assert_same_output({A{1},A{2}{r},A{3},A{4}},{B{1},B{2}{r},B{3},B{4}},sprintf('case %d, region %d',c,r));
+        end
+    else
+        assert_same_output(A(1:4),B(1:4),sprintf('case %d',c));
+    end
+    assert(isequal(A{5},B{5}),'case %d: regions differ.',c);
+    if isempty(ZR)
+        % ZR omitted
+        C = cell(1,4);
+        [C{:}] = piesos_quadopvar(prog0,ZL);
+        D = cell(1,4);
+        [D{:}] = piesos_quadopvar(prog0,ZL,ZL,0,struct());
+        assert_same_output(C,D,sprintf('case %d, ZR omitted',c));
+    end
+end
+% not a basis on the right
+assert_err(@() piesos_quadopvar(prog1,xa,5),'polyopvar');
+end
+
+function case_basis_mixed()
+% x1(s1) o x2(s1,s2), tensor-product output: each factor on its own
+% variables (27 rows at degree 0, not 81), copies s1_1, s1_2 and s2_1 (not
+% s2_2), and Pmat, with degree 1 in the primary variables, in these copies
+% only; in the other order, the same copies
+dom = [0 1;0 2];
+x1 = polyopvar('x1',polynomial({'s1'}),dom(1,:));
+x2 = polyopvar('x2',polynomial({'s1','s2'}),dom);
+Zf = dmonomials([x1;x2],[1 1],'full');
+prog0 = new_prog({'s1','s2'});
+for k=1:2
+    Z = Zf{k,:};
+    [~,Pmat,ZL,ZR] = piesos_quadopvar(prog0,Z,[],struct('in',0,'out',1),struct('otype',2,'sym',true));
+    assert(isequal(size(ZL),[27,1]) && isequal(ZL,ZR),'order %d: ZopL must have 27 rows, ZopR=ZopL.',k);
+    assert(isequal(full(ZL.depmat.out),[2,1]),'order %d: copies %s, expected [2 1].',k,mat2str(full(ZL.depmat.out)));
+    assert(isequal(sort(Pmat{1,1}.varname(:))',{'s1_1','s1_2','s2_1'}),'order %d: Pmat in %s, expected s1_1, s1_2, s2_1.',k,strjoin(Pmat{1,1}.varname,', '));
+end
+% with x2 o x2 on the right: copies [2 2], Pmat in all four copies
+[~,Pmat,ZL,ZR] = piesos_quadopvar(prog0,Zf{1,:},otimes(x2,x2),struct('in',0,'out',1),struct('otype',2));
+assert(isequal(full(ZL.depmat.out),[2,1]) && isequal(full(ZR.depmat.out),[2,2]),'copies of ZopL, ZopR.');
+assert(isequal(size(ZR),[81,1]),'ZopR must have 81 rows.');
+assert(isequal(sort(Pmat{1,1}.varname(:))',{'s1_1','s1_2','s2_1','s2_2'}),'Pmat in %s, expected all copies.',strjoin(Pmat{1,1}.varname,', '));
 end

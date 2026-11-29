@@ -45,11 +45,11 @@ function [prog,g,Qmat,Zop,Z] = piesos_ineq(prog,f,opts)
 % NOTES
 % - If F is a 'dpvar', 'polynomial', or 'double' object, F>=0 is
 %   enforced using `sosineq`, and only the output PROG can be requested.
-% - A monomial in the basis Z of g cannot mix states that depend on
-%   different spatial variables, e.g. x1(s1)*x2(s1,s2). Such monomials
-%   are discarded with a warning (id PIESOS:ineq:mixedDependence), which
-%   makes F>=0 conservative, e.g. for terms such as (x1*x2)^2. If no
-%   monomials remain, F=0 is imposed, with g=0 and Qmat, Zop, Z empty.
+% - A monomial in the basis Z of g may combine states that depend on
+%   different spatial variables, e.g. x1(s1)*x2(s1,s2): each factor of
+%   Zop acts on the variables of its state (see `monopmat`). If no
+%   monomials remain in half the Newton polytope of F, F=0 is imposed,
+%   with g=0 and Qmat, Zop, Z empty.
 % - The degrees d (of the dummy variables in Zop, the same in each
 %   factor) and p (of the primary variables, in Qmat) follow from the
 %   exponents of the monomials in the dummy variables of the kernels of
@@ -103,7 +103,7 @@ function [prog,g,Qmat,Zop,Z] = piesos_ineq(prog,f,opts)
 % authorship, and a brief description of modifications
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
-% DJ, 11/24/2026: Initial coding;
+% DJ, 11/28/2026: Initial coding;
 
 % % Check the inputs
 % Check the program structure
