@@ -190,8 +190,6 @@ classdef (InferiorClasses={?dpvar,?polynomial}) pie_struct                  % DJ
 % DJ, 11/20/2026: pie2pde fields X, T, Tw, Tu, W, U, Y, Z (were x, w, u,
 %                   y, z), with T, Tw, Tu the maps to the PDE state;
 % DJ, 11/25/2026: Drop the retired 'opvar2d' class from InferiorClasses;
-% MMP, 11/27/2026: copvar, cdopvar renamed opvar, dopvar, with the
-%                   functions of the rename table; names only.
 
 properties
     % The dynamics

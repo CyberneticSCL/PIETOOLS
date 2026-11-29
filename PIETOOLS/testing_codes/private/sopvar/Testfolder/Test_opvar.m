@@ -52,10 +52,6 @@ function Test_opvar()
 % authorship, and a brief description of modifications
 %
 % Initial coding MMP, 09/17/2026
-% MMP, 09/25/2026: Renamed the container classes mopvar -> copvar and
-%                  mdopvar -> cdopvar, with every file and function named after
-%                  them. Mechanical rename, no functional change. Renamed here:
-%                  Test_mopvar -> Test_copvar. File was 'Test_mopvar.m'.
 % DJ, 11/18/2026: Account for updated `size` function.
 
 warning('off','sopvar:noncanonicalMultiplier');

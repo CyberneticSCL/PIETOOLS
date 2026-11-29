@@ -61,8 +61,6 @@
 %   states and outputs in solution.timedep.primary{2} and regulated{1};
 %   lpiscript_sop runs the executives, with lpisettings_sop('heavy') for
 %   stability and the L2-gain; help text revised.
-% MMP, 11/28/2026: _sop dropped from the names of the executives, LPI
-%   and settings functions (2025 names where they exist); names only.
 
 % Clear the workspace
 clear

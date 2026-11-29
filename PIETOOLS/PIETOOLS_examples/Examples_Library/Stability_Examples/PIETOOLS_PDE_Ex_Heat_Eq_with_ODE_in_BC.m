@@ -68,8 +68,6 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Heat_Eq_with_ODE_in_BC(GUI,params) %
 % MMP, 11/22/2026: st with the upper-integral basis operator at s-length 1,
 %   the smallest storage found that certifies both stability tests under an
 %   acceptance that also bounds the residual of the solve.
-% MMP, 11/28/2026: _sop dropped from the names of the executives, LPI
-%   and settings functions (2025 names where they exist); names only.
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');

@@ -71,8 +71,6 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Heat_Eq_with_Distributed_Disturbance
 %   value (dD = 0 removed): the smallest setting found that certifies the
 %   gain bound under an acceptance that also bounds the residual of the
 %   solve.
-% MMP, 11/28/2026: _sop dropped from the names of the executives, LPI
-%   and settings functions (2025 names where they exist); names only.
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');

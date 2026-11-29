@@ -98,8 +98,6 @@
 %   a DDE without delay is an error in the converters, and ny = randi(maxn)
 %   likewise, since the estimator the block calls (Hinf_estimator = 1)
 %   errors without a sensed output.
-% MMP, 11/28/2026: _sop dropped from the names of the executives, LPI
-%   and settings functions (2025 names where they exist); names only.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

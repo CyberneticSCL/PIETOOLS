@@ -78,8 +78,6 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Timoshenko_Beam_2(GUI,params)   % DB
 %   st, the recommended settings of the dual stability test;
 %   stability_form = 'Q' set in the base workspace; help and comments
 %   revised.
-% MMP, 11/28/2026: _sop dropped from the names of the executives, LPI
-%   and settings functions (2025 names where they exist); names only.
 % function [PDE_t,PDE_b] = PIETOOLS_PDE_Ex_Timoshenko_Beam_2(GUI,params)    % DB, MMP, 11/21/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE

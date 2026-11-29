@@ -18,8 +18,6 @@ function p = pielr_evaldp(V,dtab,RRx)                                       % CC
 % Nothing is ever full()'d on the decision-variable axis: rows of C are the
 % ~q dimension (CLAUDE.md section 2).
 %
-% MMP, 11/26/2026: "a dopvar" above reads "a 2025 dopvar", so that it does not
-%   describe the container once cdopvar is renamed dopvar (comment-only).
 
 if isempty(V) || isa(V,'double') || isa(V,'polynomial')
     p = V;  return

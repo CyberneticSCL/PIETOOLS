@@ -98,8 +98,6 @@ function PIE = convert_PIETOOLS_PDE(PDE,comp_order,flag)
 % MMP, 11/19/2026: Release comment pass (comment-only).
 % DJ, 11/20/2026: Take all constraints (K, Kw, Ku) from
 %                   convert_PIETOOLS_BVP; new pie2pde fields;
-% MMP, 11/27/2026: copvar, cdopvar renamed opvar, dopvar, with the
-%                   functions of the rename table; names only.
 
 % % % Pass PDEs in the legacy formats to the legacy converters, and
 % % % convert other structures to pde_struct

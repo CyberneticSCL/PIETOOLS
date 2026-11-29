@@ -20,7 +20,7 @@ function X = pielr_evalop(prog,X)                                           % CC
 %   pielr_certify, maintainer: "port or retire"). Containers and dpvar remain.
 % MMP, 11/26/2026: the opvar and opvar2d tests of the pass-through deleted,
 %   with the sentence on them in the container block: dead since f83486c8,
-%   and once copvar is renamed opvar the containers return above anyway.
+%   and the containers return above.
 % MMP, 11/26/2026: the first help line names the classes the code dispatches
 %   on since the 11/22/2026 entry (comment-only).
 

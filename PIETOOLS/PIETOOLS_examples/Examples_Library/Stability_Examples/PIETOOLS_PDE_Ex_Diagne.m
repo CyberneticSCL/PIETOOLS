@@ -68,8 +68,6 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Diagne(GUI,params)              % DB
 %   in the base workspace; help and comments revised.
 % function [PDE_t,PDE_b] = PIETOOLS_PDE_Ex_Diagne(GUI,params)               % DB, MMP, 11/21/2026 (was)
 % DJ, 11/21/2026: Overrides in params apply to Hs, Vs, Bs, g and Cf;
-% MMP, 11/28/2026: _sop dropped from the names of the executives, LPI
-%   and settings functions (2025 names where they exist); names only.
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');

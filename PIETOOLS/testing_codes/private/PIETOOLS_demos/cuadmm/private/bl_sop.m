@@ -21,8 +21,6 @@ function [fn,fa] = bl_sop(exec)                                             % CC
 % (block partition, slack sizing), so values banked on the stock path
 % (bl_expect.tsv, results/2026-09-24) do not carry over.
 %
-% MMP, 11/26/2026: "the opvar removal" reads "the 2025 opvar removal", for the
-%   rename copvar -> opvar (comment-only).
 
 M = {'PIE2PDEstability',          'PIETOOLS_stability',      {'Q'};
      'PIE2PDEstability_dual',     'PIETOOLS_stability',      {'Qd'};

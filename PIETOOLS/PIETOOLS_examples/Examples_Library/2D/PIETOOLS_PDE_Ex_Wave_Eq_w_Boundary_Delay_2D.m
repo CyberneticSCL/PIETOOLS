@@ -81,8 +81,6 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Wave_Eq_w_Boundary_Delay_2D(GUI,params) % 
 %   recommended settings of the stability test; stability_form = 'Q' set in
 %   the base workspace; help revised (OUTPUT lists no PDE_b, which is not
 %   returned; the BCs assume b = 1), license added.
-% MMP, 11/28/2026: _sop dropped from the names of the executives, LPI
-%   and settings functions (2025 names where they exist); names only.
 % function [PDE_t] = PIETOOLS_PDE_Ex_Wave_Eq_w_Boundary_Delay_2D(GUI,params) % MMP, 11/21/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE

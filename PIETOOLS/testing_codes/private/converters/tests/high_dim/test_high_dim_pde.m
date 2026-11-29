@@ -64,8 +64,8 @@ function results = test_high_dim_pde(dims,names,nrep)
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding DJ - 11/25/2026
-% MMP - 11/29/2026: apply_cop tests isa(P,'opvar'); 'copvar' was renamed
-%   'opvar' on 11/27/2026, and the old test treated every operator as zero.
+% MMP - 11/29/2026: apply_cop tests isa(P,'opvar'); the old class test
+%   treated every operator as zero.
 
 if nargin<1 || isempty(dims),  dims = 4;  end
 if nargin<3 || isempty(nrep),  nrep = 1;  end

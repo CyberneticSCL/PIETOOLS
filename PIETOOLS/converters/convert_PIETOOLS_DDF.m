@@ -71,8 +71,6 @@ function PIE=convert_PIETOOLS_DDF(DDF,out_type)
 %   the PIE are 'copvar' containers of 'sopvar' blocks, not 'opvar' objects;
 %   the spatial variable and domain are set in PIE.space (vars, dom); help
 %   and comments revised.
-% MMP, 11/27/2026: copvar, cdopvar renamed opvar, dopvar, with the
-%   functions of the rename table; names only.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Convert DDF to 4-PI representation

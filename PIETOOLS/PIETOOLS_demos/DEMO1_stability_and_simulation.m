@@ -63,10 +63,6 @@
 %   lpiprogram(pie.vars,pie.dom), P = poscopvar(prog,T,2) +
 %   1e-4*eye_copvar_sop(P) and lpi_ineq_sop, in place of poslpivar and
 %   lpi_ineq; the predefined test is lpiscript_sop; help text revised.
-% MMP, 11/27/2026: copvar, cdopvar renamed opvar, dopvar, with the
-%   functions of the rename table; names only.
-% MMP, 11/28/2026: _sop dropped from the names of the executives, LPI
-%   and settings functions (2025 names where they exist); names only.
 
 % Clear the workspace and figures; print each line as it runs
 clear; clc; close all; clear stateNameGenerator

@@ -83,8 +83,6 @@ function PIE = initialize(PIE)
 % MMP, 11/19/2026: Release comment pass (comment-only).
 % DJ, 11/25/2026: Remove the conversion of the retired 'opvar' and
 %                   'opvar2d' classes;
-% MMP, 11/27/2026: copvar, cdopvar renamed opvar, dopvar, with the
-%                   functions of the rename table; names only.
 
 % Names of the operators, with the output (row) space of the operator
 % specified by the row type, and the input (column) space by the column.

@@ -107,8 +107,6 @@ function PIE_lft = pielft(PIE1,PIE2)
 % MMP, 11/19/2026: Release comment pass (comment-only).
 % DJ, 11/20/2026: Match the spaces of a PIE without spatial variables to
 %                   those of a PIE with;
-% MMP, 11/27/2026: copvar, cdopvar renamed opvar, dopvar, with the
-%                   functions of the rename table; names only.
 
 % % Right now, support only exactly two arguments.
 if nargin~=2

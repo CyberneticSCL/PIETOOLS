@@ -142,8 +142,6 @@
 %   are reset with the flags; the 2-D message names st; table of contents
 %   (test, form, stability notion of each case), help and license revised.
 % DJ (CC), 11/23/2026: Error for an index of no example;
-% MMP, 11/28/2026: _sop dropped from the names of the executives, LPI
-%   and settings functions (2025 names where they exist); names only.
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 

@@ -80,8 +80,6 @@ function PIE_out=convert_PIETOOLS_PDE_terms_legacy(PDE)
 %   pie_op: the zero operator for an empty channel); the PIE is initialized;
 %   the opvar code, the zero filling of DJ, 09/29/2021 included, is
 %   commented out; help and comments revised.
-% MMP, 11/27/2026: copvar, cdopvar renamed opvar, dopvar, with the
-%   functions of the rename table; names only.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % The following script performs error checking operations and sets

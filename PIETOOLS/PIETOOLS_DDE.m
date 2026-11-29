@@ -76,10 +76,6 @@
 %   H-infinity gain tests (the dual appends 'd'); the DDE is initialized
 %   once; the direct conversion calls convert_PIETOOLS_DDE2PIE_legacy; the
 %   PIESIM initial condition is uinput.ic; help and comments revised.
-% MMP, 11/27/2026: copvar, cdopvar renamed opvar, dopvar, with the
-%   functions of the rename table; names only.
-% MMP, 11/28/2026: _sop dropped from the names of the executives, LPI
-%   and settings functions (2025 names where they exist); names only.
 %
 close all; clear; %path(pathdef); 
 clc;

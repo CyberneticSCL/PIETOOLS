@@ -48,8 +48,6 @@
 %   Top was an opvar, converted by OP2COPVAR_SOP, so the demo stopped
 %   without the opvar class; T is the container the conversion returned.
 % DJ, 11/23/2026: Declare T using `get_op`;
-% MMP, 11/28/2026: _sop dropped from the names of the executives, LPI
-%   and settings functions (2025 names where they exist); names only.
 
 clc; clear; clear stateNameGenerator;
 echo on

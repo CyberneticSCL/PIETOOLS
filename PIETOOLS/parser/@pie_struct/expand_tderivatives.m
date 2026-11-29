@@ -90,8 +90,6 @@ function [PIE,tdiff_tab] = expand_tderivatives(PIE,tdiff_list,suppress_summary)
 % MMP, 11/19/2026: Release comment pass (comment-only).
 % DJ, 11/20/2026: Use pie2pde.X (was x), and adjust pie2pde.T;
 % DJ, 11/23/2026: Error for a map pde2pie.x.C with off-diagonal blocks;
-% MMP, 11/27/2026: copvar, cdopvar renamed opvar, dopvar, with the
-%                   functions of the rename table; names only.
 
 % % % Check the inputs
 if nargin<2

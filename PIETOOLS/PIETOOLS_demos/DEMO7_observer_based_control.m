@@ -89,10 +89,6 @@
 %   returns containers, which op2copvar_sop returned unchanged, and the
 %   function is retired. "Converted to copvar objects by op2copvar_sop" in
 %   the entry of 11/21/2026 no longer holds.
-% MMP, 11/27/2026: copvar, cdopvar renamed opvar, dopvar, with the
-%   functions of the rename table; names only.
-% MMP, 11/28/2026: _sop dropped from the names of the executives, LPI
-%   and settings functions (2025 names where they exist); names only.
 
 % Clear the workspace and figures; print each line as it runs
 clear; clc; close all; clear stateNameGenerator

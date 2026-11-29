@@ -29,8 +29,6 @@ function s2d = set2d_deg(Dup,dmult)
 % MMP, 11/17/2026: the stock 2-D struct from SETTINGS_2D_STOCK('light'):
 %   the tiers carry no settings_2d since 11/17/2026 (work package 5); the
 %   same values.
-% MMP, 11/26/2026: the psatz remark names the 2025 poslpivar, on which it was
-%   measured, so that it does not describe the renamed poscopvar (comment-only).
 if nargin<2, dmult = []; end
 % The 2-D storage of the container 'light' preset: equal to
 % settings_PIETOOLS_light_2D(), which is leaving the path.

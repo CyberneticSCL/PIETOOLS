@@ -72,8 +72,6 @@
 %   text revised.
 % MMP, 11/22/2026: help names example 1 of examples_FI_library_PIETOOLS,
 %   which computes c^2, and PIETOOLS_FI.m;
-% MMP, 11/28/2026: _sop dropped from the names of the executives, LPI
-%   and settings functions (2025 names where they exist); names only.
 % MMP, 11/29/2026: help counts 15 inequalities in the FI library (was 17,
 %   MMP 11/22/2026), the number since AT, 11/25/2026.
 

@@ -62,8 +62,6 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Transport_Eq_with_Disturbance2(GUI,params)
 %   the form 'c' the dual test certified the bound at no setting tried
 %   under an acceptance that also bounds the residual of the solve. st: the
 %   smallest storage found that certifies both tests.
-% MMP, 11/28/2026: _sop dropped from the names of the executives, LPI
-%   and settings functions (2025 names where they exist); names only.
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');

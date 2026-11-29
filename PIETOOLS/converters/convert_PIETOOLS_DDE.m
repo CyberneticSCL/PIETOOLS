@@ -67,8 +67,6 @@ function [DDF,PIE] = convert_PIETOOLS_DDE(DDE,out_type)
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding: DJ, 09/29/2022
 % MMP, 11/21/2026: Changes since PIETOOLS 2025: help and comments revised.
-% MMP, 11/27/2026: copvar, cdopvar renamed opvar, dopvar, with the
-%   functions of the rename table; names only.
 %
 
 % Check that desired conversion makes sense.

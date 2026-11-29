@@ -80,10 +80,6 @@
 %   DDE (DDE2DDF = 1) is converted by convert_PIETOOLS_DDE2PIE_legacy or,
 %   with DDF_min = 1, through its minimal DDF; sosineq_on removed; help and
 %   comments revised.
-% MMP, 11/27/2026: copvar, cdopvar renamed opvar, dopvar, with the
-%   functions of the rename table; names only.
-% MMP, 11/28/2026: _sop dropped from the names of the executives, LPI
-%   and settings functions (2025 names where they exist); names only.
 %
 % addpath(genpath('.')) % makes sure any local version  of SOSTOOLS in the
 % current folder is at the head of the path (Troubleshooting purposes only)

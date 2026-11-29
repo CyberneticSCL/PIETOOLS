@@ -48,8 +48,6 @@
 %   final.primary, the outputs in regulated{1}; the DDE and its closed loop
 %   start from x(0) = [1,1]; lpiscript_sop computes the controller; help
 %   text revised.
-% MMP, 11/28/2026: _sop dropped from the names of the executives, LPI
-%   and settings functions (2025 names where they exist); names only.
 
 % Clear the workspace and figures
 clc; clear; close all; clear stateNameGenerator

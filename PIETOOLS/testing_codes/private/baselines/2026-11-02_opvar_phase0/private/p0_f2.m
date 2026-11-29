@@ -108,9 +108,9 @@ function f = p0_fixop(Xin, name, label)
 f = [];
 % BEGIN MMP, 11/26/2026: deleted: the branch for opvar and opvar2d inputs,
 % converted by op2copvar_sop (retired 11/26; the classes left the path on
-% 11/08). Once opvar is renamed opvar, containers would take that branch on
-% the rename export only, and F2 would differ for a harness reason. The
-% output keeps the field legacy, always false.
+% 11/08). Containers, of class opvar, would take that branch, and F2 would
+% differ for a harness reason. The output keeps the field legacy, always
+% false.
 legacy = false;
 if isa(Xin,'opvar')
     X = Xin;

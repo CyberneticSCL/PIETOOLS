@@ -56,10 +56,6 @@ close all; clc; clear; clear stateNameGenerator
 %   Step 4b plots the PIESIM output fields primary and grid, in 2-D the
 %   states in s1 and in (s1,s2) at the middle node in s2; help and comments
 %   revised.
-% MMP, 11/27/2026: copvar, cdopvar renamed opvar, dopvar, with the
-%   functions of the rename table; names only.
-% MMP, 11/28/2026: _sop dropped from the names of the executives, LPI
-%   and settings functions (2025 names where they exist); names only.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

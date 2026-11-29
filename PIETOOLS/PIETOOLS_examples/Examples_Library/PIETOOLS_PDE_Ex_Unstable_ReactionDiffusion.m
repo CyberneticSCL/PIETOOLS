@@ -62,8 +62,6 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Unstable_ReactionDiffusion(GUI,params) % M
 %   2025 code loaded the GUI file of the Euler-Bernoulli beam example);
 %   help revised (OUTPUT lists no PDE_b, which is not returned; no
 %   parameter can be set), license added.
-% MMP, 11/28/2026: _sop dropped from the names of the executives, LPI
-%   and settings functions (2025 names where they exist); names only.
 % function       [PDE_t] = PIETOOLS_PDE_Ex_Unstable_ReactionDiffusion(GUI,params) % MMP, 11/21/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE

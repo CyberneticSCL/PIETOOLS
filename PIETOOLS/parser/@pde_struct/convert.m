@@ -78,8 +78,6 @@ function PIE = convert(PDE,out_type)
 %                   pie2pde.X, T, Tw, Tu; print a heading and summary;
 % DJ, 11/25/2026: Order the components of xf of a BVP by their number of
 %                   variables, as for a PDE with dynamics;
-% MMP, 11/27/2026: copvar, cdopvar renamed opvar, dopvar, with the
-%                   functions of the rename table; names only.
 
 % We support only PDE to PIE conversion. The second argument is 'pie', or
 % flags of the converter, with the 'pie' left out.

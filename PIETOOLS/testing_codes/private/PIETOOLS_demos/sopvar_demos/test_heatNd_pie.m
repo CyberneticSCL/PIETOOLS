@@ -38,8 +38,8 @@ function R = test_heatNd_pie(dostock)
 %   opvar-field accessors; a 'copvar' is not an 'opvar', so it went to the
 %   2-D branch. Help to match.
 % MMP, 11/26/2026: the 'opvar' test of STOCK_APPLY dropped: the class is
-%   retired, and once copvar is renamed opvar it would send every container,
-%   2-D and 3-D ones included, to the 1-D branch.
+%   retired, and the test would send every container, 2-D and 3-D ones
+%   included, to the 1-D branch.
 % MMP, 11/26/2026: the help of (g) and of STOCK_APPLY names the 1-D and 2-D
 %   field layouts and the 2025 classes that define them (comment-only).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

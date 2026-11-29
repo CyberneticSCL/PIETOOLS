@@ -65,10 +65,6 @@
 %   with its default options, in place of poslpivar and lpi_ineq with
 %   opts.psatz = 2; lpigetsol_sop reads the solution; the predefined
 %   executive is lpiscript_sop; help text revised.
-% MMP, 11/27/2026: copvar, cdopvar renamed opvar, dopvar, with the
-%   functions of the rename table; names only.
-% MMP, 11/28/2026: _sop dropped from the names of the executives, LPI
-%   and settings functions (2025 names where they exist); names only.
 
 % Clear the workspace and figures; print each line as it runs
 clc; clear; close all; clear stateNameGenerator

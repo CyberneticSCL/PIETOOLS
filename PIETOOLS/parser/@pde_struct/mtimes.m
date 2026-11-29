@@ -53,8 +53,6 @@ function PDE_out = mtimes(C,PDE_in)
 % DJ, 11/24/2026: Split a non-square matrix such as [1;0] times a nonlinear
 %                   term over its columns, also if it equals c*eye(m,n);
 % DJ, 11/25/2026: Remove multiplication with the retired 'opvar' class;
-% MMP, 11/27/2026: copvar, cdopvar renamed opvar, dopvar, with the
-%                   functions of the rename table; names only.
 
 % % % Process the inputs
 

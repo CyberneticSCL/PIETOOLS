@@ -88,8 +88,6 @@ function PIEcl = closedLoopPIE(PIE, K, type)
 % authorship, and a brief description of modifications
 %
 % Initial coding SS - 5/30/2021
-% MMP, 11/27/2026: copvar, cdopvar renamed opvar, dopvar, with the
-%   functions of the rename table; names only.
 
 if nargin==2
     type = 'controller';

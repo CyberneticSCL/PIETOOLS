@@ -51,10 +51,6 @@
 %   with the trace of C1*W*C1' by trace_rn_sop, in place of poslpivar,
 %   lpi_ineq and trace(Aux.P); lpigetsol_sop reads the solution; help text
 %   revised.
-% MMP, 11/27/2026: copvar, cdopvar renamed opvar, dopvar, with the
-%   functions of the rename table; names only.
-% MMP, 11/28/2026: _sop dropped from the names of the executives, LPI
-%   and settings functions (2025 names where they exist); names only.
 
 
 % Clear the workspace and figures; print each line as it runs

@@ -59,9 +59,8 @@ function T = transl_mod(T,I)
 %   T.I is no longer set to I; help and comments revised.
 % MMP, 11/26/2026: Each kernel is translated in a local K and assigned to
 %   T once. The setter of a container rejects a kernel in the auxiliary
-%   variables sbar, thetabar, so a 1-D container, admitted by the check
-%   once copvar is renamed opvar, stopped at T.Q1. Structs give the same
-%   kernels as before.
+%   variables sbar, thetabar, so a 1-D container, admitted by the check,
+%   stopped at T.Q1. Structs give the same kernels as before.
 
 
 if nargin==1

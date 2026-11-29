@@ -73,8 +73,6 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Euler_Bernoulli_Beam_Eq(index,GUI,pa
 %   error; new output st, the recommended settings of the stability tests
 %   by case; stability_form = 'P' (13, 13.1) or 'Q' (13.2) set in the base
 %   workspace; help and comments revised.
-% MMP, 11/28/2026: _sop dropped from the names of the executives, LPI
-%   and settings functions (2025 names where they exist); names only.
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');

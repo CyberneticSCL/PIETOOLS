@@ -32,9 +32,8 @@ end
 % BEGIN MMP, 11/26/2026: deleted, CC 09/23/2026: the enumeration of the
 % properties of opvar and dopvar (4 properties, 6 leaves) and of opvar2d and
 % dopvar2d (16, 36), its leaf-count assert, and the local function mxc.
-% Those classes left the path (f83486c8); once dopvar is renamed dopvar, a
-% dopvar would reach that enumeration and fail the assert. Any other class
-% is an input error.
+% Those classes left the path (f83486c8); a container dopvar would reach
+% that enumeration and fail the assert. Any other class is an input error.
 error('pielr_maxop:input','expected an opvar (a substituted container), got %s',class(X));
 % END MMP, 11/26/2026
 end

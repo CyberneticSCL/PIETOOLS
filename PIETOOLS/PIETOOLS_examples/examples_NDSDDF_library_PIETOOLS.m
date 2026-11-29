@@ -80,8 +80,6 @@
 %   tau(i) = i (were n), and st, its recommended settings; the other blocks
 %   carry, commented, their st and the form of their test (stability_form);
 %   help and license added.
-% MMP, 11/28/2026: _sop dropped from the names of the executives, LPI
-%   and settings functions (2025 names where they exist); names only.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% %%%%% Neutral Type Systems

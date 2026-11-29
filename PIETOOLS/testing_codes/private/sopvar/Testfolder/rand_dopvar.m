@@ -54,11 +54,6 @@ function Pop = rand_dopvar(spaces,dims,dom,deg,ndec,dnsty,occ)
 % authorship, and a brief description of modifications
 %
 % Initial coding MMP, 09/18/2026
-% MMP, 09/25/2026: Renamed the container classes mopvar -> copvar and
-%                  mdopvar -> cdopvar, with every file and function named after
-%                  them. Mechanical rename, no functional change. Renamed here:
-%                  rand_mdopvar -> rand_cdopvar, rand_mopvar -> rand_copvar.
-%                  File was 'rand_mdopvar.m'.
 
 if ~isstruct(spaces) || ~isfield(spaces,'out') || ~isfield(spaces,'in')
     error('rand_dopvar:badSpaces',...

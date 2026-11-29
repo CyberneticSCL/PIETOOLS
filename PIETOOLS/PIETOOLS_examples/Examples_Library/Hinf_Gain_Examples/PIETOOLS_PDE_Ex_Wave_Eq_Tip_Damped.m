@@ -72,8 +72,6 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Wave_Eq_Tip_Damped(GUI,params)  % MM
 % MMP, 11/22/2026: st with theta-length 1 for the upper-integral basis
 %   operator, the smallest setting found that certifies both gain bounds
 %   under an acceptance that also bounds the residual of the solve.
-% MMP, 11/28/2026: _sop dropped from the names of the executives, LPI
-%   and settings functions (2025 names where they exist); names only.
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');

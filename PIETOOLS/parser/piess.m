@@ -123,12 +123,6 @@ function PIE = piess(Top,Aop,Bop,Cop,Dop)
 % DJ, 11/23/2026: Pass the variables of all copvar operators to the PIE;
 % DJ, 11/25/2026: Do not accept the retired 'opvar' and 'opvar2d' classes,
 %                   and ask for 'copvar' operators in the error messages;
-% MMP, 11/26/2026: two comments on the removed construction from operators
-%                   of the 2025 'opvar' class name that class as such, so that
-%                   they still read correctly once copvar is renamed opvar
-%                   (comment-only);
-% MMP, 11/27/2026: copvar, cdopvar renamed opvar, dopvar, with the
-%                   functions of the rename table; names only.
 
 
 % % % Process the inputs

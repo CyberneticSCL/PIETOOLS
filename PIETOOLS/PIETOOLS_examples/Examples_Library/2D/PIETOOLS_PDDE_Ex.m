@@ -63,8 +63,6 @@ function [PDE_t,st] = PIETOOLS_PDDE_Ex(GUI,params)                          % MM
 %   the base workspace; the delays tau are set before params is evaluated,
 %   so params can change them; the unused pvar s t removed; help corrected
 %   (states x2, x3, output over [0,pi]), license added.
-% MMP, 11/28/2026: _sop dropped from the names of the executives, LPI
-%   and settings functions (2025 names where they exist); names only.
 % function [PDE_t] = PIETOOLS_PDDE_Ex(GUI,params)                           % MMP, 11/21/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE

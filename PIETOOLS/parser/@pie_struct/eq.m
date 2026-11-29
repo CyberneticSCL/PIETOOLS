@@ -44,8 +44,6 @@ function logval=eq(objA, objB)
 % DJ, 10/29/2026: Update to new pie_struct structure;
 % MMP, 11/19/2026: Release comment pass (comment-only).
 % DJ, 11/23/2026: Compare the spatial variables in any order;
-% MMP, 11/27/2026: copvar, cdopvar renamed opvar, dopvar, with the
-%   functions of the rename table; names only.
 
 
 % List of the operators to compare.

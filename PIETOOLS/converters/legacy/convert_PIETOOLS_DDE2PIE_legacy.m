@@ -85,8 +85,6 @@ function PIE=convert_PIETOOLS_DDE2PIE_legacy(DDE)
 %   D12, D22 and Tu act on u, with nu columns, also when nu ~= nw; the
 %   spatial variable and domain are set in PIE.space and the PIE is
 %   initialized; help and comments revised.
-% MMP, 11/27/2026: copvar, cdopvar renamed opvar, dopvar, with the
-%   functions of the rename table; names only.
 
 disp('WARNING: convert_PIETOOLS_DDE2PIE is no longer supported! Direct conversion of DDE to PIE is NOT recommended and may result in very large computation times!!! Please use minimize_PIETOOLS_DDE2PIE instead!')
 
