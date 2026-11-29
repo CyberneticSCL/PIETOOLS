@@ -32,7 +32,7 @@
 % link: https://arxiv.org/pdf/1910.01338.pdf
 %                                                                           % MMP, 11/22/2026
 % Example 1 of examples_FI_library_PIETOOLS computes c^2 for this           % MMP, 11/22/2026
-% inequality on [0,b]; that library holds 17 functional inequalities,       % MMP, 11/22/2026
+% inequality on [0,b]; that library holds 15 functional inequalities,       % MMP, 11/29/2026
 % and PIETOOLS_FI.m runs any of them.                                       % MMP, 11/22/2026
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -74,6 +74,8 @@
 %   which computes c^2, and PIETOOLS_FI.m;
 % MMP, 11/28/2026: _sop dropped from the names of the executives, LPI
 %   and settings functions (2025 names where they exist); names only.
+% MMP, 11/29/2026: help counts 15 inequalities in the FI library (was 17,
+%   MMP 11/22/2026), the number since AT, 11/25/2026.
 
 % Clear the workspace; print each line as it runs
 clc; clear; clear stateNameGenerator;
