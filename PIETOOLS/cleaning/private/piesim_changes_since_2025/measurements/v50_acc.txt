@@ -1,0 +1,4 @@
+PIESIM -> C:\Users\mpeet\AppData\Local\Temp\claude\363c499c6332a503\de2142cd-d5b6-4163-a69d-dece769d2214\scratchpad\piesim\v50\PIETOOLS\PIESIM\PIESIM_routines\PIESIM.m
+2D ex 1: tf 0.1, max|x - exact| 2.078e-03, max|exact| 3.243e-01
+2D ex 3: tf 0.1, max|x - exact| 6.968e-07, max|exact| 6.219e+00
+2D ex 4: tf 0.1, max|x - exact| 1.045e-03, max|exact| 3.727e-01

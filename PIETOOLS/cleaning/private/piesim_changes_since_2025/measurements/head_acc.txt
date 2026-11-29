@@ -1,0 +1,4 @@
+PIESIM -> C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\PIESIM\PIESIM_routines\PIESIM.m
+2D ex 1: tf 0.1, max|x - exact| 2.078e-03, max|exact| 3.243e-01
+2D ex 3: tf 0.1, max|x - exact| 6.968e-07, max|exact| 6.219e+00
+2D ex 4: tf 0.1, max|x - exact| 1.045e-03, max|exact| 3.727e-01
