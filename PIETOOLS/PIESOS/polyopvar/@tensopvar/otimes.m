@@ -1,34 +1,34 @@
-function C = otimes(A,B,type)
-% C = OTIMES(A,B,TYPE) returns the tensor product of the tensor-PI
-% operators A and B, so that, for the default TYPE=[1,2],
+function C = otimes(A,B,otype)
+% C = OTIMES(A,B,OTYPE) returns the tensor product of the tensor-PI
+% operators A and B, so that, for the default OTYPE=[1,2],
 %   (C*(x o y))(s) = (A*x)(s).*(B*y)(s).
 %
 % INPUTS
-% - A:      m1 x n1 'tensopvar' object (or 'sopvar', or 1);
-% - B:      m2 x n2 'tensopvar' object (or 'sopvar', or 1);
-% - type:   (optional) 1 x 2 array of values 1 or 2 indicating what type of
+% - A:      m1 x n1 'tensopvar' object (or 'sopvar', or scalar 'double');
+% - B:      m2 x n2 'tensopvar' object (or 'sopvar', or scalar 'double');
+% - otype:  (optional) 1 x 2 array of values 1 or 2 indicating what type of
 %           product is taken along the row and column dimensions. Defaults
-%           to [1,2]; a scalar specifies type(1), with type(2)=2.
-%               If type(1)=1, then a pointwise product is taken along the
+%           to [1,2]; a scalar specifies otype(1), with otype(2)=2.
+%               If otype(1)=1, then a pointwise product is taken along the
 %               row dimension, requiring m1=m2. In this case, if A and B
 %               share any output variable, then a pointwise product is
 %               taken along this variable, i.e.
 %                   (C*v^2)(s) = (A*v)(s)*(B*v)(s).
-%               If type(1)=2, then a Kronecker product is taken along the
+%               If otype(1)=2, then a Kronecker product is taken along the
 %               row dimension. In this case, if A and B share any output
 %               variable, then a tensor product is taken along this
 %               spatial direction, i.e.
 %                   (C*v^2)(s1,s2) = (A*v)(s1)*(B*v)(s2).
-%               Likewise, type(2) specifies the product along the column
+%               Likewise, otype(2) specifies the product along the column
 %               dimension, for the input variables, requiring n1=n2 if
-%               type(2)=1;
+%               otype(2)=1;
 %
 % OUTPUTS
 % - C:      'tensopvar' object representing the tensor product of A and B;
 %
 % NOTES
-% - If A or B is the scalar 1, the other operator is returned. If A or B
-%   has size 0 x 0, C = zeros(0,0) is returned.
+% - If A or B is a scalar c, C = c times the other operator, for any otype.
+%   If A or B has size 0 x 0, C = zeros(0,0) is returned.
 %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -69,10 +69,10 @@ end
 % By default, perform Kronecker product along columns but pointwise product
 % along rows
 if nargin<=2
-    type = [1,2];
-elseif isscalar(type)
+    otype = [1,2];
+elseif isscalar(otype)
     % Assume only type of row product is specified
-    type = [type,2];
+    otype = [otype,2];
 end
 
 % Check that the inputs are appropriate
@@ -80,6 +80,10 @@ end
 if ~isa(A,'tensopvar')
     if isequal(A,1)
         C = B;
+        return
+    elseif isa(A,'double') && isscalar(A)
+        % A scalar multiplies the other operator, for any type of product
+        C = A*B;
         return
     elseif isa(A,'sopvar')
         A = sopvar2tensopvar(A);
@@ -91,6 +95,9 @@ end
 if ~isa(B,'tensopvar')
     if isequal(B,1)
         C = A;
+        return
+    elseif isa(B,'double') && isscalar(B)
+        C = B*A;
         return
     elseif isa(B,'sopvar')
         B = sopvar2tensopvar(B);
@@ -107,26 +114,26 @@ if ~B.chkval
 end
 
 % Check that the dimensions are appropriate for elementwise multiplication
-if type(1)==1 && A.matdim(1)~=B.matdim(1)
+if otype(1)==1 && A.matdim(1)~=B.matdim(1)
     error("Row dimensions of operators must match for elementwise multiplication.")
-elseif type(2)==1 && A.matdim(2)~=B.matdim(2)
+elseif otype(2)==1 && A.matdim(2)~=B.matdim(2)
     error("Column dimensions of operators must match for elementwise multiplication.")
 end
 
 % For tensor-PI operators defined by a single factor, there's no
 % distinction between pointwise or Kronecker product
 if size(A.ops,2)==1
-    A.otype = type;
+    A.otype = otype;
 end
 if size(B.ops,2)==1
-    B.otype = type;
+    B.otype = otype;
 end
 
 % Express the operators in terms of the same set of variables
 [A,B] = common_vars(A,B);
 
 C = A;
-if all(type==A.otype) && all(type==B.otype)
+if all(otype==A.otype) && all(otype==B.otype)
     % The proposed tensor product is of the same type in the definition of
     % A and B
     % --> we just concatenate the factors to represent their product
@@ -151,7 +158,7 @@ else
     C.depmat.out = [Adeps.out; Bdeps.out];
     C.depmat.in = [Adeps.in; Bdeps.in];
     C.dims = [A.matdim; B.matdim];
-    C.otype = type;
+    C.otype = otype;
     C.chkval = true;
 end
 

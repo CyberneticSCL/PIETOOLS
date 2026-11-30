@@ -1,31 +1,39 @@
-function C = otimes(A,B,type)
-% C = OTIMES(A,B,TYPE) returns the tensor product of tensor-PI operators A
-% and B, so that (A*Zd(x))(s).*(B*Zd(y))(s) = (C*(Zd(x) o Zd(y)))(s).
+function C = otimes(A,B,otype,keep_factors)
+% C = OTIMES(A,B,OTYPE,KEEP_FACTORS) returns the tensor product of
+% tensor-PI operators A and B, so that
+%   (A*Zd(x))(s).*(B*Zd(y))(s) = (C*(Zd(x) o Zd(y)))(s).
 %
 % INPUTS
 % - A:      m1 x n1 'tensopmat' object (or 'tensopvar', 'intop', 'sopvar',
 %           or scalar 'double', which multiplies B);
 % - B:      m2 x n2 'tensopmat' object (or 'tensopvar', 'intop', 'sopvar',
-%           or scalar 'double', which multiplies A);
-% - type:   (optional) 1 x 2 array of values 1 or 2 indicating what type of
+%           'opvar', or scalar 'double', which multiplies A);
+% - otype:  (optional) 1 x 2 array of values 1 or 2 indicating what type of
 %           product is taken along the row and column dimensions. Defaults
-%           to [1,2]; a scalar specifies type(1), with type(2)=2.
-%               If type(1)=1, then a pointwise product is taken along the
+%           to [1,2]; a scalar specifies otype(1), with otype(2)=2.
+%               If otype(1)=1, then a pointwise product is taken along the
 %               row dimension, requiring m1=m2, with the same row-blocks.
 %               In this case, if A and B share any output variable, then a
 %               pointwise product is taken along this variable, i.e.
 %                   (C*v^2)(s) = (A*v)(s)*(B*v)(s).
-%               If type(1)=2, then a Kronecker product is taken along the
+%               If otype(1)=2, then a Kronecker product is taken along the
 %               row dimension. In this case, if A and B share any output
 %               variable, then a tensor product is taken along this
 %               spatial direction, i.e.
 %                   (C*v^2)(s1,s2) = (A*v)(s1)*(B*v)(s2).
-%               Likewise, type(2) specifies the product along the column
-%               dimension, for the input variables (type(2)=1 requiring
+%               Likewise, otype(2) specifies the product along the column
+%               dimension, for the input variables (otype(2)=1 requiring
 %               n1=n2, with the same column-blocks);
+% - keep_factors: (optional) logical, false (default) to take a 1 x 1
+%           block without variables as a constant (degree-0 monomial),
+%           which is merged into the block it multiplies; true if every
+%           block acts on its column-block input, e.g. a state in R, so
+%           that each product keeps a factor for each. Set to true if B
+%           is an 'opvar';
 %
 % OUTPUTS
 % - C:      'tensopmat' object representing the tensor product of A and B;
+%           [] if B is an 'opvar' with no space of nonzero dimension;
 %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -60,10 +68,14 @@ function C = otimes(A,B,type)
 if nargin<2
     error("Not enough inputs")
 elseif nargin<=2
-    type = [1,2];
-elseif isscalar(type)
+    otype = [1,2];
+elseif isscalar(otype)
     % Assume only type of row product is specified
-    type = [type,2];
+    otype = [otype,2];
+end
+% By default, a 1 x 1 block without variables is a constant
+if nargin<=3
+    keep_factors = false;
 end
 
 % Check that the inputs are appropriate
@@ -83,6 +95,15 @@ if ~isa(B,'tensopmat')
         % Allow for multiplication with scalar
         C = A*B;
         return
+    elseif isa(B,'opvar')
+        % A block for each pair of nonzero output and input spaces; each
+        % block acts on its input space, also a 1 x 1 block on R
+        B = opvar2tensopmat(B);
+        keep_factors = true;
+        if isempty(B)
+            C = [];         % no space of nonzero dimension
+            return
+        end
     elseif ~isa(B,'sopvar') && ~isa(B,'tensopvar') && ~isa(B,'intop')
         error("Inputs must be of type 'tensopmat' or 'tensopvar'.")
     else
@@ -101,12 +122,12 @@ else
 end
 
 % Check that the dimensions are appropriate for elementwise multiplication
-if type(1)==1 && ~isequal(size(A,1),size(B,1))
+if otype(1)==1 && ~isequal(size(A,1),size(B,1))
     error("Row dimensions of operators must match for elementwise multiplication.")
-elseif type(1)==1 && ~isequal(A.dims.out(:),B.dims.out(:))
+elseif otype(1)==1 && ~isequal(A.dims.out(:),B.dims.out(:))
     % The blocks are multiplied pairwise, so the row-blocks must match
     error("Elementwise multiplication requires the same row-blocks in both factors, e.g. y.*[x;x] for a 2x1 state y is not supported.")
-elseif type(2)==1 && ~isequal(size(A,2),size(B,2)) 
+elseif otype(2)==1 && ~isequal(size(A,2),size(B,2))
     error("Column dimensions of operators must match for elementwise multiplication.")
 end
 
@@ -117,7 +138,7 @@ end
 % % structure
 [nrA,ncA] = size(A.ops);
 [nrB,ncB] = size(B.ops);
-if all(type==2)
+if all(otype==2)
     % Proper tensor product along both row and column dimension
     C = A;
     Cops = cell(nrA*nrB,ncA*ncB);
@@ -127,7 +148,7 @@ if all(type==2)
             continue
         end
         [ridx,cidx] = ind2sub(size(A.ops),idx);
-        ABops = cellfun(@(a,rb) otimes_op(A.ops{idx},a,type,A,ridx,B,rb),B.ops,num2cell(repmat((1:nrB)',1,ncB)),'UniformOutput',false);
+        ABops = cellfun(@(a,rb) otimes_op(A.ops{idx},a,otype,A,ridx,B,rb,keep_factors),B.ops,num2cell(repmat((1:nrB)',1,ncB)),'UniformOutput',false);
         Cops((ridx-1)*nrB+(1:nrB),(cidx-1)*ncB+(1:ncB)) = ABops;
     end
     C.ops = Cops;
@@ -139,7 +160,7 @@ if all(type==2)
     C.depmat.out = repelem(A.depmat.out,nrB,1) + repmat(B.depmat.out,nrA,1);
     C.chkval = true;
 
-elseif type(1)==2
+elseif otype(1)==2
     % Pointwise product along column dimension
     C = A;
     Cops = cell(nrA*nrB,ncA);
@@ -149,7 +170,7 @@ elseif type(1)==2
             continue
         end
         [ridx,cidx] = ind2sub(size(A.ops),idx);
-        ABops = cellfun(@(a,rb) otimes_op(A.ops{idx},a,type,A,ridx,B,rb),B.ops(:,cidx),num2cell((1:nrB)'),'UniformOutput',false);
+        ABops = cellfun(@(a,rb) otimes_op(A.ops{idx},a,otype,A,ridx,B,rb,keep_factors),B.ops(:,cidx),num2cell((1:nrB)'),'UniformOutput',false);
         Cops((ridx-1)*nrB+(1:nrB),cidx) = ABops;
     end
     C.ops = Cops;
@@ -161,7 +182,7 @@ elseif type(1)==2
     C.depmat.out = repelem(A.depmat.out,nrB,1) + repmat(B.depmat.out,nrA,1);
     C.chkval = true;
     
-elseif type(2)==2
+elseif otype(2)==2
     % Pointwise product along row dimension
     C = A;
     Cops = cell(nrA,ncA*ncB);
@@ -171,7 +192,7 @@ elseif type(2)==2
             continue
         end
         [ridx,cidx] = ind2sub(size(A.ops),idx);
-        ABops = cellfun(@(a) otimes_op(A.ops{idx},a,type,A,ridx,B,ridx),B.ops(ridx,:),'UniformOutput',false);
+        ABops = cellfun(@(a) otimes_op(A.ops{idx},a,otype,A,ridx,B,ridx,keep_factors),B.ops(ridx,:),'UniformOutput',false);
         Cops(ridx,(cidx-1)*ncB+(1:ncB)) = ABops;
     end
     C.ops = Cops;
@@ -193,7 +214,7 @@ else
             continue
         end
         [ridx,~] = ind2sub(size(A.ops),idx);
-        Cops{idx} = otimes_op(A.ops{idx},B.ops{idx},type,A,ridx,B,ridx);
+        Cops{idx} = otimes_op(A.ops{idx},B.ops{idx},otype,A,ridx,B,ridx,keep_factors);
     end
     C.ops = Cops;
     % Set the dimensions
@@ -207,8 +228,8 @@ end
 
 end
 
-function C = otimes_op(A,B,type,XA,iA,XB,iB)
-% C = OTIMES_OP(A,B,TYPE,XA,IA,XB,IB) returns the tensor product of two
+function C = otimes_op(A,B,type,XA,iA,XB,iB,keep_factors)
+% C = OTIMES_OP(A,B,TYPE,XA,IA,XB,IB,KEEP_FACTORS): tensor product of two
 % blocks A and B. Two matrices of type 'double', 'polynomial' or 'dpvar'
 % acting on R give a matrix. A single such matrix is first converted to
 % the multiplier operator from R to the output space of its row-block,
@@ -218,13 +239,16 @@ function C = otimes_op(A,B,type,XA,iA,XB,iB)
 % as a double would, and two such constants are multiplied for TYPE(1)=1.
 % A matrix with an 'intop' is only supported for a scalar constant, and
 % an 'intop' with any other non-constant block is not supported. An empty
-% block (the zero operator) gives an empty block.
+% block (the zero operator) gives an empty block. With KEEP_FACTORS, no
+% block is taken as a constant.
 %
 % INPUTS
 % - A, B:     blocks (operators or matrices acting on R);
 % - type:     1 x 2 array, the product along the rows and the columns;
 % - XA, iA:   the 'tensopmat' of A and the row-block index of A in it;
 % - XB, iB:   the 'tensopmat' of B and the row-block index of B in it;
+% - keep_factors: logical, true if every block acts on its input (e.g. a
+%             state in R), so the product keeps a factor for each;
 %
 % OUTPUTS
 % - C:        the tensor product block.
@@ -246,13 +270,13 @@ elseif is_native_op(B)
         error("The tensor product of a block of type 'double' or 'polynomial' with a functional ('intop') is only supported for a scalar constant.")
     end
 end
-if isa(A,'intop') && is_constant(B)
+if ~keep_factors && isa(A,'intop') && is_constant(B)
     c = B.ops{1}.params{1};
     C = A.*c;
-elseif isa(B,'intop') && is_constant(A)
+elseif ~keep_factors && isa(B,'intop') && is_constant(A)
     c = A.ops{1}.params{1};
     C = c.*B;
-elseif type(1)==1 && is_constant(A) && is_constant(B)
+elseif ~keep_factors && type(1)==1 && is_constant(A) && is_constant(B)
     % The product of two degree-0 monomials is a degree-0 monomial (otimes of
     % two tensopvar would give a product of two factors, applied to a state)
     % Only for the pointwise product along rows, as in the product of polynomials: for

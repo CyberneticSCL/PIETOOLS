@@ -116,6 +116,12 @@ else
     ZR = polynomial(ZR_C,ZRmons,vars2,[n*nZR,n]);
 end
 
+% Zero parameters may be stored as [] or scalar 0: expand them to full
+% size, as C*ZRx with a scalar 0 keeps the size of ZRx and ZL*Px then fails
+params = Pop.params;
+is_zero = cellfun(@(C) isempty(C) || (isscalar(C) && C==0),params);
+params(is_zero) = {sparse(size(ZL,2),size(ZR,1))};
+
 % Apply right-monomials to the function and perform full integrals
 ZRx = ZR*x;
 if ~isempty(S2_idcs)
@@ -143,13 +149,13 @@ if N3>0
             trm = int(trm,var,L,U);
         end
         % Multiply with the appropriate coefficients
-        C = Pop.params{lidx};
+        C = params{lidx};
         trm = C*trm;
         Px = Px+trm;
     end
 else
     % There are no 3-PI operators along any dimension
-    Px = Pop.params{1}*ZRx;
+    Px = params{1}*ZRx;
 end
 
 % Multiply with the left monomials
