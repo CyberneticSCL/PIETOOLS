@@ -12,6 +12,10 @@ Changes:
                      S_opt.txt; the line CUADMM_TIMING, which marks a
                      completed solve (the exit status is 0 even when CUDA
                      fails), and the line CUADMM_MEM of GPU memory use.
+  src/solver.cu      the buffer of the CSC-to-CSR conversion of At allocated
+                     with allocate_size_t: through the int overload, a buffer
+                     of 2^31 bytes or more (measured: an At with 1.86e8
+                     nonzeros) fails to allocate and A is left empty.
   include/cuadmm/memory.h
                      the solution files written from the heap (a stack array
                      segfaults past about 1e6 entries) and in %.17g.
@@ -45,6 +49,11 @@ downloads googletest. CUADMM_SEDUMI looks for ~/cuADMM/build/cuadmm_exe;
 for a build elsewhere, set the environment variable CUADMM_EXE to the path
 of build/cuadmm_exe as the launcher sees it (under WSL, /home/... or
 ~/...), or pass it to CUADMM_SEDUMI as pars.exe.
+
+Log:
+  11/30/26 - MMP - src/solver.cu hunk added (see Changes). A tree patched
+                   before this date takes that hunk alone, in the cuADMM
+                   folder: git apply --include=src/solver.cu cuadmm_exe.patch
 
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 index b4e7139..74b2326 100644
@@ -384,3 +393,18 @@ index fb18ad1..d193d00 100644
 -}
 \ No newline at end of file
 +}
+diff --git a/src/solver.cu b/src/solver.cu
+index 8872626..18e167f 100644
+--- a/src/solver.cu
++++ b/src/solver.cu
+@@ -115,7 +115,9 @@ void SDPSolver::init(
+ 
+     /* convert the At matrix from CSC to CSR format */
+     this->CSCtoCSR_At2A_buffer_size = CSC_to_CSR_get_buffersize_cusparse(this->cusparseH, this->At_csc, this->At_csr);
+-    this->CSCtoCSR_At2A_buffer.allocate(GPU0, CSCtoCSR_At2A_buffer_size, true);
++    // allocate_size_t, as eig_large_buffer: the int overload makes a buffer of 2^31 bytes
++    // or more a negative size; cudaMalloc then fails and A stays empty (nnz(At) = 1.86e8)
++    this->CSCtoCSR_At2A_buffer.allocate_size_t(GPU0, CSCtoCSR_At2A_buffer_size, true);
+     CSC_to_CSR_cusparse(this->cusparseH, this->At_csc, this->At_csr, this->CSCtoCSR_At2A_buffer);
+     CHECK_CUDA(cudaMemcpyAsync(this->A_csr.row_ptrs, this->At_csc.col_ptrs, sizeof(int) * (con_num + 1), D2D, this->stream_flex[0].stream));
+     CHECK_CUDA(cudaMemcpyAsync(this->A_csr.col_ids, this->At_csc.row_ids, sizeof(int) * At_nnz, D2D, this->stream_flex[1].stream));
