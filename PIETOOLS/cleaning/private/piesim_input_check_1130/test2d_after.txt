@@ -1,0 +1,34 @@
+2D ex  1: sizes equal | simulated: max|PDE-PIE| 0 (max|x| 0.883), grids equal 1
+2D ex  2: sizes equal
+2D ex  3: sizes equal
+2D ex  4: sizes equal | simulated: max|PDE-PIE| 0 (max|x| 1.72), grids equal 1
+2D ex  5: sizes equal
+2D ex  6: sizes equal
+2D ex  7: sizes equal
+2D ex  8: sizes equal | simulated: max|PDE-PIE| 0 (max|x| 8.43), grids equal 1
+2D ex  9: sizes equal | simulated: max|PDE-PIE| 0 (max|x| 514), grids equal 1
+2D ex 10: sizes equal | simulated: max|PDE-PIE| 0 (max|x| 546), grids equal 1
+2D ex 11: sizes equal
+2D ex 12: sizes equal | simulated: max|PDE-PIE| 0 (max|x| 5.19), grids equal 1
+2D ex 13: sizes equal | simulated: max|PDE-PIE| 0 (max|x| 10), grids equal 1
+2D ex 14: sizes equal
+2D ex 15: sizes equal
+2D ex 16: sizes equal
+2D ex 17: sizes equal | simulated: max|PDE-PIE| 0 (max|x| 3.43), grids equal 1
+2D ex 18: sizes equal | simulated: max|PDE-PIE| 0 (max|x| 549), grids equal 1
+2D ex 19: sizes equal
+2D ex 20: sizes equal | simulated: max|PDE-PIE| 0 (max|x| 29.4), grids equal 1
+2D ex 21: sizes equal
+2D ex 22: sizes equal
+2D ex 23: sizes equal
+2D ex 24: sizes equal
+2D ex 25: sizes equal
+2D ex 26: sizes equal
+2D ex 27: sizes equal
+2D ex 28: sizes equal
+2D ex 29: sizes equal
+2D ex 30: sizes equal
+2D ex 31: sizes equal
+2D ex 32: sizes equal
+simulated 10, equal to round-off 10
+scalar N = 6, 2-D PIE: ran, grid sizes 7, 7

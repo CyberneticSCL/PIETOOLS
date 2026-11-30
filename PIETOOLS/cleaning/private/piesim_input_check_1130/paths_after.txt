@@ -1,0 +1,5 @@
+DDE (Ch. 6): ran
+PDE input, 1 variable(s): ran
+PIE input, 1 variable(s): ran
+PDE input, 2 variable(s): ran
+PIE input, 2 variable(s): ERROR [MATLAB:nonExistentField] Unrecognized field name "Q1". | at PIESIM_input_check line 581

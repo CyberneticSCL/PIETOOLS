@@ -1,0 +1,44 @@
+head file: C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/de2142cd-d5b6-4163-a69d-dece769d2214/scratchpad/piesim/dimcheck/headfile/PIESIM_input_check.m
+new file:  C:/Users/mpeet/OneDrive/Documents/GitHub/PIETOOLS/PIETOOLS/PIESIM/PIESIM_routines/PIESIM_Setup/PIESIM_input_check.m
+1D ex  1: n0 0 nL2 1 nw 2 nu 0: identical 1
+1D ex  2: n0 0 nL2 1 nw 2 nu 0: identical 1
+1D ex  3: n0 0 nL2 1 nw 2 nu 0: identical 1
+1D ex  4: n0 0 nL2 1 nw 2 nu 0: identical 1
+1D ex  5: n0 0 nL2 1 nw 4 nu 0: identical 1
+1D ex  6: n0 0 nL2 1 nw 4 nu 0: identical 1
+1D ex  7: n0 0 nL2 1 nw 2 nu 0: identical 1
+1D ex  8: n0 0 nL2 1 nw 2 nu 0: identical 1
+1D ex  9: n0 0 nL2 1 nw 4 nu 0: identical 1
+1D ex 10: n0 0 nL2 1 nw 2 nu 0: identical 1
+1D ex 11: n0 0 nL2 1 nw 4 nu 0: identical 1
+1D ex 12: n0 0 nL2 1 nw 4 nu 0: identical 1
+1D ex 13: n0 0 nL2 1 nw 4 nu 0: identical 1
+1D ex 14: n0 0 nL2 2 nw 0 nu 0: identical 1
+1D ex 15: n0 0 nL2 2 nw 0 nu 0: identical 1
+1D ex 16: n0 0 nL2 2 nw 0 nu 0: identical 1
+1D ex 17: n0 0 nL2 2 nw 5 nu 0: identical 1
+1D ex 18: n0 0 nL2 2 nw 9 nu 0: identical 1
+1D ex 19: n0 0 nL2 2 nw 5 nu 0: identical 1
+1D ex 20: n0 0 nL2 2 nw 9 nu 0: identical 1
+1D ex 21: n0 0 nL2 1 nw 1 nu 0: identical 1
+1D ex 22: n0 0 nL2 1 nw 1 nu 0: identical 1
+1D ex 23: n0 0 nL2 2 nw 2 nu 0: identical 1
+1D ex 24: n0 0 nL2 2 nw 2 nu 0: identical 1
+1D ex 25: n0 0 nL2 2 nw 2 nu 0: identical 1
+1D ex 26: n0 0 nL2 2 nw 1 nu 0: identical 1
+1D ex 27: n0 0 nL2 2 nw 2 nu 0: identical 1
+1D ex 28: n0 0 nL2 2 nw 1 nu 0: identical 1
+1D ex 29: n0 0 nL2 2 nw 2 nu 0: identical 1
+1D ex 30: n0 0 nL2 3 nw 3 nu 0: identical 1
+1D ex 31: n0 0 nL2 4 nw 11 nu 0: identical 1
+1D ex 32: n0 0 nL2 2 nw 5 nu 0: identical 1
+1D ex 33: n0 1 nL2 1 nw 0 nu 0: identical 1
+1D ex 34: n0 1 nL2 1 nw 0 nu 0: identical 1
+1D ex 35: n0 1 nL2 1 nw 0 nu 0: identical 1
+1D ex 36: n0 4 nL2 2 nw 0 nu 0: identical 1
+1D ex 37: n0 5 nL2 1 nw 0 nu 0: identical 1
+1D ex 38: n0 5 nL2 1 nw 0 nu 0: identical 1
+1D ex 39: n0 0 nL2 1 nw 0 nu 0: identical 1
+1D ex 40: n0 0 nL2 1 nw 0 nu 0: identical 1
+1D ex 41: n0 0 nL2 1 nw 2 nu 0: identical 1
+ran in both 41, identical 41

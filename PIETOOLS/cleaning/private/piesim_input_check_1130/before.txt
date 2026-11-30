@@ -1,0 +1,3 @@
+PDE, 3 variables: ERROR [MATLAB:nonExistentField] Unrecognized field name "nx". | at PIESIM_input_check line 232
+PIE (pie_struct), 3 variables: ERROR [] PIESIM simulates PIEs in at most 2 spatial variables. | at pie2piesim line 82
+PDE, 4 variables: ERROR [MATLAB:nonExistentField] Unrecognized field name "nx". | at PIESIM_input_check line 232

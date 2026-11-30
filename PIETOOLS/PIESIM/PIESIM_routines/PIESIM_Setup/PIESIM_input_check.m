@@ -97,6 +97,15 @@ function [structure, uinput, opts, psize]=PIESIM_input_check(varargin)
 %   error. PIESIM read only no, the converter only nx (or A, E, ...), so a
 %   model giving one and not the other failed on a size mismatch in the
 %   time integration.
+% MMP, 11/30/2026: a PDE in 3 or more spatial variables is an error. PIESIM
+%   discretizes in 1 or 2 variables; such a PDE stopped on the undefined
+%   field psize.nx.
+% MMP, 11/30/2026: a PIE in 2D can be simulated. The PIE branch read the
+%   output counts from the field Q1, which a 2D kernel struct lacks, and
+%   set only 1D sizes; it now reads the R rows of dim and, in 2D, sets
+%   nx, ny, n from x_tab and the distributed outputs from rows 2-4 of dim,
+%   makes N 1x2 and sets uinput.dom = PIE.dom, as the PDE branch does; the
+%   local nx counts every PDE state (initial conditions, exact solution).
 
 syms st sx sy;
 structure=varargin{1};
@@ -129,6 +138,11 @@ elseif strcmp(opts.type,'PDE')
     end
 
     PDE = initialize(structure);
+    % At most 2 spatial variables: the checks below and the discretization  % MMP, 11/30/2026
+    % cover 1-D and 2-D only (3 or more stopped on the undefined psize.nx)  % MMP, 11/30/2026
+    if PDE.dim>2                                                            % MMP, 11/30/2026
+        error('PIESIM simulates PDEs in at most 2 spatial variables; this PDE has %d.',PDE.dim); % MMP, 11/30/2026
+    end                                                                     % MMP, 11/30/2026
     [PDE,x_order] = reorder_comps(PDE,'x'); % Reorder components in increasing order of differentiability
     x_order = vec_order2elem_order(x_order,PDE.x_tab(:,2)); % Adjust order to account for vector-valued state components;
 
@@ -552,7 +566,8 @@ elseif (opts.type=='PIE')
 
     % Define problem size for discretization
     psize.n0=PIE.T.dim(1,1);
-    nx = PIE.T.dim(2,1);
+%   nx = PIE.T.dim(2,1);                                                    % MMP, 11/30/2026 (was)
+    nx = sum(PIE.T.dim(2:end,1));  % all PDE states; in 2D, of x, y, (x,y)  % MMP, 11/30/2026
     psize.N=opts.N;
 
      % Get the number of PDE states differentiable up to each order
@@ -570,8 +585,11 @@ elseif (opts.type=='PIE')
 % nrx, nox counts infinite-dimensional outputs
 
     %------------------------
-    psize.nr0 = size(PIE.C1.Q1,1);
-    psize.no0 = size(PIE.C2.Q1,1); 
+%   psize.nr0 = size(PIE.C1.Q1,1);                                          % MMP, 11/30/2026 (was)
+%   psize.no0 = size(PIE.C2.Q1,1);                                          % MMP, 11/30/2026 (was)
+    % R rows of dim: a 2D kernel struct has no field Q1                     % MMP, 11/30/2026
+    psize.nr0 = PIE.C1.dim(1,1);                                            % MMP, 11/30/2026
+    psize.no0 = PIE.C2.dim(1,1);                                            % MMP, 11/30/2026
     % Sizes from dim: an operator is a struct of its kernels                % YP, MMP, 11/21/2026
     psize.nrx = sum(PIE.C1.dim(:,1))-psize.nr0;                             % YP, MMP, 11/21/2026
     psize.nox = sum(PIE.C2.dim(:,1))-psize.no0;                             % YP, MMP, 11/21/2026
@@ -625,7 +643,38 @@ elseif (opts.type=='PIE')
     psize.nu2 = sum(PIE.u_tab(:,3) == 1 & PIE.u_tab(:,2+psize.dim) == 1);
     psize.nu0 = psize.nu-(psize.nux+psize.nuy+psize.nu2);
 
+    % MMP, 11/30/2026: BEGIN 2D sizes of the states and outputs, N and domain
+    % States from x_tab = [index, size, dependence on x, y, order in x, y], % MMP, 11/30/2026
+    % as in the PDE branch: nx, ny count the states of x only, of y only by % MMP, 11/30/2026
+    % order; n(i,j) counts the states of (x,y) of orders (i-1,j-1)          % MMP, 11/30/2026
+    xt = PIE.x_tab;                                                         % MMP, 11/30/2026
+    isx = xt(:,3)==1 & xt(:,4)==0;                                          % MMP, 11/30/2026
+    isy = xt(:,3)==0 & xt(:,4)==1;                                          % MMP, 11/30/2026
+    is2 = xt(:,3)==1 & xt(:,4)==1;                                          % MMP, 11/30/2026
+    kx = xt(isx,5)+1;  ky = xt(isy,6)+1;  k2 = xt(is2,5:6)+1;  % orders + 1 % MMP, 11/30/2026
+    psize.nx = accumarray(kx,xt(isx,2),[max([kx;0]),1])';                   % MMP, 11/30/2026
+    psize.ny = accumarray(ky,xt(isy,2),[max([ky;0]),1])';                   % MMP, 11/30/2026
+    psize.n = accumarray(k2,xt(is2,2),max([k2;0,0],[],1));                  % MMP, 11/30/2026
+    % Distributed outputs of x, of y, of (x,y): rows 2-4 of dim             % MMP, 11/30/2026
+    psize.nrx = PIE.C1.dim(2,1);                                            % MMP, 11/30/2026
+    psize.nry = PIE.C1.dim(3,1);                                            % MMP, 11/30/2026
+    psize.nr2 = PIE.C1.dim(4,1);                                            % MMP, 11/30/2026
+    psize.nox = PIE.C2.dim(2,1);                                            % MMP, 11/30/2026
+    psize.noy = PIE.C2.dim(3,1);                                            % MMP, 11/30/2026
+    psize.no2 = PIE.C2.dim(4,1);                                            % MMP, 11/30/2026
+    % One Chebyshev order per direction, and the domain of the grids        % MMP, 11/30/2026
+    if (length(opts.N)==1)                                                  % MMP, 11/30/2026
+        opts.N(2)=opts.N(1);                                                % MMP, 11/30/2026
+    elseif size(opts.N,1)>1                                                 % MMP, 11/30/2026
+        opts.N=opts.N';                                                     % MMP, 11/30/2026
+    end                                                                     % MMP, 11/30/2026
+    if ~isfield(uinput,'dom')                                               % MMP, 11/30/2026
+        uinput.dom = PIE.dom;                                               % MMP, 11/30/2026
+    end                                                                     % MMP, 11/30/2026
+    % MMP, 11/30/2026: END 2D sizes of the states and outputs, N and domain
+
      end % psize.dim
+    psize.N=opts.N;  % opts.N as checked above: 1D scalar, 2D 1x2           % MMP, 11/30/2026
 
     %------------------------
 

@@ -1,0 +1,2 @@
+PIESIM_input_check -> C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/de2142cd-d5b6-4163-a69d-dece769d2214/scratchpad/piesim/dimcheck/headfile/PIESIM_input_check.m
+PIE input, 2 variables (HEAD file): ERROR Unrecognized field name "Q1". | at PIESIM_input_check line 573
