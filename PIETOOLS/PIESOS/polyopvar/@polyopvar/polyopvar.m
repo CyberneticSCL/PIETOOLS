@@ -195,6 +195,8 @@ function [P] = polyopvar(varargin) %constructor
                 error("Input must be strings");
             end
         end
+        % Return no object, so the command form displays no empty 'ans'
+        clear P
     elseif nargout==1
         % Declare state variable as
         %   x = polyopvar(varname,dims,vars,dom,depmat);
