@@ -12,7 +12,9 @@ function prog_sol = lpisolve(prog,opts)
 %               LPI settings structure, whose field sos_opts is used.
 %               Default: prog.settings.sos_opts, else the solver defaults.
 %               An empty field solver is set to 'mosek' when mosekopt is
-%               on the path, else to 'sedumi';
+%               on the path, else to 'sedumi'. Without a field rescale_b,
+%               rescale_b = true is passed, so that b is scaled to unit
+%               norm for the solve;
 %
 % OUTPUT
 % - prog_sol:   'struct', the solved LPI program;
@@ -49,6 +51,7 @@ function prog_sol = lpisolve(prog,opts)
 %   prog.settings.sos_opts if present, else the solver defaults; an empty
 %   solver field is set to 'mosek' when mosekopt is on the path, else to
 %   'sedumi'; help and comments revised.
+% DJ, 11/30/2026: Pass rescale_b = true by default
 
 % % Solve using 'sossolve' with desired settings, if specified.
 % if nargin>=2                                                              % MMP, 11/21/2026 (was)
@@ -73,6 +76,8 @@ if isstruct(opts) && isfield(opts,'solver') && isempty(opts.solver)         % MM
     else,                               opts.solver = 'sedumi';             % MMP, 11/21/2026
     end                                                                     % MMP, 11/21/2026
 end                                                                         % MMP, 11/21/2026
+% Scale b to unit norm unless OPTS says otherwise
+if ~isfield(opts,'rescale_b'),  opts.rescale_b = true;  end                 % DJ, 11/30/2026
 % Solve the program, with the options when there are any
 if isempty(opts),   prog_sol = sossolve(prog);                              % MMP, 11/21/2026
 else,               prog_sol = sossolve(prog,opts);                         % MMP, 11/21/2026

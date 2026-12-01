@@ -12,6 +12,14 @@ function [sos,info] = sossolve(sos,options)
 % 'sdpnalplus', 'csdp', 'cdcs', 'sdpt3', 'sdpa', 'cuadmm' (an external GPU
 % executable, see CUADMM_SEDUMI; never chosen by default).
 % SOLVER_OPT.params (a structure containing solver-specific parameters)
+% For 'mosek', the fields of SOLVER_OPT.params whose names start with MSK_
+% are passed to MOSEK as parameters, e.g.
+%   SOLVER_OPT.params.MSK_DPAR_INTPNT_CO_TOL_NEAR_REL = 1e4;
+% (names and values as in the MOSEK manual); its other fields, such as
+% tol and alg, are not MOSEK parameters and are not passed.
+% SOLVER_OPT.rescale_b divides the right-hand side b of the SDP by its norm
+% before the solve and scales the solution back after: always if true, never
+% if false, and by default ('auto') only if that norm is below 1.
 %
 % The default values for solvers is 'SeDuMi' with parameter ALG = 2, which
 % uses the xz-linearization in the corrector and parameter tol =1e-9. See
@@ -91,15 +99,8 @@ function [sos,info] = sossolve(sos,options)
 %                   exist('solver_options.params') is always false, so a
 %                   caller's options.params was overwritten by the CSDP
 %                   defaults. Branch on user_params instead.
-% 09/12/2026 - MMP - Normalize the SDP right-hand side b before the solve and
-%                   scale the primal back on output. When b carries only small
-%                   strict-positivity margins (||b||~1e-5 against an O(1)
-%                   solution), solvers stall about three orders short on the
-%                   equality system (measured relative residual 6.4e-3 -> 1.4e-7,
-%                   SeDuMi). Exact for every program since b -> b/t scales
-%                   the argmin by 1/t; the dual is unaffected. NOTE the
-%                   "Residual norm" printed after the solve is now relative to
-%                   the original ||b||.
+% 09/12/2026 - MMP - Scale b to unit norm before the solve and the primal
+%                   back after, for b with small strict-positivity margins.
 % 10/30/2026 - MMP - Keep the residual of the equality constraints at the
 %                   returned point in INFO for every solver: relres =
 %                   ||A*x-b||/||b|| and eta = max_i |r_i|/(||A_i||*||x||_inf
@@ -122,6 +123,10 @@ function [sos,info] = sossolve(sos,options)
 %                   (measured: 30,000 of 30,000 iterations on a program that
 %                   converges in 9,173 at 1e-6). CUADMM_SEDUMI's own default
 %                   1e-6 applies, as for a call without params.
+% 11/28/2026 - DJ - Pass params.MSK_* to MOSEK, naming unknown ones; scale b
+%                   only if ||b|| < 1 and rescale_b (default true), undone after.
+% 11/29/2026 - DJ - rescale_b = true scales b for any ||b||; the default
+%                   'auto' scales only if ||b|| < 1.
 
 % Record whether the caller supplied solver parameters.
 user_params = (nargin>=2) && isfield(options,'params');                     % MMP, 08/23/2026
@@ -200,6 +205,21 @@ else
     options.simplify = false;
 end
 
+% Scale b to unit norm before the solve unless options.rescale_b is false   % DJ, 11/28/2026
+% (by default 'auto': only if ||b|| < 1)
+if ~isfield(options,'rescale_b') || strcmpi(options.rescale_b,'auto')
+    options.rescale_b = 'auto';                                             % DJ, 11/29/2026
+elseif (islogical(options.rescale_b) || isnumeric(options.rescale_b)) && isscalar(options.rescale_b)
+    options.rescale_b = options.rescale_b~=0;
+elseif any(strcmpi(options.rescale_b,{'on','true','1'}))
+    options.rescale_b = true;
+elseif any(strcmpi(options.rescale_b,{'off','false','0'}))
+    options.rescale_b = false;
+else
+    warning("options.rescale_b should be true, false or 'auto'; using 'auto'.");
+    options.rescale_b = 'auto';
+end
+
 %whenever nargin>=2 options are overwritten
 if (nargin==3)
     error('Current SOSTOOLS version does not support call to sossolve with 3 arguments, see manual.');
@@ -235,14 +255,16 @@ end;
 % Processing all variables
 [At,b,K,RR] = processvars(sos,Atf,bf);
 
-% Normalize the right-hand side.  When b carries only small strict-positivity
-% margins, ||b||~1e-5 against an O(1) solution and the solver stalls about
-% three orders short on the equality system.  Exact for every program, not
-% just feasibility: b -> b/t scales the feasible set and the argmin by 1/t, so
-% the primal is scaled back where it is stored; free components of x scale
-% with it.  The dual is untouched, since A'*y+z = c has no b.
-bscl = norm(b);                                                             % MMP, 09/12/2026
-if bscl==0 || ~isfinite(bscl),  bscl = 1;  end                              % MMP, 09/12/2026
+% Scale b to unit norm: with small strict-positivity margins (||b|| ~ 1e-5
+% against an O(1) solution) solvers stop short on A*x = b. b -> b/t scales
+% the argmin by 1/t, undone after the solve; the dual never sees b. By
+% default ('auto') a b with ||b|| >= 1 is left as is: dividing it loosens the
+% objective (sosdemo3).
+bnrm = norm(b);                                                             % DJ, 11/28/2026
+if bnrm==0 || ~isfinite(bnrm),  bnrm = 1;  end
+bscl = 1;
+if ~isequal(options.rescale_b,false),   b_orig = b;     bscl = bnrm;    end % DJ, 11/29/2026
+if ischar(options.rescale_b),   bscl = min(bnrm,1);    end     % 'auto'; b_orig restores b exactly
 b = b/bscl;                                                                 % MMP, 09/12/2026
 
 % Objective function
@@ -394,7 +416,19 @@ elseif strcmp(lower(options.solver),'mosek')
     disp(['Size: ' num2str(size_At)]);
     disp([' ']);
     prob = Sedumi2Mosek(At',b,c,K);
-    [~,res] = mosekopt('minimize info',prob);
+    % Pass only the fields MSK_* of params to MOSEK: it rejects other
+    % names, such as the SeDuMi defaults tol and alg set above.
+    msk_names = fieldnames(pars);
+    msk_param = rmfield(pars,msk_names(~startsWith(msk_names,'MSK_')));
+    try
+        [~,res] = mosekopt('minimize info',prob,msk_param);                 % DJ, 11/28/2026
+    catch ME
+        % MOSEK returns no output for an unknown parameter: name it.
+        [~,rp] = mosekopt('param echo(0)');
+        bad = setdiff(fieldnames(msk_param),fieldnames(rp.param));
+        if isempty(bad),    rethrow(ME);    end
+        error('Unknown MOSEK parameter(s) in options.params: %s.',strjoin(bad,', '));
+    end
     [x,Y] = MosekSol2SedumiSol(K,res);
     y=Y(1:size(At,2));
     info=[];
@@ -717,12 +751,15 @@ elseif isfield(options,'frlib') && size_AT_solved(1) < size_At_full(1) %frlib ap
     K = K_full;
 end
 
+% Undo the scaling of b: the primal scales back with it; the dual y and     % DJ, 11/28/2026
+% the slack c-At*y never saw b.
+if ~isequal(options.rescale_b,false),   x = x*bscl;     b = b_orig;     end  % DJ, 11/29/2026
+
 disp([' ']);
 disp(['Residual norm: ' num2str(norm(At'*x-b))]);
 disp([' ']);
 % Residual of the equality constraints at the returned point, kept for every
-% solver.  b has unit norm after the normalization above (b = 0 aside), so
-% relres is the residual printed above, relative to the original ||b||.  eta
+% solver.  relres is the residual printed above, relative to ||b||.  eta
 % is the row-normwise backward error: invariant to row scaling, where relres
 % is dominated by the few rows with b_i ~= 0 when b is sparse.  Neither
 % changes under the normalization of b.  A row whose coefficients and
@@ -733,17 +770,13 @@ disp([' ']);
 % O(nnz(At)) time; the squared copy of At is transient, after the solver
 % has released its memory.
 r = full(At'*x-b);                                                          % MMP, 10/30/2026
-info.relres = norm(r);                                                      % MMP, 10/30/2026
+info.relres = norm(r)/bnrm;                                                 % DJ, 11/28/2026
 rn = full(sqrt(sum(At.^2,1)))';     bb = abs(full(b));                      % MMP, 10/30/2026
 on = rn>1e-12*max(rn) | bb>1e-12*max(bb);                                   % MMP, 10/30/2026
 info.eta = max([0; abs(r(on))./(rn(on)*max(abs(x))+bb(on)+realmin)]);      % MMP, 10/30/2026
-% Undo the b normalization applied before the solve.  Only the primal scales;
-% the dual solves A'*y+z = c, which never saw b.
-%   sos.solinfo.x = x;                                                      % MMP, 09/12/2026 (was)
-sos.solinfo.x = x*bscl;                                                     % MMP, 09/12/2026
+sos.solinfo.x = x;                                                          % DJ, 11/28/2026
 sos.solinfo.y = y;
-%   sos.solinfo.RRx = RR*x;                                                 % MMP, 09/12/2026 (was)
-sos.solinfo.RRx = (RR*x)*bscl;                                              % MMP, 09/12/2026
+sos.solinfo.RRx = RR*x;
 sos.solinfo.RRy = RR*(c-At*y);    % inv(RR') = RR
 sos.solinfo.info = info;
 sos.solinfo.solverOptions = options;
