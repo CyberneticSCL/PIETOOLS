@@ -16,6 +16,7 @@ function [A_out,B_out] = common_basis(A_in,B_in)
 % NOTES
 % - Operators acting on equal monomials (rows of Z) of the same
 %   polynomial are added, so that A_out, B_out have unique monomials.
+% - The monomials are in order of increasing degree.
 %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -71,7 +72,8 @@ Z_full = [Z_A;Z_B];
 % to the same width
 [~,nops_A,empty_A] = num_factors(A);        [~,nops_B,empty_B] = num_factors(B);
 nops_full = factor_key(Z_full,[nops_A;nops_B],[empty_A;empty_B]);   % empty monomials merge with those of the same Z
-[~,old2new_Cdcs,new2old_Cdcs] = unique([Z_full,nops_full],'rows');
+% Sort the monomials by degree, then number of factors, then lexicographically
+[~,old2new_Cdcs,new2old_Cdcs] = unique([sum(Z_full>0,2),nops_full,Z_full],'rows');
 Z_new = Z_full(old2new_Cdcs,:);
 nZ = size(Z_new,1);
 

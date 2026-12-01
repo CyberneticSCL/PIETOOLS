@@ -10,6 +10,7 @@ function f = combine_terms(f)
 %       monomials (rows of f.Z);
 %
 % NOTES
+% - The monomials of f are in order of increasing degree.
 % - Monomials with the same Z but a different number of factors (factors
 %   that are multipliers from R) are different monomials.
 % - If f has no output variables (f.C.depmat.out is zero), monomials of
@@ -70,8 +71,10 @@ Zmat = f.Z;
 is_dpconst = isempty(f.vars.out) & ~any(Zmat,2) & reshape(any(cellfun('isclass',Cop.ops,'dpvar'),1),[],1);
 nopsZ(is_dpconst) = 1;
 nopsZ = factor_key(Zmat,nopsZ,is_empty);        % empty monomials merge with those of the same Z
-[Pmat,Zmat_new] = uniquerows_integerTable([sum(Zmat>0,2),nopsZ,Zmat]);
-Zmat_new = Zmat_new(:,3:end);
+% Sort the monomials by degree, then number of factors, then lexicographically
+[~,iu,ic] = unique(full([sum(Zmat>0,2),nopsZ,Zmat]),'rows');
+Zmat_new = Zmat(iu,:);
+Pmat = sparse(1:numel(ic),ic,1,numel(ic),numel(iu));      % Pmat(i,j)=1 if monomial i is new monomial j
 nZ_new = size(Zmat_new,1);
 
 % Add operators acting on the same monomial

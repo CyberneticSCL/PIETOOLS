@@ -69,7 +69,9 @@ classdef (InferiorClasses={?polynomial,?dpvar,?sopvar,?tensopvar,?tensopmat})pol
 %   other operations throw an error.
 % - vars.in and vars.out are sorted, and dom and depmat follow their
 %   order. varname is sorted, and dims.in, depmat.in and the values of Z
-%   follow its order. The rows of Z are not ordered.
+%   follow its order. The rows of Z are not ordered in general;
+%   operations that merge equal monomials, e.g. sums, order them by
+%   increasing degree.
 % - The hidden property chkval is set to false when a field is assigned
 %   outside of the methods of the class, e.g. f.C = Cnew. initialize
 %   checks the fields and sets chkval to true.
