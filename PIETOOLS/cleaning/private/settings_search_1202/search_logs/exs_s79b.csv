@@ -1,0 +1,41 @@
+time,key,step,move,outcome,status,exst,eta,fr,passes,ndv,m,gam,seconds,note
+03:16:06,PDE:79,0,start1 P light examplest,start,certified,optimal,6.96e-10,1,1,765034,12315,0.0099851164,182.1,
+03:18:32,PDE:79,1,dD0,fails,inaccurate,unknown,2.51e-10,0.991,2,606458,8812,0.15039743,145.6,
+03:18:36,PDE:79,2,vdeg1.1,not smaller,error,,NaN,NaN,NaN,765034,12314,NaN,NaN,LB_SIZE ndv=765034 m=12314 above the gate (ndv 765033; m 60000): not solved
+03:18:41,PDE:79,3,vdeg1.2,not smaller,error,,NaN,NaN,NaN,765034,12314,NaN,NaN,LB_SIZE ndv=765034 m=12314 above the gate (ndv 765033; m 60000): not solved
+03:18:46,PDE:79,4,vdeg1.3,not smaller,error,,NaN,NaN,NaN,765034,12314,NaN,NaN,LB_SIZE ndv=765034 m=12314 above the gate (ndv 765033; m 60000): not solved
+03:18:50,PDE:79,5,d21.1,not smaller,error,,NaN,NaN,NaN,765034,12314,NaN,NaN,LB_SIZE ndv=765034 m=12314 above the gate (ndv 765033; m 60000): not solved
+03:18:55,PDE:79,6,d11.1,not smaller,error,,NaN,NaN,NaN,765034,12314,NaN,NaN,LB_SIZE ndv=765034 m=12314 above the gate (ndv 765033; m 60000): not solved
+03:18:59,PDE:79,7,d31.1,not smaller,error,,NaN,NaN,NaN,765034,12314,NaN,NaN,LB_SIZE ndv=765034 m=12314 above the gate (ndv 765033; m 60000): not solved
+03:19:04,PDE:79,8,d31.2,not smaller,error,,NaN,NaN,NaN,765034,12314,NaN,NaN,LB_SIZE ndv=765034 m=12314 above the gate (ndv 765033; m 60000): not solved
+03:19:09,PDE:79,9,d31.3,not smaller,error,,NaN,NaN,NaN,765034,12314,NaN,NaN,LB_SIZE ndv=765034 m=12314 above the gate (ndv 765033; m 60000): not solved
+03:19:13,PDE:79,10,pat1,not smaller,error,,NaN,NaN,NaN,765034,12314,NaN,NaN,LB_SIZE ndv=765034 m=12314 above the gate (ndv 765033; m 60000): not solved
+03:19:18,PDE:79,11,psatz1,not smaller,error,,NaN,NaN,NaN,765034,12314,NaN,NaN,LB_SIZE ndv=765034 m=12314 above the gate (ndv 765033; m 60000): not solved
+03:19:23,PDE:79,12,wmin1,not smaller,error,,NaN,NaN,NaN,765034,12314,NaN,NaN,LB_SIZE ndv=765034 m=12314 above the gate (ndv 765033; m 60000): not solved
+03:19:27,PDE:79,13,dwP1,not smaller,error,,NaN,NaN,NaN,765034,12314,NaN,NaN,LB_SIZE ndv=765034 m=12314 above the gate (ndv 765033; m 60000): not solved
+03:19:32,PDE:79,14,raise1,not smaller,error,,NaN,NaN,NaN,765034,12314,NaN,NaN,LB_SIZE ndv=765034 m=12314 above the gate (ndv 765033; m 60000): not solved
+03:23:30,PDE:79,15,vdeg2.1,not smaller,error,,NaN,NaN,NaN,3.03173e+06,20936,NaN,NaN,LB_SIZE ndv=3031732 m=20936 above the gate (ndv 765033; m 60000): not solved
+03:23:35,PDE:79,16,vdeg2.2,not smaller,error,,NaN,NaN,NaN,765034,12314,NaN,NaN,LB_SIZE ndv=765034 m=12314 above the gate (ndv 765033; m 60000): not solved
+03:23:39,PDE:79,17,vdeg2.3,not smaller,error,,NaN,NaN,NaN,765034,12314,NaN,NaN,LB_SIZE ndv=765034 m=12314 above the gate (ndv 765033; m 60000): not solved
+03:24:53,PDE:79,18,d22.1,not smaller,error,,NaN,NaN,NaN,1.35225e+06,13128,NaN,NaN,LB_SIZE ndv=1352250 m=13128 above the gate (ndv 765033; m 60000): not solved
+03:26:07,PDE:79,19,d22.2,not smaller,error,,NaN,NaN,NaN,1.35225e+06,13128,NaN,NaN,LB_SIZE ndv=1352250 m=13128 above the gate (ndv 765033; m 60000): not solved
+03:30:04,PDE:79,20,d32.1,not smaller,error,,NaN,NaN,NaN,3.03084e+06,20770,NaN,NaN,LB_SIZE ndv=3030838 m=20770 above the gate (ndv 765033; m 60000): not solved
+03:33:17,PDE:79,21,d32.2,kept,certified,optimal,4.63e-10,0.993,1,763434,12159,0.0099842191,193.0,
+03:35:10,PDE:79,22,dD0,fails,unknown,unknown,4.29e-10,0.065,2,604858,8414,0.17979414,112.4,
+03:38:19,PDE:79,23,vdeg2.1,kept,certified,optimal,3.03e-10,0.718,1,763428,12159,0.0099855248,188.7,
+03:40:22,PDE:79,24,dD0,fails,unknown,unknown,1.09e-10,-0.147,2,604852,8414,0.17517085,122.5,
+03:41:49,PDE:79,25,d22.1,not smaller,error,,NaN,NaN,NaN,1.35174e+06,13039,NaN,NaN,LB_SIZE ndv=1351744 m=13039 above the gate (ndv 763427; m 60000): not solved
+03:43:21,PDE:79,26,d22.2,not smaller,error,,NaN,NaN,NaN,1.35167e+06,13128,NaN,NaN,LB_SIZE ndv=1351668 m=13128 above the gate (ndv 763427; m 60000): not solved
+03:48:05,PDE:79,27,d32.1,not smaller,error,,NaN,NaN,NaN,3.02963e+06,20770,NaN,NaN,LB_SIZE ndv=3029632 m=20770 above the gate (ndv 763427; m 60000): not solved
+03:50:02,PDE:79,28,d32.2,not smaller,error,,NaN,NaN,NaN,1.35144e+06,12994,NaN,NaN,LB_SIZE ndv=1351444 m=12994 above the gate (ndv 763427; m 60000): not solved
+03:54:03,PDE:79,29,d32.4,fails,certified,optimal,6.33e-10,0.998,1,763104,12149,0.010089431,240.1,
+03:57:37,PDE:79,30,d32.5,fails,certified,optimal,2.69e-09,0.996,1,762852,12159,0.010095662,214.1,
+04:01:06,PDE:79,31,pat2,kept,certified,optimal,2.78e-10,0.994,1,762852,12139,0.0099866544,208.7,
+04:03:14,PDE:79,32,dD0,fails,inaccurate,unknown,4.83e-11,0.991,2,604276,8334,0.15870076,127.9,
+04:04:40,PDE:79,33,d22.1,not smaller,error,,NaN,NaN,NaN,1.35144e+06,13018,NaN,NaN,LB_SIZE ndv=1351444 m=13018 above the gate (ndv 762851; m 60000): not solved
+04:06:10,PDE:79,34,d22.2,not smaller,error,,NaN,NaN,NaN,1.35144e+06,13042,NaN,NaN,LB_SIZE ndv=1351444 m=13042 above the gate (ndv 762851; m 60000): not solved
+04:09:34,PDE:79,35,d32.1,fails,certified,optimal,3e-09,0.999,1,762784,12139,0.010185556,203.6,
+04:12:16,PDE:79,36,d32.2,fails,unknown,unknown,8.92e-10,-0.109,2,603956,8164,0.65834882,162.0,
+04:15:45,PDE:79,37,d32.4,fails,certified,optimal,3e-09,0.999,1,762784,12139,0.010185556,208.6,
+04:19:41,PDE:79,38,d32.5,kept,certified,optimal,2.42e-10,0.997,1,762628,12139,0.0099866372,236.6,
+04:22:07,PDE:79,39,dD0,fails,unknown,unknown,3.58e-10,0.671,2,604052,8334,0.51662904,145.2,

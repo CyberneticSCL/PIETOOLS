@@ -1,0 +1,507 @@
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you
+rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath (line 96)
+In pietools_path_update (line 43)
+In run (line 112)
+In recert_run (line 18)] 
+--- recert ex75estfix (2026-12-02 07:27:48), /scratch/mpeet/pietools/srch1202/recert1202b/PIETOOLS_Hinf_gain_rc.m
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s₁,s₂,s₃)  <--  (∂/∂s₁)² (∂/∂s₂)² (∂/∂s₃)²  x(t,s₁,s₂,s₃)
+
+ --- Conversion to PIE was successful --- 
+ - lpi_ineq: 907200 decision variables in the certificate (Gram blocks [360 360 360 360 360 360 360], sized from the operator); 908201 in the program.
+ - lpi_ineq: 3246327 decision variables in the certificate (Gram blocks [681 681 681 681 681 681 681], sized from the operator); 4154536 in the program.
+Size: 4154537    47691
+ 
+
+MOSEK Version 11.0.30 (Build date: 2025-11-17 20:15:02)
+Copyright (c) MOSEK ApS, Denmark WWW: mosek.com
+Platform: Linux/64-X86
+
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #1 (nearly) zero elements are specified in sparse col '' (69) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #1 (nearly) zero elements are specified in sparse col '' (70) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #1 (nearly) zero elements are specified in sparse col '' (73) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #1 (nearly) zero elements are specified in sparse col '' (85) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #1 (nearly) zero elements are specified in sparse col '' (107) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #1 (nearly) zero elements are specified in sparse col '' (109) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #9 (nearly) zero elements are specified in sparse col '' (113) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #1 (nearly) zero elements are specified in sparse col '' (114) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #2 (nearly) zero elements are specified in sparse col '' (117) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #1 (nearly) zero elements are specified in sparse col '' (149) of matrix 'A'.
+Warning number 710 is disabled.
+Problem
+  Name                   :                 
+  Objective sense        : minimize        
+  Type                   : CONIC (conic optimization problem)
+  Constraints            : 47691           
+  Affine conic cons.     : 0               
+  Disjunctive cons.      : 0               
+  Cones                  : 0               
+  Scalar variables       : 1009            
+  Matrix variables       : 15 (scalarized: 2080408)
+  Integer variables      : 0               
+
+Optimizer started.
+Presolve started.
+Linear dependency checker started.
+Linear dependency checker terminated.
+Eliminator started.
+Freed constraints in eliminator : 42
+Eliminator terminated.
+Eliminator - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - tries                  : 1                 time                   : 0.02            
+Lin. dep.  - primal attempts        : 1                 successes              : 1               
+Lin. dep.  - dual attempts          : 0                 successes              : 0               
+Lin. dep.  - primal deps.           : 722               dual deps.             : 0               
+Presolve terminated. Time: 0.04    
+Optimizer  - threads                : 16              
+Optimizer  - solved problem         : the primal      
+Optimizer  - Constraints            : 42522           
+Optimizer  - Cones                  : 1               
+Optimizer  - Scalar variables       : 149               conic                  : 148             
+Optimizer  - Semi-definite variables: 14                scalarized             : 2080407         
+Factor     - setup time             : 123.88          
+Factor     - dense det. time        : 28.34             GP order time          : 0.13            
+Factor     - nonzeros before factor : 4.03e+08          after factor           : 4.05e+08        
+Factor     - dense dim.             : 21                flops                  : 8.80e+12        
+ITE PFEAS    DFEAS    GFEAS    PRSTATUS   POBJ              DOBJ              MU       TIME  
+0   9.5e+00  1.0e+00  1.0e+00  0.00e+00   0.000000000e+00   0.000000000e+00   1.0e+00  140.99
+1   2.8e+00  3.0e-01  8.5e-02  2.51e+00   3.205964104e-02   1.179307176e-02   3.0e-01  244.20
+2   8.3e-01  8.8e-02  9.5e-03  1.65e+00   3.098097948e-02   2.059120521e-02   8.8e-02  301.00
+3   1.7e-01  1.8e-02  6.5e-04  1.38e+00   3.785531471e-02   3.546544010e-02   1.8e-02  361.59
+4   2.8e-02  3.0e-03  2.7e-05  9.71e-01   4.751851896e-02   4.698798428e-02   3.0e-03  422.25
+5   1.4e-02  1.5e-03  1.1e-05  1.01e+00   5.583862676e-02   5.556812136e-02   1.5e-03  479.91
+6   1.0e-02  1.1e-03  6.8e-06  9.30e-01   5.827684298e-02   5.808220148e-02   1.1e-03  535.12
+7   2.2e-03  2.3e-04  8.8e-07  8.22e-01   6.506959612e-02   6.502371765e-02   2.3e-04  595.25
+8   7.0e-04  7.3e-05  2.3e-07  3.61e-01   7.025894057e-02   7.024073099e-02   7.3e-05  697.55
+9   2.3e-04  2.4e-05  6.5e-08  3.11e-01   7.507636838e-02   7.506968586e-02   2.4e-05  753.82
+10  1.1e-04  1.2e-05  2.9e-08  3.17e-01   7.804999789e-02   7.804678217e-02   1.2e-05  809.33
+11  3.0e-05  3.2e-06  6.3e-09  3.32e-01   8.254740454e-02   8.254751310e-02   3.2e-06  865.92
+12  1.0e-05  1.1e-06  1.8e-09  3.35e-01   8.548353413e-02   8.548442883e-02   1.1e-06  922.92
+13  3.1e-06  3.3e-07  4.5e-10  3.45e-01   8.781992267e-02   8.782098693e-02   3.3e-07  978.61
+14  7.4e-07  6.1e-08  6.6e-11  3.29e-01   8.994992082e-02   8.995084160e-02   6.2e-08  1080.95
+15  4.7e-07  2.3e-08  2.2e-11  2.76e-01   9.100201465e-02   9.100275121e-02   2.4e-08  1133.76
+16  2.9e-07  6.0e-09  4.6e-12  2.58e-01   9.209801439e-02   9.209854187e-02   6.1e-09  1187.86
+17  2.0e-07  2.0e-09  1.1e-12  2.78e-01   9.283155291e-02   9.283190575e-02   1.9e-09  1241.75
+18  2.0e-07  2.0e-09  1.1e-12  2.78e-01   9.283155291e-02   9.283190575e-02   1.9e-09  1349.85
+19  2.0e-07  2.0e-09  1.1e-12  2.78e-01   9.283155291e-02   9.283190575e-02   1.9e-09  1412.06
+20  2.0e-07  2.0e-09  1.1e-12  9.99e-01   9.283164329e-02   9.283199590e-02   1.9e-09  1471.04
+21  2.0e-07  2.0e-09  1.1e-12  9.99e-01   9.283165458e-02   9.283200716e-02   1.9e-09  1530.37
+22  2.0e-07  2.1e-09  1.1e-12  9.99e-01   9.283165740e-02   9.283200997e-02   1.9e-09  1591.66
+23  2.0e-07  2.2e-09  1.1e-12  9.99e-01   9.283165810e-02   9.283201068e-02   1.9e-09  1653.35
+24  2.0e-07  2.4e-09  1.1e-12  9.99e-01   9.283165846e-02   9.283201103e-02   1.9e-09  1715.48
+25  2.0e-07  2.3e-09  1.1e-12  9.99e-01   9.283165863e-02   9.283201120e-02   1.9e-09  1777.69
+Optimizer terminated. Time: 1839.19 
+
+
+Interior-point solution summary
+  Problem status  : PRIMAL_AND_DUAL_FEASIBLE
+  Solution status : OPTIMAL
+  Primal.  obj: 9.2831658633e-02    nrm: 3e+01    Viol.  con: 3e-05    var: 0e+00    barvar: 0e+00  
+  Dual.    obj: 9.2832011203e-02    nrm: 4e+03    Viol.  con: 0e+00    var: 3e-08    barvar: 3e-08  
+Optimizer summary
+  Optimizer                 -                        time: 1839.19 
+    Interior-point          - iterations : 26        time: 1839.18 
+    Simplex                 - iterations : 0         time: 0.00    
+    Mixed integer           - relaxations: 0         time: 0.00    
+
+ 
+Residual norm: 9.1064e-05
+ 
+       cpusec: 1.8392e+03
+         iter: 26
+    feasratio: 0.9993
+         dinf: 0
+         pinf: 0
+       numerr: 0
+       relres: 1.6290e-04
+          eta: 1.0930e-06
+
+  [Hinf_estimator Q] dw 0: optimal, residual 1.6e-04, eta 1.1e-06, objective 0.051894476, 4154536 decision variables, 47691 rows, build 61.3 s, solve 1849.1 s
+  [Hinf_estimator Q] optimal: gamma 0.051894476 (certified: 1); gain class opvar
+RECERT ex75estfix estimator Q: optimal, gam 0.051894476, eta 1.1e-06, 1913.7 s
+ - lpi_ineq: 907200 decision variables in the certificate (Gram blocks [360 360 360 360 360 360 360], sized from the operator); 908200 in the program.
+ - lpi_ineq: 1344247 decision variables in the certificate (Gram blocks [841 441 441 249 249 249 249], sized from the operator); 2252447 in the program.
+Size: 2252447    48090
+ 
+
+MOSEK Version 11.0.30 (Build date: 2025-11-17 20:15:02)
+Copyright (c) MOSEK ApS, Denmark WWW: mosek.com
+Platform: Linux/64-X86
+
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #2 (nearly) zero elements are specified in sparse col '' (24) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #37 (nearly) zero elements are specified in sparse col '' (56) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #33 (nearly) zero elements are specified in sparse col '' (57) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #13 (nearly) zero elements are specified in sparse col '' (58) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #40 (nearly) zero elements are specified in sparse col '' (60) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #34 (nearly) zero elements are specified in sparse col '' (61) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #18 (nearly) zero elements are specified in sparse col '' (62) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #2 (nearly) zero elements are specified in sparse col '' (63) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #32 (nearly) zero elements are specified in sparse col '' (64) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #32 (nearly) zero elements are specified in sparse col '' (65) of matrix 'A'.
+Warning number 710 is disabled.
+Problem
+  Name                   :                 
+  Objective sense        : minimize        
+  Type                   : CONIC (conic optimization problem)
+  Constraints            : 48090           
+  Affine conic cons.     : 0               
+  Disjunctive cons.      : 0               
+  Cones                  : 0               
+  Scalar variables       : 1000            
+  Matrix variables       : 14 (scalarized: 1128343)
+  Integer variables      : 0               
+
+Optimizer started.
+Presolve started.
+Linear dependency checker started.
+Linear dependency checker terminated.
+Eliminator started.
+Freed constraints in eliminator : 0
+Eliminator terminated.
+Eliminator - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - tries                  : 1                 time                   : 0.07            
+Lin. dep.  - primal attempts        : 1                 successes              : 1               
+Lin. dep.  - dual attempts          : 0                 successes              : 0               
+Lin. dep.  - primal deps.           : 1065              dual deps.             : 0               
+Presolve terminated. Time: 0.12    
+Optimizer  - threads                : 16              
+Optimizer  - solved problem         : the primal      
+Optimizer  - Constraints            : 30717           
+Optimizer  - Cones                  : 1               
+Optimizer  - Scalar variables       : 170               conic                  : 170             
+Optimizer  - Semi-definite variables: 14                scalarized             : 1128343         
+Factor     - setup time             : 46.70           
+Factor     - dense det. time        : 12.98             GP order time          : 0.03            
+Factor     - nonzeros before factor : 2.21e+08          after factor           : 2.21e+08        
+Factor     - dense dim.             : 0                 flops                  : 3.51e+12        
+ITE PFEAS    DFEAS    GFEAS    PRSTATUS   POBJ              DOBJ              MU       TIME  
+0   9.5e+00  1.0e+00  1.0e+00  0.00e+00   0.000000000e+00   0.000000000e+00   1.0e+00  54.04 
+1   2.8e+00  2.9e-01  8.2e-02  1.46e+00   0.000000000e+00   -1.120871110e-01  2.9e-01  90.40 
+2   7.3e-01  7.7e-02  7.8e-03  3.40e+00   0.000000000e+00   -5.445049172e-03  7.7e-02  112.02
+3   9.3e-02  9.8e-03  7.4e-04  7.67e-01   0.000000000e+00   2.306315327e-03   9.8e-03  135.81
+4   1.1e-02  1.2e-03  2.4e-04  -7.00e-01  0.000000000e+00   3.587696081e-02   1.2e-03  159.50
+5   1.1e-03  1.1e-04  5.3e-05  -7.20e-01  0.000000000e+00   2.262391668e-01   1.1e-04  181.91
+6   5.4e-05  5.7e-06  9.0e-06  -8.17e-01  0.000000000e+00   2.517763844e+00   5.8e-06  224.01
+7   4.0e-07  4.3e-08  6.7e-07  -9.42e-01  0.000000000e+00   2.449060804e+02   4.6e-08  248.10
+8   4.8e-10  3.2e-12  5.7e-09  -9.99e-01  0.000000000e+00   3.586881615e+06   3.6e-12  306.30
+9   2.3e-13  7.9e-13  5.7e-11  -1.00e+00  0.000000000e+00   3.586881615e+10   3.6e-16  364.57
+10  1.1e-13  1.7e-12  4.1e-11  -1.00e+00  0.000000000e+00   7.173763229e+10   1.8e-16  428.47
+11  5.7e-14  2.0e-12  3.0e-11  -1.00e+00  0.000000000e+00   1.434752646e+11   8.9e-17  453.94
+Optimizer terminated. Time: 484.55  
+
+
+Interior-point solution summary
+  Problem status  : PRIMAL_INFEASIBLE
+  Solution status : PRIMAL_INFEASIBLE_CER
+  Dual.    obj: 8.2827759636e-03    nrm: 2e+15    Viol.  con: 0e+00    var: 6e-11    barvar: 2e-12  
+Optimizer summary
+  Optimizer                 -                        time: 484.55  
+    Interior-point          - iterations : 12        time: 484.55  
+    Simplex                 - iterations : 0         time: 0.00    
+    Mixed integer           - relaxations: 0         time: 0.00    
+
+ 
+Residual norm: 0.56382
+ 
+       cpusec: 484.5539
+         iter: 12
+    feasratio: -1.0000
+         dinf: 0
+         pinf: 1
+       numerr: 0
+       relres: 1.0000
+          eta: 1.0000
+
+  [Hinf_gain Q] dw 0: infeasible, residual 1.0e+00, eta 1.0e+00, objective NaN, 2252447 decision variables, 48090 rows, build 67.8 s, solve 489.4 s
+  [Hinf_gain Q] infeasible: gamma Inf (certified upper bound: 0); numerical lower bound NaN at omega NaN; gap NaN; dual alignment NaN
+RECERT ex75estfix closed loop, L fixed gam fixed at 0.051946371 (+0.001), Q free: infeasible, solver infeasible, fr -1, eta 1, relres 1, 2252447 variables, m 48090, 1 pass(es): not certified, 557.6 s
+ - lpi_ineq: 907200 decision variables in the certificate (Gram blocks [360 360 360 360 360 360 360], sized from the operator); 908200 in the program.
+ - lpi_ineq: 1344247 decision variables in the certificate (Gram blocks [841 441 441 249 249 249 249], sized from the operator); 2252447 in the program.
+Size: 2252447    48090
+ 
+
+MOSEK Version 11.0.30 (Build date: 2025-11-17 20:15:02)
+Copyright (c) MOSEK ApS, Denmark WWW: mosek.com
+Platform: Linux/64-X86
+
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #2 (nearly) zero elements are specified in sparse col '' (24) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #37 (nearly) zero elements are specified in sparse col '' (56) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #33 (nearly) zero elements are specified in sparse col '' (57) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #13 (nearly) zero elements are specified in sparse col '' (58) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #40 (nearly) zero elements are specified in sparse col '' (60) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #34 (nearly) zero elements are specified in sparse col '' (61) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #18 (nearly) zero elements are specified in sparse col '' (62) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #2 (nearly) zero elements are specified in sparse col '' (63) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #32 (nearly) zero elements are specified in sparse col '' (64) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #32 (nearly) zero elements are specified in sparse col '' (65) of matrix 'A'.
+Warning number 710 is disabled.
+Problem
+  Name                   :                 
+  Objective sense        : minimize        
+  Type                   : CONIC (conic optimization problem)
+  Constraints            : 48090           
+  Affine conic cons.     : 0               
+  Disjunctive cons.      : 0               
+  Cones                  : 0               
+  Scalar variables       : 1000            
+  Matrix variables       : 14 (scalarized: 1128343)
+  Integer variables      : 0               
+
+Optimizer started.
+Presolve started.
+Linear dependency checker started.
+Linear dependency checker terminated.
+Eliminator started.
+Freed constraints in eliminator : 0
+Eliminator terminated.
+Eliminator - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - tries                  : 1                 time                   : 0.06            
+Lin. dep.  - primal attempts        : 1                 successes              : 1               
+Lin. dep.  - dual attempts          : 0                 successes              : 0               
+Lin. dep.  - primal deps.           : 1065              dual deps.             : 0               
+Presolve terminated. Time: 0.10    
+Optimizer  - threads                : 16              
+Optimizer  - solved problem         : the primal      
+Optimizer  - Constraints            : 30717           
+Optimizer  - Cones                  : 1               
+Optimizer  - Scalar variables       : 170               conic                  : 170             
+Optimizer  - Semi-definite variables: 14                scalarized             : 1128343         
+Factor     - setup time             : 43.58           
+Factor     - dense det. time        : 11.81             GP order time          : 0.03            
+Factor     - nonzeros before factor : 2.21e+08          after factor           : 2.21e+08        
+Factor     - dense dim.             : 0                 flops                  : 3.51e+12        
+ITE PFEAS    DFEAS    GFEAS    PRSTATUS   POBJ              DOBJ              MU       TIME  
+0   9.5e+00  1.0e+00  1.0e+00  0.00e+00   0.000000000e+00   0.000000000e+00   1.0e+00  50.78 
+1   2.8e+00  2.9e-01  8.2e-02  1.46e+00   0.000000000e+00   -1.121682247e-01  2.9e-01  89.14 
+2   7.3e-01  7.7e-02  7.8e-03  3.41e+00   0.000000000e+00   -5.378718016e-03  7.7e-02  111.77
+3   9.3e-02  9.8e-03  7.4e-04  7.65e-01   0.000000000e+00   2.316737165e-03   9.8e-03  136.81
+4   1.1e-02  1.2e-03  2.4e-04  -6.99e-01  0.000000000e+00   3.584853752e-02   1.2e-03  162.77
+5   1.1e-03  1.1e-04  5.3e-05  -7.19e-01  0.000000000e+00   2.257508616e-01   1.1e-04  186.92
+6   5.4e-05  5.7e-06  9.0e-06  -8.17e-01  0.000000000e+00   2.510271371e+00   5.8e-06  232.91
+7   4.1e-07  4.3e-08  6.7e-07  -9.41e-01  0.000000000e+00   2.411340396e+02   4.7e-08  259.05
+8   6.5e-10  3.4e-12  5.8e-09  -9.99e-01  0.000000000e+00   3.446175781e+06   3.7e-12  321.45
+9   3.4e-13  8.7e-13  4.5e-11  -1.00e+00  0.000000000e+00   5.646214398e+10   2.3e-16  380.99
+10  1.8e-18  6.6e-13  5.4e-08  -1.00e+00  0.000000000e+00   9.623842080e+20   1.3e-26  439.54
+Optimizer terminated. Time: 556.15  
+
+
+Interior-point solution summary
+  Problem status  : PRIMAL_INFEASIBLE
+  Solution status : PRIMAL_INFEASIBLE_CER
+  Dual.    obj: 8.2965581686e-03    nrm: 2e+15    Viol.  con: 0e+00    var: 4e-11    barvar: 4e-13  
+Optimizer summary
+  Optimizer                 -                        time: 556.15  
+    Interior-point          - iterations : 11        time: 556.15  
+    Simplex                 - iterations : 0         time: 0.00    
+    Mixed integer           - relaxations: 0         time: 0.00    
+
+ 
+Residual norm: 0.56384
+ 
+       cpusec: 556.1535
+         iter: 11
+    feasratio: -1.0000
+         dinf: 0
+         pinf: 1
+       numerr: 0
+       relres: 1
+          eta: 1
+
+  [Hinf_gain Q] dw 0: infeasible, residual 1.0e+00, eta 1.0e+00, objective NaN, 2252447 decision variables, 48090 rows, build 54.5 s, solve 560.5 s
+  [Hinf_gain Q] infeasible: gamma Inf (certified upper bound: 0); numerical lower bound NaN at omega NaN; gap NaN; dual alignment NaN
+RECERT ex75estfix closed loop, L fixed gam fixed at 0.05205016 (+0.003), Q free: infeasible, solver infeasible, fr -1, eta 1, relres 1, 2252447 variables, m 48090, 1 pass(es): not certified, 615.5 s
+ - lpi_ineq: 907200 decision variables in the certificate (Gram blocks [360 360 360 360 360 360 360], sized from the operator); 908200 in the program.
+ - lpi_ineq: 1344247 decision variables in the certificate (Gram blocks [841 441 441 249 249 249 249], sized from the operator); 2252447 in the program.
+Size: 2252447    48090
+ 
+
+MOSEK Version 11.0.30 (Build date: 2025-11-17 20:15:02)
+Copyright (c) MOSEK ApS, Denmark WWW: mosek.com
+Platform: Linux/64-X86
+
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #2 (nearly) zero elements are specified in sparse col '' (24) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #37 (nearly) zero elements are specified in sparse col '' (56) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #33 (nearly) zero elements are specified in sparse col '' (57) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #13 (nearly) zero elements are specified in sparse col '' (58) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #40 (nearly) zero elements are specified in sparse col '' (60) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #34 (nearly) zero elements are specified in sparse col '' (61) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #18 (nearly) zero elements are specified in sparse col '' (62) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #2 (nearly) zero elements are specified in sparse col '' (63) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #32 (nearly) zero elements are specified in sparse col '' (64) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #32 (nearly) zero elements are specified in sparse col '' (65) of matrix 'A'.
+Warning number 710 is disabled.
+Problem
+  Name                   :                 
+  Objective sense        : minimize        
+  Type                   : CONIC (conic optimization problem)
+  Constraints            : 48090           
+  Affine conic cons.     : 0               
+  Disjunctive cons.      : 0               
+  Cones                  : 0               
+  Scalar variables       : 1000            
+  Matrix variables       : 14 (scalarized: 1128343)
+  Integer variables      : 0               
+
+Optimizer started.
+Presolve started.
+Linear dependency checker started.
+Linear dependency checker terminated.
+Eliminator started.
+Freed constraints in eliminator : 0
+Eliminator terminated.
+Eliminator - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - tries                  : 1                 time                   : 0.06            
+Lin. dep.  - primal attempts        : 1                 successes              : 1               
+Lin. dep.  - dual attempts          : 0                 successes              : 0               
+Lin. dep.  - primal deps.           : 1065              dual deps.             : 0               
+Presolve terminated. Time: 0.10    
+Optimizer  - threads                : 16              
+Optimizer  - solved problem         : the primal      
+Optimizer  - Constraints            : 30717           
+Optimizer  - Cones                  : 1               
+Optimizer  - Scalar variables       : 170               conic                  : 170             
+Optimizer  - Semi-definite variables: 14                scalarized             : 1128343         
+Factor     - setup time             : 42.74           
+Factor     - dense det. time        : 10.88             GP order time          : 0.03            
+Factor     - nonzeros before factor : 2.21e+08          after factor           : 2.21e+08        
+Factor     - dense dim.             : 0                 flops                  : 3.51e+12        
+ITE PFEAS    DFEAS    GFEAS    PRSTATUS   POBJ              DOBJ              MU       TIME  
+0   9.5e+00  1.0e+00  1.0e+00  0.00e+00   0.000000000e+00   0.000000000e+00   1.0e+00  49.96 
+1   2.8e+00  2.9e-01  8.1e-02  1.46e+00   0.000000000e+00   -1.124488836e-01  2.9e-01  89.14 
+2   7.3e-01  7.7e-02  7.8e-03  3.43e+00   0.000000000e+00   -5.149855002e-03  7.7e-02  111.67
+3   9.3e-02  9.8e-03  7.4e-04  7.61e-01   0.000000000e+00   2.352919930e-03   9.8e-03  137.60
+4   1.1e-02  1.2e-03  2.4e-04  -6.98e-01  0.000000000e+00   3.574692793e-02   1.2e-03  163.29
+5   1.1e-03  1.1e-04  5.3e-05  -7.18e-01  0.000000000e+00   2.242104513e-01   1.1e-04  187.71
+6   5.4e-05  5.7e-06  9.0e-06  -8.16e-01  0.000000000e+00   2.489290928e+00   5.9e-06  230.51
+7   4.4e-07  4.6e-08  7.0e-07  -9.41e-01  0.000000000e+00   2.320689393e+02   5.0e-08  256.48
+8   6.5e-10  3.8e-12  6.2e-09  -9.99e-01  0.000000000e+00   3.122237648e+06   4.2e-12  319.00
+9   3.6e-13  7.5e-13  5.8e-09  -1.00e+00  0.000000000e+00   1.100121703e+19   1.1e-24  378.80
+Optimizer terminated. Time: 482.22  
+
+
+Interior-point solution summary
+  Problem status  : PRIMAL_INFEASIBLE
+  Solution status : PRIMAL_INFEASIBLE_CER
+  Dual.    obj: 8.3481255634e-03    nrm: 2e+15    Viol.  con: 0e+00    var: 4e-11    barvar: 3e-13  
+Optimizer summary
+  Optimizer                 -                        time: 482.22  
+    Interior-point          - iterations : 10        time: 482.21  
+    Simplex                 - iterations : 0         time: 0.00    
+    Mixed integer           - relaxations: 0         time: 0.00    
+
+ 
+Residual norm: 0.56391
+ 
+       cpusec: 482.2157
+         iter: 10
+    feasratio: -1.0000
+         dinf: 0
+         pinf: 1
+       numerr: 0
+       relres: 1
+          eta: 1.0000
+
+  [Hinf_gain Q] dw 0: infeasible, residual 1.0e+00, eta 1.0e+00, objective NaN, 2252447 decision variables, 48090 rows, build 54.3 s, solve 486.7 s
+  [Hinf_gain Q] infeasible: gamma Inf (certified upper bound: 0); numerical lower bound NaN at omega NaN; gap NaN; dual alignment NaN
+RECERT ex75estfix closed loop, L fixed gam fixed at 0.052413421 (+0.01), Q free: infeasible, solver infeasible, fr -1, eta 1, relres 1, 2252447 variables, m 48090, 1 pass(es): not certified, 541.5 s
+ - lpi_ineq: 907200 decision variables in the certificate (Gram blocks [360 360 360 360 360 360 360], sized from the operator); 908200 in the program.
+ - lpi_ineq: 1344247 decision variables in the certificate (Gram blocks [841 441 441 249 249 249 249], sized from the operator); 2252447 in the program.
+Size: 2252447    48090
+ 
+
+MOSEK Version 11.0.30 (Build date: 2025-11-17 20:15:02)
+Copyright (c) MOSEK ApS, Denmark WWW: mosek.com
+Platform: Linux/64-X86
+
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #2 (nearly) zero elements are specified in sparse col '' (24) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #37 (nearly) zero elements are specified in sparse col '' (56) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #33 (nearly) zero elements are specified in sparse col '' (57) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #13 (nearly) zero elements are specified in sparse col '' (58) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #40 (nearly) zero elements are specified in sparse col '' (60) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #34 (nearly) zero elements are specified in sparse col '' (61) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #18 (nearly) zero elements are specified in sparse col '' (62) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #2 (nearly) zero elements are specified in sparse col '' (63) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #32 (nearly) zero elements are specified in sparse col '' (64) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #32 (nearly) zero elements are specified in sparse col '' (65) of matrix 'A'.
+Warning number 710 is disabled.
+Problem
+  Name                   :                 
+  Objective sense        : minimize        
+  Type                   : CONIC (conic optimization problem)
+  Constraints            : 48090           
+  Affine conic cons.     : 0               
+  Disjunctive cons.      : 0               
+  Cones                  : 0               
+  Scalar variables       : 1000            
+  Matrix variables       : 14 (scalarized: 1128343)
+  Integer variables      : 0               
+
+Optimizer started.
+Presolve started.
+Linear dependency checker started.
+Linear dependency checker terminated.
+Eliminator started.
+Freed constraints in eliminator : 0
+Eliminator terminated.
+Eliminator - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - tries                  : 1                 time                   : 0.06            
+Lin. dep.  - primal attempts        : 1                 successes              : 1               
+Lin. dep.  - dual attempts          : 0                 successes              : 0               
+Lin. dep.  - primal deps.           : 1065              dual deps.             : 0               
+Presolve terminated. Time: 0.10    
+Optimizer  - threads                : 16              
+Optimizer  - solved problem         : the primal      
+Optimizer  - Constraints            : 30717           
+Optimizer  - Cones                  : 1               
+Optimizer  - Scalar variables       : 170               conic                  : 170             
+Optimizer  - Semi-definite variables: 14                scalarized             : 1128343         
+Factor     - setup time             : 42.87           
+Factor     - dense det. time        : 11.14             GP order time          : 0.03            
+Factor     - nonzeros before factor : 2.21e+08          after factor           : 2.21e+08        
+Factor     - dense dim.             : 0                 flops                  : 3.51e+12        
+ITE PFEAS    DFEAS    GFEAS    PRSTATUS   POBJ              DOBJ              MU       TIME  
+0   9.5e+00  1.0e+00  1.0e+00  0.00e+00   0.000000000e+00   0.000000000e+00   1.0e+00  50.06 
+1   2.8e+00  2.9e-01  8.0e-02  1.47e+00   0.000000000e+00   -1.132234062e-01  2.9e-01  88.52 
+2   7.3e-01  7.7e-02  7.9e-03  3.49e+00   0.000000000e+00   -4.519146247e-03  7.7e-02  111.02
+3   9.3e-02  9.8e-03  7.4e-04  7.50e-01   0.000000000e+00   2.455262198e-03   9.8e-03  136.78
+4   1.1e-02  1.2e-03  2.3e-04  -6.92e-01  0.000000000e+00   3.546295376e-02   1.2e-03  161.90
+5   1.1e-03  1.1e-04  5.3e-05  -7.15e-01  0.000000000e+00   2.199319637e-01   1.1e-04  184.44
+6   5.5e-05  5.8e-06  9.1e-06  -8.15e-01  0.000000000e+00   2.433014185e+00   6.0e-06  226.91
+7   5.0e-07  5.2e-08  7.6e-07  -9.39e-01  0.000000000e+00   2.098362817e+02   5.7e-08  250.70
+8   6.7e-10  5.0e-12  7.3e-09  -9.99e-01  0.000000000e+00   2.405208074e+06   5.6e-12  311.25
+9   2.5e-13  7.3e-13  5.7e-11  -1.00e+00  0.000000000e+00   3.940692907e+10   3.4e-16  370.37
+10  4.9e-18  4.2e-13  4.3e-08  -1.00e+00  0.000000000e+00   6.176589476e+20   2.2e-26  433.74
+Optimizer terminated. Time: 549.56  
+
+
+Interior-point solution summary
+  Problem status  : PRIMAL_INFEASIBLE
+  Solution status : PRIMAL_INFEASIBLE_CER
+  Dual.    obj: 8.4999144846e-03    nrm: 2e+15    Viol.  con: 0e+00    var: 7e-11    barvar: 4e-13  
+Optimizer summary
+  Optimizer                 -                        time: 549.56  
+    Interior-point          - iterations : 11        time: 549.56  
+    Simplex                 - iterations : 0         time: 0.00    
+    Mixed integer           - relaxations: 0         time: 0.00    
+
+ 
+Residual norm: 0.5641
+ 
+       cpusec: 549.5640
+         iter: 11
+    feasratio: -1.0000
+         dinf: 0
+         pinf: 1
+       numerr: 0
+       relres: 1
+          eta: 1.0000
+
+  [Hinf_gain Q] dw 0: infeasible, residual 1.0e+00, eta 1.0e+00, objective NaN, 2252447 decision variables, 48090 rows, build 54.3 s, solve 554.4 s
+  [Hinf_gain Q] infeasible: gamma Inf (certified upper bound: 0); numerical lower bound NaN at omega NaN; gap NaN; dual alignment NaN
+RECERT ex75estfix closed loop, L fixed gam fixed at 0.053451311 (+0.03), Q free: infeasible, solver infeasible, fr -1, eta 1, relres 1, 2252447 variables, m 48090, 1 pass(es): not certified, 609.3 s
+--- done (2026-12-02 08:38:31)

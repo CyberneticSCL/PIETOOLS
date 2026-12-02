@@ -109,3 +109,44 @@ Headers of all 82 example files: the summary paragraph between the title and INP
 and the model blocks of 28 files reduced to the model, its reference and one line of known result (2025 layout);
 code-body comments of 73, 74 and 76-80 without test outcomes; header log entry in every file. Check: all 82 example
 functions run (runchk1202.m, workstation).
+
+## 12/02 05:00-05:30, second pass (autonomous run)
+
+| Row | Result |
+|---|---|
+| PDE:79 controller (s79b, best 0.0099851164) | 765,034 -> 762,628 variables (-0.3 %), m 12,315 -> 12,139, direct, gain 0.0099866; changes len_sos{2} = [1 1;1 1;0 0], patterns{2} = 'uniform', var.deg{2} = [0 1 1]; 40 builds (budget); MaxRSS 17.5 GiB. Too small to change the file. |
+| PDE:77/Hinf_gain (s77h, cap 4.5e6) | file start: harness certified, optimal, gam 0.24436401, eta 3.0e-7: refused by the eta gate; the PFEAS 1e-9 start (3,965,21x variables from lpisettings('light',0,'','mosek'), not the 1,367,129 of the file st): inaccurate, eta 9.0e-7. No start certified. |
+| PDE:80/Hinf_gain (s80h) | PFEAS 1e-9 alone: the same as the file start (eta 1.4e-7, gam 0.097239925): MOSEK's tolerances do not set PIETOOLS' eta here. |
+| PDE:73 (s73) | the search stopped after its start (accepted by the fixed-storage check) with "Operands to the logical AND (&&) ... must be convertible to logical scalar values": ex_search raises() tested the vector dD [1 1 0] with d < 3 in &&; fixed 12/02 (dD+ raises every entry, (was) line and header entry), rerun s73c 2989080. |
+| PDE:78 estimator (s78b, cap 4e6) | start certified, gam 0.0054048244, eta 8.5e-11 (3.02M variables, m 20,816, 1,797 s per solve); searching. |
+
+The gains of 77 and 80 and the synthesis cases are recertified with the certificate fixed in
+cleaning/private/recert_1202.
+- 08:40, s73c (the patched driver): a trade kept, t:degQ+3.1+psatz3: 690,400 -> 611,852 variables (-11 %; m 75,922
+  -> 77,071), accepted by the fixed-storage check (stage 2 fr 1.11, eta 1.3e-8). Searching.
+- 08:40, s78b: 3,024,225 -> 3,022,040 variables (d32.2, d32.5, vdeg2.1 kept), all direct, and the bound moved from
+  0.0054048 to 0.0051586 (-4.6 %). Searching (about 28 min per solve).
+- 09:30, s78b done (40 builds, budget): PDE:78 estimator 3,024,225 -> 3,022,043 variables (-0.07 %), m 20,816 -> 20,680,
+  direct, with st.lpi.pos.len_sos{2} = [1 1;1 1;0 0] and st.lpi.var.deg{2} = [0 1 1]; the bound fell from 0.0054048
+  to 0.0051586 (-4.6 %, eta 1e-10). A candidate change of example 78 for accuracy at the same size (for approval).
+- 09:34, s73c: out of memory again on resume (job 3003424, 192 GB, MaxRSS 192 GiB) in the build after #36 (builds
+  30-35: degQ3 moves infeasible or not smaller); the build of a trade exceeds memory before the size gate can refuse
+  it. The row ends at its best point: PDE:73 690,400 -> 611,852 variables (-11 %), the trade t:degQ+3.1+psatz3,
+  certified through the fixed-storage check only (the start, too, needed it: fr 1.36). Not proposed as a change.
+
+## 12/02 11:30-, proposed settings changes checked through the library path (prop_case.m, libcheck_st.m)
+
+| Example | Change | Library path | Peak memory |
+|---|---|---|---|
+| 77 hinged plate | st.lpi.ineq.dD = 1 (drop the file's dD = 0) | stability optimal, eta 1.8e-8 (288,324 variables, m 13,629; 66,884 at dD 0); gain optimal 0.2230739, eta 7.4e-7 (1,449,945, m 21,021), recertified 0.22530464 with gam fixed +1 % (recert_1202); 684 s | 12.1 GB (workstation, 24 threads; the file st measured 5.5 GiB on Sol, 16 cores) |
+| 78 plate observer | st.lpi.pos.len_sos{2} = [1 1;1 1;0 0], st.lpi.var.deg{2} = [0 1 1] | estimator: pass 1 unknown, pass 2 optimal **0.0051585741**, eta 1.0e-10 (3,022,043 variables, m 20,680; 1,946 s on Sol); the file st gives 0.0054049 (-4.6 %) at the same size | 21.8 GiB on Sol (file st 21.4 GiB) |
+| 77, on Sol (job 3009950) | dD 1 | stability optimal, eta 1.1e-8; gain optimal 0.22281773, eta 1.6e-6 (minimizing solve marginal); 479 s | 12.7 GiB on Sol (file st 5.5 GiB) |
+
+For approval (none applied): example 78, the change above (bound -4.6 % at the same size and memory, certified);
+example 77, dD 1 (gain certified at 0.2253 with gam fixed +1 %, against the marginal 0.2434 of the file st; memory
+5.5 -> 12.7 GiB, stability 4.3 times larger). The reductions of 74 (-6 %), 77 stability (-0.3 %) and 79 (-0.3 %)
+are too small to change the files; 73 (-11 %) certifies through the fixed-storage check only; 80's stability reduction
+(-80 %) would break its gain test.
+- 12/02 12:55: in five example files of 11/30-12/01 (73, 77, 78, 79, 80) no blank line followed the model block,
+  so `help` printed the license and the change log as well; a blank line inserted after the block (the layout of
+  the 2025 files). `help` now ends at the model block (checked on 73 and 80).

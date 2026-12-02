@@ -1,0 +1,25 @@
+time,key,step,move,outcome,status,exst,eta,fr,passes,ndv,m,gam,seconds,note
+03:09:34,PDE:73,0,start1 Q light examplest,start,unknown,optimal,5.26e-08,1.36,1,690400,75922,NaN,386.6,post passes: stage 2 certified fr 0.964 exst optimal eta 8.8e-09 ndec 686400 m 30778; P margin: residual of the solve 8.4e-12; eppos2 0.0001; residual of the solve 1.1e-10; largest D 0.00076; slack of the solve; residue [0 0] zeroed; slack entries [106008 238212] (solve: 475200)
+03:09:47,PDE:73,1,dD0,not smaller,error,,NaN,NaN,NaN,690400,75922,NaN,NaN,LB_SIZE ndv=690400 m=75922 above the gate (ndv 690399; m 120000): not solved
+03:09:59,PDE:73,2,degQ1.1,not smaller,error,,NaN,NaN,NaN,690400,75922,NaN,NaN,LB_SIZE ndv=690400 m=75922 above the gate (ndv 690399; m 120000): not solved
+03:10:11,PDE:73,3,degQ1.2,not smaller,error,,NaN,NaN,NaN,690400,75922,NaN,NaN,LB_SIZE ndv=690400 m=75922 above the gate (ndv 690399; m 120000): not solved
+03:10:24,PDE:73,4,degQ1.3,not smaller,error,,NaN,NaN,NaN,690400,75922,NaN,NaN,LB_SIZE ndv=690400 m=75922 above the gate (ndv 690399; m 120000): not solved
+03:10:36,PDE:73,5,psatz1,not smaller,error,,NaN,NaN,NaN,690400,75922,NaN,NaN,LB_SIZE ndv=690400 m=75922 above the gate (ndv 690399; m 120000): not solved
+03:10:48,PDE:73,6,wmin1,not smaller,error,,NaN,NaN,NaN,690400,75922,NaN,NaN,LB_SIZE ndv=690400 m=75922 above the gate (ndv 690399; m 120000): not solved
+03:11:01,PDE:73,7,raiseQ1,not smaller,error,,NaN,NaN,NaN,690400,75922,NaN,NaN,LB_SIZE ndv=690400 m=75922 above the gate (ndv 690399; m 120000): not solved
+03:11:13,PDE:73,8,degQ2.1,not smaller,error,,NaN,NaN,NaN,690400,75922,NaN,NaN,LB_SIZE ndv=690400 m=75922 above the gate (ndv 690399; m 120000): not solved
+03:11:25,PDE:73,9,degQ2.2,not smaller,error,,NaN,NaN,NaN,690400,75922,NaN,NaN,LB_SIZE ndv=690400 m=75922 above the gate (ndv 690399; m 120000): not solved
+03:11:38,PDE:73,10,degQ2.3,not smaller,error,,NaN,NaN,NaN,690400,75922,NaN,NaN,LB_SIZE ndv=690400 m=75922 above the gate (ndv 690399; m 120000): not solved
+03:11:50,PDE:73,11,psatz2,not smaller,error,,NaN,NaN,NaN,690400,75922,NaN,NaN,LB_SIZE ndv=690400 m=75922 above the gate (ndv 690399; m 120000): not solved
+03:12:03,PDE:73,12,wmin2,not smaller,error,,NaN,NaN,NaN,690400,75922,NaN,NaN,LB_SIZE ndv=690400 m=75922 above the gate (ndv 690399; m 120000): not solved
+03:12:15,PDE:73,13,raiseQ2,not smaller,error,,NaN,NaN,NaN,690400,75922,NaN,NaN,LB_SIZE ndv=690400 m=75922 above the gate (ndv 690399; m 120000): not solved
+03:19:11,PDE:73,14,degQ3.1,fails,unknown,optimal,5.12e-07,6.04,1,689316,74773,NaN,416.0,post fails: stage 2 not run fr NaN exst  eta NaN ndec NaN m NaN; not checked: form Q needs its storage equality; and the solve has eta 5.1e-07 > 1e-7
+03:22:04,PDE:73,15,degQ3.2,fails,infeasible,infeasible,1,-1,1,687264,37247,NaN,172.3,
+03:24:57,PDE:73,16,degQ3.3,fails,infeasible,infeasible,1,-1,1,687264,35852,NaN,173.1,
+03:38:47,PDE:73,17,psatz3,not smaller,unknown,optimal,1.94e-08,3.85,1,610528,75922,NaN,466.2,post fails: stage 2 unknown fr 1.36 exst optimal eta 2.2e-08 ndec 606528 m 30778; P margin: residual of the solve 1.1e-11; eppos2 0.0001; residual of the solve 7.9e-11; largest D 0.00088; slack of the solve (support of D one degree up: LB_SIZE ndv=22768128 m=248094 above the gate (ndv 3e+06; m 120000): not solved); slack entries [93528 210276] (solve: 419904)
+03:39:00,PDE:73,18,capinc,not smaller,error,,NaN,NaN,NaN,690400,75922,NaN,NaN,LB_SIZE ndv=690400 m=75922 above the gate (ndv 690399; m 120000): not solved
+03:46:01,PDE:73,19,x:wcross1+degQ3.1,fails,unknown,optimal,5.12e-07,6.04,1,689316,74773,NaN,420.8,post fails: stage 2 not run fr NaN exst  eta NaN ndec NaN m NaN; not checked: form Q needs its storage equality; and the solve has eta 5.1e-07 > 1e-7
+03:48:54,PDE:73,20,x:wcross1+degQ3.2,fails,infeasible,infeasible,1,-1,1,687264,37247,NaN,172.8,
+03:51:49,PDE:73,21,x:wcross1+degQ3.3,fails,infeasible,infeasible,1,-1,1,687264,35852,NaN,175.0,
+04:04:34,PDE:73,22,x:wcross1+psatz3,not smaller,unknown,optimal,1.94e-08,3.85,1,610528,75922,NaN,469.1,post fails: stage 2 unknown fr 1.36 exst optimal eta 2.2e-08 ndec 606528 m 30778; P margin: residual of the solve 1.1e-11; eppos2 0.0001; residual of the solve 7.9e-11; largest D 0.00088; slack of the solve (support of D one degree up: LB_SIZE ndv=22768128 m=248094 above the gate (ndv 3e+06; m 120000): not solved); slack entries [93528 210276] (solve: 419904)
+04:04:34,PDE:73,0,row,error,error,,NaN,NaN,NaN,NaN,NaN,NaN,NaN,Operands to the logical AND (&&) and OR (||) operators must be convertible to logical scalar values. Use the ANY or ALL functions to reduce operands to logical scalar values.

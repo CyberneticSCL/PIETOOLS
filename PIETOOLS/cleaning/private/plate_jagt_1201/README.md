@@ -100,3 +100,15 @@ semidefinite violation at most 1e-13. With Q of degree 1, the Gram bases at the 
 and psatz 'none', no Q meets the constraints, at either setting. The statement is about the LPI at these
 settings, not about the plate: 'faces1' (2955882) enlarges both slack cones, and deg_Q 3 (2946383) the
 storage.
+
+**Final (12/02 07:30), all at alp 0.2 and the paper's rate 3.6328 unless noted:**
+
+| Job | Label | Result | Size | Solve | Peak memory |
+|---|---|---|---|---|---|
+| 2944043 | q1_dD0 (alp 0.3, epneg 0) | infeasible, MOSEK infeasibility certificate | 4,941,200; 66,215 | 5,742 s | 44.0 GiB |
+| 2946384 | q1_dD0_al2_ep3.6328 | infeasible, MOSEK infeasibility certificate | 4,941,200; 66,215 | 8,892 s | 43.5 GiB |
+| 2955882 | q1_dD0_faces1_al2_ep3.6328 | unknown (divergent): MOSEK UNKNOWN, primal violation 5e-2, primal norm 2e6, PRSTATUS -1; eta 1.6e-9 only through the diverging norm | 10,581,392; 66,215 | 11,945 s | 57.7 GiB |
+| 2946383 | tr_dD0_al2_ep3.6328 | unknown (divergent), eta 8.0e-4, residual 26 | 9,507,904; 116,981 | 10,581 s | 76.2 GiB |
+| 2955883 | tr_dD0_faces1_al2_ep3.6328 | unknown (divergent), eta 9.3e-4, residual 1.1, PRSTATUS -0.61 | 21,534,784; 116,981 | 22,667 s | 88.5 GiB |
+
+No translation of the settings of D. Jagt certifies the plate, at the rate of the paper or (Q degree 1) at rate 0.
