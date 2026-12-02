@@ -24,7 +24,8 @@
 %
 % Inputs:
 %     (output1,output2) = examples_PDE_library_PIETOOLS(example,option1,option2,option3,...)
-%       - example - integer (or possibly double) number (1-72; the variants 2.1-2.4, 4.1-4.5, 13.1, 13.2; 16 stops with an error) corresponding to selected example problem
+%       - example - integer (or possibly double) number (1-72; the variants 2.1-2.4, 4.1-4.5, 13.1, 13.2; 16 stops with an error) corresponding to selected example problem % MMP, 12/01/2026 (was)
+%       - example - integer (or possibly double) number (1-80; the variants 2.1-2.4, 4.1-4.5, 13.1, 13.2; 16 stops with an error) corresponding to selected example problem % MMP, 12/01/2026
 %       - option1,option2,option3, etc.
 %            - option# - 'batch' or 'BATCH' (or 1) - output# will be the PDE data structure in batch format  
 %            - option# - 'terms' or 'TERMS' (or 2) - output# will be the PDE data structure in terms format
@@ -59,7 +60,8 @@
 % 4. Wave Equations
 %
 % Examples 1-15 and 17-29 have been defined using both the classical batch
-% input format and the generalized term-based input format; examples 30-72
+% input format and the generalized term-based input format; examples 30-72 % MMP, 12/01/2026 (was)
+% input format and the generalized term-based input format; examples 30-80 % MMP, 12/01/2026
 % only in the term-based format (a batch request returns the term-based
 % PDE, with a message). To obtain a PDE struct in
 % the classical format, call this function with as second argument the
@@ -142,6 +144,18 @@
 %   are reset with the flags; the 2-D message names st; table of contents
 %   (test, form, stability notion of each case), help and license revised.
 % DJ (CC), 11/23/2026: Error for an index of no example;
+% MMP, 11/30/2026: Examples 73-75 (3-D damped wave, transport with reaction,
+%                reaction-diffusion with disturbance), n_examples 75.
+% MMP, 12/01/2026: Example 73 reformulated: both states twice differentiable,
+%                Dirichlet at 0 and Neumann at 1 (the direct form of the
+%                former file, velocity in L2 and Dirichlet faces, fit no
+%                node); its tests run in the direct form, the gain test off.
+% MMP, 12/01/2026: Examples 76-79 (2-D Kirchhoff plates: the clamped plate
+%                with structural damping of 09/28/2026, the hinged plate
+%                with viscous damping in the moment-velocity form with a
+%                disturbance, with a sensed output and with a controlled
+%                input) and 80 (the 2-D damped wave with a disturbance),
+%                n_examples 80; references [35]-[39].
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -1060,6 +1074,141 @@ if BATCH~=0
 %   Test: stability, form 'P'
     [PDE_t,st] = PIETOOLS_PDE_Ex_3D_Coupled_Heat_Eq(GUI,params);            % DB, MMP, DJ, 11/21/2026
 %
+% MMP, 11/30/2026: BEGIN examples 73-75 (3-D, beyond the heat equation)
+%--------------------------------------------------------------------------
+%       Hyperbolic and first-order systems
+%--------------------------------------------------------------------------
+    case 73
+%   PDE: x1_{t} = x2                                | c = 1;  a = 1;            (stable iff a > 0; decay rate a for a^2 < 3*pi^2*c^2/4; % MMP, 12/01/2026
+%        x2_{t} = c^2*(x1_{(2,0,0)} + x1_{(0,2,0)}  |                            Hinf norm 0.145568 at om = 2.328 for a = c = 1,   % MMP, 12/01/2026
+%                     + x1_{(0,0,2)}) - 2*a*x2 + w  | ne = 2 (state size)        0.0999485 (static) for a = 2, c = 1 [derived])    % MMP, 12/01/2026
+%   OUT: z = int_{[0,1]^3} x1 ds                    |
+%   BCs: x1 = x2 = 0 at s_j = 0, x1_{s_j} = x2_{s_j} = 0 at s_j = 1, j = 1, 2, 3 (dirichlet = 1: x1 = x2 = 0 on every face). % MMP, 12/01/2026
+    if BATCH~=0
+        disp('No batch input format available for this system, using terms-based format instead.')
+        TERM = 1;
+        BATCH = 0;
+    end
+%   Test: stability, form 'Q' (the gain is open in 3-D)
+    [PDE_t,st] = PIETOOLS_PDE_Ex_3D_Damped_Wave_Eq(GUI,params);              % MMP, 11/30/2026
+%--------------------------------------------------------------------------
+    case 74
+%   PDE: x_{t} = -(x_{(1,0,0)} + x_{(0,1,0)}        | lam = 1/4;                (stable for every lam: nilpotent semigroup;
+%                 + x_{(0,0,1)}) + lam*x + w        | ne = 1 (state size)        L2 gain 0.415223 for lam = 1 (w in L2),
+%   OUT: z = int_{[0,1]^3} x ds                     |                            0.360272 (1/2), 0.573638 (2), 0.840819 (3) [derived])
+%   BCs: x(s1=0) = 0,   x(s2=0) = 0,   x(s3=0) = 0; |
+    if BATCH~=0
+        disp('No batch input format available for this system, using terms-based format instead.')
+        TERM = 1;
+        BATCH = 0;
+    end
+%   Test: stability, form 'Q' (the gain is open in 3-D)
+    [PDE_t,st] = PIETOOLS_PDE_Ex_3D_Transport_Reaction_Eq(GUI,params);       % MMP, 11/30/2026
+%--------------------------------------------------------------------------
+%       Diffusive/Heat Equation Type Systems, H-infinity gain
+%--------------------------------------------------------------------------
+    case 75
+%   PDE: x_{t} = lam*x + C*(x_{(2,0,0)}             | lam = 1;  C = 1;          (stable iff lam < 3*pi^2*C/2 = 14.8044 for C = 1;
+%                         + x_{(0,2,0)}             |                            L2 gain 0.0540507 for lam = C = 1 (w in L2)
+%                         + x_{(0,0,2)}) + w        | ne = 1 (state size)        [derived])
+%   OUT: z = int_{[0,1]^3} x ds;  SENSE: y = z      |
+%   BCs: x(s1=0) = 0,        x(s1=1) = 0,           |
+%        x(s2=0) = 0,        x_{s2}(s2=1) = 0,      |
+%        x_{s3}(s3=0) = 0,   x(s3=1) = 0;           |
+    if BATCH~=0
+        disp('No batch input format available for this system, using terms-based format instead.')
+        TERM = 1;
+        BATCH = 0;
+    end
+%   Test: H-infinity gain, form 'P'
+    [PDE_t,st] = PIETOOLS_PDE_Ex_3D_Reaction_Diffusion_Disturbance(GUI,params); % MMP, 11/30/2026
+% MMP, 11/30/2026: END examples 73-75
+%
+% MMP, 12/01/2026: BEGIN examples 76-80 (2-D plates, 2-D damped wave with a disturbance)
+%--------------------------------------------------------------------------
+%       Plate type systems
+%--------------------------------------------------------------------------
+    case 76                                                                 % MMP, 12/01/2026
+%   PDE: u_{t} = [0,1;0,0]*u                        | alp0 = 0.2;               (Jagt, 2025 [35], Sec. 7.2.3, Eqns. (20)-(21):
+%           - [0,0;1,0]*(u_{(4,0)} + 2*u_{(2,2)}    | ne = 2 (state size)        PIE-to-PDE decay rate >= 3.6328 certified
+%                        + u_{(0,4)})               | u = [w; w_{t}]             for alp0 = 0.2)
+%           + [0,0;0,alp0]*(u_{(2,0)} + u_{(0,2)})  |
+%   BCs: u = u_{(1,0)} = 0 at s1 = 0, 1;   u = u_{(0,1)} = 0 at s2 = 0, 1   (clamped)
+    if BATCH~=0                                                             % MMP, 12/01/2026
+        disp('No batch input format available for this system, using terms-based format instead.') % MMP, 12/01/2026
+        TERM = 1;                                                           % MMP, 12/01/2026
+        BATCH = 0;                                                          % MMP, 12/01/2026
+    end                                                                     % MMP, 12/01/2026
+%   Test: stability, form 'Q' (the program does not fit a 64 GB workstation)
+    [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Plate_Eq(GUI,params);                   % MMP, 12/01/2026
+%--------------------------------------------------------------------------
+%       Plate type systems, H-infinity gain
+%--------------------------------------------------------------------------
+    case 77                                                                 % MMP, 12/01/2026
+%   PDE: v_{t} = x2_{(2,0)} + x2_{(0,2)}            | a = 1;                    (stable iff a > 0; decay rate a for a^2 < 4*pi^4;
+%        x2_{t} = -(v_{(2,0)} + v_{(0,2)}) - 2*a*x2 | ne = 2 (state size)        Hinf norm 0.216124 at om = 19.688 for a = 1,
+%                 + b*w                             | v = Lap x, x2 = x_{t}      static gain 0.0219839 [derived];
+%   b = 16*s1*(1-s1)*s2*(1-s2)                      |
+%   OUT: z = int_{[0,1]^2} v ds                     |                            Loyola, 2025 [36], Eq. (1.1.2), Sec. 2.1;
+%   BCs: v = x2 = 0 on every edge (hinged: x = Lap x = 0)                         Lagnese, 1989 [37], Ch. 2)
+    if BATCH~=0                                                             % MMP, 12/01/2026
+        disp('No batch input format available for this system, using terms-based format instead.') % MMP, 12/01/2026
+        TERM = 1;                                                           % MMP, 12/01/2026
+        BATCH = 0;                                                          % MMP, 12/01/2026
+    end                                                                     % MMP, 12/01/2026
+%   Test: stability, form 'Q'; H-infinity gain, form 'Q'
+    [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged(GUI,params);            % MMP, 12/01/2026
+%--------------------------------------------------------------------------
+%       Plate type systems, optimal estimator and controller
+%--------------------------------------------------------------------------
+    case 78                                                                 % MMP, 12/01/2026
+%   PDE: v_{t} = x2_{(2,0)} + x2_{(0,2)}            | a = 1;                    (open loop (L = 0): Hinf norm 0.0134900 for a = 1;
+%        x2_{t} = -(v_{(2,0)} + v_{(0,2)}) - 2*a*x2 | ne = 2 (state size)        static estimate z_hat = c*y: error norm 0.000295
+%                 + b*w                             | v = Lap x, x2 = x_{t}      at c = 0.69 [derived];
+%   b = s1*(1-s1)*s2*(1-s2)                         |                            LPI: Das, 2019 [38])
+%   OUT: z = int_{[0,1]^2} x2 ds                    |
+%   SENSE: y = int_{[0,1]^2} 36*b*x2 ds             |
+%   BCs: v = x2 = 0 on every edge (hinged: x = Lap x = 0)
+    if BATCH~=0                                                             % MMP, 12/01/2026
+        disp('No batch input format available for this system, using terms-based format instead.') % MMP, 12/01/2026
+        TERM = 1;                                                           % MMP, 12/01/2026
+        BATCH = 0;                                                          % MMP, 12/01/2026
+    end                                                                     % MMP, 12/01/2026
+%   Test: H-infinity optimal estimator
+    [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Plate_Eq_with_Observed_Output(GUI,params); % MMP, 12/01/2026
+%--------------------------------------------------------------------------
+    case 79                                                                 % MMP, 12/01/2026
+%   PDE: v_{t} = x2_{(2,0)} + x2_{(0,2)}            | a = 1;  r = 0.01;         (open loop (u = 0): Hinf norm 0.0134900 from w
+%        x2_{t} = -(v_{(2,0)} + v_{(0,2)}) - 2*a*x2 | ne = 2 (state size)        to int x2 for a = 1; no controller below
+%                 + b*(w + u)                       | v = Lap x, x2 = x_{t}      0.00803 for r = 0.01, 0.0134888 for r = 1
+%   b = s1*(1-s1)*s2*(1-s2)                         |                            [derived]; LPI: Shivakumar, 2020 [39])
+%   OUT: z = [int_{[0,1]^2} x2 ds;  r*u]            |
+%   BCs: v = x2 = 0 on every edge (hinged: x = Lap x = 0)
+    if BATCH~=0                                                             % MMP, 12/01/2026
+        disp('No batch input format available for this system, using terms-based format instead.') % MMP, 12/01/2026
+        TERM = 1;                                                           % MMP, 12/01/2026
+        BATCH = 0;                                                          % MMP, 12/01/2026
+    end                                                                     % MMP, 12/01/2026
+%   Test: H-infinity optimal controller
+    [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Plate_Eq_with_Controlled_Input(GUI,params); % MMP, 12/01/2026
+%--------------------------------------------------------------------------
+%       Wave equations, H-infinity gain
+%--------------------------------------------------------------------------
+    case 80                                                                 % MMP, 12/01/2026
+%   PDE: x1_{t} = x2                                | c = 1;  a = 1;            (stable iff a > 0; decay rate a for a^2 < 2*pi^2*c^2;
+%        x2_{t} = c^2*(x1_{(2,0)} + x1_{(0,2)})     | ne = 2 (state size)        Hinf norm 0.0937489 at om = 4.212 for a = c = 1
+%                 - 2*a*x2 + w                      |                            (w in L2) [derived])
+%   OUT: z = int_{[0,1]^2} x1 ds                    |
+%   BCs: x1 = 0 on every edge of [0,1]^2
+    if BATCH~=0                                                             % MMP, 12/01/2026
+        disp('No batch input format available for this system, using terms-based format instead.') % MMP, 12/01/2026
+        TERM = 1;                                                           % MMP, 12/01/2026
+        BATCH = 0;                                                          % MMP, 12/01/2026
+    end                                                                     % MMP, 12/01/2026
+%   Test: stability, form 'Q'; H-infinity gain, form 'Q'
+    [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Wave_Eq_Disturbance(GUI,params);        % MMP, 12/01/2026
+% MMP, 12/01/2026: END examples 76-80
+%
 % DB, MMP, DJ, 11/21/2026: BEGIN mixed-domain examples 56-72
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %       Mixed-domain examples
@@ -1335,7 +1484,8 @@ if BATCH~=0
 %       Additional Examples (Undocumented)
 %==========================================================================
 % Cases 100 and 101 cannot be selected: process_inputs accepts indices up
-% to n_examples (72).
+% to n_examples (75).                                                       % MMP, 11/30/2026; MMP, 12/01/2026 (was)
+% to n_examples (80).                                                       % MMP, 12/01/2026
 case 100
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Additional examples (undocumented) %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1464,7 +1614,8 @@ end
     otherwise
 % No example has this index, e.g. an index computed in floating point, such
 % as by 4.1:0.1:4.5, which need not be exactly 4.2
-    error(['No example has the index %.17g. The examples have the indices 1 through 72,',...
+%   error(['No example has the index %.17g. The examples have the indices 1 through 75,',... % MMP, 11/30/2026; MMP, 12/01/2026 (was)
+    error(['No example has the index %.17g. The examples have the indices 1 through 80,',... % MMP, 12/01/2026
            ' and the variants 2.1-2.4, 4.1-4.5, 13.1 and 13.2.'],index)     % DJ (CC), 11/23/2026
 
 %__________________________________________________________________________
@@ -1901,6 +2052,56 @@ end
 %   doi={10.1109/CDC.2016.7799077}
 % }
 % DB, MMP, DJ, 11/21/2026: END references [23]-[34]
+%
+% MMP, 12/01/2026: BEGIN references [35]-[39]
+% % [35] -
+% @article{jagt2025state,
+%   title={A State-Space Representation of Coupled Linear Multivariate PDEs and Stability Analysis using SDP},
+%   author={Jagt, Declan S. and Peet, Matthew M.},
+%   journal={arXiv preprint arXiv:2508.14840},
+%   year={2025}
+% }
+%
+% % [36] -
+% @article{loyola2025stabilization,
+%   title={Stabilization and control of the semilinear hinged plate equation},
+%   author={Loyola, Crist{\'o}bal},
+%   journal={arXiv preprint arXiv:2511.17468},
+%   year={2025}
+% }
+%
+% % [37] -
+% @book{lagnese1989boundary,
+%   title={Boundary Stabilization of Thin Plates},
+%   author={Lagnese, John E.},
+%   series={SIAM Studies in Applied Mathematics},
+%   volume={10},
+%   publisher={SIAM},
+%   address={Philadelphia},
+%   year={1989},
+%   doi={10.1137/1.9781611970821}
+% }
+%
+% % [38] -
+% @inproceedings{das2019hinf,
+%   title={H-infinity Optimal Estimation for Linear Coupled PDE Systems},
+%   author={Das, Amritam and Shivakumar, Sachin and Weiland, Siep and Peet, Matthew M.},
+%   booktitle={2019 IEEE 58th Conference on Decision and Control (CDC)},
+%   pages={262--267},
+%   year={2019},
+%   organization={IEEE}
+% }
+%
+% % [39] -
+% @inproceedings{shivakumar2020duality,
+%   title={Duality and H-infinity-Optimal Control of Coupled ODE-PDE Systems},
+%   author={Shivakumar, Sachin and Das, Amritam and Weiland, Siep and Peet, Matthew M.},
+%   booktitle={2020 59th IEEE Conference on Decision and Control (CDC)},
+%   pages={5689--5696},
+%   year={2020},
+%   organization={IEEE}
+% }
+% MMP, 12/01/2026: END references [35]-[39]
 
 function [index,BATCH,TERM,GUI,params] = process_inputs(varargin0,nargin1)
 % Subroutine to process the user inputs for the
@@ -1921,7 +2122,9 @@ function [index,BATCH,TERM,GUI,params] = process_inputs(varargin0,nargin1)
 
 
 % Largest example index accepted
-n_examples = 72;                                                            % DB, MMP, DJ, 11/21/2026
+% n_examples = 72;                                                          % DB, MMP, DJ, 11/21/2026; MMP, 11/30/2026 (was)
+% n_examples = 75;                                                          % MMP, 11/30/2026; MMP, 12/01/2026 (was)
+n_examples = 80;                                                            % MMP, 12/01/2026
 
 BATCH = 0;      % if nonzero, batch-based PDE is assigned as output number BATCH of this function
 TERM = 0;       % if nonzero, term-based PDE is assigned as output number TERM of this function
