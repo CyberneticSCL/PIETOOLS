@@ -1,7 +1,7 @@
-function out_var = pde_var(varargin)
+function [out_var,varargout] = pde_var(varargin)
 % OUT_VAR = PDE_VAR(VARARGIN) generates a "pde_struct" object representing
 % a PDE state, input, or output variable. 
-% There are two options for using this function:
+% There are three options for using this function:
 %
 % OPTION 1
 % Call e.g.
@@ -20,6 +20,13 @@ function out_var = pde_var(varargin)
 % or with D_order as fifth argument; type and sz may be omitted, as in
 %   pde_var(sz,vars,dom,D_order), pde_var(vars,dom,D_order),
 %   pde_var(type,vars,dom,D_order).
+%
+% OPTION 3
+% Request several outputs, as in
+%   [x1,x2] = pde_var(2,s,[0,1]);
+% with any input format of OPTION 2. This declares separate variables
+% x1, x2, ..., each with the same type, size, variables, domain and order
+% of differentiability.
 %
 % INPUT
 % - type:   Object of type 'char', specifying what type of PDE variable is
@@ -44,6 +51,8 @@ function out_var = pde_var(varargin)
 % - out_var:    pde_struct object representing a PDE variable, which can be
 %               used to construct a PDE using standard operations of +, *, 
 %               subs(), diff(), int(), and ==.
+% - varargout:  pde_struct objects, the second through last variables
+%               declared with OPTION 3.
 %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -77,6 +86,7 @@ function out_var = pde_var(varargin)
 % DJ, 01/04/2025: Allow order of differentiability to be set for states;
 % MMP, 11/19/2026: Release comment pass (comment-only).
 % DJ, 11/25/2026: Reject the time variable t as a spatial variable;
+% DJ, 11/29/2026: Allow multiple outputs, [x1,...,xm] = pde_var(...);
 
 % % % Deal with the case the function is used as e.g.
 % % %   pde_var x1 x2 x3 input w1 w2
@@ -103,7 +113,13 @@ if nargout==0
     end
     return
 elseif nargout>1
-    error("At most one output is supported.")
+    % Declare each output as a separate variable, with its own ID.
+    out_var = pde_var(varargin{:});                                         % DJ, 11/29/2026
+    varargout = cell(1,nargout-1);
+    for ii=1:nargout-1
+        varargout{ii} = pde_var(varargin{:});
+    end
+    return
 end
 
 % % % Proceed with the case that inputs are specified as

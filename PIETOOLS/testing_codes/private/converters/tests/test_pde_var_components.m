@@ -25,6 +25,8 @@ function results = test_pde_var_components()
 %  12. matrices times nonlinear terms (non-square, zero), x.*y, s.*x,
 %      and errors for other factors;
 %  13. PIEs from opvar operators (piess), and errors for other types.
+%  14. [x1,...,xm] = pde_var(...) declares separate variables, giving the
+%      same PDE and PIE as one declaration per variable.
 %
 % Run as: results = test_pde_var_components;
 %
@@ -63,7 +65,8 @@ tests = {@case1_components, @case2_linear_pie, @case3_nonlinear_pie, ...
          @case4_errors, @case5_inputs_outputs, @case6_unchanged, ...
          @case7_end_isequal, @case8_rows_of_different_sizes, ...
          @case9_component_operations, @case10_end_isequal_more, ...
-         @case11_stacked_rows, @case12_products, @case13_piess};
+         @case11_stacked_rows, @case12_products, @case13_piess, ...
+         @case14_multiple_outputs};
 results = struct('name',cell(size(tests)),'passed',false,'message','');
 for k = 1:numel(tests)
     results(k).name = func2str(tests{k});
@@ -446,4 +449,38 @@ assert(isa(P2,'pie_struct') && isa(P2.T,'opvar'),'piess with matrices should giv
 expect_error(@() piess(struct('a',1),1),'Operators Top','piess(struct,1)');
 expect_error(@() initialize(setfield(pie_struct(),'T',struct('a',1))),'opvar','PIE.T a struct');
 expect_error(@() terms2pde_struct([]),'legacy','terms2pde_struct');
+end
+
+function case14_multiple_outputs()
+% [x1,...,xm] = pde_var(...) gives m separate variables (distinct IDs) with
+% the same arguments (states, inputs, ODE states, order of
+% differentiability); a coupled 1D PDE gives the same PDE as with one
+% declaration per variable, and a coupled 2D PDE the same PIE.
+pvar s t s1 s2
+clear('stateNameGenerator');
+[x1,x2] = pde_var(2,s,[0,1]);
+assert(x1.x{1}.ID~=x2.x{1}.ID && x1.x{1}.size==2 && x2.x{1}.size==2,'[x1,x2] should be two separate states of size 2.');
+[w1,w2,w3] = pde_var('input',1,s,[0,1]);
+assert(isempty(w1.x) && numel(unique([w1.w{1}.ID,w2.w{1}.ID,w3.w{1}.ID]))==3,'[w1,w2,w3] should be three separate inputs.');
+[X1,X2] = pde_var(2);
+assert(isempty(X1.x{1}.vars) && X2.x{1}.size==2,'[X1,X2] should be two ODE states of size 2.');
+[d1,d2] = pde_var(1,s,[0,1],2);
+assert(d1.x{1}.diff==2 && d2.x{1}.diff==2,'Each output should get the order of differentiability.');
+% 1D: the ID counter is reset before each declaration, so the PDEs are equal.
+A = [1 2;0 1];
+eqs = @(x1,x2) [diff(x1,t)==diff(x1,s,2)+A*x2; diff(x2,t)==diff(x2,s,2)-x1;
+                subs(x1,s,0)==0; subs(x1,s,1)==0; subs(x2,s,0)==0; subs(diff(x2,s),s,1)==0];
+clear('stateNameGenerator');
+y1 = pde_var(2,s,[0,1]);    y2 = pde_var(2,s,[0,1]);
+P1 = initialize(eqs(y1,y2),true);
+clear('stateNameGenerator');
+[x1,x2] = pde_var(2,s,[0,1]);
+assert(isequal(initialize(eqs(x1,x2),true),P1),'[x1,x2] = pde_var(...) gives a different PDE.');
+% 2D: three coupled scalar states; IDs differ from the y's, so compare PIEs.
+L = @(x) diff(x,s1,2)+diff(x,s2,2);
+BC = @(x) [subs(x,s1,0)==0; subs(x,s1,1)==0; subs(x,s2,0)==0; subs(x,s2,1)==0];
+eqs2 = @(x1,x2,x3) [diff(x1,t)==L(x1)+x2; diff(x2,t)==L(x2)-x3; diff(x3,t)==L(x3)+2*x1; BC(x1); BC(x2); BC(x3)];
+y1 = pde_var(1,[s1;s2],[0,1;0,1]);    y2 = pde_var(1,[s1;s2],[0,1;0,1]);    y3 = pde_var(1,[s1;s2],[0,1;0,1]);
+[x1,x2,x3] = pde_var(1,[s1;s2],[0,1;0,1]);
+assert(cv(eqs2(x1,x2,x3))==cv(eqs2(y1,y2,y3)),'[x1,x2,x3] = pde_var(...) gives a different 2D PIE.');
 end
