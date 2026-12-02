@@ -1,0 +1,11 @@
+id,file,executive,status,value,ndv,m,seconds,source,note
+77,PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged,stability,optimal,NaN,66884,5885,328.5,st,""
+77,PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged,Hinf_gain,optimal,0.24342693,1367129,13577,328.5,st,""
+80,PIETOOLS_PDE_Ex_2D_Wave_Eq_Disturbance,stability,optimal,NaN,333080,13581,194.7,st,""
+80,PIETOOLS_PDE_Ex_2D_Wave_Eq_Disturbance,Hinf_gain,optimal,0.097239253,338554,14523,194.7,st,""
+78,PIETOOLS_PDE_Ex_2D_Plate_Eq_with_Observed_Output,Hinf_estimator,unknown,0.068312364,3024225,20816,2207.2,st,"weight 16b (superseded by the next 78 row, weight b)"
+79,PIETOOLS_PDE_Ex_2D_Plate_Eq_with_Controlled_Input,Hinf_control,optimal,0.25947329,3031738,20937,2444.1,st,""
+78,PIETOOLS_PDE_Ex_2D_Plate_Eq_with_Observed_Output,Hinf_estimator,optimal,0.0054049387,3024225,20816,2020.8,st,""
+79,PIETOOLS_PDE_Ex_2D_Plate_Eq_with_Controlled_Input,Hinf_control,optimal,0.016727187,3031738,20937,1584.6,st,"weight b unscaled, z = [int x2; u] (label acceptance_79u, 11:08); supersedes the weight-16b row above (0.25947329 vs open loop 0.215840); open loop 0.0134900"
+76,PIETOOLS_PDE_Ex_2D_Plate_Eq,stability,skipped,NaN,26195600,111083,NaN,st,"not run through the library path: the light 'Q' program does not fit the 64 GB workstation (harness cl_stabQ_light stopped at 30.1 GB after 263 s, after the SDP was built; no solver iteration logged)"
+79,PIETOOLS_PDE_Ex_2D_Plate_Eq_with_Controlled_Input,Hinf_control,optimal,0.0099719142,765034,12315,164.7,st,"shipped: weight b, z = [int x2; r*u], r = 0.01 (label acceptance_79r, 11:12), certified at the first pass; supersedes both 79 rows above; open loop 0.0134900, lower bound of any controller 0.00803"

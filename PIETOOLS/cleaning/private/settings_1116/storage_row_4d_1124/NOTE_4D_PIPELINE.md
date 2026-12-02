@@ -82,3 +82,44 @@ Stops are the watchdog of `run_probe.sh` (24 GB), not MATLAB errors. Machine: 64
 No 4-D solve, no 4-D build completed, no profile of the composition, no 5-D declaration
 (storage alone was declared in 5 variables, NOTE.md). Nothing edited in the toolbox for this
 note.
+
+## 3-D tiers at HEAD – 11/30/2026 (maintainer: "why are the 3-D settings unreachable?")
+
+Executive `PIETOOLS_stability` 'P' at HEAD 91e64643, stopped at the `Size:` line of sossolve
+(scripts `probe3d_est.m`, `probe3d_size.m`, `probe_bis.m`; diaries `*_diary.log` here).
+Plants: `dir` = the Dirichlet heat equation above (Dirichlet at both ends of every direction,
+Jmax(T) = [2 2 2]); `ex53` = library example PIETOOLS_PDE_Ex_3D_Reaction_Diffusion_Eq
+(Dirichlet–Dirichlet, Dirichlet–Neumann, Neumann–Dirichlet; Jmax(T) = [2 1 1]), shipped with the
+stripped tier since 11/21.
+
+| plant, tier | Gram per term x 7 | certificate variables | SDP variables | m |
+|---|---|---|---|---|
+| ex53, stripped | 288 = 8·6·6 | 580,608 | 580,612 | 11,753 |
+| ex53, light | 360 = 10·6·6 | 907,200 | 911,425 | 41,951 |
+| dir, stripped | 512 = 8³ | 1,835,008 | 1,835,012 | 26,429 |
+| dir, light | 1,000 = 10³ | 7,000,000 | 7,004,225 | 105,850 |
+| dir, light, storage of the 10/29 `settings_nd` rule (len_com removed) | 1,000 | 7,000,000 | 7,000,529 | – |
+| dir, heavy | [4096 1440x6], dw 2, cap [3 3 3] | 29,218,816 | 29,223,041 | – |
+| dir, light at 7fbd4311 (11/09) and dabbc69b (11/10) | 1,000 | 7,000,000 | 7,000,529 | – |
+
+Reading. (1) The slack basis is a product over directions: at light 10 monomials in a
+Dirichlet–Dirichlet direction, 6 in a Dirichlet–Neumann one (Jmax(T) + cap_delta 0 = 2 or 1);
+stripped one lift degree lower, 8 and 6. The term count is 7 in every case. (2) The light 3-D
+entries were sized and solved on plants with one DD direction (ex53: 907,200 certificate
+variables, the 907,729 of the 11/09 record with the storage of that date; heatNd 10/30, m 28,956–
+33,231, 5 min). The all-Dirichlet plant is the same entries cubed: 7.7x the variables, 2.5x the
+rows. The 11/09 code already gives 7.0M on it (bisect): no regression; a plant the entries were
+never run on. (3) The storage row of 11/18 did not change the slack (same estimate with the old
+rule) but raised m on ex53 from about 33k (11/09, storage Gram 23) to 41,951 (storage Gram 65):
+unvalidated by any solve, the report listed 3-D open. (4) Workstation reach by the measured
+Schur model (23–25 bytes per m², D90): m 11,753 about 3.5 GB; 26,429 about 17 GB; 41,951 about
+44 GB (marginal, 40+ min by the 10/30 point m 44,239 in 42–47 min); 105,850 about 280 GB (no).
+So at HEAD: stripped reaches in 3-D on both plants; light reaches on neither here (marginal on
+ex53, Sol on dir); heavy is Sol only. (5) A per-direction entry cannot bound a product over
+directions; only a budget check on the printed estimate can (NOTE above, part 3 of the N-D
+rule). A light 3-D entry at the stripped lift (lpi.ineq.dD entry 3 = 0, 512 per term on dir)
+would give m near 26k–30k with the light storage; its reach (10/29: dD 0 certified only margin
+verdicts in 2-D, with the lean storage in 3-D) is unmeasured with the light storage: a
+candidate, not a result.
+
+No solve was run on 11/30; nothing edited in the toolbox; worktrees wt_bis_* removed.

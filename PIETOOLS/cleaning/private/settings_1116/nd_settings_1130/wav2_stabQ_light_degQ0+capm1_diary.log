@@ -1,0 +1,29 @@
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath (line 96)
+In pietools_path_update (line 43)
+In run (line 112)
+In study3d (line 31)] 
+--- wav2_stabQ_light_degQ0+capm1 (2026-12-01 01:00:41)
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf₁(t,s₁,s₂)  <--  (∂/∂s₁)² (∂/∂s₂)²  x₁(t,s₁,s₂)
+   xf₂(t,s₁,s₂)  <--                     x₂(t,s₁,s₂)
+ - lpi_ineq: 12116 decision variables in the certificate (Gram blocks [100 23 23 23 23], sized from the operator); 12152 in the program.
+ - lpi_ineq: 3557 decision variables in the certificate (Gram blocks [49 17 17 17 17], sized from the operator); 15709 in the program.
+
+ Warning: Primal program infeasible, no solution produced.
+
+  [stability Q] dw 0: infeasible, residual NaN, eta NaN, objective NaN, 15709 decision variables, 1625 rows, build 2.2 s, solve 0.0 s
+ - lpi_ineq: 15184 decision variables in the certificate (Gram blocks [100 36 36 36 36], sized from the operator); 15220 in the program.
+ - lpi_ineq: 18740 decision variables in the certificate (Gram blocks [124 29 29 29 29], sized from the operator); 33960 in the program.
+
+ Warning: Primal program infeasible, no solution produced.
+
+  [stability Q] dw 1: infeasible, residual NaN, eta NaN, objective NaN, 33960 decision variables, 2071 rows, build 1.1 s, solve 0.0 s
+  [stability Q] dual kernel not assembled: The program carries no dual multipliers (solve it first; sossolve keeps y).
+  [stability Q] infeasible: certificate at epneg 0: 0; numerical spectrum max Re NaN
+ROW 2026-12-01 01:00,wav2_stabQ_light_degQ0+capm1,wav2,stabQ,light,infeasible,0,NaN,0.0937489,Hinf norm (L2 input; modal peak),NaN,33960,2071,1.8,3.4,1,
+--- done (2026-12-01 01:00:47)

@@ -1,0 +1,93 @@
+--- ex74_stabP_heavy (2026-11-30 03:55:46)
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s₁,s₂,s₃)  <--  (∂/∂s₁) (∂/∂s₂) (∂/∂s₃)  x(t,s₁,s₂,s₃)
+ - lpi_ineq: 77760 decision variables in the certificate (Gram blocks [216 72 72 72 72 72 72], sized from opts.like); 81985 in the program.
+Size: 81985   3984
+ 
+
+MOSEK Version 11.0.30 (Build date: 2025-11-17 20:15:02)
+Copyright (c) MOSEK ApS, Denmark WWW: mosek.com
+Platform: Linux/64-X86
+
+Problem
+  Name                   :                 
+  Objective sense        : minimize        
+  Type                   : CONIC (conic optimization problem)
+  Constraints            : 3984            
+  Affine conic cons.     : 0               
+  Disjunctive cons.      : 0               
+  Cones                  : 0               
+  Scalar variables       : 0               
+  Matrix variables       : 8 (scalarized: 41349)
+  Integer variables      : 0               
+
+Optimizer started.
+Presolve started.
+Linear dependency checker started.
+Linear dependency checker terminated.
+Eliminator started.
+Freed constraints in eliminator : 0
+Eliminator terminated.
+Eliminator - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - primal attempts        : 1                 successes              : 1               
+Lin. dep.  - dual attempts          : 0                 successes              : 0               
+Lin. dep.  - primal deps.           : 0                 dual deps.             : 0               
+Presolve terminated. Time: 0.00    
+Optimizer  - threads                : 8               
+Optimizer  - solved problem         : the primal      
+Optimizer  - Constraints            : 3530            
+Optimizer  - Cones                  : 0               
+Optimizer  - Scalar variables       : 0                 conic                  : 0               
+Optimizer  - Semi-definite variables: 8                 scalarized             : 41349           
+Factor     - setup time             : 0.52            
+Factor     - dense det. time        : 0.00              GP order time          : 0.00            
+Factor     - nonzeros before factor : 6.06e+06          after factor           : 6.06e+06        
+Factor     - dense dim.             : 0                 flops                  : 2.50e+10        
+Factor     - GP saved nzs           : 1.74e+05          GP saved flops         : 8.84e+08        
+ITE PFEAS    DFEAS    GFEAS    PRSTATUS   POBJ              DOBJ              MU       TIME  
+0   6.3e+00  1.0e+00  1.0e+00  0.00e+00   0.000000000e+00   0.000000000e+00   1.0e+00  0.79  
+1   2.3e+00  3.6e-01  2.5e-01  1.32e+00   0.000000000e+00   1.409817788e-01   3.6e-01  2.08  
+2   3.5e-01  5.6e-02  7.9e-02  5.84e-02   0.000000000e+00   1.669252071e+00   5.6e-02  2.93  
+3   5.4e-02  8.6e-03  7.7e-02  -6.28e-01  0.000000000e+00   7.800611083e+01   8.6e-03  3.70  
+4   1.4e-02  2.2e-03  2.5e-02  -2.28e+00  0.000000000e+00   1.323688372e+02   2.2e-03  4.48  
+5   2.1e-03  3.3e-04  2.7e-02  -1.35e+00  0.000000000e+00   6.559543969e+03   3.3e-04  5.36  
+6   5.0e-04  7.9e-05  9.5e-03  -1.42e+00  0.000000000e+00   1.454275542e+04   7.9e-05  6.17  
+7   1.2e-04  1.9e-05  7.2e-03  -1.04e+00  0.000000000e+00   1.514644646e+05   1.9e-05  7.01  
+8   1.0e-05  1.6e-06  3.8e-03  -1.21e+00  0.000000000e+00   5.246984427e+06   1.6e-06  7.91  
+9   1.8e-06  2.9e-07  8.0e-04  -1.08e+00  0.000000000e+00   7.756632502e+06   2.9e-07  8.73  
+10  2.6e-07  4.2e-08  3.1e-04  -1.13e+00  0.000000000e+00   5.514129381e+07   4.2e-08  9.45  
+11  1.7e-08  2.6e-09  1.5e-04  -1.00e+00  0.000000000e+00   3.281287085e+09   2.6e-09  10.30 
+12  4.1e-12  1.5e-12  1.2e-06  -1.02e+00  0.000000000e+00   3.502721890e+12   7.6e-13  11.00 
+Optimizer terminated. Time: 11.00   
+
+
+Interior-point solution summary
+  Problem status  : PRIMAL_INFEASIBLE
+  Solution status : PRIMAL_INFEASIBLE_CER
+  Dual.    obj: 1.6533343186e+00    nrm: 1e+01    Viol.  con: 0e+00    barvar: 2e-12  
+Optimizer summary
+  Optimizer                 -                        time: 11.00   
+    Interior-point          - iterations : 12        time: 11.00   
+    Simplex                 - iterations : 0         time: 0.00    
+    Mixed integer           - relaxations: 0         time: 0.00    
+
+ 
+Residual norm: 1
+ 
+       cpusec: 11.0045
+         iter: 12
+    feasratio: -1.0157
+         dinf: 0
+         pinf: 1
+       numerr: 0
+       relres: 1.0000
+          eta: 0.9988
+
+  [stability P] dw 0: infeasible, residual 1.0e+00, eta 1.0e+00, objective NaN, 81985 decision variables, 3984 rows, build 9.7 s, solve 12.0 s
+  [stability P] infeasible: certificate at epneg 0: 0; numerical spectrum max Re NaN
+ROW 2026-11-30 03:56,ex74_stabP_heavy,ex74,stabP,heavy,infeasible,0,NaN,0.30969097,static gain (closed form),NaN,81985,3984,11.4,22.4,0,
+--- done (2026-11-30 03:56:23)

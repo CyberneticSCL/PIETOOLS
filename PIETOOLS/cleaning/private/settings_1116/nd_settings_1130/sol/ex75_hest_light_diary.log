@@ -1,0 +1,68 @@
+--- ex75_hest_light (2026-11-30 03:52:39)
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s₁,s₂,s₃)  <--  (∂/∂s₁)² (∂/∂s₂)² (∂/∂s₃)²  x(t,s₁,s₂,s₃)
+ - lpi_ineq: 953127 decision variables in the certificate (Gram blocks [369 369 369 369 369 369 369], sized from opts.like); 957361 in the program.
+Size: 957362   53417
+ 
+
+MOSEK Version 11.0.30 (Build date: 2025-11-17 20:15:02)
+Copyright (c) MOSEK ApS, Denmark WWW: mosek.com
+Platform: Linux/64-X86
+
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #927 (nearly) zero elements are specified in sparse col '' (1) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #540 (nearly) zero elements are specified in sparse col '' (2) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #859 (nearly) zero elements are specified in sparse col '' (3) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #338 (nearly) zero elements are specified in sparse col '' (4) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #867 (nearly) zero elements are specified in sparse col '' (5) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #651 (nearly) zero elements are specified in sparse col '' (6) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #721 (nearly) zero elements are specified in sparse col '' (7) of matrix 'A'.
+Problem
+  Name                   :                 
+  Objective sense        : minimize        
+  Type                   : CONIC (conic optimization problem)
+  Constraints            : 53417           
+  Affine conic cons.     : 0               
+  Disjunctive cons.      : 0               
+  Cones                  : 0               
+  Scalar variables       : 9               
+  Matrix variables       : 9 (scalarized: 480001)
+  Integer variables      : 0               
+
+Optimizer started.
+Presolve started.
+Linear dependency checker started.
+Linear dependency checker terminated.
+Eliminator started.
+Freed constraints in eliminator : 0
+Eliminator terminated.
+Eliminator - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - tries                  : 1                 time                   : 0.01            
+Lin. dep.  - primal attempts        : 1                 successes              : 1               
+Lin. dep.  - dual attempts          : 0                 successes              : 0               
+Lin. dep.  - primal deps.           : 0                 dual deps.             : 0               
+Presolve terminated. Time: 0.03    
+Optimizer  - threads                : 16              
+Optimizer  - solved problem         : the primal      
+Optimizer  - Constraints            : 18693           
+Optimizer  - Cones                  : 1               
+Optimizer  - Scalar variables       : 11                conic                  : 10              
+Optimizer  - Semi-definite variables: 8                 scalarized             : 480000          
+Factor     - setup time             : 63.80           
+Factor     - dense det. time        : 18.66             GP order time          : 0.01            
+Factor     - nonzeros before factor : 1.34e+08          after factor           : 1.35e+08        
+Factor     - dense dim.             : 2                 flops                  : 1.74e+12        
+ITE PFEAS    DFEAS    GFEAS    PRSTATUS   POBJ              DOBJ              MU       TIME  
+0   9.5e+00  1.0e+00  1.0e+00  0.00e+00   0.000000000e+00   0.000000000e+00   1.0e+00  67.98 
+1   2.6e+00  2.8e-01  7.7e-02  2.46e+00   6.192429453e-02   4.067870370e-02   2.8e-01  129.89
+2   7.6e-01  8.0e-02  1.1e-02  1.41e+00   1.249053046e-01   1.183250343e-01   8.0e-02  164.57
+3   1.8e-01  1.9e-02  1.7e-03  8.37e-01   2.077019863e-01   2.074813396e-01   1.9e-02  196.79
+4   4.1e-02  4.3e-03  1.5e-04  6.78e-01   2.117441621e-01   2.109173284e-01   4.3e-03  231.47
+5   8.6e-03  9.1e-04  1.9e-05  5.78e-01   1.986922454e-01   1.985787654e-01   9.1e-04  274.71
+6   2.2e-03  2.3e-04  3.8e-06  3.64e-01   1.857488456e-01   1.857846679e-01   2.3e-04  332.75
+7   5.8e-04  6.1e-05  7.8e-07  3.26e-01   1.717642246e-01   1.718334187e-01   6.1e-05  418.85
+8   1.2e-04  1.3e-05  1.2e-07  3.49e-01   1.590885437e-01   1.591420816e-01   1.3e-05  467.29
+9   2.2e-05  2.3e-06  1.4e-08  3.99e-01   1.508289138e-01   1.508592889e-01   2.3e-06  522.84
+10  1.1e-05  1.2e-06  6.3e-09  4.30e-01   1.497751015e-01   1.4

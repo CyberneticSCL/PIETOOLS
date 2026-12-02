@@ -1,0 +1,58 @@
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath (line 96)
+In pietools_path_update (line 43)
+In run (line 112)
+In study3d (line 31)] 
+--- wav1r_hctrl_light_ctl (2026-12-01 06:48:57)
+{Error using /
+Invalid data type. Argument must be numeric, char, or logical.
+
+Error in study3d (line 214)
+        zi = int((1-s1)*(p-q)/2,s1,[0,1]);
+                             ^
+} 
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath (line 96)
+In pietools_path_update (line 43)
+In run (line 112)
+In study3d (line 31)] 
+--- wav1r_hctrl_light_ctl (2026-12-01 07:00:43)
+
+ --- Converting the PDE to an equivalent PIE --- 
+{Error using convert_PIETOOLS_PDE (line 233)
+Rank-deficient (e.g. periodic) boundary conditions that couple states in a shared moment are not supported.
+
+Error in study3d (line 279)
+t0 = tic;   PIE = convert_PIETOOLS_PDE(PDE);    tconv = toc(t0);
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+} 
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath (line 96)
+In pietools_path_update (line 43)
+In run (line 112)
+In study3d (line 31)] 
+--- wav1r_hctrl_light_ctl (2026-12-01 07:38:52)
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf₁(t,s)   <--  (∂/∂s)  x₁(t,s)
+   xf₂(t,s)   <--  (∂/∂s)  x₂(t,s)
+ - lpi_ineq: 4597 decision variables in the certificate (Gram blocks [54 41], sized from opts.like); 5004 in the program.
+
+ Warning: Primal program infeasible, no solution produced.
+
+  [Hinf_control] dw 0: infeasible, residual NaN, eta NaN, objective NaN, 5004 decision variables, 347 rows, build 2.0 s, solve 0.0 s
+ - lpi_ineq: 7405 decision variables in the certificate (Gram blocks [67 54], sized from opts.like); 7812 in the program.
+
+ Warning: Primal program infeasible, no solution produced.
+
+  [Hinf_control] dw 1: infeasible, residual NaN, eta NaN, objective NaN, 7812 decision variables, 425 rows, build 0.9 s, solve 0.0 s
+  [Hinf_control] gain extraction: No solution seems to have been produced: either "lpisolve" has not been called, or the program was found to be infeasible.
+  [Hinf_control] dual kernel not assembled: The program carries no dual multipliers (solve it first; sossolve keeps y).
+  [Hinf_control] infeasible: gamma NaN (certified: 0); gain class double
+ROW 2026-12-01 07:38,wav1r_hctrl_light_ctl,wav1r,hctrl,light,infeasible,0,NaN,NaN,,NaN,7813,425,2.4,3.1,1,K double
+--- done (2026-12-01 07:38:59)

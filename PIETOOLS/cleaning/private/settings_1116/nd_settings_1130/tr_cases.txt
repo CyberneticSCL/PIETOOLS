@@ -1,0 +1,16 @@
+    case {'tr1','tr2'}
+        % Transport with reaction in 1 or 2 variables (the 3-D one is
+        % example 74): x_t = -(sum_k x_{s_k}) + lam x + w, z = int x, zero
+        % inflow; static gain with m = min(s_k), density n (1-m)^(n-1)
+        n = str2double(plant(3));   lam = 1;
+        for k = 1:numel(params), if startsWith(params{k},'lam='), lam = str2double(params{k}(5:end-1)); end, end
+        s = [s1;s2];    s = s(1:n);     dom = repmat([0 1],n,1);
+        x = pde_var(1,s,dom);   w = pde_var('in',1,s,dom);   z = pde_var('out',1);
+        rhs = -diff(x,s(1));
+        for k = 2:n,    rhs = rhs - diff(x,s(k));    end
+        rhs = rhs + lam*x + w;
+        PDE = [diff(x,'t')==rhs;    z==int(x,s,dom)];
+        for k = 1:n,    PDE = [PDE; subs(x,s(k),0)==0];    end %#ok<AGROW>
+        if lam==0,  ref = integral(@(m) n*(1-m).^(n-1).*m,0,1);
+        else,       ref = integral(@(m) n*(1-m).^(n-1).*(exp(lam*m)-1)/lam,0,1);  end
+        refkind = 'static gain (quadrature)';

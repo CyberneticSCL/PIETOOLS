@@ -1,0 +1,1 @@
+Terminated                 bash "$REC/run_study.sh" "$L" 3600 52 >> batch.log 2>&1

@@ -1,0 +1,18 @@
+    case {'ctrl3','c2d','c2dL'}
+        % Control-synthesis diagnostics: ctrl3 = ctrl2 with a uniform (finite-
+        % dimensional) disturbance w(t); c2d = the 2-D twin of ctrl2 (DD, DN)
+        % with a uniform w; c2dL = the 2-D twin with w in L2
+        lam = 1;
+        for k = 1:numel(params), if startsWith(params{k},'lam='), lam = str2double(params{k}(5:end-1)); end, end
+        if strcmp(plant,'ctrl3'),   s = [s1;s2;s3];     dom = [0,1;0,1;0,1];
+        else,                       s = [s1;s2];        dom = [0,1;0,1];        end
+        x = pde_var(1,s,dom);
+        if strcmp(plant,'c2dL'),    w = pde_var('in',1,s,dom);   else,   w = pde_var('in',1);    end
+        u = pde_var('control',1);   y = pde_var('sense',1); z = pde_var('out',2);
+        rhs = diff(x,s1,2)+diff(x,s2,2)+lam*x+w+u;
+        if strcmp(plant,'ctrl3'),   rhs = rhs + diff(x,s3,2);   end
+        PDE = [diff(x,'t')==rhs;    z==[int(x,s,dom); u];    y==int(x,s,dom);
+               subs(x,s1,0)==0;               subs(x,s1,1)==0;
+               subs(x,s2,0)==0;               subs(diff(x,s2),s2,1)==0];
+        if strcmp(plant,'ctrl3'),   PDE = [PDE; subs(diff(x,s3),s3,0)==0;      subs(x,s3,1)==0];    end
+        refkind = 'none';

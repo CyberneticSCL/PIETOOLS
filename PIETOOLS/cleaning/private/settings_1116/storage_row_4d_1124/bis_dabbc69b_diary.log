@@ -1,0 +1,13 @@
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath (line 96)
+In pietools_path_update (line 5)
+In run (line 112)
+In probe_bis (line 14)] 
+--- bis_dabbc69b: C:/wt_bis_dabbc69b/PIETOOLS/executives_sopvar/PIETOOLS_stability_sop.m (2026-11-30 03:00:50)
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s₁,s₂,s₃)  <--  (∂/∂s₁)² (∂/∂s₂)² (∂/∂s₃)²  x(t,s₁,s₂,s₃)
+ - lpi_ineq_sop: 7000000 decision variables in the certificate (Gram blocks [1000 1000 1000 1000 1000 1000 1000], sized from opts.like); 7000529 in the program.

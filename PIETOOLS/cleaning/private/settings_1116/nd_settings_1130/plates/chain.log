@@ -1,0 +1,248 @@
+chain1 start Tue Dec  1 01:59:36 USMST 2026
+== hL2_stabQ_light_dD0+degQ011 01:59:36
+hL2_stabQ_light_dD0+degQ011: STOP at t=1214s mem=15.98GB peak 18.84 GB
+kill verified: 0 left
+ - lpi_ineq: 3048625 decision variables in the certificate (Gram blocks [1305 580 580 580 580], sized from the operator); 3048949 in the program.
+ - lpi_ineq: 518420 decision variables in the certificate (Gram blocks [644 161 161 161 161], sized from the operator); 3567369 in the program.
+Size: 3567369    41845
+== hH4_stabQ_light_dD0+degQ011 02:20:01
+hH4_stabQ_light_dD0+degQ011: MATLAB exited at t=284s, peak 15.21 GB
+ - lpi_ineq: 2375680 decision variables in the certificate (Gram blocks [1152 512 512 512 512], sized from the operator); 2376004 in the program.
+ - lpi_ineq: 414720 decision variables in the certificate (Gram blocks [576 144 144 144 144], sized from the operator); 2790724 in the program.
+Size: 2790724    41581
+chain1 end Tue Dec  1 02:24:46 USMST 2026
+chain2 start Tue Dec  1 02:25:31 USMST 2026
+== hL2_stabQ_light_dD0+degQ033+cap0+fnone 02:25:31
+hL2_stabQ_light_dD0+degQ033+cap0+fnone: STOP at t=1203s mem=2.98GB peak 10.65 GB
+kill verified: 0 left
+ - lpi_ineq: 1229881 decision variables in the certificate (Gram blocks 1109, sized from the operator); 1230281 in the program.
+ - lpi_ineq: 414736 decision variables in the certificate (Gram blocks 644, sized from the operator); 1645017 in the program.
+Size: 1645017    34055
+ - lpi_ineq: 2483776 decision variables in the certificate (Gram blocks 1576, sized from the operator); 2484176 in the program.
+== hobs_hest_light 02:45:45
+chain4 start Tue Dec  1 02:55:30 USMST 2026
+== cl_stabQ_light 02:55:30
+cl_stabQ_light: STOP at t=263s mem=30.1GB peak 30.1 GB
+kill verified: 0 left
+ - lpi_ineq: 23200000 decision variables in the certificate (Gram blocks [3200 1800 1800 1800 1800], sized from the operator); 23200400 in the program.
+ - lpi_ineq: 2995200 decision variables in the certificate (Gram blocks [1440 480 480 480 480], sized from the operator); 26195600 in the program.
+Size: 26195600    111083
+chain4 end Tue Dec  1 03:00:03 USMST 2026
+chain5 start Tue Dec  1 03:00:17 USMST 2026
+== mv_stabQ_light_dD0+degQ011 03:00:17
+mv_stabQ_light_dD0+degQ011: MATLAB exited at t=32s, peak 1.25 GB
+ - lpi_ineq: 20480 decision variables in the certificate (Gram blocks [128 32 32 32 32], sized from the operator); 20804 in the program.
+ - lpi_ineq: 46080 decision variables in the certificate (Gram blocks [192 48 48 48 48], sized from the operator); 66884 in the program.
+Size: 66884   5885
+ROW mv_stabQ_light_dD0+degQ011: optimal value NaN (ref 0.40582744, gap NaN %), ndv 66884, m 5885, conv 3.0 s, solve 9.5 s;  raises 0
+== mv_stabP_light 03:00:50
+chain6 start Tue Dec  1 03:01:46 USMST 2026
+== mv_hinfQ_light_dD0+degQ011 03:01:46
+chain6 restarted clean Tue Dec  1 03:02:18 USMST 2026
+chain6 start Tue Dec  1 03:02:25 USMST 2026
+== mv_hinfQ_light_dD0+degQ011 03:02:25
+mv_hinfQ_light_dD0+degQ011: MATLAB exited at t=115s, peak 5.02 GB
+ - lpi_ineq: 148480 decision variables in the certificate (Gram blocks [288 128 128 128 128], sized from the operator); 148805 in the program.
+ - lpi_ineq: 350600 decision variables in the certificate (Gram blocks [442 197 197 197 197], sized from the operator); 499405 in the program.
+Size: 499406   12801
+ROW mv_hinfQ_light_dD0+degQ011: unknown value 1.1259758 (ref 0.40582744, gap 177.45 %), ndv 499405, m 12801, conv 4.3 s, solve 87.5 s;  raises 1
+== mv_hinfQ_light_dD0+degQ011+a2 03:04:21
+mv_hinfQ_light_dD0+degQ011+a2: MATLAB exited at t=148s, peak 5.07 GB
+ - lpi_ineq: 148480 decision variables in the certificate (Gram blocks [288 128 128 128 128], sized from the operator); 148805 in the program.
+ - lpi_ineq: 350600 decision variables in the certificate (Gram blocks [442 197 197 197 197], sized from the operator); 499405 in the program.
+Size: 499406   12801
+ROW mv_hinfQ_light_dD0+degQ011+a2: unknown value 1.0432083 (ref 0.20373363, gap 412.05 %), ndv 499405, m 12801, conv 3.9 s, solve 120.7 s;  raises 1
+== mvobs_hest_light 03:06:50
+mvobs_hest_light: MATLAB exited at t=315s, peak 7.01 GB
+ - lpi_ineq: 780025 decision variables in the certificate (Gram blocks [659 294 294 294 294], sized from opts.like); 782534 in the program.
+Size: 782535   14195
+ROW mvobs_hest_light: optimal value 0.99999932 (ref 0.40582744, gap 146.41 %), ndv 782534, m 14195, conv 4.0 s, solve 293.4 s; L extracted, dim [0 1;0 0;0 0;2 0] raises 0
+== mvctl_hctrl_light 03:12:06
+mvctl_hctrl_light: STOP at t=1203s mem=12.83GB peak 14.88 GB
+kill verified: 0 left
+ - lpi_ineq: 762525 decision variables in the certificate (Gram blocks [651 291 291 291 291], sized from opts.like); 765034 in the program.
+Size: 765035   12315
+ - lpi_ineq: 3029229 decision variables in the certificate (Gram blocks [1155 651 651 651 651], sized from opts.like); 3031738 in the program.
+Size: 3031739    20937
+== mvobs_hinfQ_light_dD0+degQ011 03:32:20
+mvobs_hinfQ_light_dD0+degQ011: MATLAB exited at t=113s, peak 5.32 GB
+ - lpi_ineq: 148480 decision variables in the certificate (Gram blocks [288 128 128 128 128], sized from the operator); 148805 in the program.
+ - lpi_ineq: 353065 decision variables in the certificate (Gram blocks [443 198 198 198 198], sized from the operator); 501870 in the program.
+Size: 501871   12862
+ROW mvobs_hinfQ_light_dD0+degQ011: unknown value 1.1976064 (ref 0.40582744, gap 195.10 %), ndv 501870, m 12862, conv 4.3 s, solve 86.7 s;  raises 1
+== mvctl_hinfQ_light_dD0+degQ011 03:34:15
+mvctl_hinfQ_light_dD0+degQ011: MATLAB exited at t=425s, peak 5.78 GB
+ - lpi_ineq: 20480 decision variables in the certificate (Gram blocks [128 32 32 32 32], sized from the operator); 20805 in the program.
+ - lpi_ineq: 1351341 decision variables in the certificate (Gram blocks [771 435 435 435 435], sized from the operator); 1372146 in the program.
+Size: 1372147    13652
+ROW mvctl_hinfQ_light_dD0+degQ011: optimal value 0.017161242 (ref 0.013507727, gap 27.05 %), ndv 1372146, m 13652, conv 3.7 s, solve 401.0 s;  raises 0
+chain6 end Tue Dec  1 03:41:21 USMST 2026
+chain7 start Tue Dec  1 03:41:34 USMST 2026
+== mv_hinfQ_light_dD0+degQ011+cap0 03:41:34
+mv_hinfQ_light_dD0+degQ011+cap0: MATLAB exited at t=64s, peak 3.35 GB
+ - lpi_ineq: 76864 decision variables in the certificate (Gram blocks [200 96 96 96 96], sized from the operator); 77189 in the program.
+ - lpi_ineq: 207496 decision variables in the certificate (Gram blocks [330 157 157 157 157], sized from the operator); 284685 in the program.
+Size: 284686    8367
+ROW mv_hinfQ_light_dD0+degQ011+cap0: unknown value 1.7224945 (ref 0.40582744, gap 324.44 %), ndv 284685, m 8367, conv 3.7 s, solve 39.8 s;  raises 1
+== mv_hinfQ_light_dD0+degQ011+a5 03:42:39
+mv_hinfQ_light_dD0+degQ011+a5: MATLAB exited at t=81s, peak 4.63 GB
+ - lpi_ineq: 148480 decision variables in the certificate (Gram blocks [288 128 128 128 128], sized from the operator); 148805 in the program.
+ - lpi_ineq: 350600 decision variables in the certificate (Gram blocks [442 197 197 197 197], sized from the operator); 499405 in the program.
+Size: 499406   12801
+ROW mv_hinfQ_light_dD0+degQ011+a5: unknown value 0.65441385 (ref 0.083893196, gap 680.06 %), ndv 499405, m 12801, conv 3.7 s, solve 64.4 s;  raises 1
+== mv_hinfQ_light_degQ011 03:44:01
+mv_hinfQ_light_degQ011: MATLAB exited at t=748s, peak 15 GB
+ - lpi_ineq: 751680 decision variables in the certificate (Gram blocks [648 288 288 288 288], sized from the operator); 752005 in the program.
+ - lpi_ineq: 1369160 decision variables in the certificate (Gram blocks [874 389 389 389 389], sized from the operator); 2121165 in the program.
+Size: 2121166    29623
+ROW mv_hinfQ_light_degQ011: unknown value 0.57660182 (ref 0.40582744, gap 42.08 %), ndv 2121165, m 29623, conv 2.1 s, solve 723.4 s;  raises 1
+== mv_hinfQ_light_dD0+degQ011+fnone 03:56:30
+mv_hinfQ_light_dD0+degQ011+fnone: MATLAB exited at t=114s, peak 3.7 GB
+ - lpi_ineq: 82944 decision variables in the certificate (Gram blocks 288, sized from the operator); 83269 in the program.
+ - lpi_ineq: 195364 decision variables in the certificate (Gram blocks 442, sized from the operator); 278633 in the program.
+Size: 278634   12801
+ROW mv_hinfQ_light_dD0+degQ011+fnone: unknown value 6.6074129 (ref 0.40582744, gap 1528.13 %), ndv 278633, m 12801, conv 3.6 s, solve 91.7 s;  raises 1
+chain7 end Tue Dec  1 03:58:25 USMST 2026
+chain8 start Tue Dec  1 03:58:25 USMST 2026
+== mvobs_hest_light_nonoise 03:58:25
+mvobs_hest_light_nonoise: MATLAB exited at t=411s, peak 7.1 GB
+ - lpi_ineq: 776360 decision variables in the certificate (Gram blocks [658 293 293 293 293], sized from opts.like); 778869 in the program.
+Size: 778870   14112
+ROW mvobs_hest_light_nonoise: optimal value 0.00085916931 (ref 0.40582744, gap -99.79 %), ndv 778869, m 14112, conv 4.2 s, solve 394.2 s; L extracted, dim [0 1;0 0;0 0;2 0] raises 0
+chain8 end Tue Dec  1 04:05:17 USMST 2026
+chain9 start Tue Dec  1 06:18:33 USMST 2026
+== mvobs2_hest_light 06:18:33
+mvobs2_hest_light: MATLAB exited at t=1530s, peak 14.82 GB
+Size: 761410   12240
+ - lpi_ineq: 3021716 decision variables in the certificate (Gram blocks [1154 650 650 650 650], sized from opts.like); 3024225 in the program.
+Size: 3024226    20836
+ROW mvobs2_hest_light: unknown value 36.508269 (ref 0.013507727, gap 270176.93 %), ndv 3024225, m 20836, conv 2.6 s, solve 1518.2 s; L extracted, dim [0 1;0 0;0 0;2 0] raises 1
+== mvctl_hinfPd_light 06:44:04
+mvctl_hinfPd_light: MATLAB exited at t=503s, peak 14.77 GB
+ - lpi_ineq: 762525 decision variables in the certificate (Gram blocks [651 291 291 291 291], sized from opts.like); 765026 in the program.
+Size: 765027   12315
+ - lpi_ineq: 3029229 decision variables in the certificate (Gram blocks [1155 651 651 651 651], sized from opts.like); 3031730 in the program.
+Size: 3031731    20937
+== mvctl_hctrl_light_r60 06:52:29
+mvctl_hctrl_light_r60: MATLAB exited at t=1457s, peak 15.1 GB
+Size: 765035   12315
+ - lpi_ineq: 3029229 decision variables in the certificate (Gram blocks [1155 651 651 651 651], sized from opts.like); 3031738 in the program.
+Size: 3031739    20937
+ROW mvctl_hctrl_light_r60: unknown value 0.3526209 (ref 0.013507727, gap 2510.51 %), ndv 3031738, m 20937, conv 2.7 s, solve 1442.3 s; K extracted, dim [1 0;0 0;0 0;0 2] raises 1
+chain9 end Tue Dec  1 07:16:47 USMST 2026
+chain11 start Tue Dec  1 07:16:47 USMST 2026
+== mvvobs_hest_light 07:16:47
+chain11 stopped by hand 07:20:34 after mvvobs_hest_light (replaced by chain12: pass-1 runs)
+mvvobs_hest_light: MATLAB exited at t=1297s, peak 14.95 GB
+Size: 761410   12240
+ - lpi_ineq: 3021716 decision variables in the certificate (Gram blocks [1154 650 650 650 650], sized from opts.like); 3024225 in the program.
+Size: 3024226    20836
+ROW mvvobs_hest_light: optimal value 0.015522442 (ref 0.013489976, gap 15.07 %), ndv 3024225, m 20836, conv 2.0 s, solve 1277.2 s; L extracted, dim [0 1;0 0;0 0;2 0] raises 1
+chain12 start Tue Dec  1 07:38:38 USMST 2026
+== mvvctl_hctrl_light_mr0 07:38:38
+mvvctl_hctrl_light_mr0: MATLAB exited at t=262s, peak 6.23 GB
+ - lpi_ineq: 762525 decision variables in the certificate (Gram blocks [651 291 291 291 291], sized from opts.like); 765034 in the program.
+Size: 765035   12315
+ROW mvvctl_hctrl_light_mr0: unknown value 0.15857156 (ref 0.013489976, gap 1075.48 %), ndv 765034, m 12315, conv 2.8 s, solve 244.7 s; K extracted, dim [1 0;0 0;0 0;0 2] raises 0
+== mvvobs_hest_light_dD0+mr0 07:43:01
+mvvobs_hest_light_dD0+mr0: MATLAB exited at t=48s, peak 2.77 GB
+ - lpi_ineq: 151700 decision variables in the certificate (Gram blocks [290 130 130 130 130], sized from opts.like); 154209 in the program.
+Size: 154210    5190
+ROW mvvobs_hest_light_dD0+mr0: unknown value 7.1949788 (ref 0.013489976, gap 53235.74 %), ndv 154209, m 5190, conv 2.6 s, solve 23.5 s; L extracted, dim [0 1;0 0;0 0;2 0] raises 0
+== mvctl_hctrl_light_dD0+mr0 07:43:50
+mvctl_hctrl_light_dD0+mr0: MATLAB exited at t=48s, peak 2.64 GB
+ - lpi_ineq: 153325 decision variables in the certificate (Gram blocks [291 131 131 131 131], sized from opts.like); 155834 in the program.
+Size: 155835    5226
+ROW mvctl_hctrl_light_dD0+mr0: unknown value 8.4263494 (ref 0.013507727, gap 62281.70 %), ndv 155834, m 5226, conv 3.4 s, solve 31.6 s; K extracted, dim [1 0;0 0;0 0;0 2] raises 0
+== mvvobs_hest_light_b16+mr0 07:44:40
+mvvobs_hest_light_b16+mr0: MATLAB exited at t=261s, peak 6.38 GB
+ - lpi_ineq: 758900 decision variables in the certificate (Gram blocks [650 290 290 290 290], sized from opts.like); 761409 in the program.
+Size: 761410   12240
+ROW mvvobs_hest_light_b16+mr0: unknown value 0.36145069 (ref 0.21583962, gap 67.46 %), ndv 761409, m 12240, conv 3.6 s, solve 233.7 s; L extracted, dim [0 1;0 0;0 0;2 0] raises 0
+== mvvctl_hctrl_light_b16+mr0 07:49:02
+mvvctl_hctrl_light_b16+mr0: MATLAB exited at t=364s, peak 6.61 GB
+ - lpi_ineq: 762525 decision variables in the certificate (Gram blocks [651 291 291 291 291], sized from opts.like); 765034 in the program.
+Size: 765035   12315
+ROW mvvctl_hctrl_light_b16+mr0: unknown value 0.83911237 (ref 0.21583962, gap 288.77 %), ndv 765034, m 12315, conv 2.5 s, solve 348.3 s; K extracted, dim [1 0;0 0;0 0;0 2] raises 0
+== mvw_hinfP_light_mr0 07:55:08
+chain13, chain14 stopped by hand 07:55:36 before they ran (replaced by chain13b, weight b16)
+mvw_hinfP_light_mr0: MATLAB exited at t=364s, peak 6.24 GB
+ - lpi_ineq: 758900 decision variables in the certificate (Gram blocks [650 290 290 290 290], sized from opts.like); 761401 in the program.
+Size: 761402   12240
+ROW mvw_hinfP_light_mr0: unknown value 57.342865 (ref 0.013507727, gap 424418.99 %), ndv 761401, m 12240, conv 3.8 s, solve 334.3 s;  raises 0
+== mvv_hinfP_light_mr0 08:01:13
+mvv_hinfP_light_mr0: MATLAB exited at t=282s, peak 6.14 GB
+ - lpi_ineq: 758900 decision variables in the certificate (Gram blocks [650 290 290 290 290], sized from opts.like); 761401 in the program.
+Size: 761402   12240
+ROW mvv_hinfP_light_mr0: unknown value 0.072951746 (ref 0.013489976, gap 440.78 %), ndv 761401, m 12240, conv 3.0 s, solve 256.4 s;  raises 0
+== mvvobs_hest_stripped_mr0 08:05:56
+mvvobs_hest_stripped_mr0: MATLAB exited at t=65s, peak 3.19 GB
+ - lpi_ineq: 106004 decision variables in the certificate (Gram blocks [290 74 74 74 74], sized from opts.like); 107169 in the program.
+Size: 107170    5782
+ROW mvvobs_hest_stripped_mr0: unknown value 2.7175541 (ref 0.013489976, gap 20044.99 %), ndv 107169, m 5782, conv 4.2 s, solve 40.2 s; L extracted, dim [0 1;0 0;0 0;2 0] raises 0
+== mvvctl_hctrl_stripped_mr0 08:07:03
+mvvctl_hctrl_stripped_mr0: MATLAB exited at t=65s, peak 3.21 GB
+ - lpi_ineq: 107181 decision variables in the certificate (Gram blocks [291 75 75 75 75], sized from opts.like); 108346 in the program.
+Size: 108347    5835
+ROW mvvctl_hctrl_stripped_mr0: unknown value 0.98821585 (ref 0.013489976, gap 7225.56 %), ndv 108346, m 5835, conv 3.8 s, solve 38.3 s; K extracted, dim [1 0;0 0;0 0;0 2] raises 0
+chain12 end Tue Dec  1 08:08:09 USMST 2026
+chain13b start Tue Dec  1 08:08:15 USMST 2026
+== mvvobsb_hest_light_b16 08:08:15
+mvvobsb_hest_light_b16: STOP at t=1809s mem=10.98GB peak 14.37 GB
+kill verified: 0 left
+ - lpi_ineq: 758900 decision variables in the certificate (Gram blocks [650 290 290 290 290], sized from opts.like); 761409 in the program.
+Size: 761410   12220
+ - lpi_ineq: 3021716 decision variables in the certificate (Gram blocks [1154 650 650 650 650], sized from opts.like); 3024225 in the program.
+Size: 3024226    20816
+== mvvctl_hctrl_light_b16 08:38:34
+chain13b stopped by hand 08:38:56 at the start of mvvctl_hctrl_light_b16 (pass 1 + raise would exceed the 30-min cap; rerun through the library path at 60 min)
+chain_acc_a start Tue Dec  1 08:38:58 USMST 2026
+acceptance: MATLAB exited at t=552s, peak 7.57 GB
+id,file,executive,status,value,ndv,m,seconds,source,note
+77,PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged,stability,optimal,NaN,66884,5885,328.5,st,""
+77,PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged,Hinf_gain,optimal,0.24342693,1367129,13577,328.5,st,""
+80,PIETOOLS_PDE_Ex_2D_Wave_Eq_Disturbance,stability,optimal,NaN,333080,13581,194.7,st,""
+80,PIETOOLS_PDE_Ex_2D_Wave_Eq_Disturbance,Hinf_gain,optimal,0.097239253,338554,14523,194.7,st,""
+chain_acc_a end Tue Dec  1 08:48:11 USMST 2026
+chain_acc_bc start Tue Dec  1 08:48:23 USMST 2026
+acceptance: MATLAB exited at t=2233s, peak 14.66 GB
+id,file,executive,status,value,ndv,m,seconds,source,note
+77,PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged,stability,optimal,NaN,66884,5885,328.5,st,""
+77,PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged,Hinf_gain,optimal,0.24342693,1367129,13577,328.5,st,""
+80,PIETOOLS_PDE_Ex_2D_Wave_Eq_Disturbance,stability,optimal,NaN,333080,13581,194.7,st,""
+80,PIETOOLS_PDE_Ex_2D_Wave_Eq_Disturbance,Hinf_gain,optimal,0.097239253,338554,14523,194.7,st,""
+78,PIETOOLS_PDE_Ex_2D_Plate_Eq_with_Observed_Output,Hinf_estimator,unknown,0.068312364,3024225,20816,2207.2,st,""
+acceptance: MATLAB exited at t=2472s, peak 15.01 GB
+id,file,executive,status,value,ndv,m,seconds,source,note
+77,PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged,stability,optimal,NaN,66884,5885,328.5,st,""
+77,PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged,Hinf_gain,optimal,0.24342693,1367129,13577,328.5,st,""
+80,PIETOOLS_PDE_Ex_2D_Wave_Eq_Disturbance,stability,optimal,NaN,333080,13581,194.7,st,""
+80,PIETOOLS_PDE_Ex_2D_Wave_Eq_Disturbance,Hinf_gain,optimal,0.097239253,338554,14523,194.7,st,""
+78,PIETOOLS_PDE_Ex_2D_Plate_Eq_with_Observed_Output,Hinf_estimator,unknown,0.068312364,3024225,20816,2207.2,st,""
+79,PIETOOLS_PDE_Ex_2D_Plate_Eq_with_Controlled_Input,Hinf_control,optimal,0.25947329,3031738,20937,2444.1,st,""
+chain_acc_bc end Tue Dec  1 10:06:50 USMST 2026
+chain_acc_b2 start Tue Dec  1 10:06:56 USMST 2026
+acceptance: MATLAB exited at t=2042s, peak 14.65 GB
+id,file,executive,status,value,ndv,m,seconds,source,note
+77,PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged,stability,optimal,NaN,66884,5885,328.5,st,""
+77,PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged,Hinf_gain,optimal,0.24342693,1367129,13577,328.5,st,""
+80,PIETOOLS_PDE_Ex_2D_Wave_Eq_Disturbance,stability,optimal,NaN,333080,13581,194.7,st,""
+80,PIETOOLS_PDE_Ex_2D_Wave_Eq_Disturbance,Hinf_gain,optimal,0.097239253,338554,14523,194.7,st,""
+78,PIETOOLS_PDE_Ex_2D_Plate_Eq_with_Observed_Output,Hinf_estimator,unknown,0.068312364,3024225,20816,2207.2,st,""
+79,PIETOOLS_PDE_Ex_2D_Plate_Eq_with_Controlled_Input,Hinf_control,optimal,0.25947329,3031738,20937,2444.1,st,""
+78,PIETOOLS_PDE_Ex_2D_Plate_Eq_with_Observed_Output,Hinf_estimator,optimal,0.0054049387,3024225,20816,2020.8,st,""
+chain_acc_b2 end Tue Dec  1 10:40:59 USMST 2026
+chain_79u start Tue Dec  1 10:41:19 USMST 2026 (example 79 at the unscaled weight, library path, label acceptance_79u)
+acceptance_79u: MATLAB exited at t=1598s, peak 15.03 GB
+id,file,executive,status,value,ndv,m,seconds,source,note
+79,PIETOOLS_PDE_Ex_2D_Plate_Eq_with_Controlled_Input,Hinf_control,optimal,0.016727187,3031738,20937,1584.6,st,""
+chain_79u end Tue Dec  1 11:08:01 USMST 2026
+chain_79r start Tue Dec  1 11:08:55 USMST 2026 (example 79, unscaled weight, control weight r = 0.01 in z, library path, label acceptance_79r)
+acceptance_79r: MATLAB exited at t=173s, peak 6.51 GB
+id,file,executive,status,value,ndv,m,seconds,source,note
+79,PIETOOLS_PDE_Ex_2D_Plate_Eq_with_Controlled_Input,Hinf_control,optimal,0.0099719142,765034,12315,164.7,st,""
+chain_79r end Tue Dec  1 11:11:53 USMST 2026
+sim79 start Tue Dec  1 11:13:56 USMST 2026
+sim78 start Tue Dec  1 11:21:36 USMST 2026 (observer synthesis of example 78 + PIESIM; cap 45 min)
+sim78 end Tue Dec  1 11:52:45 USMST 2026 exit 0
+sim78 result: optimal 0.0054049387; observer loop error amplitude 0.00402748 at om0 = 19.739 (z 0.0134841, zhat 0.0094567)

@@ -1,0 +1,49 @@
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\converters\legacy\2D] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar\utility_functions] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar\misc] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\settings_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness\sol] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\inhom] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\qform] 
+Toolbox "mptdoc:3.0.4:all" added to the Matlab path.
+Toolbox "fourier:1.0:pcwin64" added to the Matlab path.
+Toolbox "sedumi:1.3:pcwin64" added to the Matlab path.
+Toolbox "cddmex:1.0.1:pcwin64" added to the Matlab path.
+Toolbox "yalmip:R20230609:all" added to the Matlab path.
+Toolbox "glpkmex:1.0:pcwin64" added to the Matlab path.
+Toolbox "hysdel:2.0.6:pcwin64" added to the Matlab path.
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath (line 96)
+In pietools_path_update (line 43)
+In run (line 112)
+In study3d (line 31)] 
+--- wav2_hinfQd_light_h2 (2026-12-01 03:13:42)
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s,s)  <--  (/s)ý(/s)ýx(t,s,s)
+   xf(t,s,s)  <--  (/s)ý(/s)ýx(t,s,s)
+ - lpi_ineq: 103680 decision variables in the certificate (Gram blocks [288 72 72 72 72], sized from the operator); 104081 in the program.
+ - lpi_ineq: 1051880 decision variables in the certificate (Gram blocks [766 341 341 341 341], sized from the operator); 1155961 in the program.
+
+ Warning: Primal program infeasible, no solution produced.
+
+  [Hinf_gain Qd] dw 0: infeasible, residual NaN, eta NaN, objective NaN, 1155961 decision variables, 21916 rows, build 9.3 s, solve 0.4 s
+ - lpi_ineq: 751680 decision variables in the certificate (Gram blocks [648 288 288 288 288], sized from the operator); 752081 in the program.
+ - lpi_ineq: 4199345 decision variables in the certificate (Gram blocks [1361 766 766 766 766], sized from the operator); 4951426 in the program.
+
+ Warning: Primal program infeasible, no solution produced.
+
+  [Hinf_gain Qd] dw 1: infeasible, residual NaN, eta NaN, objective NaN, 4951426 decision variables, 39169 rows, build 23.4 s, solve 1.3 s
+  [Hinf_gain Qd] dual kernel not assembled: The program carries no dual multipliers (solve it first; sossolve keeps y).
+  [Hinf_gain Qd] infeasible: gamma NaN (certified upper bound: 0); numerical lower bound NaN at omega NaN; gap NaN; dual alignment NaN
+ROW 2026-12-01 03:14,wav2_hinfQd_light_h2,wav2,hinfQd,light,infeasible,0,NaN,0.0937489,Hinf norm (L2 input; modal peak),NaN,4951427,39169,3.3,34.7,1,
+--- done (2026-12-01 03:14:21)

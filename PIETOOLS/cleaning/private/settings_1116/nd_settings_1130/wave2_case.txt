@@ -1,0 +1,24 @@
+    case {'wave2','wave2m'}
+        % The 3-D damped wave in the formulation of the 2-D library example:
+        % x1 = u, x2 = u_t both second-order differentiable with Dirichlet
+        % conditions (wave2m: the conditions of example 53), c = 1, a the
+        % damping (params 'a=..'), w distributed, z = int x1
+        a = 1;
+        for k = 1:numel(params), if startsWith(params{k},'a='), a = str2double(params{k}(3:end-1)); end, end
+        s = [s1;s2;s3];     dom = [0,1;0,1;0,1];
+        x1 = pde_var(1,s,dom);   x2 = pde_var(1,s,dom,[2;2;2]);
+        w = pde_var('in',1,s,dom);   z = pde_var('out',1);
+        PDE = [diff(x1,'t')==x2;
+               diff(x2,'t')==diff(x1,s1,2)+diff(x1,s2,2)+diff(x1,s3,2) - 2*a*x2 + w;
+               z==int(x1,s,dom)];
+        if strcmp(plant,'wave2')
+            PDE = [PDE; subs([x1;x2],s1,0)==0;   subs([x1;x2],s1,1)==0;
+                        subs([x1;x2],s2,0)==0;   subs([x1;x2],s2,1)==0;
+                        subs([x1;x2],s3,0)==0;   subs([x1;x2],s3,1)==0];
+            if a==1,    ref = 0.0684307;  refkind = 'Hinf norm (L2 input; modal peak)';    end
+        else
+            PDE = [PDE; subs([x1;x2],s1,0)==0;               subs([x1;x2],s1,1)==0;
+                        subs([x1;x2],s2,0)==0;               subs(diff([x1;x2],s2),s2,1)==0;
+                        subs(diff([x1;x2],s3),s3,0)==0;      subs([x1;x2],s3,1)==0];
+            if a==1,    ref = 0.0995004;  refkind = 'Hinf norm (L2 input; modal peak; mixed)';    end
+        end

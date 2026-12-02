@@ -1,0 +1,50 @@
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\converters\legacy\2D] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar\utility_functions] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar\misc] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\settings_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness\sol] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\inhom] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\qform] 
+Toolbox "mptdoc:3.0.4:all" added to the Matlab path.
+Toolbox "fourier:1.0:pcwin64" added to the Matlab path.
+Toolbox "sedumi:1.3:pcwin64" added to the Matlab path.
+Toolbox "cddmex:1.0.1:pcwin64" added to the Matlab path.
+Toolbox "yalmip:R20230609:all" added to the Matlab path.
+Toolbox "glpkmex:1.0:pcwin64" added to the Matlab path.
+Toolbox "hysdel:2.0.6:pcwin64" added to the Matlab path.
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath (line 96)
+In pietools_path_update (line 43)
+In run (line 112)
+In study3d (line 31)] 
+--- wav2_h2nold_light_h2 (2026-12-01 02:08:26)
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s,s)  <--  (/s)ý(/s)ýx(t,s,s)
+   xf(t,s,s)  <--  (/s)ý(/s)ýx(t,s,s)
+ - lpi_ineq: 144500 decision variables in the certificate (Gram blocks [340 85 85 85 85], sized from opts.like); 147326 in the program.
+ - lpi_ineq: 193653 decision variables in the certificate (Gram blocks [393 99 99 99 99], sized from opts.like); 340979 in the program.
+
+ Warning: Primal program infeasible, no solution produced.
+
+  [H2_norm c] dw 0: infeasible, residual NaN, eta NaN, objective NaN, 340979 decision variables, 14694 rows, build 7.7 s, solve 0.3 s
+ - lpi_ineq: 1047625 decision variables in the certificate (Gram blocks [765 340 340 340 340], sized from opts.like); 1050451 in the program.
+ - lpi_ineq: 1397485 decision variables in the certificate (Gram blocks [883 393 393 393 393], sized from opts.like); 2447936 in the program.
+
+ Warning: Primal program infeasible, no solution produced.
+
+  [H2_norm c] dw 1: infeasible, residual NaN, eta NaN, objective NaN, 2447936 decision variables, 29890 rows, build 15.3 s, solve 1.1 s
+  [H2_norm c] output extraction: No solution seems to have been produced: either "lpisolve" has not been called, or the program was found to be infeasible.
+  [H2_norm c] dual kernel not assembled: The program carries no dual multipliers (solve it first; sossolve keeps y).
+  [H2_norm c] infeasible: value NaN (LPI objective NaN); numerical H2 norm NaN; gap NaN
+ROW 2026-12-01 02:08,wav2_h2nold_light_h2,wav2,h2nold,light,infeasible,0,NaN,0.0937489,Hinf norm (L2 input; modal peak),NaN,2447938,29890,3.5,24.8,1,
+--- done (2026-12-01 02:08:55)

@@ -1,0 +1,173 @@
+time,label,plant,exec,tier,status,certified,value,reference,refkind,relgap,nx,m,convert_s,exec_s,dw_last,note
+2026-11-30 03:47,ex74_stabP_light,ex74,stabP,light,infeasible,0,NaN,0.30969097,static gain (closed form),NaN,4673,1316,9.3,13.3,0,
+2026-11-30 03:51,ex74_stabP_light_a2+lam2,ex74,stabP,light,infeasible,0,NaN,0.39589604,static gain (closed form),NaN,5632,3534,7.7,20.5,0,
+2026-11-30 03:51,ex74_stabP_stripped,ex74,stabP,stripped,infeasible,0,NaN,0.30969097,static gain (closed form),NaN,452,214,7.7,8.0,0,
+2026-11-30 03:51,ex74_stabP_light_lam0.25,ex74,stabP,light,infeasible,0,NaN,0.26304003,static gain (closed form),NaN,4673,1798,9.8,13.6,0,
+2026-11-30 03:51,ex74_hinfP_light_lam0.5,ex74,hinfP,light,infeasible,0,0.00052454151,0.27724199,static gain (closed form),-0.998,4927,1834,16.4,21.2,0,
+2026-11-30 03:51,ex74_hinfP_light_a2,ex74,hinfP,light,infeasible,0,0.00076795679,0.30969097,static gain (closed form),-0.998,5886,3585,11.0,29.2,0,
+2026-11-30 03:51,ex74_hinfP_light,ex74,hinfP,light,infeasible,0,0.0011944274,0.30969097,static gain (closed form),-0.996,4927,1402,13.2,24.7,0,
+2026-11-30 03:51,ex74_stabP_light_a3+lam2,ex74,stabP,light,infeasible,0,NaN,0.39589604,static gain (closed form),NaN,8729,6272,5.8,83.0,0,
+2026-11-30 03:52,ex74_stabQ_light,ex74,stabQ,light,infeasible,0,NaN,0.30969097,static gain (closed form),NaN,4248,7416,8.9,9.9,0,
+2026-11-30 03:52,ex74_stabP_light_a3+lam3,ex74,stabP,light,infeasible,0,NaN,0.52485459,static gain (closed form),NaN,8729,6013,12.9,79.2,0,
+2026-11-30 03:54,tr1_stabP_light,tr1,stabP,light,infeasible,0,NaN,0.71828183,static gain (quadrature),NaN,1000,51,4.5,9.5,2,
+2026-11-30 03:54,tr1_hinfP_light,tr1,hinfP,light,unknown,0,264.29754,0.71828183,static gain (quadrature),367,2239,155,5.4,12.0,1,
+2026-11-30 03:54,tr1_stabP_light_lam0.25,tr1,stabP,light,optimal,1,NaN,0.54440667,static gain (quadrature),NaN,280,29,6.8,8.4,0,
+2026-11-30 03:54,ex74_stabP_light_lam0.5,ex74,stabP,light,infeasible,0,NaN,0.27724199,static gain (closed form),NaN,4673,1794,12.9,12.5,0,
+2026-11-30 03:54,tr1_stabP_light_lam2,tr1,stabP,light,infeasible,0,NaN,1.097264,static gain (quadrature),NaN,1000,51,12.7,10.9,2,
+2026-11-30 03:54,tr2_stabP_light_lam0.25,tr2,stabP,light,infeasible,0,NaN,0.35525334,static gain (quadrature),NaN,188545,2965,6.5,31.7,1,
+2026-11-30 03:54,tr2_stabP_light,tr2,stabP,light,infeasible,0,NaN,0.43656366,static gain (quadrature),NaN,188545,2965,8.2,29.6,1,
+2026-11-30 03:54,ex74_stabP_light_cap1,ex74,stabP,light,infeasible,0,NaN,0.30969097,static gain (closed form),NaN,330817,7944,7.1,62.2,0,
+2026-11-30 03:56,ex74_stabP_light_a2+lam0.25,ex74,stabP,light,infeasible,0,NaN,0.26304003,static gain (closed form),NaN,5632,3781,8.5,24.4,0,
+2026-11-30 03:56,ex74_stabP_heavy,ex74,stabP,heavy,infeasible,0,NaN,0.30969097,static gain (closed form),NaN,81985,3984,11.4,22.4,0,
+2026-11-30 03:56,ex74_stabP_light_a2+lam0.5,ex74,stabP,light,infeasible,0,NaN,0.27724199,static gain (closed form),NaN,5632,3584,13.6,26.4,0,
+2026-11-30 03:56,tr2_hinfP_light,tr2,hinfP,light,unknown,0,400.75668,0.43656366,static gain (quadrature),917,798500,6981,6.4,178.8,1,
+2026-11-30 03:57,ex74_stabP_light_a3,ex74,stabP,light,infeasible,0,NaN,0.30969097,static gain (closed form),NaN,8729,5214,8.5,82.9,0,
+2026-11-30 03:57,ex74_hinfP_light_a3,ex74,hinfP,light,infeasible,0,0.00063262005,0.30969097,static gain (closed form),-0.998,8983,7148,9.8,108.5,0,
+2026-11-30 03:58,tr1_hinfP_light_lam0.25,tr1,hinfP,light,optimal,1,0.86771433,0.54440667,static gain (quadrature),0.594,1427,127,4.2,8.0,0,
+2026-11-30 03:58,tr2_stabP_light_a2+lam0.25,tr2,stabP,light,optimal,1,NaN,0.35525334,static gain (quadrature),NaN,189216,2965,6.5,13.9,0,
+2026-11-30 03:58,tr2_stabP_light_a2,tr2,stabP,light,optimal,1,NaN,0.43656366,static gain (quadrature),NaN,189216,2965,10.5,23.7,0,
+2026-11-30 03:58,tr2_stabP_light_a3,tr2,stabP,light,optimal,1,NaN,0.43656366,static gain (quadrature),NaN,754081,5101,11.1,62.0,0,
+2026-11-30 03:58,tr2_stabP_light_a3,tr2,stabP,light,optimal,1,NaN,0.43656366,static gain (quadrature),NaN,754081,5101,6.7,63.4,0,
+2026-11-30 03:59,tr2_stabP_light_lam0,tr2,stabP,light,optimal,1,NaN,0.33333333,static gain (quadrature),NaN,26545,1405,9.9,11.3,0,
+2026-11-30 03:59,ex75_hinfP_light,ex75,hinfP,light,optimal,1,0.085820687,0.0442025,static gain (modal series),0.942,957354,53381,12.2,512.6,0,
+2026-11-30 03:59,tr1_stabP_light_lam0,tr1,stabP,light,optimal,1,NaN,0.5,static gain (quadrature),NaN,280,28,5.7,7.2,0,
+2026-11-30 03:59,tr2_stabP_light_s2dh+lam0.25,tr2,stabP,light,optimal,1,NaN,0.35525334,static gain (quadrature),NaN,188089,2965,9.8,12.3,0,
+2026-11-30 03:59,ex74_stabP_light_lam0,ex74,stabP,light,optimal,1,NaN,0.25,static gain (closed form),NaN,4673,911,12.8,11.2,0,
+2026-11-30 03:59,tr2_stabP_light_s2dh,tr2,stabP,light,optimal,1,NaN,0.43656366,static gain (quadrature),NaN,188089,2965,10.1,15.4,0,
+2026-11-30 03:59,ex53_stabP_light,ex53,stabP,light,optimal,1,NaN,NaN,,NaN,911425,41951,9.7,450.7,0,
+2026-11-30 03:59,ex74_stabP_light_a2+lam0,ex74,stabP,light,optimal,1,NaN,0.25,static gain (closed form),NaN,5632,2292,8.4,15.8,0,
+2026-11-30 04:00,tr2_hinfP_light_a2,tr2,hinfP,light,optimal,1,0.80182159,0.43656366,static gain (quadrature),0.837,799171,7029,5.2,136.2,0,
+2026-11-30 04:00,tr2_stabP_light_s2dl+lam0.25,tr2,stabP,light,infeasible,0,NaN,0.35525334,static gain (quadrature),NaN,187984,2965,12.0,36.4,1,
+2026-11-30 04:01,ex74_stabP_light_a2,ex74,stabP,light,infeasible,0,NaN,0.30969097,static gain (closed form),NaN,5632,2924,10.6,26.4,0,
+2026-11-30 04:01,ex75_hest_stripped,ex75,hest,stripped,optimal,1,0.21224099,0.0442025,static gain (modal series),3.8,617477,14509,10.7,508.1,0,L opvar
+2026-11-30 04:01,tr1_hinfP_light_a3+lam0.25,tr1,hinfP,light,optimal,1,0.6901431,0.54440667,static gain (quadrature),0.268,2260,155,8.1,6.8,0,
+2026-11-30 04:01,tr1_hinfP_heavy_lam0.25,tr1,hinfP,heavy,optimal,1,0.6901431,0.54440667,static gain (quadrature),0.268,2260,155,6.5,13.1,0,
+2026-11-30 04:02,ex74_hinfP_light_a2+lam0.5,ex74,hinfP,light,infeasible,0,0.00029083453,0.27724199,static gain (closed form),-0.999,5886,4048,8.8,31.9,0,
+2026-11-30 04:03,tr2_hinfP_light_a2+lam0.25,tr2,hinfP,light,optimal,1,0.48709845,0.35525334,static gain (quadrature),0.371,799171,7029,8.2,146.6,0,
+2026-11-30 04:04,tr2_hinfP_heavy_a2+lam0.25,tr2,hinfP,heavy,optimal,1,0.48709845,0.35525334,static gain (quadrature),0.371,799171,7029,12.3,171.7,0,
+2026-11-30 04:07,ex75_hinfP_light_dwP2,ex75,hinfP,light,unknown,0,0.9981581,0.0442025,static gain (modal series),21.6,366002,48892,8.7,304.7,0,
+2026-11-30 04:08,tr1_hinfP_light_lam0.25,tr1,hinfP,light,optimal,1,0.86771433,0.6354741,static gain, L2 input (quadrature),0.365,1427,127,15.5,12.6,0,
+2026-11-30 04:08,ex74_stabP_light_a4,ex74,stabP,light,infeasible,0,NaN,0.30969097,static gain (closed form),NaN,16832,8612,11.5,762.2,0,
+2026-11-30 04:09,ex75_hinfP_light_a2,ex75,hinfP,light,unknown,0,2.1461867,0.0442025,static gain (modal series),47.6,366961,80544,7.2,359.6,0,
+2026-11-30 04:10,tr2_hinfP_light_a2,tr2,hinfP,light,optimal,1,0.80182159,0.56692216,static gain, L2 input (quadrature),0.414,799171,7029,15.6,150.6,0,
+2026-11-30 04:11,ctrl_hctrl_stripped,ctrl,hctrl,stripped,unknown,0,337.66129,NaN,,NaN,1856589,26773,12.6,1065.9,0,K opvar
+2026-11-30 04:12,ex53_stabP_light_dwf0,ex53,stabP,light,infeasible,0,NaN,NaN,,NaN,68737,38508,12.6,98.5,0,
+2026-11-30 04:12,ex53_stabP_light_len1,ex53,stabP,light,optimal,1,NaN,NaN,,NaN,580612,11753,11.3,121.9,0,
+2026-11-30 04:13,ex53_stabQ_light,ex53,stabQ,light,optimal,1,NaN,NaN,,NaN,4069288,41298,7.1,1219.8,0,
+2026-11-30 04:13,ex55_stabP_light_dD0+len1,ex55,stabP,light,infeasible,0,NaN,NaN,,NaN,114704,8596,8.8,29.4,0,
+2026-11-30 04:13,ex75_hinfP_light_f1,ex75,hinfP,light,unknown,0,2954935.7,0.0540507,static gain, L2 input (modal series),5.47e+07,159100,47634,14.9,194.0,0,
+2026-11-30 04:14,ex53_stabP_light_dD0,ex53,stabP,light,optimal,1,NaN,NaN,,NaN,584833,40257,10.2,235.5,0,
+2026-11-30 04:17,ex75_hinfP_light_wmin2,ex75,hinfP,light,optimal,1,0.085820687,0.0540507,static gain, L2 input (modal series),0.588,957354,53381,11.3,427.6,0,
+2026-11-30 04:20,ex54_stabP_light_dD0+len1,ex54,stabP,light,infeasible,0,NaN,NaN,,NaN,28676,2411,16.5,13.6,0,
+2026-11-30 04:21,ex53_stabP_light_bt1,ex53,stabP,light,optimal,1,NaN,NaN,,NaN,907281,22508,12.1,319.5,0,
+2026-11-30 04:21,ex75_hest_light,ex75,hest,light,optimal,1,0.085820843,0.0442025,static gain (modal series),0.942,957362,53417,11.6,1702.6,0,L opvar
+2026-11-30 04:21,ex73_stabP_light_dD0+len1,ex73,stabP,light,infeasible,0,NaN,0.0684307,Hinf norm (L2 input; modal peak),NaN,129488,8822,14.7,40.5,0,
+2026-11-30 04:21,ex73_stabP_stripped_dD0,ex73,stabP,stripped,infeasible,0,NaN,0.0684307,Hinf norm (L2 input; modal peak),NaN,129488,8822,15.7,52.1,0,
+2026-11-30 04:23,ex74_stabP_light_a2+cap1,ex74,stabP,light,infeasible,0,NaN,0.41522299,static gain (L2 input; quadrature),NaN,82944,5564,10.2,73.4,0,
+2026-11-30 04:23,ex74_stabP_light_a2+cap1+lam0.5,ex74,stabP,light,infeasible,0,NaN,0.36027203,static gain (L2 input; quadrature),NaN,82944,6205,10.2,102.9,0,
+2026-11-30 04:24,ex74_stabP_light_a3+cap1,ex74,stabP,light,infeasible,0,NaN,0.41522299,static gain (L2 input; quadrature),NaN,86041,7854,7.6,140.1,0,
+2026-11-30 04:24,ex54_stabP_light_len1,ex54,stabP,light,optimal,1,NaN,NaN,,NaN,1835012,26429,10.9,772.3,0,
+2026-11-30 04:24,ex53_stabP_light_dD0+len1,ex53,stabP,light,infeasible,0,NaN,NaN,,NaN,28676,2125,9.8,11.5,0,
+2026-11-30 04:25,ex54_stabP_light_dD0,ex54,stabP,light,optimal,1,NaN,NaN,,NaN,1839233,94367,12.1,917.8,0,
+2026-11-30 04:26,tr2_stabP_light_a2+cap0+lam0.25,tr2,stabP,light,infeasible,0,NaN,0.44079016,static gain (L2 input; quadrature),NaN,1376,257,11.1,12.1,1,
+2026-11-30 04:26,ex74_stabQ_light_lam0.25,ex74,stabQ,light,optimal,1,NaN,0.33706919,static gain (L2 input; quadrature),NaN,4248,7608,10.7,12.3,0,
+2026-11-30 04:26,tra1_stabP_light_a2+lam0.25,tra1,stabP,light,infeasible,0,NaN,NaN,none,NaN,5884,611,9.6,11.5,0,
+2026-11-30 04:26,tra1_stabP_light_a2+cap1+lam0.25,tra1,stabP,light,infeasible,0,NaN,NaN,none,NaN,103808,3840,9.2,21.7,0,
+2026-11-30 04:26,tr2_stabP_light_a2+cap2+lam0.25,tr2,stabP,light,optimal,1,NaN,0.44079016,static gain (L2 input; quadrature),NaN,36432,841,12.5,12.3,0,
+2026-11-30 04:26,tra1_stabP_light_a2+cap1,tra1,stabP,light,infeasible,0,NaN,NaN,none,NaN,103808,3840,12.5,26.0,0,
+2026-11-30 04:26,tr2_stabP_light_a2+cap1+lam0.25,tr2,stabP,light,infeasible,0,NaN,0.44079016,static gain (L2 input; quadrature),NaN,3168,308,12.5,15.7,1,
+2026-11-30 04:26,ex74_stabP_light_a2+cap1+dwf2+lam0.25,ex74,stabP,light,unknown,0,NaN,0.33706919,static gain (L2 input; quadrature),NaN,82944,6389,10.6,64.0,0,
+2026-11-30 04:27,tra2_stabP_light_a2+cap1+lam0.25,tra2,stabP,light,infeasible,0,NaN,NaN,none,NaN,148320,4756,9.9,58.1,0,
+2026-11-30 04:27,ex54_stabP_stripped,ex54,stabP,stripped,optimal,1,NaN,NaN,,NaN,1835012,26429,15.4,909.3,0,
+2026-11-30 04:27,ex74_hinfQ_light,ex74,hinfQ,light,unknown,0,15997.913,0.41522299,static gain (L2 input; quadrature),3.85e+04,8344,6045,12.0,14.4,0,
+2026-11-30 04:28,ex74_stabQ_light_lam2,ex74,stabQ,light,infeasible,0,NaN,0.57363804,static gain (L2 input; quadrature),NaN,4248,7569,11.0,14.5,0,
+2026-11-30 04:28,ex75_hinfP_light_bt1,ex75,hinfP,light,optimal,1,0.088090168,0.0540507,static gain (L2 input; modal series),0.63,953210,30141,12.2,728.1,0,
+2026-11-30 04:28,ex74_stabQ_light_lam0.5,ex74,stabQ,light,unknown,0,NaN,0.36027203,static gain (L2 input; quadrature),NaN,4248,7608,13.9,15.8,0,
+2026-11-30 04:28,tr1_stabQ_light,tr1,stabQ,light,unknown,0,NaN,0.8706115,static gain (L2 input; quadrature),NaN,4944,186,16.8,18.4,2,
+2026-11-30 04:28,ex74_stabQ_light_degQ2,ex74,stabQ,light,infeasible,0,NaN,0.41522299,static gain (L2 input; quadrature),NaN,12509,51810,11.2,18.4,0,
+2026-11-30 04:28,ex74_hinfQ_light_lam0.25,ex74,hinfQ,light,unknown,0,19610.317,0.33706919,static gain (L2 input; quadrature),5.82e+04,8344,6237,11.1,16.5,0,
+2026-11-30 04:28,tr2_stabQ_light,tr2,stabQ,light,unknown,0,NaN,0.56692216,static gain (L2 input; quadrature),NaN,360100,5000,16.8,54.5,1,
+2026-11-30 04:30,ex74_hinfP_light_a2+cap1,ex74,hinfP,light,infeasible,0,0.00039076305,0.41522299,static gain (L2 input; quadrature),-0.999,91385,7091,14.3,74.1,0,
+2026-11-30 04:31,ex74_stabQ_light_degQ2+lam0.25,ex74,stabQ,light,optimal,1,NaN,0.33706919,static gain (L2 input; quadrature),NaN,12509,51810,13.1,17.5,0,
+2026-11-30 04:31,ex73_hinfP_stripped_dD0,ex73,hinfP,stripped,infeasible,0,0.0065743508,0.0684307,Hinf norm (L2 input; modal peak),-0.904,147193,9927,13.7,68.5,0,
+2026-11-30 04:35,ex54_stabP_light_bt1+dD0,ex54,stabP,light,optimal,1,NaN,NaN,,NaN,1835089,43632,12.3,1175.0,0,
+2026-11-30 04:48,ex55_stabP_stripped_dD0,ex55,stabP,stripped,infeasible,0,NaN,NaN,,NaN,114704,8596,12.7,30.4,0,
+2026-11-30 04:50,ex53_stabQ_light_degQ2,ex53,stabQ,light,optimal,1,NaN,NaN,,NaN,4077549,114625,12.9,1344.6,0,
+2026-11-30 05:14,ex75_hinfQ_light,ex75,hinfQ,light,unknown,0,2426.5245,0.0540507,static gain (L2 input; modal series),4.49e+04,3251283,33397,17.1,2796.5,0,
+2026-11-30 05:28,ex73_stabP_stripped_mix,ex73,stabP,stripped,infeasible,0,NaN,0.0684307,Hinf norm (L2 input; modal peak),NaN,2387408,48084,9.9,2697.1,0,
+2026-11-30 05:53,ex73_stabP_light_mix+dD0,ex73,stabP,light,infeasible,0,NaN,0.0684307,Hinf norm (L2 input; modal peak),NaN,2404292,71397,10.6,4012.2,0,
+2026-11-30 06:10,ex73_hinfP_stripped_mix,ex73,hinfP,stripped,infeasible,0,0.063313105,0.0684307,Hinf norm (L2 input; modal peak),-0.0748,2461561,53473,8.0,5254.6,0,
+2026-11-30 06:32,ex74_stabP_light_a2+cap2+lam0.25,ex74,stabP,light,optimal,1,NaN,0.33706919,static gain (L2 input; quadrature),NaN,5151168,34461,10.4,6607.2,0,
+2026-11-30 06:48,ex74_stabP_light_a2+cap2,ex74,stabP,light,optimal,1,NaN,0.41522299,static gain (L2 input; quadrature),NaN,5151168,34461,11.0,7588.2,0,
+2026-11-30 07:08,tra1_stabP_light_a2+cap2+lam0.25,tra1,stabP,light,optimal,1,NaN,NaN,none,NaN,5793232,36195,9.8,8766.1,0,
+2026-11-30 07:12,ex74_stabP_light_a2+cap2+lam0.5,ex74,stabP,light,optimal,1,NaN,0.36027203,static gain (L2 input; quadrature),NaN,5151168,34461,10.0,8577.0,0,
+2026-11-30 07:20,ex73_stabP_light_mix,ex73,stabP,light,infeasible,0,NaN,0.0684307,Hinf norm (L2 input; modal peak),NaN,3726788,81468,9.7,9477.5,0,
+2026-11-30 07:55,ex53_stabP_light_bt1+dD0+r1,ex53,stabP,light,optimal,1,NaN,NaN,,NaN,580689,20196,7.4,178.8,0,
+2026-11-30 07:56,ex53_stabP_light_bt1+dD0,ex53,stabP,light,optimal,1,NaN,NaN,,NaN,580689,20196,5.2,211.7,0,
+2026-11-30 07:57,ex75_hinfP_light_bt1+dD0,ex75,hinfP,light,unknown,0,0.20979502,0.0540507,static gain (L2 input; modal series),2.88,617546,27139,7.5,275.8,0,
+2026-11-30 07:57,ex75_hinfP_light_dD0,ex75,hinfP,light,unknown,0,0.20050737,0.0540507,static gain (L2 input; modal series),2.71,621690,51156,8.1,278.6,0,
+2026-11-30 07:57,ex75_hest_light_bt1+dD0,ex75,hest,light,unknown,0,0.20564445,0.0540507,static gain (L2 input; modal series),2.8,617554,27357,8.7,278.6,0,L opvar
+2026-11-30 08:01,ctrl_hinfP_light,ctrl,hinfP,light,infeasible,0,0.007108493,NaN,,NaN,7046290,118133,9.0,14941.4,0,
+2026-11-30 08:04,ctrl2_hctrl_stripped,ctrl2,hctrl,stripped,infeasible,0,NaN,NaN,none,NaN,621642,14554,5.7,14.6,0,K double
+2026-11-30 08:05,ctrl2_hctrl_light,ctrl2,hctrl,light,infeasible,0,NaN,NaN,none,NaN,962535,51806,4.7,80.5,0,K double
+2026-11-30 08:05,ctrl2_hctrl_stripped_dwP2,ctrl2,hctrl,stripped,infeasible,0,NaN,NaN,none,NaN,283658,8281,4.3,10.2,0,K double
+2026-11-30 08:06,ctrl2_hctrl_stripped_cap1,ctrl2,hctrl,stripped,infeasible,0,NaN,NaN,none,NaN,1907402,30209,4.6,27.1,0,K double
+2026-11-30 08:06,ctrl2_hctrl_stripped_cap1+dwP2,ctrl2,hctrl,stripped,infeasible,0,NaN,NaN,none,NaN,2676367,35614,4.0,40.8,0,K double
+2026-11-30 08:06,ctrl2_hctrl_stripped_r1,ctrl2,hctrl,stripped,infeasible,0,NaN,NaN,none,NaN,283658,8281,4.1,20.9,1,K double
+2026-11-30 08:07,ctrl2_hctrl_stripped_cap2,ctrl2,hctrl,stripped,infeasible,0,NaN,NaN,none,NaN,1907402,30209,4.5,26.8,0,K double
+2026-11-30 08:08,ctrl2_hctrl_stripped_capn,ctrl2,hctrl,stripped,infeasible,0,NaN,NaN,none,NaN,1907402,30209,4.8,27.5,0,K double
+2026-11-30 08:08,c2d_hest_light,c2d,hest,light,optimal,1,0.00049822695,NaN,none,NaN,193996,3098,3.4,21.8,0,L opvar
+2026-11-30 08:09,c2dL_hest_light,c2dL,hest,light,optimal,1,0.00064408566,NaN,none,NaN,202856,4027,3.2,29.3,0,L opvar
+2026-11-30 08:09,c2dL_hctrl_light,c2dL,hctrl,light,infeasible,0,NaN,NaN,none,NaN,802367,7067,4.3,10.2,1,K double
+2026-11-30 08:10,ctrl2_hinfP_stripped,ctrl2,hinfP,stripped,optimal,1,0.21309201,NaN,none,NaN,621634,14550,5.3,393.2,0,
+2026-11-30 08:10,ctrl2_hctrl_light_cap1,ctrl2,hctrl,light,infeasible,0,NaN,NaN,none,NaN,10252935,94730,4.1,294.5,0,K double
+2026-11-30 08:11,ctrl2_hinfP_light,ctrl2,hinfP,light,optimal,1,0.085773056,NaN,none,NaN,962527,53472,4.8,433.5,0,
+2026-11-30 08:11,c2d_hctrl_light,c2d,hctrl,light,unknown,0,5195.3082,NaN,none,NaN,763588,5273,4.1,161.0,1,K opvar
+2026-11-30 08:11,c1dL_hest_light,c1dL,hest,light,optimal,1,0.00048424099,NaN,none,NaN,1534,153,3.1,3.3,0,L opvar
+2026-11-30 08:11,c1dL_hctrl_heavy,c1dL,hctrl,heavy,infeasible,0,NaN,NaN,none,NaN,3433,199,3.8,4.7,1,K double
+2026-11-30 08:11,c1dL_hinfP_light,c1dL,hinfP,light,optimal,1,0.10156833,NaN,none,NaN,1531,153,3.0,3.5,0,
+2026-11-30 08:11,c1d_hctrl_heavy,c1d,hctrl,heavy,unknown,0,26006.947,NaN,none,NaN,2738,120,3.3,4.6,1,K opvar
+2026-11-30 08:11,c1dL_hctrl_light,c1dL,hctrl,light,infeasible,0,NaN,NaN,none,NaN,2374,170,3.3,3.9,1,K double
+2026-11-30 08:12,ctrl2_hest_light,ctrl2,hest,light,optimal,1,0.085773037,NaN,none,NaN,962535,53508,4.7,495.5,0,L opvar
+2026-11-30 08:12,c1d_hctrl_light,c1d,hctrl,light,unknown,0,25320.672,NaN,none,NaN,1923,106,6.1,6.4,1,K opvar
+2026-11-30 08:12,c2d_hctrl_light_lam9.8696,c2d,hctrl,light,unknown,0,5045.8703,NaN,none,NaN,763588,5274,4.3,213.9,1,K opvar
+2026-11-30 08:12,ctrl2_hest_stripped,ctrl2,hest,stripped,optimal,1,0.21201271,NaN,none,NaN,621642,14600,4.3,306.2,0,L opvar
+2026-11-30 08:13,ctrl3_hctrl_stripped,ctrl3,hctrl,stripped,unknown,0,35848.649,NaN,none,NaN,592781,11971,4.4,285.1,0,K opvar
+2026-11-30 08:14,c1dW_hctrl_light,c1dW,hctrl,light,optimal,1,0.018465249,NaN,none,NaN,1275,92,3.1,3.3,0,K opvar
+2026-11-30 08:14,c1dL_hctrl_light_lam4.9348,c1dL,hctrl,light,infeasible,0,NaN,NaN,none,NaN,2374,170,3.3,4.2,1,K double
+2026-11-30 08:14,c1d_hctrl_light_lam4.9348,c1d,hctrl,light,unknown,0,25856.461,NaN,none,NaN,1923,106,3.4,4.8,1,K opvar
+2026-11-30 08:14,c1dW_hctrl_light_lam4.9348,c1dW,hctrl,light,optimal,1,0.032865811,NaN,none,NaN,1275,92,7.2,6.0,0,K opvar
+2026-11-30 08:14,c2dW_hctrl_light_lam4.9348,c2dW,hctrl,light,optimal,1,0.0075734768,NaN,none,NaN,193996,3099,4.0,32.7,0,K opvar
+2026-11-30 08:15,c2dW_hctrl_light,c2dW,hctrl,light,optimal,1,0.0056475556,NaN,none,NaN,193996,3098,4.7,47.9,0,K opvar
+2026-11-30 08:16,ctrl2_hctrl_stripped_f1,ctrl2,hctrl,stripped,infeasible,0,NaN,NaN,none,NaN,102696,6933,7.6,7.8,0,K double
+2026-11-30 08:16,ctrl4_hinfP_stripped,ctrl4,hinfP,stripped,infeasible,0,0.006212134,NaN,none,NaN,592773,11968,4.1,157.7,0,
+2026-11-30 08:17,ctrl4_hctrl_stripped,ctrl4,hctrl,stripped,unknown,0,3992.4918,NaN,none,NaN,592781,11971,4.1,161.6,0,K opvar
+2026-11-30 08:20,ctrl4_hctrl_light,ctrl4,hctrl,light,infeasible,0,0.0068300961,NaN,none,NaN,926618,48303,4.4,319.9,0,K opvar
+2026-11-30 08:20,c2dL_hinfP_light,c2dL,hinfP,light,optimal,1,0.072907112,NaN,none,NaN,202852,4027,6.3,30.3,0,
+2026-11-30 08:21,ex74_hinfP_light_a2+cap2+lam0.25,ex74,hinfP,light,optimal,1,0.47027614,0.33706919,static gain (L2 input; quadrature),0.395,5314008,48799,7.4,13173.4,0,
+2026-11-30 08:29,ctrl3_hctrl_light,ctrl3,hctrl,light,infeasible,0,0.0058100665,NaN,none,NaN,926618,48303,6.1,548.1,0,K opvar
+2026-11-30 08:33,ctrl4_hctrl_stripped_cap2,ctrl4,hctrl,stripped,unknown,0,1221.7745,NaN,none,NaN,1856589,26773,3.9,1148.0,0,K opvar
+2026-11-30 08:40,ctrl4_hinfP_stripped_cap2,ctrl4,hinfP,stripped,infeasible,0,0.00043416358,NaN,none,NaN,1856581,26773,3.7,1259.0,0,
+2026-11-30 10:00,ctrl_hctrl_light,ctrl,hctrl,light,unknown,0,6729137.6,NaN,,NaN,7046298,118163,10.9,22077.9,0,K opvar
+2026-11-30 10:02,ex54_stabP_light_bt1,ex54,stabP,light,optimal,1,NaN,NaN,,NaN,7000081,61419,12.3,20766.0,0,
+2026-11-30 10:13,ctrl_hest_light,ctrl,hest,light,unknown,0,9920031.1,NaN,,NaN,7046298,118191,9.6,22890.5,0,L opvar
+2026-11-30 21:24,ex73_stabP_stripped_capm2,ex73,stabP,stripped,infeasible,0,NaN,0.0684307,Hinf norm (L2 input; modal peak),NaN,2039,910,8.8,12.9,0,
+2026-11-30 21:25,ex73_stabP_stripped_dwf0,ex73,stabP,stripped,infeasible,0,NaN,0.0684307,Hinf norm (L2 input; modal peak),NaN,116503,17757,8.8,57.9,0,
+2026-11-30 21:25,ex73_stabP_stripped_capm1+dwf0,ex73,stabP,stripped,infeasible,0,NaN,0.0684307,Hinf norm (L2 input; modal peak),NaN,116503,17757,7.3,69.1,0,
+2026-11-30 21:27,ex73_stabP_light_capm2,ex73,stabP,light,infeasible,0,NaN,0.0684307,Hinf norm (L2 input; modal peak),NaN,18923,52510,4.2,96.2,0,
+2026-11-30 21:29,ex55_stabP_stripped_capm2,ex55,stabP,stripped,infeasible,0,NaN,NaN,,NaN,1808,1000,4.9,8.6,0,
+2026-11-30 21:29,ex55_stabP_stripped_dwf0,ex55,stabP,stripped,infeasible,0,NaN,NaN,,NaN,114704,17673,4.9,53.0,0,
+2026-11-30 21:31,ex54_stabP_stripped_capm1,ex54,stabP,stripped,infeasible,0,NaN,NaN,,NaN,326596,7956,3.8,33.7,0,
+2026-11-30 21:31,ex55_stabP_stripped_capm1+dwf0,ex55,stabP,stripped,infeasible,0,NaN,NaN,,NaN,114704,17673,4.5,55.4,0,
+2026-11-30 21:34,ex54_stabP_light_capm1,ex54,stabP,light,infeasible,0,NaN,NaN,,NaN,330817,83510,5.3,200.4,0,
+2026-11-30 21:39,ex73_stabP_light_capm1+dwf0,ex73,stabP,light,infeasible,0,NaN,0.0684307,Hinf norm (L2 input; modal peak),NaN,133387,68247,4.0,161.7,0,
+2026-11-30 21:43,ex55_stabP_stripped_capm1,ex55,stabP,stripped,infeasible,0,NaN,NaN,,NaN,1306384,31165,4.1,425.2,0,
+2026-11-30 21:52,ex73_stabP_light_capm1+bt1,ex73,stabP,light,infeasible,0,NaN,0.0684307,Hinf norm (L2 input; modal peak),NaN,1355524,42864,4.0,987.0,0,
+2026-11-30 21:53,ex73_stabP_light_capm1,ex73,stabP,light,infeasible,0,NaN,0.0684307,Hinf norm (L2 input; modal peak),NaN,1372100,81685,5.0,1623.8,0,
+2026-11-30 22:03,ex73_hinfP_stripped_capm1,ex73,hinfP,stripped,infeasible,0,0.0081857692,0.0684307,Hinf norm (L2 input; modal peak),-0.88,1411225,36656,4.0,1621.3,0,
+2026-11-30 22:04,ex73_stabP_stripped_capm1,ex73,stabP,stripped,infeasible,0,NaN,0.0684307,Hinf norm (L2 input; modal peak),NaN,1355216,32017,4.1,1344.4,0,
+2026-11-30 22:26,ex73_stabP_stripped_capm1+c1,ex73,stabP,stripped,infeasible,0,NaN,0.0684307,Hinf norm (L2 input; modal peak),NaN,1355216,32017,4.0,1329.5,0,
+2026-11-30 22:26,wave2m_stabP_stripped,wave2m,stabP,stripped,infeasible,0,NaN,0.0995004,Hinf norm (L2 input; modal peak; mixed),NaN,2322448,47012,5.2,2739.3,0,
+2026-11-30 22:32,ex55_stabP_stripped_capm1+c1+pall,ex55,stabP,stripped,infeasible,0,NaN,NaN,,NaN,1309284,247100,4.4,1682.4,0,
+2026-11-30 23:03,ex73_stabP_stripped_capm1+c1+pall,ex73,stabP,stripped,infeasible,0,NaN,0.0684307,Hinf norm (L2 input; modal peak),NaN,3712804,77531,4.3,3583.7,0,
+2026-11-30 23:43,ex73_stabP_stripped_fnone,ex73,stabP,stripped,infeasible,0,NaN,0.0684307,Hinf norm (L2 input; modal peak),NaN,1065040,60321,4.6,8324.3,0,

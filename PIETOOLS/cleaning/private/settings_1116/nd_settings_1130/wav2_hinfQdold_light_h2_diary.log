@@ -1,0 +1,27 @@
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath (line 96)
+In pietools_path_update (line 43)
+In run (line 112)
+In study3d (line 31)] 
+--- wav2_hinfQdold_light_h2 (2026-12-01 02:39:21)
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf₁(t,s₁,s₂)  <--  (∂/∂s₁)² (∂/∂s₂)²  x₁(t,s₁,s₂)
+   xf₂(t,s₁,s₂)  <--  (∂/∂s₁)² (∂/∂s₂)²  x₂(t,s₁,s₂)
+ - lpi_ineq: 145865 decision variables in the certificate (Gram blocks [341 86 86 86 86], sized from opts.like); 148690 in the program.
+
+ Warning: Primal program infeasible, no solution produced.
+
+  [Hinf_gain Qd] dw 0: infeasible, residual NaN, eta NaN, objective NaN, 148690 decision variables, 8190 rows, build 5.2 s, solve 0.1 s
+ - lpi_ineq: 1051880 decision variables in the certificate (Gram blocks [766 341 341 341 341], sized from opts.like); 1054705 in the program.
+
+ Warning: Primal program infeasible, no solution produced.
+
+  [Hinf_gain Qd] dw 1: infeasible, residual NaN, eta NaN, objective NaN, 1054705 decision variables, 16095 rows, build 9.5 s, solve 0.4 s
+  [Hinf_gain Qd] dual kernel not assembled: The program carries no dual multipliers (solve it first; sossolve keeps y).
+  [Hinf_gain Qd] infeasible: gamma NaN (certified upper bound: 0); numerical lower bound NaN at omega NaN; gap NaN; dual alignment NaN
+ROW 2026-12-01 02:39,wav2_hinfQdold_light_h2,wav2,hinfQdold,light,infeasible,0,NaN,0.0937489,Hinf norm (L2 input; modal peak),NaN,1054706,16095,3.5,15.4,1,
+--- done (2026-12-01 02:39:41)

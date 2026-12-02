@@ -1,0 +1,18 @@
+    case {'c1dW','c2dW','ctrl4'}
+        % Control plants with the weighted finite-dimensional disturbance of
+        % test_executives, prod_k s_k (1 - s_k) w(t), in 1, 2 or 3 variables
+        % (conditions DD; DD, DN; DD, DN, ND), lam the reaction
+        lam = 1;
+        for k = 1:numel(params), if startsWith(params{k},'lam='), lam = str2double(params{k}(5:end-1)); end, end
+        nd = 1 + strcmp(plant,'c2dW') + 2*strcmp(plant,'ctrl4');
+        s = [s1;s2;s3];     s = s(1:nd);    dom = repmat([0,1],nd,1);
+        x = pde_var(1,s,dom);   w = pde_var('in',1);   u = pde_var('control',1);
+        y = pde_var('sense',1); z = pde_var('out',2);
+        wt = s1*(1-s1);     rhs = diff(x,s1,2);
+        if nd>=2,   wt = wt*s2*(1-s2);  rhs = rhs + diff(x,s2,2);  end
+        if nd>=3,   wt = wt*s3*(1-s3);  rhs = rhs + diff(x,s3,2);  end
+        PDE = [diff(x,'t')==rhs+lam*x+wt*w+u;    z==[int(x,s,dom); u];    y==int(x,s,dom);
+               subs(x,s1,0)==0;    subs(x,s1,1)==0];
+        if nd>=2,   PDE = [PDE; subs(x,s2,0)==0;               subs(diff(x,s2),s2,1)==0];   end
+        if nd>=3,   PDE = [PDE; subs(diff(x,s3),s3,0)==0;      subs(x,s3,1)==0];           end
+        refkind = 'none';

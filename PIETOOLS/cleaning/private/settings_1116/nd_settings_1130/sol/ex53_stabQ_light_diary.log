@@ -1,0 +1,69 @@
+--- ex53_stabQ_light (2026-11-30 03:52:34)
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s₁,s₂,s₃)  <--  (∂/∂s₁)² (∂/∂s₂)² (∂/∂s₃)²  x(t,s₁,s₂,s₃)
+ - lpi_ineq: 907200 decision variables in the certificate (Gram blocks [360 360 360 360 360 360 360], sized from the operator); 908200 in the program.
+ - lpi_ineq: 3161088 decision variables in the certificate (Gram blocks [672 672 672 672 672 672 672], sized from the operator); 4069288 in the program.
+Size: 4069288    41298
+ 
+
+MOSEK Version 11.0.30 (Build date: 2025-11-17 20:15:02)
+Copyright (c) MOSEK ApS, Denmark WWW: mosek.com
+Platform: Linux/64-X86
+
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #1 (nearly) zero elements are specified in sparse col '' (61) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #1 (nearly) zero elements are specified in sparse col '' (62) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #1 (nearly) zero elements are specified in sparse col '' (65) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #1 (nearly) zero elements are specified in sparse col '' (77) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #1 (nearly) zero elements are specified in sparse col '' (99) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #1 (nearly) zero elements are specified in sparse col '' (101) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #9 (nearly) zero elements are specified in sparse col '' (105) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #1 (nearly) zero elements are specified in sparse col '' (106) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #2 (nearly) zero elements are specified in sparse col '' (109) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #1 (nearly) zero elements are specified in sparse col '' (141) of matrix 'A'.
+Warning number 710 is disabled.
+Problem
+  Name                   :                 
+  Objective sense        : minimize        
+  Type                   : CONIC (conic optimization problem)
+  Constraints            : 41298           
+  Affine conic cons.     : 0               
+  Disjunctive cons.      : 0               
+  Cones                  : 0               
+  Scalar variables       : 1000            
+  Matrix variables       : 14 (scalarized: 2037756)
+  Integer variables      : 0               
+
+Optimizer started.
+Presolve started.
+Linear dependency checker started.
+Linear dependency checker terminated.
+Eliminator started.
+Freed constraints in eliminator : 33
+Eliminator terminated.
+Eliminator - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - tries                  : 1                 time                   : 0.02            
+Lin. dep.  - primal attempts        : 1                 successes              : 1               
+Lin. dep.  - dual attempts          : 0                 successes              : 0               
+Lin. dep.  - primal deps.           : 729               dual deps.             : 0               
+Presolve terminated. Time: 0.04    
+Optimizer  - threads                : 16              
+Optimizer  - solved problem         : the primal      
+Optimizer  - Constraints            : 36282           
+Optimizer  - Cones                  : 1               
+Optimizer  - Scalar variables       : 208               conic                  : 208             
+Optimizer  - Semi-definite variables: 14                scalarized             : 2037756         
+Factor     - setup time             : 76.18           
+Factor     - dense det. time        : 19.06             GP order time          : 0.19            
+Factor     - nonzeros before factor : 2.76e+08          after factor           : 2.80e+08        
+Factor     - dense dim.             : 20                flops                  : 6.33e+12        
+ITE PFEAS    DFEAS    GFEAS    PRSTATUS   POBJ              DOBJ              MU       TIME  
+0   9.5e+00  1.0e+00  1.0e+00  0.00e+00   0.000000000e+00   0.000000000e+00   1.0e+00  92.73 
+1   2.8e+00  2.9e-01  1.7e-01  9.30e-01   0.000000000e+00   1.829732284e-02   2.9e-01  190.27
+2   6.1e-01  6.5e-02  1.9e-02  9.07e-01   0.000000000e+00   8.292976310e-03   6.5e-02  242.84
+3   1.1e-01  1.1e-02  1.4e-03  9.25e-01   0.000000000e+00   2.488523704e-03   1.1e-02  294.55
+4   1.7e-02  1.8e-03  9.4e-05  9.21e-01   0.000000000e+00   4.659273225e-04   1.8e-03  345.79
+5   1.1e-02  1.2e-03  4.9e-05  9.90e-01   0.000000000e+00   3.020386076e-04   1.2e-03  436.41
+6   2.1e-03  2.2

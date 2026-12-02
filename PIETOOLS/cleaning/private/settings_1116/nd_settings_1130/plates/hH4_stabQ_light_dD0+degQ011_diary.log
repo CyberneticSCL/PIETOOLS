@@ -1,0 +1,19 @@
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath (line 96)
+In pietools_path_update (line 43)
+In run (line 112)
+In plate_study (line 25)] 
+--- hH4_stabQ_light_dD0+degQ011 (01-Dec-2026 02:20:09)
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf₁(t,s₁,s₂)  <--  (∂/∂s₁)⁴ (∂/∂s₂)⁴  x₁(t,s₁,s₂)
+   xf₂(t,s₁,s₂)  <--  (∂/∂s₁)⁴ (∂/∂s₂)⁴  x₂(t,s₁,s₂)
+converted in 4.9 s: dim 2, T [2 2]
+ - lpi_ineq: 2375680 decision variables in the certificate (Gram blocks [1152 512 512 512 512], sized from the operator); 2376004 in the program.
+ - lpi_ineq: 414720 decision variables in the certificate (Gram blocks [576 144 144 144 144], sized from the operator); 2790724 in the program.
+Size: 2790724    41581
+ 
+

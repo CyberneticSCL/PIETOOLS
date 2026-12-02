@@ -1,0 +1,167 @@
+function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged(GUI,params)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% PIETOOLS PDE Examples
+% [PDE_t,ST] = PIETOOLS_PDE_EX_2D_PLATE_EQ_HINGED(GUI,PARAMS) returns the
+% hinged Kirchhoff plate with viscous damping below, as a first-order
+% system in the moment v = Lap x and the velocity x2 = x_t (both twice
+% differentiable in each variable), with a distributed disturbance w and
+% the integral output z, as a 'pde_struct' object, and the recommended
+% settings ST of its tests. It sets stability = 1, stability_form = 'Q',
+% Hinf_gain = 1 and Hinf_gain_form = 'Q' in the base workspace; a nonzero
+% GUI prints that no GUI representation exists.
+%
+% INPUT
+% - GUI:        Binary index {0,1} indicating whether or not a GUI
+%               implementation of the example should be produced.
+% - params:     Optional parameters for the example, that should be
+%               specified as a cell of strings e.g. {'a=2;','moment=0;'}.
+%
+% OUTPUT
+% - PDE_t:      PDE structure defining the example system in the term-based
+%               format.
+% - st:         recommended settings (lpisettings structure) for the tests
+%               this file names.
+%
+% %---------------------------------------------------------------------% %
+% % Hinged Kirchhoff plate with viscous damping,
+% %             x_{tt} = -(x_{s1s1s1s1} + 2*x_{s1s1s2s2} + x_{s2s2s2s2})
+% %                      - 2*a*x_{t} + w,
+% %             x = 0 and x_{s1s1} = 0 at s1 = 0 and s1 = 1,
+% %             x = 0 and x_{s2s2} = 0 at s2 = 0 and s2 = 1,
+% %             (s1,s2) in [0,1]^2,
+% % in the moment-velocity form (moment = 1), v = x_{s1s1} + x_{s2s2} and
+% % x2 = x_{t}:
+% % PDE         v_{t}  = x2_{s1s1} + x2_{s2s2}
+% %             x2_{t} = -(v_{s1s1} + v_{s2s2}) - 2*a*x2 + w
+% % OUT         z      = int_{[0,1]^2} v ds
+% % With BCs    v = 0 and x2 = 0 at s1 = 0, s1 = 1, s2 = 0 and s2 = 1.
+% % On an edge x = 0 makes the tangential second derivative vanish, so the
+% % hinged conditions are x = Lap x = 0: v and x2 = x_{t} vanish on the
+% % boundary. The deflection x = Lap^{-1} v (Dirichlet) is not a PI
+% % operator, so the outputs are functionals of v and x2; z is the
+% % integral of Lap x, the boundary integral of the normal derivative of x.
+% % With moment = 0 the deflection form is returned: x1 = x four times
+% % differentiable in each variable, x2 = x_{t} in L2, z = int x1, with
+% % the hinged conditions on x1. Its PIE has the cubic kernels of the
+% % fourth-order Green's function, so the direct-form LPI needs Q of
+% % degree 3 in the integral kernels and a program an order of magnitude
+% % larger than that of the moment form; the settings below are those of
+% % the moment form.
+% %
+% % Parameter a (the damping, > 0) and the switch moment can be set.
+% %
+% % The model is the damped plate of Loyola (arXiv:2511.17468, 2025, Eq.
+% % (1.1.2) and Sec. 2.1), x_{tt} + Lap^2 x + a(s) x_{t} = 0 with the hinged
+% % conditions x = Lap x = 0 on the boundary, with a constant damping 2*a
+% % and on the square. The Kirchhoff model is Chapter 2 (Thin Plate
+% % Models) of Lagnese, Boundary Stabilization of Thin Plates, SIAM
+% % Studies in Applied Mathematics 10, 1989.
+% %
+% % The energy int (Lap x)^2 + x_{t}^2 ds is the L2 norm of (v, x2), the
+% % PDE state of the moment form, and its derivative is -4*a*||x2||^2: the
+% % storage ||T x||^2 decays, and the tests run in the direct form
+% % (stability_form and Hinf_gain_form 'Q'), the form the plate admits in
+% % the deflection form as well.
+% %
+% % Modes: sin(k1*pi*s1) sin(k2*pi*s2), kj >= 1, with Laplacian eigenvalue
+% % -mu_k, mu_k = pi^2*(k1^2 + k2^2), and Lap^2 eigenvalue lam_k = mu_k^2
+% % >= 4*pi^4; each mode obeys q'' + 2*a*q' + lam_k*q = 0, so for a^2 <
+% % 4*pi^4 every mode is underdamped and the decay rate is exactly a; the
+% % system is exponentially stable if and only if a > 0.
+% % Transfer operator from w in L2 to z = int v (v_k = -mu_k q_k):
+% % norm(G(i*om)) = sqrt(sum_k phat_k^2*mu_k^2 / abs(lam_k - om^2 +
+% % 2*a*i*om)^2), phat_k^2 = prod_j 8/(kj^2*pi^2) over odd kj. For a = 1
+% % the H-infinity norm is the resonance peak of the first mode,
+% % 0.405827 at om = 19.689 (static gain 0.0412615); for a = 2 it is
+% % 0.203734 at om = 19.536. To z = int x (moment = 0): norm(G(i*om)) = sqrt(sum_k
+% % phat_k^2 / abs(lam_k - om^2 + 2*a*i*om)^2), 0.0205584 at om = 19.688
+% % for a = 1 (static gain 0.0020807), 0.0103192 at om = 19.536 for
+% % a = 2. (Modal series, 20 odd modes per direction, 12/01/2026.)
+% %---------------------------------------------------------------------% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% PIETOOLS - PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged
+%
+% Copyright (C) 2026 PIETOOLS Team
+%
+% This program is free software; you can redistribute it and/or modify
+% it under the terms of the GNU General Public License as published by
+% the Free Software Foundation; either version 2 of the License, or
+% (at your option) any later version.
+%
+% This program is distributed in the hope that it will be useful,
+% but WITHOUT ANY WARRANTY; without even the implied warranty of
+% MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+% GNU General Public License for more details.
+%
+% You should have received a copy of the GNU General Public License
+% along with this program; if not, write to the Free Software
+% Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% If you modify this code, document all changes carefully and include date
+% authorship, and a brief description of modifications
+% For support, contact M. Peet, Arizona State University at mpeet@asu.edu
+% Initial coding MMP - 12/01/2026
+
+% Initialize variables
+pvar s1 s2
+
+%%% Executive Function:
+evalin('base','stability = 1;');
+evalin('base','stability_form = ''Q'';');   % the direct form: the storage ||T x||^2 (header)
+evalin('base','Hinf_gain = 1;');
+evalin('base','Hinf_gain_form = ''Q'';');   % the direct form, for the same reason
+
+% Default parameters, overridden by the assignment strings in params
+a = 1;  moment = 1;     % moment = 0: the deflection form, z = int x
+npars = length(params);
+if npars~=0
+    %%% Specify potential parameters
+    for j=1:npars
+        eval(params{j});
+    end
+end
+
+
+% % % Construct the PDE.
+%%% pde_var input
+clear stateNameGenerator
+dom = [0,1;0,1];
+w = pde_var('in',1,[s1;s2],dom);
+z = pde_var('out',1);
+if moment
+    v = pde_var([s1;s2],dom,[2;2]);     % the moment Lap x, twice differentiable in s1 and in s2
+    x2 = pde_var([s1;s2],dom,[2;2]);    % the velocity x_t, twice differentiable in s1 and in s2
+    PDE_t = [diff(v,'t')==diff(x2,s1,2)+diff(x2,s2,2);
+             diff(x2,'t')==-(diff(v,s1,2)+diff(v,s2,2)) - 2*a*x2 + w;
+             z==int(v,[s1;s2],dom);
+             subs([v;x2],s1,0)==0;   subs([v;x2],s1,1)==0;
+             subs([v;x2],s2,0)==0;   subs([v;x2],s2,1)==0];
+else
+    x1 = pde_var([s1;s2],dom,[4;4]);    % the deflection, four times differentiable in s1 and in s2
+    x2 = pde_var([s1;s2],dom);          % the velocity, in L2
+    PDE_t = [diff(x1,'t')==x2;
+             diff(x2,'t')==-(diff(x1,s1,4)+2*diff(x1,[s1;s2],[2;2])+diff(x1,s2,4)) - 2*a*x2 + w;
+             z==int(x1,[s1;s2],dom);
+             subs(x1,s1,0)==0;   subs(diff(x1,s1,2),s1,0)==0;
+             subs(x1,s1,1)==0;   subs(diff(x1,s1,2),s1,1)==0;
+             subs(x1,s2,0)==0;   subs(diff(x1,s2,2),s2,0)==0;
+             subs(x1,s2,1)==0;   subs(diff(x1,s2,2),s2,1)==0];
+end
+
+
+% Example-specific settings: the light tier with Q of degree 0 in the
+% multiplier and 1 in the integral kernels (the energy is ||T x||^2, Q = T,
+% whose kernels are the piecewise-linear Green's functions of the second
+% derivative) and the slack lift at its least degree (the lift raise
+% multiplies the size of the program without changing the verdict)
+st = lpisettings('light');
+st.sop.deg_Q{2} = [0 1 1];
+st.lpi.ineq.dD = 0;
+
+% No GUI representation of this system
+if GUI~=0
+    disp('No GUI representation available for this system.')
+end
+
+end

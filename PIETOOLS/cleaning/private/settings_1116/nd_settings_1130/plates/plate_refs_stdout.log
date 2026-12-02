@@ -1,0 +1,41 @@
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\converters\legacy\2D] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar\utility_functions] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar\misc] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\settings_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness\sol] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\inhom] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\qform] 
+Toolbox "mptdoc:3.0.4:all" added to the Matlab path.
+Toolbox "fourier:1.0:pcwin64" added to the Matlab path.
+Toolbox "sedumi:1.3:pcwin64" added to the Matlab path.
+Toolbox "cddmex:1.0.1:pcwin64" added to the Matlab path.
+Toolbox "yalmip:R20230609:all" added to the Matlab path.
+Toolbox "glpkmex:1.0:pcwin64" added to the Matlab path.
+Toolbox "hysdel:2.0.6:pcwin64" added to the Matlab path.
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath (line 96)
+In pietools_path_update (line 43)
+In plate_refs (line 11)] 
+    {'C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\@opvar\opvar.m'}
+
+    {'C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming\lpiscript.m'}
+
+    {'C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\parser\@pde_struct\convert.m'}
+    {'C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\parser\legacy\@sys\convert.m'}
+
+    {'C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives\PIETOOLS_Hinf_gain.m'}
+
+a = 0.5: L2-dist Hinf = 0.0410771 at om = 19.727 (static 0.0020807); weighted w(t): Hinf = 0.00136726 at om = 19.727 (static 6.93138e-05)
+a = 1: L2-dist Hinf = 0.0205584 at om = 19.688 (static 0.0020807); weighted w(t): Hinf = 0.000684293 at om = 19.688 (static 6.93138e-05)
+a = 2: L2-dist Hinf = 0.0103192 at om = 19.536 (static 0.0020807); weighted w(t): Hinf = 0.000343481 at om = 19.535 (static 6.93138e-05)
+a = 5: L2-dist Hinf = 0.00424503 at om = 18.429 (static 0.0020807); weighted w(t): Hinf = 0.00014131 at om = 18.427 (static 6.93138e-05)
+a = 10: L2-dist Hinf = 0.00238175 at om = 13.771 (static 0.0020807); weighted w(t): Hinf = 7.93091e-05 at om = 13.76 (static 6.93138e-05)
+a = 20: L2-dist Hinf = 0.0020807 at om = 0 (static 0.0020807); weighted w(t): Hinf = 6.93138e-05 at om = 0 (static 6.93138e-05)
+lam_1 = 389.636, om_1 = 19.7392, zeta(a=1) = 0.05066

@@ -1,0 +1,122 @@
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath (line 96)
+In pietools_path_update (line 43)
+In run (line 112)
+In study3d (line 31)] 
+--- wav2_hinfQd_light (2026-12-01 02:58:35)
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf₁(t,s₁,s₂)  <--  (∂/∂s₁)² (∂/∂s₂)²  x₁(t,s₁,s₂)
+   xf₂(t,s₁,s₂)  <--                     x₂(t,s₁,s₂)
+ - lpi_ineq: 144500 decision variables in the certificate (Gram blocks [340 85 85 85 85], sized from the operator); 144901 in the program.
+ - lpi_ineq: 1426100 decision variables in the certificate (Gram blocks [892 397 397 397 397], sized from the operator); 1571001 in the program.
+Size: 1571002    23449
+ 
+
+MOSEK Version 11.0.30 (Build date: 2025-11-17 21:19:36)
+Copyright (c) MOSEK ApS, Denmark WWW: mosek.com
+Platform: Windows/64-X86
+
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #1 (nearly) zero elements are specified in sparse col '' (53) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #1 (nearly) zero elements are specified in sparse col '' (74) of matrix 'A'.
+Problem
+  Name                   :                 
+  Objective sense        : minimize        
+  Type                   : CONIC (conic optimization problem)
+  Constraints            : 23449           
+  Affine conic cons.     : 0               
+  Disjunctive cons.      : 0               
+  Cones                  : 0               
+  Scalar variables       : 401             
+  Matrix variables       : 11 (scalarized: 786881)
+  Integer variables      : 0               
+
+Optimizer started.
+Presolve started.
+Linear dependency checker started.
+Linear dependency checker terminated.
+Eliminator started.
+Freed constraints in eliminator : 92
+Eliminator terminated.
+Eliminator - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - primal attempts        : 1                 successes              : 1               
+Lin. dep.  - dual attempts          : 0                 successes              : 0               
+Lin. dep.  - primal deps.           : 86                dual deps.             : 0               
+Presolve terminated. Time: 0.00    
+Optimizer  - threads                : 24              
+Optimizer  - solved problem         : the primal      
+Optimizer  - Constraints            : 22334           
+Optimizer  - Cones                  : 1               
+Optimizer  - Scalar variables       : 92                conic                  : 91              
+Optimizer  - Semi-definite variables: 10                scalarized             : 786880          
+Factor     - setup time             : 32.24           
+Factor     - dense det. time        : 8.21              GP order time          : 0.01            
+Factor     - nonzeros before factor : 1.52e+08          after factor           : 1.52e+08        
+Factor     - dense dim.             : 0                 flops                  : 2.31e+12        
+ITE PFEAS    DFEAS    GFEAS    PRSTATUS   POBJ              DOBJ              MU       TIME  
+0   5.9e+00  1.0e+00  1.0e+00  0.00e+00   0.000000000e+00   0.000000000e+00   1.0e+00  33.79 
+1   3.2e+00  5.4e-01  3.2e-01  1.19e+00   4.378155876e-01   3.349473241e-01   5.4e-01  66.38 
+2   1.2e+00  2.1e-01  9.0e-02  1.64e+00   5.949909645e-01   6.192643669e-01   2.1e-01  84.81 
+3   5.7e-01  9.7e-02  4.8e-02  7.95e-02   1.493943907e+00   1.603998807e+00   9.7e-02  96.29 
+4   1.5e-01  2.5e-02  1.2e-02  6.15e-02   3.320052442e+00   3.504161998e+00   2.5e-02  107.73
+5   3.7e-02  6.3e-03  3.1e-03  -4.89e-02  5.714076525e+00   5.914509398e+00   6.3e-03  124.33
+6   7.9e-03  1.3e-03  7.1e-04  -1.12e-01  1.005889447e+01   1.032986948e+01   1.3e-03  145.32
+7   3.0e-03  5.2e-04  3.0e-04  -1.41e-01  1.385541139e+01   1.418292994e+01   5.2e-04  166.07
+8   2.0e-03  3.3e-04  1.9e-04  -1.06e-01  1.608105503e+01   1.641428415e+01   3.3e-04  184.43
+9   3.6e-04  6.0e-05  4.0e-05  -1.11e-01  2.916884469e+01   2.961534048e+01   6.0e-05  221.50
+10  7.5e-05  1.3e-05  8.9e-06  -7.98e-02  4.870916895e+01   4.920467174e+01   1.3e-05  240.92
+11  2.0e-05  3.4e-06  2.4e-06  -8.52e-02  7.577334673e+01   7.629803634e+01   3.4e-06  259.78
+12  6.2e-06  1.0e-06  8.2e-07  -1.57e-01  1.139708757e+02   1.145871668e+02   1.1e-06  282.97
+13  9.1e-07  1.5e-07  1.3e-07  5.09e-03   1.769323634e+02   1.776280137e+02   1.6e-07  325.39
+14  2.1e-07  3.6e-08  3.2e-08  -8.35e-02  2.647721656e+02   2.655726573e+02   3.7e-08  344.81
+15  3.7e-08  7.4e-09  6.0e-09  -1.11e-01  4.323057129e+02   4.333551275e+02   6.2e-09  367.34
+16  2.0e-08  3.3e-08  3.0e-09  -1.61e-01  5.858626561e+02   5.872251796e+02   2.7e-09  404.29
+17  9.4e-09  9.2e-08  1.5e-09  -5.17e-02  7.437533289e+02   7.451793200e+02   1.3e-09  428.67
+18  6.7e-09  1.6e-07  8.3e-10  -1.12e-01  9.221234653e+02   9.237569302e+02   6.6e-10  452.74
+19  5.9e-09  2.6e-07  5.3e-10  -1.24e-01  1.085677515e+03   1.087443383e+03   4.0e-10  473.54
+20  5.7e-09  3.7e-07  4.6e-10  -1.29e-01  1.142048029e+03   1.143852909e+03   3.4e-10  493.45
+21  5.7e-09  8.9e-07  4.5e-10  -1.35e-01  1.148677606e+03   1.150486961e+03   3.4e-10  514.86
+22  5.6e-09  1.2e-06  4.4e-10  -1.36e-01  1.152003627e+03   1.153815219e+03   3.3e-10  538.26
+23  5.6e-09  8.8e-07  4.4e-10  -1.36e-01  1.152107472e+03   1.153919134e+03   3.3e-10  565.91
+24  5.6e-09  1.5e-06  4.4e-10  -1.36e-01  1.152120453e+03   1.153932123e+03   3.3e-10  593.39
+25  5.6e-09  2.0e-06  4.4e-10  -1.36e-01  1.152126943e+03   1.153938618e+03   3.3e-10  622.10
+26  5.6e-09  2.0e-06  4.4e-10  -1.36e-01  1.152126943e+03   1.153938618e+03   3.3e-10  652.04
+27  5.1e-09  2.2e-06  4.4e-10  2.19e-01   1.152273185e+03   1.154084584e+03   3.3e-10  678.19
+28  5.1e-09  2.6e-06  4.4e-10  2.19e-01   1.152291462e+03   1.154102827e+03   3.3e-10  704.38
+29  5.0e-09  2.6e-06  4.4e-10  2.19e-01   1.152300601e+03   1.154111948e+03   3.3e-10  731.05
+30  5.0e-09  2.6e-06  4.4e-10  2.19e-01   1.152300601e+03   1.154111948e+03   3.3e-10  759.28
+Optimizer terminated. Time: 786.91  
+
+
+Interior-point solution summary
+  Problem status  : UNKNOWN
+  Solution status : UNKNOWN
+  Primal.  obj: 1.1523006007e+03    nrm: 4e+05    Viol.  con: 1e-03    var: 0e+00    barvar: 0e+00  
+  Dual.    obj: 1.1541119476e+03    nrm: 2e+07    Viol.  con: 0e+00    var: 2e-05    barvar: 2e-01  
+Optimizer summary
+  Optimizer                 -                        time: 786.91  
+    Interior-point          - iterations : 31        time: 786.91  
+    Simplex                 - iterations : 0         time: 0.00    
+    Mixed integer           - relaxations: 0         time: 0.00    
+
+ 
+Residual norm: 0.0043378
+ 
+       cpusec: 786.9107
+         iter: 31
+    feasratio: 0.2193
+         dinf: 0
+         pinf: 0
+       numerr: 2
+       relres: 0.0043
+          eta: 5.1516e-10
+
+  [Hinf_gain Qd] dw 0: unknown (divergent), residual 4.3e-03, eta 5.2e-10, objective 1152.3006, 1571001 decision variables, 23449 rows, build 11.3 s, solve 788.8 s
+ - lpi_ineq: 1047625 decision variables in the certificate (Gram blocks [765 340 340 340 340], sized from the operator); 1048026 in the program.
+ - lpi_ineq: 5694881 decision variables in the certificate (Gram blocks [1585 892 892 892 892], sized from the operator); 6742907 in the program.
+Size: 6742908    42422
+ 

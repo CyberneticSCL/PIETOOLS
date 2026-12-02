@@ -1,0 +1,102 @@
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath (line 96)
+In pietools_path_update (line 43)
+In run (line 112)
+In study3d (line 31)] 
+--- wav1_stabQ_light_fnone (2026-12-01 00:35:23)
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf₁(t,s)   <--  (∂/∂s)²  x₁(t,s)
+   xf₂(t,s)   <--            x₂(t,s)
+ - lpi_ineq: 2601 decision variables in the certificate (Gram blocks 51, sized from the operator); 2693 in the program.
+ - lpi_ineq: 2916 decision variables in the certificate (Gram blocks 54, sized from the operator); 5609 in the program.
+Size: 5609   588
+ 
+
+MOSEK Version 11.0.30 (Build date: 2025-11-17 21:19:36)
+Copyright (c) MOSEK ApS, Denmark WWW: mosek.com
+Platform: Windows/64-X86
+
+Problem
+  Name                   :                 
+  Objective sense        : minimize        
+  Type                   : CONIC (conic optimization problem)
+  Constraints            : 588             
+  Affine conic cons.     : 0               
+  Disjunctive cons.      : 0               
+  Cones                  : 0               
+  Scalar variables       : 92              
+  Matrix variables       : 2 (scalarized: 2811)
+  Integer variables      : 0               
+
+Optimizer started.
+Presolve started.
+Linear dependency checker started.
+Linear dependency checker terminated.
+Eliminator started.
+Freed constraints in eliminator : 34
+Eliminator terminated.
+Eliminator - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - primal attempts        : 1                 successes              : 1               
+Lin. dep.  - dual attempts          : 0                 successes              : 0               
+Lin. dep.  - primal deps.           : 3                 dual deps.             : 0               
+Presolve terminated. Time: 0.00    
+Optimizer  - threads                : 24              
+Optimizer  - solved problem         : the primal      
+Optimizer  - Constraints            : 468             
+Optimizer  - Cones                  : 1               
+Optimizer  - Scalar variables       : 30                conic                  : 30              
+Optimizer  - Semi-definite variables: 2                 scalarized             : 2811            
+Factor     - setup time             : 0.00            
+Factor     - dense det. time        : 0.00              GP order time          : 0.00            
+Factor     - nonzeros before factor : 5.68e+04          after factor           : 5.68e+04        
+Factor     - dense dim.             : 0                 flops                  : 2.19e+07        
+ITE PFEAS    DFEAS    GFEAS    PRSTATUS   POBJ              DOBJ              MU       TIME  
+0   1.8e+00  1.0e+00  1.0e+00  0.00e+00   0.000000000e+00   0.000000000e+00   1.0e+00  0.00  
+1   4.9e-01  2.7e-01  4.0e-01  -6.91e-01  0.000000000e+00   1.509849710e+00   2.7e-01  0.01  
+2   9.2e-02  5.0e-02  2.3e-02  4.97e-01   0.000000000e+00   5.690162535e-02   5.0e-02  0.01  
+3   1.7e-02  9.0e-03  1.6e-03  9.52e-01   0.000000000e+00   4.878239218e-03   9.0e-03  0.01  
+4   3.5e-03  1.9e-03  1.9e-04  1.00e+00   0.000000000e+00   4.104413982e-03   1.9e-03  0.02  
+5   7.5e-04  4.1e-04  1.9e-05  1.04e+00   0.000000000e+00   1.137106646e-03   4.1e-04  0.02  
+6   1.6e-04  9.0e-05  1.9e-06  1.05e+00   0.000000000e+00   2.384754423e-04   9.0e-05  0.02  
+7   3.8e-05  2.1e-05  2.1e-07  1.07e+00   0.000000000e+00   4.997674531e-05   2.1e-05  0.03  
+8   8.9e-06  4.9e-06  2.3e-08  1.07e+00   0.000000000e+00   1.054066226e-05   4.9e-06  0.03  
+9   2.1e-06  1.1e-06  2.5e-09  1.05e+00   0.000000000e+00   2.192723202e-06   1.1e-06  0.03  
+10  4.6e-07  2.5e-07  2.4e-10  1.07e+00   0.000000000e+00   4.102036587e-07   2.5e-07  0.03  
+11  1.0e-07  5.6e-08  2.5e-11  1.03e+00   0.000000000e+00   8.203061079e-08   5.6e-08  0.04  
+12  2.4e-08  1.3e-08  2.6e-12  1.06e+00   0.000000000e+00   1.727415649e-08   1.3e-08  0.04  
+13  5.1e-09  3.2e-09  2.6e-13  1.05e+00   0.000000000e+00   3.441474482e-09   2.8e-09  0.04  
+Optimizer terminated. Time: 0.04    
+
+
+Interior-point solution summary
+  Problem status  : PRIMAL_AND_DUAL_FEASIBLE
+  Solution status : OPTIMAL
+  Primal.  obj: 0.0000000000e+00    nrm: 7e+00    Viol.  con: 9e-09    var: 0e+00    barvar: 0e+00  
+  Dual.    obj: 3.4414745085e-09    nrm: 3e+01    Viol.  con: 0e+00    var: 3e-09    barvar: 6e-09  
+Optimizer summary
+  Optimizer                 -                        time: 0.04    
+    Interior-point          - iterations : 13        time: 0.04    
+    Simplex                 - iterations : 0         time: 0.00    
+    Mixed integer           - relaxations: 0         time: 0.00    
+
+ 
+Residual norm: 4.8426e-08
+ 
+       cpusec: 0.0424
+         iter: 13
+    feasratio: 1.0495
+         dinf: 0
+         pinf: 0
+       numerr: 0
+       relres: 4.8426e-08
+          eta: 8.6032e-10
+
+  [stability Q] dw 0: optimal, residual 4.8e-08, eta 8.6e-10, objective NaN, 5609 decision variables, 588 rows, build 1.4 s, solve 0.1 s
+  [stability Q] optimal: certificate at epneg 0: 1; numerical spectrum max Re -1
+ROW 2026-12-01 00:35,wav1_stabQ_light_fnone,wav1,stabQ,light,optimal,1,NaN,0.151199,Hinf norm (L2 input; modal peak),NaN,5609,588,1.4,1.8,0,
+--- done (2026-12-01 00:35:27)

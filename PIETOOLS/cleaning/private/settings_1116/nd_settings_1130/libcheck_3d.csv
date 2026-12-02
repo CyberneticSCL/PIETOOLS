@@ -1,0 +1,7 @@
+id,file,executive,status,value,ndv,m,seconds,source,note
+74,PIETOOLS_PDE_Ex_3D_Transport_Reaction_Eq,stability,optimal,NaN,4248,7608,4.4,st,""
+53,PIETOOLS_PDE_Ex_3D_Reaction_Diffusion_Eq,stability,optimal,NaN,580612,11753,113.1,st,""
+75,PIETOOLS_PDE_Ex_3D_Reaction_Diffusion_Disturbance,Hinf_gain,optimal,0.088046586,953209,30141,358.0,st,""
+54,PIETOOLS_PDE_Ex_3D_Advection_Diffusion_Eq,stability,optimal,NaN,1835012,26429,689.5,st,""
+73,PIETOOLS_PDE_Ex_3D_Damped_Wave_Eq,stability,STOPPED,,,,660,st,"stopped by hand at 11 min: 7.5M variables, beyond the workstation (RESULTS.md)"
+55,PIETOOLS_PDE_Ex_3D_Coupled_Heat_Eq,stability,NOT RUN,,,,,st,"7.3M variables at stripped, beyond the workstation (RESULTS.md)"

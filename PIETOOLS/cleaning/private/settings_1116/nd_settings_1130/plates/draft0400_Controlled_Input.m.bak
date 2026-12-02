@@ -1,0 +1,130 @@
+function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Plate_Eq_with_Controlled_Input(GUI,params)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% PIETOOLS PDE Examples
+% [PDE_t,ST] = PIETOOLS_PDE_EX_2D_PLATE_EQ_WITH_CONTROLLED_INPUT(GUI,PARAMS)
+% returns the hinged Kirchhoff plate with viscous damping below, in the
+% moment-velocity form of PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged (v = Lap x
+% and x2 = x_t, both twice differentiable in each variable), with a
+% disturbance w(t) and a control u(t) that enter through the weight
+% s1(1-s1)s2(1-s2), and the regulated output z = [int v; u], as a
+% 'pde_struct' object, and the recommended settings ST of its tests. It
+% sets SYNTHFLAGS in the base workspace; a nonzero GUI prints that no GUI
+% representation exists.
+%
+% INPUT
+% - GUI:        Binary index {0,1} indicating whether or not a GUI
+%               implementation of the example should be produced.
+% - params:     Optional parameters for the example, that should be
+%               specified as a cell of strings e.g. {'a=2;'}.
+%
+% OUTPUT
+% - PDE_t:      PDE structure defining the example system in the term-based
+%               format.
+% - st:         recommended settings (lpisettings structure) for the tests
+%               this file names.
+%
+% %---------------------------------------------------------------------% %
+% % Hinged Kirchhoff plate with viscous damping and a distributed actuator,
+% % x_{tt} = -Lap^2 x - 2*a*x_{t} + b(s)*(w(t) + u(t)) with x = Lap x = 0 on
+% % the edges of [0,1]^2, in the moment-velocity form v = Lap x, x2 = x_{t}:
+% % PDE         v_{t}  = x2_{s1s1} + x2_{s2s2}
+% %             x2_{t} = -(v_{s1s1} + v_{s2s2}) - 2*a*x2 + b(s)*(w(t) + u(t)),
+% %             b(s) = s1*(1-s1)*s2*(1-s2)
+% % OUT         z      = [int_{[0,1]^2} v ds;  u]
+% % With BCs    v = 0 and x2 = 0 at s1 = 0, s1 = 1, s2 = 0 and s2 = 1.
+% %
+% % Parameter a (the damping, > 0) can be set.
+% %
+% % The plant is the plate of PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged (the
+% % damped hinged plate of Loyola, arXiv:2511.17468, 2025, Eq. (1.1.2) and
+% % Sec. 2.1, with constant damping on the square; its modes and the
+% % reduction to v, x2 are given there) with a disturbance and an actuator
+% % of the same shape b, as in the 1-D
+% % PIETOOLS_PDE_Ex_Reaction_Diffusion_Eq_with_Controlled_Input: the
+% % controller LPI is infeasible for a disturbance with a constant kernel,
+% % so the disturbance enters through the weight b, which vanishes on the
+% % boundary. The controller LPI is the dual LPI of Shivakumar, Das,
+% % Weiland and Peet (Proc. IEEE Conf. Decision and Control, 2020, pp.
+% % 5689-5696), posed in two variables on a storage coercive on the
+% % fundamental state (P >= eppos I, Z = K*P). Published controllers for
+% % Kirchhoff plates act at the boundary (Guo and Zhou, SIAM J. Control
+% % Optim. 52, 2014, pp. 2800-2830); no published H-infinity state
+% % feedback for a plate was found.
+% % SYNTHNOTE
+% %
+% % Open loop (u = 0): the transfer function from w(t) to int v is
+% % G(i*om) = -sum_k phat_k*bhat_k*mu_k/(lam_k - om^2 + 2*a*i*om) over odd
+% % k1, k2, with mu_k = pi^2*(k1^2 + k2^2), lam_k = mu_k^2, phat_k =
+% % 8/(k1*k2*pi^2) and bhat_k = 32/(k1^3*k2^3*pi^6); its H-infinity norm
+% % for a = 1 is the resonance peak MVCREF1 at om = MVCOM1 (static gain
+% % MVCSTAT) (modal series, 20 odd modes per direction, 12/01/2026).
+% %---------------------------------------------------------------------% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% PIETOOLS - PIETOOLS_PDE_Ex_2D_Plate_Eq_with_Controlled_Input
+%
+% Copyright (C) 2026 PIETOOLS Team
+%
+% This program is free software; you can redistribute it and/or modify
+% it under the terms of the GNU General Public License as published by
+% the Free Software Foundation; either version 2 of the License, or
+% (at your option) any later version.
+%
+% This program is distributed in the hope that it will be useful,
+% but WITHOUT ANY WARRANTY; without even the implied warranty of
+% MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+% GNU General Public License for more details.
+%
+% You should have received a copy of the GNU General Public License
+% along with this program; if not, write to the Free Software
+% Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% If you modify this code, document all changes carefully and include date
+% authorship, and a brief description of modifications
+% For support, contact M. Peet, Arizona State University at mpeet@asu.edu
+% Initial coding MMP - 12/01/2026
+
+% Initialize variables
+pvar s1 s2
+
+%%% Executive Function:
+SYNTHEVALIN
+
+% Default parameter, overridden by the assignment strings in params
+a = 1;
+npars = length(params);
+if npars~=0
+    %%% Specify potential parameters
+    for j=1:npars
+        eval(params{j});
+    end
+end
+
+
+% % % Construct the PDE.
+%%% pde_var input
+clear stateNameGenerator
+dom = [0,1;0,1];
+v = pde_var([s1;s2],dom,[2;2]);         % the moment Lap x, twice differentiable in s1 and in s2
+x2 = pde_var([s1;s2],dom,[2;2]);        % the velocity x_t, twice differentiable in s1 and in s2
+w = pde_var('in',1);
+u = pde_var('control',1);
+z = pde_var('out',2);
+b = s1*(1-s1)*s2*(1-s2);                % the shape of the disturbance and of the actuator: zero on the boundary
+PDE_t = [diff(v,'t')==diff(x2,s1,2)+diff(x2,s2,2);
+         diff(x2,'t')==-(diff(v,s1,2)+diff(v,s2,2)) - 2*a*x2 + b*w + b*u;
+         z==[int(v,[s1;s2],dom); u];
+         subs([v;x2],s1,0)==0;   subs([v;x2],s1,1)==0;
+         subs([v;x2],s2,0)==0;   subs([v;x2],s2,1)==0];
+
+
+% Example-specific settings: SETTINGSNOTE
+st = lpisettings('light');
+SETTINGSLINES
+
+% No GUI representation of this system
+if GUI~=0
+    disp('No GUI representation available for this system.')
+end
+
+end

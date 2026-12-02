@@ -1,0 +1,71 @@
+--- ex75_hinfP_light_a2 (2026-11-30 04:02:57)
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s₁,s₂,s₃)  <--  (∂/∂s₁)² (∂/∂s₂)² (∂/∂s₃)²  x(t,s₁,s₂,s₃)
+ - lpi_ineq: 361775 decision variables in the certificate (Gram blocks [445 225 225 125 125 125 125], sized from opts.like); 366960 in the program.
+Size: 366961   80544
+ 
+
+MOSEK Version 11.0.30 (Build date: 2025-11-17 20:15:02)
+Copyright (c) MOSEK ApS, Denmark WWW: mosek.com
+Platform: Linux/64-X86
+
+Problem
+  Name                   :                 
+  Objective sense        : minimize        
+  Type                   : CONIC (conic optimization problem)
+  Constraints            : 80544           
+  Affine conic cons.     : 0               
+  Disjunctive cons.      : 0               
+  Cones                  : 0               
+  Scalar variables       : 1               
+  Matrix variables       : 9 (scalarized: 184214)
+  Integer variables      : 0               
+
+Optimizer started.
+Presolve started.
+Linear dependency checker started.
+Linear dependency checker terminated.
+Eliminator started.
+Freed constraints in eliminator : 0
+Eliminator terminated.
+Eliminator - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - tries                  : 1                 time                   : 0.01            
+Lin. dep.  - primal attempts        : 1                 successes              : 1               
+Lin. dep.  - dual attempts          : 0                 successes              : 0               
+Lin. dep.  - primal deps.           : 0                 dual deps.             : 0               
+Presolve terminated. Time: 0.02    
+Optimizer  - threads                : 16              
+Optimizer  - solved problem         : the primal      
+Optimizer  - Constraints            : 14213           
+Optimizer  - Cones                  : 1               
+Optimizer  - Scalar variables       : 3                 conic                  : 2               
+Optimizer  - Semi-definite variables: 8                 scalarized             : 184213          
+Factor     - setup time             : 6.27            
+Factor     - dense det. time        : 0.00              GP order time          : 0.01            
+Factor     - nonzeros before factor : 7.43e+07          after factor           : 7.43e+07        
+Factor     - dense dim.             : 0                 flops                  : 6.27e+11        
+ITE PFEAS    DFEAS    GFEAS    PRSTATUS   POBJ              DOBJ              MU       TIME  
+0   8.7e+00  1.0e+00  1.0e+00  0.00e+00   0.000000000e+00   0.000000000e+00   1.0e+00  7.37  
+1   2.8e+00  3.2e-01  9.9e-02  2.40e+00   7.583150594e-02   4.688212444e-02   3.2e-01  13.99 
+2   4.6e-01  5.4e-02  8.9e-03  1.24e+00   1.491968142e-01   1.545502523e-01   5.4e-02  18.68 
+3   6.2e-02  7.2e-03  8.6e-04  4.64e-01   2.675500049e-01   2.766635597e-01   7.2e-03  23.51 
+4   1.1e-02  1.3e-03  1.1e-04  2.60e-01   3.089081245e-01   3.144191309e-01   1.3e-03  28.27 
+5   1.9e-03  2.2e-04  1.6e-05  1.11e-01   3.446548219e-01   3.494570111e-01   2.2e-04  33.20 
+6   1.6e-03  1.8e-04  1.3e-05  5.63e-02   3.483069298e-01   3.529717381e-01   1.8e-04  37.04 
+7   2.7e-04  3.1e-05  2.0e-06  2.36e-02   4.069580087e-01   4.110549333e-01   3.1e-05  41.66 
+8   1.9e-04  2.1e-05  1.4e-06  1.63e-02   4.271258623e-01   4.312125571e-01   2.1e-05  47.80 
+9   6.0e-05  7.0e-06  4.6e-07  -8.35e-02  4.896672471e-01   4.937846853e-01   7.0e-06  51.74 
+10  2.0e-05  2.3e-06  1.3e-07  1.70e-01   5.624366134e-01   5.657916453e-01   2.3e-06  55.54 
+11  4.9e-06  5.7e-07  3.4e-08  -2.10e-02  6.724639582e-01   6.759557439e-01   5.7e-07  59.49 
+12  1.1e-06  1.2e-07  7.9e-09  -1.23e-01  8.229578650e-01   8.269457927e-01   1.2e-07  63.74 
+13  1.6e-07  1.9e-08  1.4e-09  -1.63e-01  1.056130038e+00   1.061328740e+00   1.9e-08  68.56 
+14  2.6e-08  3.1e-09  2.4e-10  -2.13e-01  1.323198596e+00   1.329308776e+00   3.1e-09  75.27 
+15  1.6e-08  1.9e-09  1.8e-10  -5.36e-01  1.421657748e+00   1.430906044e+00   1.8e-09  78.97 
+16  1.1e-08  1.3e-09  1.0e-10  1.16e-02   1.530237857e+00   1.537054198e+00   1.2e-09  82.69 
+17  2.2e-09  2.3e-10  1.2e-11  -5.97e-02  1.952147717e+00   1.959316726e+00   1.5e-10  87.04 
+18  1.1e-09  2.2e-10  9.1e-12  -5.10e-01  2.094451620e+00   2.106405533e+00   8.4e-11  91.56 
+19  5.2e-10  2.1e-10  3.7e-12  -5.10e-02  2.422339260e+00   2.430667689e+00   4.1e-11  96.06 
+20  2.8e-10  3.4e-10  1.8e-12  -1.33e-01

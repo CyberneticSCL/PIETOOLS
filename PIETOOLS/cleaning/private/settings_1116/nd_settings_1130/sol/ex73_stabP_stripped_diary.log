@@ -1,0 +1,10 @@
+--- ex73_stabP_stripped (2026-11-30 03:50:58)
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf₁(t,s₁,s₂,s₃)  <--  (∂/∂s₁)² (∂/∂s₂)² (∂/∂s₃)²  x₁(t,s₁,s₂,s₃)
+   xf₂(t,s₁,s₂,s₃)  <--                              x₂(t,s₁,s₂,s₃)
+ - lpi_ineq: 7455168 decision variables in the certificate (Gram blocks [1032 1032 1032 1032 1032 1032 1032], sized from opts.like); 7455184 in the program.
+Size: 7455184   107028
+ 

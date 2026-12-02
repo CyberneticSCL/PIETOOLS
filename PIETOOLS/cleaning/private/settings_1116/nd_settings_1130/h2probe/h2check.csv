@@ -1,0 +1,9 @@
+case,form,status,certified,value,seconds,note
+1D_L2,c,optimal,1,0.20412448,3.1,
+1D_L2,o,ERR,0,NaN,0.0,PIETOOLS_H2_norm:traceSpace
+1D_L2,cco,infeasible,0,1.0488445,0.9,
+1D_L2,oco,ERR,0,NaN,0.0,PIETOOLS_H2_norm:traceSpace
+PIETOOLS_PDE_Ex_Transport_Eq_with_Disturbance2,oco,optimal,1,0.10157878,0.5,
+PIETOOLS_PDE_Ex_Transport_Eq_with_Disturbance2,cco,optimal,1,0.10158193,0.4,
+PIETOOLS_PDDE_Ex,oco,optimal,1,0.87797144,99.4,
+PIETOOLS_PDDE_Ex,cco,infeasible,0,3.976318,405.2,

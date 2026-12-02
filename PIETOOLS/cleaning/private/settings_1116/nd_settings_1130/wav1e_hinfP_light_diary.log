@@ -1,0 +1,22 @@
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath (line 96)
+In pietools_path_update (line 43)
+In run (line 112)
+In study3d (line 31)] 
+--- wav1e_hinfP_light (2026-12-01 06:32:41)
+
+ --- Converting the PDE to an equivalent PIE --- 
+{Error using convert_PIETOOLS_BVP>solve_BVP_group (line 1137)
+A state that is differentiable in some direction has no boundary conditions along it.
+
+Error in convert_PIETOOLS_BVP (line 345)
+        [sol(g).Tops,sol(g).Kop,sol(g).Fop,sol(g).info] = solve_BVP_group(PDEs{g},alphas_g,any(dec.w_idcs{g}>nw0));
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in convert_PIETOOLS_PDE (line 218)
+[Tops,Kops,Dmap,info] = convert_PIETOOLS_BVP(PDE,diffs,opts);               % DJ, 11/11/2026
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in study3d (line 262)
+t0 = tic;   PIE = convert_PIETOOLS_PDE(PDE);    tconv = toc(t0);
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+} 

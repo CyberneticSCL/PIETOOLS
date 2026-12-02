@@ -1,0 +1,76 @@
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf₁(t,s₁,s₂)  <--  (∂/∂s₁)² (∂/∂s₂)²  x₁(t,s₁,s₂)
+   xf₂(t,s₁,s₂)  <--  (∂/∂s₁)² (∂/∂s₂)²  x₂(t,s₁,s₂)
+K class opvar, size [1 2]
+PIEcl dim 2; T [2 2], B1 [2 1], C1 [2 2], D11 [2 1]
+Warning: option  intScheme is not defined. Setting to a default value of 1
+Warning: option  Norder is not defined. Setting to a default value of 2
+Warning: option  ploteig is not defined. Setting to a default value of no
+Warning: option  ifexact is not defined. Setting to a default value of 0
+Solving PIE problem
+Initial conditions on PIE states  are not defined. Defaulting to zero
+SIM79 closed loop: ERROR Index in position 2 exceeds array bounds. Index must not exceed 1.
+   at PIESIM_discretize_icf_2D line 121
+   at PIESIM_discretize_all_2D line 68
+   at PIESIM line 248
+   at sim79b line 17
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf₁(t,s₁,s₂)  <--  (∂/∂s₁)² (∂/∂s₂)²  x₁(t,s₁,s₂)
+   xf₂(t,s₁,s₂)  <--  (∂/∂s₁)² (∂/∂s₂)²  x₂(t,s₁,s₂)
+K class opvar, size [1 2]
+PIE.x_tab:
+     1     1     1     1     2     2
+     2     1     1     1     2     2
+
+PIEcl.x_tab:
+     1     1     1     1     0     0
+     2     1     1     1     0     0
+
+PIEcl dim 2; T [2 2], B1 [2 1], C1 [2 2], D11 [2 1]
+Warning: option  intScheme is not defined. Setting to a default value of 1
+Warning: option  Norder is not defined. Setting to a default value of 2
+Warning: option  ploteig is not defined. Setting to a default value of no
+Warning: option  ifexact is not defined. Setting to a default value of 0
+Solving PIE problem
+Initial conditions on PIE states  are not defined. Defaulting to zero
+SIM79 closed loop: ERROR Index in position 2 exceeds array bounds. Index must not exceed 1.
+   at PIESIM_discretize_icf_2D line 121
+   at PIESIM_discretize_all_2D line 68
+   at PIESIM line 248
+   at sim79b line 19
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf₁(t,s₁,s₂)  <--  (∂/∂s₁)² (∂/∂s₂)²  x₁(t,s₁,s₂)
+   xf₂(t,s₁,s₂)  <--  (∂/∂s₁)² (∂/∂s₂)²  x₂(t,s₁,s₂)
+K class opvar, size [1 2]
+PIE.x_tab:
+     1     1     1     1     2     2
+     2     1     1     1     2     2
+
+PIEcl.x_tab:
+     1     1     1     1     0     0
+     2     1     1     1     0     0
+
+x_tab of PIEcl set from PIE
+PIEcl dim 2; T [2 2], B1 [2 1], C1 [2 2], D11 [2 1]
+Warning: option  intScheme is not defined. Setting to a default value of 1
+Warning: option  Norder is not defined. Setting to a default value of 2
+Warning: option  ploteig is not defined. Setting to a default value of no
+Warning: option  ifexact is not defined. Setting to a default value of 0
+Solving PIE problem
+Initial conditions on PIE states  are not defined. Defaulting to zero
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+Value of regulated output 1 at a final time 8.000000 is   0.0001
+Value of regulated output 2 at a final time 8.000000 is  -0.0073
+regulated: cell [1 1], first [2 8000]
+SIM79 closed loop: amplitudes of z over t in [6,8]: [8.83298e-05 0.00993467]; sqrt(sum A^2) 0.00993506

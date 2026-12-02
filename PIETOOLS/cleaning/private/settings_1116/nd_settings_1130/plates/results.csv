@@ -1,0 +1,32 @@
+date,label,status,value,ref,gap_pct,ndv,m,conv_s,solve_s,refkind,note
+2026-12-01 02:19,hL2_stabQ_light_dD0+degQ011,STOPPED,,,,,,,1214,,stopped at 15.98 GB after 1214 s (cap 1200 s / 20 GB)
+2026-12-01 02:24,hH4_stabQ_light_dD0+degQ011,STOPPED,,,,2790724,41581,4.9,,,stopped by hand after the first iterations: the same order of size as hL2 (Gram 1152 vs 1305)
+2026-12-01 02:45,hL2_stabQ_light_dD0+degQ033+cap0+fnone,STOPPED,,,,,,,1203,,stopped at 2.98 GB after 1203 s (cap 1200 s / 20 GB)
+2026-12-01 02:59,cl_stabQ_light,STOPPED,,,,,,,263,,stopped at 30.1 GB after 263 s (cap 3600 s / 30 GB)
+2026-12-01 03:00,mv_stabQ_light_dD0+degQ011,optimal,NaN,0.40582744,NaN,66884,5885,3.0,9.5,Hinf norm w in L2 -> int v (modal peak)," raises 0"
+2026-12-01 03:01,mv_stabP_light,optimal,NaN,0.40582744,NaN,106180,6002,4.0,20.5,Hinf norm w in L2 -> int v (modal peak)," raises 0"
+2026-12-01 03:04,mv_hinfQ_light_dD0+degQ011,unknown,1.1259758,0.40582744,177.45,499405,12801,4.3,87.5,Hinf norm w in L2 -> int v (modal peak)," raises 1"
+2026-12-01 03:06,mv_hinfQ_light_dD0+degQ011+a2,unknown,1.0432083,0.20373363,412.05,499405,12801,3.9,120.7,Hinf norm w in L2 -> int v (modal peak)," raises 1"
+2026-12-01 03:11,mvobs_hest_light,optimal,0.99999932,0.40582744,146.41,782534,14195,4.0,293.4,open-loop Hinf norm w in L2 -> int v (modal peak),"L extracted, dim [0 1;0 0;0 0;2 0] raises 0"
+2026-12-01 03:32,mvctl_hctrl_light,STOPPED,,,,,,,1203,,stopped at 12.83 GB after 1203 s (cap 1200 s / 20 GB)
+2026-12-01 03:34,mvobs_hinfQ_light_dD0+degQ011,unknown,1.1976064,0.40582744,195.10,501870,12862,4.3,86.7,open-loop Hinf norm w in L2 -> int v (modal peak)," raises 1"
+2026-12-01 03:41,mvctl_hinfQ_light_dD0+degQ011,optimal,0.017161242,0.013507727,27.05,1372146,13652,3.7,401.0,open-loop Hinf norm w(t) weighted -> int v (modal peak)," raises 0"
+2026-12-01 03:42,mv_hinfQ_light_dD0+degQ011+cap0,unknown,1.7224945,0.40582744,324.44,284685,8367,3.7,39.8,Hinf norm w in L2 -> int v (modal peak)," raises 1"
+2026-12-01 03:43,mv_hinfQ_light_dD0+degQ011+a5,unknown,0.65441385,0.083893196,680.06,499405,12801,3.7,64.4,Hinf norm w in L2 -> int v (modal peak)," raises 1"
+2026-12-01 03:56,mv_hinfQ_light_degQ011,unknown,0.57660182,0.40582744,42.08,2121165,29623,2.1,723.4,Hinf norm w in L2 -> int v (modal peak)," raises 1"
+2026-12-01 03:58,mv_hinfQ_light_dD0+degQ011+fnone,unknown,6.6074129,0.40582744,1528.13,278633,12801,3.6,91.7,Hinf norm w in L2 -> int v (modal peak)," raises 1"
+2026-12-01 04:05,mvobs_hest_light_nonoise,optimal,0.00085916931,0.40582744,-99.79,778869,14112,4.2,394.2,open-loop Hinf norm w in L2 -> int v (modal peak),"L extracted, dim [0 1;0 0;0 0;2 0] raises 0"
+2026-12-01 06:44,mvobs2_hest_light,unknown,36.508269,0.013507727,270176.93,3024225,20836,2.6,1518.2,open-loop Hinf norm w(t) weighted -> int v (modal peak); estimator lower bound = static gain,"L extracted, dim [0 1;0 0;0 0;2 0] raises 1"
+2026-12-01 06:52,mvctl_hinfPd_light,STOPPED,,0.013507727,,3031730,20937,,,open-loop Hinf norm w(t) weighted -> int v (modal peak),"pass 1 unknown 1.429275 (765026 dv, m 12315, solve 194.6 s); stopped by hand in the raise (3031730 dv, m 20937) at 06:54: a raise of this size takes about 22 min (mvobs2 raise 1350 s), beyond the 20-min cap"
+2026-12-01 07:16,mvctl_hctrl_light_r60,unknown,0.3526209,0.013507727,2510.51,3031738,20937,2.7,1442.3,open-loop Hinf norm w(t) weighted -> int v (modal peak),"K extracted, dim [1 0;0 0;0 0;0 2] raises 1"
+2026-12-01 07:38,mvvobs_hest_light,optimal,0.015522442,0.013489976,15.07,3024225,20836,2.0,1277.2,open-loop Hinf norm w(t) weighted -> int x2 (modal peak),"L extracted, dim [0 1;0 0;0 0;2 0] raises 1"
+2026-12-01 07:42,mvvctl_hctrl_light_mr0,unknown,0.15857156,0.013489976,1075.48,765034,12315,2.8,244.7,open-loop Hinf norm w(t) weighted -> int x2 (modal peak),"K extracted, dim [1 0;0 0;0 0;0 2] raises 0"
+2026-12-01 07:43,mvvobs_hest_light_dD0+mr0,unknown,7.1949788,0.013489976,53235.74,154209,5190,2.6,23.5,open-loop Hinf norm w(t) weighted -> int x2 (modal peak),"L extracted, dim [0 1;0 0;0 0;2 0] raises 0"
+2026-12-01 07:44,mvctl_hctrl_light_dD0+mr0,unknown,8.4263494,0.013507727,62281.70,155834,5226,3.4,31.6,open-loop Hinf norm w(t) weighted -> int v (modal peak),"K extracted, dim [1 0;0 0;0 0;0 2] raises 0"
+2026-12-01 07:48,mvvobs_hest_light_b16+mr0,unknown,0.36145069,0.21583962,67.46,761409,12240,3.6,233.7,open-loop Hinf norm w(t) weighted -> int x2 (modal peak),"L extracted, dim [0 1;0 0;0 0;2 0] raises 0"
+2026-12-01 07:55,mvvctl_hctrl_light_b16+mr0,unknown,0.83911237,0.21583962,288.77,765034,12315,2.5,348.3,open-loop Hinf norm w(t) weighted -> int x2 (modal peak),"K extracted, dim [1 0;0 0;0 0;0 2] raises 0"
+2026-12-01 08:00,mvw_hinfP_light_mr0,unknown,57.342865,0.013507727,424418.99,761401,12240,3.8,334.3,Hinf norm w(t) weighted -> int v (modal peak)," raises 0"
+2026-12-01 08:05,mvv_hinfP_light_mr0,unknown,0.072951746,0.013489976,440.78,761401,12240,3.0,256.4,open-loop Hinf norm w(t) weighted -> int x2 (modal peak)," raises 0"
+2026-12-01 08:06,mvvobs_hest_stripped_mr0,unknown,2.7175541,0.013489976,20044.99,107169,5782,4.2,40.2,open-loop Hinf norm w(t) weighted -> int x2 (modal peak),"L extracted, dim [0 1;0 0;0 0;2 0] raises 0"
+2026-12-01 08:07,mvvctl_hctrl_stripped_mr0,unknown,0.98821585,0.013489976,7225.56,108346,5835,3.8,38.3,open-loop Hinf norm w(t) weighted -> int x2 (modal peak),"K extracted, dim [1 0;0 0;0 0;0 2] raises 0"
+2026-12-01 08:38,mvvobsb_hest_light_b16,STOPPED,,,,,,,1809,,stopped at 10.98 GB after 1809 s (cap 1800 s / 30 GB)

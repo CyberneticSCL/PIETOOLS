@@ -1,0 +1,28 @@
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath (line 96)
+In pietools_path_update (line 43)
+In run (line 112)
+In study3d (line 31)] 
+--- wav1_hctrl_light_ctl+h2 (2026-12-01 04:04:53)
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf₁(t,s)   <--  (∂/∂s)²  x₁(t,s)
+   xf₂(t,s)   <--  (∂/∂s)²  x₂(t,s)
+ - lpi_ineq: 4597 decision variables in the certificate (Gram blocks [54 41], sized from opts.like); 5004 in the program.
+
+ Warning: Primal program infeasible, no solution produced.
+
+  [Hinf_control] dw 0: infeasible, residual NaN, eta NaN, objective NaN, 5004 decision variables, 375 rows, build 3.2 s, solve 0.1 s
+ - lpi_ineq: 7405 decision variables in the certificate (Gram blocks [67 54], sized from opts.like); 7812 in the program.
+
+ Warning: Primal program infeasible, no solution produced.
+
+  [Hinf_control] dw 1: infeasible, residual NaN, eta NaN, objective NaN, 7812 decision variables, 453 rows, build 1.6 s, solve 0.0 s
+  [Hinf_control] gain extraction: No solution seems to have been produced: either "lpisolve" has not been called, or the program was found to be infeasible.
+  [Hinf_control] dual kernel not assembled: The program carries no dual multipliers (solve it first; sossolve keeps y).
+  [Hinf_control] infeasible: gamma NaN (certified: 0); gain class double
+ROW 2026-12-01 04:05,wav1_hctrl_light_ctl+h2,wav1,hctrl,light,infeasible,0,NaN,0.151199,Hinf norm (L2 input; modal peak),NaN,7813,453,3.0,5.0,1,K double
+--- done (2026-12-01 04:05:02)

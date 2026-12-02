@@ -1,0 +1,14 @@
+--- ex74_stabP_light_capn (2026-11-30 03:53:45)
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s₁,s₂,s₃)  <--  (∂/∂s₁) (∂/∂s₂) (∂/∂s₃)  x(t,s₁,s₂,s₃)
+ - lpi_ineq: 20901888 decision variables in the certificate (Gram blocks [1728 1728 1728 1728 1728 1728 1728], sized from opts.like); 20906113 in the program.
+--- ex74_stabP_light_capn (2026-11-30 04:05:34)
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s₁,s₂,s₃)  <--  (∂/∂s₁) (∂/∂s₂) (∂/∂s₃)  x(t,s₁,s₂,s₃)
+ - lpi_ineq: 20901888 decision variables in the certificate (Gram blocks [1728 1728 1728 1728 1728 1728 1728], sized from opts.like); 20906113 in the program.

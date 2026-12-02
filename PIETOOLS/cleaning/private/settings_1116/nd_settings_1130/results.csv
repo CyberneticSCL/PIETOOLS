@@ -1,0 +1,199 @@
+time,label,plant,exec,tier,status,certified,value,reference,refkind,relgap,nx,m,convert_s,exec_s,dw_last,note
+2026-11-30 04:14,ex74_stabP_stripped,ex74,stabP,stripped,infeasible,0,NaN,0.41522299,static gain (L2 input; quadrature),NaN,452,214,1.6,1.2,0,
+2026-11-30 04:15,ex74_hinfP_stripped,ex74,hinfP,stripped,infeasible,0,0.00025970577,0.41522299,static gain (L2 input; quadrature),-0.999,706,277,1.7,2.2,0,
+2026-11-30 04:15,ex74_stabP_light,ex74,stabP,light,infeasible,0,NaN,0.41522299,static gain (L2 input; quadrature),NaN,4673,1316,1.7,5.1,0,
+2026-11-30 04:15,ex74_hinfP_light,ex74,hinfP,light,infeasible,0,0.0011964288,0.41522299,static gain (L2 input; quadrature),-0.997,4927,1402,1.6,7.2,0,
+2026-11-30 04:18,ex73_stabP_stripped,,,,STOPPED,0,,,,,,,,158,,stopped at 40.59 GB after 158 s (cap 3600 s / 40 GB)
+2026-11-30 04:20,ex73_hinfP_stripped,,,,STOPPED,0,,,,,,,,126,,stopped at 41.22 GB after 126 s (cap 3600 s / 40 GB)
+2026-11-30 04:26,ex73_stabP_light,,,,STOPPED,0,,,,,,,,334,,stopped at 45.26 GB after 334 s (cap 3600 s / 40 GB)
+2026-11-30 04:32,ex73_hinfP_light,,,,STOPPED,0,,,,,,,,350,,stopped at 40.28 GB after 350 s (cap 3600 s / 40 GB)
+2026-11-30 04:38,ex75_hinfP_stripped,ex75,hinfP,stripped,optimal,1,0.2129973,0.0540507,static gain (L2 input; modal series),2.94,617469,14459,2.0,324.8,0,
+2026-11-30 04:43,ex75_hinfP_light,ex75,hinfP,light,optimal,1,0.085822352,0.0540507,static gain (L2 input; modal series),0.588,957354,53381,2.0,339.6,0,
+2026-11-30 04:46,ex53_stabP_stripped,ex53,stabP,stripped,optimal,1,NaN,NaN,,NaN,580612,11753,1.7,117.2,0,
+2026-11-30 04:50,ex53_stabP_light,ex53,stabP,light,optimal,1,NaN,NaN,,NaN,911425,41951,1.7,269.7,0,
+2026-11-30 04:53,ex55_stabP_stripped,,,,STOPPED,0,,,,,,,,142,,stopped at 43.1 GB after 142 s (cap 3600 s / 40 GB)
+2026-11-30 05:01,ex55_stabP_light,,,,STOPPED,0,,,,,,,,491,,stopped at 41.1 GB after 491 s (cap 3600 s / 40 GB)
+2026-11-30 05:13,ex54_stabP_stripped,ex54,stabP,stripped,optimal,1,NaN,NaN,,NaN,1835012,26429,2.0,676.8,0,
+2026-11-30 05:19,ex54_stabP_light,,,,STOPPED,0,,,,,,,,349,,stopped at 41.01 GB after 349 s (cap 3600 s / 40 GB)
+2026-11-30 05:23,ex53_stabP_light_bt1,ex53,stabP,light,optimal,1,NaN,NaN,,NaN,907281,22508,4.1,228.0,0,
+2026-11-30 05:30,ex75_hinfP_light_bt1,ex75,hinfP,light,optimal,1,0.088046586,0.0540507,static gain (L2 input; modal series),0.629,953210,30141,2.0,422.5,0,
+2026-11-30 06:21,ex74_stabP_light_a2+cap2+lam0.25,,,,CUT,0,,,,,,,,3000,,cut by hand at 50 min: 5.15M variables (plain-term Gram 1728) beyond the workstation hour cap; see Sol
+2026-11-30 06:21,ex74_stabQ_light_lam0.25,ex74,stabQ,light,optimal,1,NaN,0.33706919,static gain (L2 input; quadrature),NaN,4248,7608,1.8,2.9,0,
+2026-11-30 07:22,note,,,,,,,,,,,,,,,the STOPPED row of ex74_stabQ_light_lam0.25 (07:21) was a runner artifact (Q2) and was removed; its result is the optimal row of 06:21
+2026-11-30 07:36,ex54_stabP_light_bt1+dD0,ex54,stabP,light,optimal,1,NaN,NaN,,NaN,1835089,43632,2.0,891.3,0,
+2026-11-30 08:36,ex54_stabP_light_bt1,,,,STOPPED,0,,,,,,,,3609,,stopped at 41.19 GB after 3609 s (cap 3600 s / 52 GB)
+2026-11-30 08:37,ex54_stabP_light,,,,CUT,0,,,,,,,,0,,cut: with the edited light tier this duplicates ex54_stabP_light_bt1 (stopped at the hour cap, 41 GB)
+2026-11-30 08:57,ctrl_hctrl_stripped,ctrl,hctrl,stripped,unknown,0,11898.343,NaN,,NaN,1856589,26773,2.0,1146.1,0,K opvar
+2026-11-30 09:12,ex53_stabQ_light,ex53,stabQ,light,optimal,1,NaN,NaN,,NaN,4069288,41298,2.3,924.0,0,
+2026-11-30 10:13,ex73_stabP_light_mix,,,,STOPPED,0,,,,,,,,3615,,stopped at 40.85 GB after 3615 s (cap 3600 s / 52 GB)
+2026-11-30 10:26,ex75_hest_stripped,ex75,hest,stripped,optimal,1,0.21206164,0.0540507,static gain (L2 input; modal series),2.92,617477,14509,2.0,255.9,0,L opvar
+2026-11-30 10:32,ex75_hest_light,ex75,hest,light,optimal,1,0.086841145,0.0540507,static gain (L2 input; modal series),0.607,953218,30320,1.9,338.3,0,L opvar
+2026-11-30 21:45,wave2_stabQ_light_dD0+degQ011,,,,STOPPED,0,,,,,,,,377,,stopped at 30.61 GB after 377 s (cap 3600 s / 28 GB)
+2026-11-30 22:06,ex73_stabP_stripped_capm1,ex73,stabP,stripped,infeasible,0,NaN,0.0684307,Hinf norm (L2 input; modal peak),NaN,1355216,32017,2.9,1293.6,0,
+2026-11-30 22:10,wave2_stabQ_stripped_dD0+degQ011,,,,STOPPED,0,,,,,,,,192,,stopped at 31.62 GB after 192 s (cap 3600 s / 28 GB)
+2026-12-01 00:00,wav1_stabP_stripped,wav1,stabP,stripped,infeasible,0,NaN,NaN,,NaN,2597,171,1.5,1.9,1,
+2026-12-01 00:03,wav2_stabP_stripped,wav2,stabP,stripped,infeasible,0,NaN,NaN,,NaN,773861,11996,1.9,217.9,1,
+2026-12-01 00:05,wav2_stabP_stripped_capm1,wav2,stabP,stripped,infeasible,0,NaN,NaN,,NaN,9636,832,1.9,2.8,1,
+2026-12-01 00:05,wav2_stabP_stripped_capm2,wav2,stabP,stripped,infeasible,0,NaN,NaN,,NaN,1561,283,1.9,2.5,1,
+2026-12-01 00:05,wav2_stabP_stripped_dwf0,wav2,stabP,stripped,infeasible,0,NaN,NaN,,NaN,107736,5692,1.9,16.8,1,
+2026-12-01 00:07,wav1_stabQ_light,wav1,stabQ,light,optimal,1,NaN,NaN,,NaN,8061,588,2.5,4.3,0,
+2026-12-01 00:08,wav2_stabP_stripped_fnone,wav2,stabP,stripped,infeasible,0,NaN,NaN,,NaN,432805,11996,2.0,146.1,1,
+2026-12-01 00:08,wav2_stabQ_light,wav2,stabQ,light,optimal,1,NaN,NaN,,NaN,333080,13581,3.0,60.2,0,
+2026-12-01 00:09,wav2_stabP_stripped_dD0,wav2,stabP,stripped,infeasible,0,NaN,NaN,,NaN,159061,4545,1.9,24.7,1,
+2026-12-01 00:09,wav1_stabP_light,wav1,stabP,light,infeasible,0,NaN,NaN,,NaN,4625,221,1.5,2.4,2,
+2026-12-01 00:09,wav2_stabP_light_dD0,wav2,stabP,light,infeasible,0,NaN,NaN,,NaN,246245,4908,1.9,17.7,1,
+2026-12-01 00:17,wav2_stabQ_light_h2,wav2,stabQ,light,optimal,1,NaN,NaN,,NaN,1775200,25947,2.0,402.7,1,
+2026-12-01 00:18,wav2_stabQ_stripped,wav2,stabQ,stripped,optimal,1,NaN,0.0937489,Hinf norm (L2 input; modal peak),NaN,333080,13581,1.9,42.4,0,
+2026-12-01 00:25,wav2_stabQ_stripped_h2,wav2,stabQ,stripped,optimal,1,NaN,0.0937489,Hinf norm (L2 input; modal peak),NaN,1775200,25947,2.0,395.0,1,
+2026-12-01 00:26,wav2_stabQ_light_capm1,wav2,stabQ,light,infeasible,0,NaN,0.0937489,Hinf norm (L2 input; modal peak),NaN,39424,3467,1.8,4.8,1,
+2026-12-01 00:26,wav2_stabQ_light_h2+capm1,wav2,stabQ,light,infeasible,0,NaN,0.0937489,Hinf norm (L2 input; modal peak),NaN,21728,4001,2.0,3.3,1,
+2026-12-01 00:27,wav2_stabQ_light_fnone,wav2,stabQ,light,optimal,1,NaN,0.0937489,Hinf norm (L2 input; modal peak),NaN,266544,13581,1.8,31.1,0,
+2026-12-01 00:27,wav2_stabQ_light_h2+fnone,wav2,stabQ,light,optimal,1,NaN,0.0937489,Hinf norm (L2 input; modal peak),NaN,196240,13167,2.0,25.1,0,
+2026-12-01 00:28,wav2_stabQ_light_capm1+fnone,wav2,stabQ,light,infeasible,0,NaN,0.0937489,Hinf norm (L2 input; modal peak),NaN,25776,3467,1.8,3.8,1,
+2026-12-01 00:28,wav2_stabQ_light_h2+capm1+fnone,wav2,stabQ,light,infeasible,0,NaN,0.0937489,Hinf norm (L2 input; modal peak),NaN,14800,4001,2.0,2.8,1,
+2026-12-01 00:28,wav2_stabQ_light_h2+capm2,wav2,stabQ,light,infeasible,0,NaN,0.0937489,Hinf norm (L2 input; modal peak),NaN,1440,3671,2.0,3.0,1,
+2026-12-01 00:29,wav2_stabQ_light_h2+dD0+degQ011,wav2,stabQ,light,optimal,1,NaN,0.0937489,Hinf norm (L2 input; modal peak),NaN,380804,10791,2.0,34.6,1,
+2026-12-01 00:29,wav2_stabQ_light_dD0,wav2,stabQ,light,optimal,1,NaN,0.0937489,Hinf norm (L2 input; modal peak),NaN,82040,5705,2.1,7.4,0,
+2026-12-01 00:30,wav2_stabQ_light_degQ011,wav2,stabQ,light,optimal,1,NaN,0.0937489,Hinf norm (L2 input; modal peak),NaN,333004,13513,2.0,35.9,0,
+2026-12-01 00:33,wav2_stabQ_heavy_h2,wav2,stabQ,heavy,optimal,1,NaN,0.0937489,Hinf norm (L2 input; modal peak),NaN,744164,30999,2.0,173.1,0,
+2026-12-01 00:34,wav1_stabQ_stripped,wav1,stabQ,stripped,optimal,1,NaN,0.151199,Hinf norm (L2 input; modal peak),NaN,3149,446,1.4,1.6,0,
+2026-12-01 00:34,wav1_stabQ_heavy,wav1,stabQ,heavy,optimal,1,NaN,0.151199,Hinf norm (L2 input; modal peak),NaN,8061,588,1.5,1.9,0,
+2026-12-01 00:34,wav1_stabQ_light_h2,wav1,stabQ,light,optimal,1,NaN,0.151199,Hinf norm (L2 input; modal peak),NaN,5129,529,1.5,1.9,0,
+2026-12-01 00:34,wav1_stabQ_stripped_h2,wav1,stabQ,stripped,optimal,1,NaN,0.151199,Hinf norm (L2 input; modal peak),NaN,2809,461,1.6,1.6,0,
+2026-12-01 00:35,wav1_stabQ_light_capm1,wav1,stabQ,light,optimal,1,NaN,0.151199,Hinf norm (L2 input; modal peak),NaN,4437,412,1.4,1.9,0,
+2026-12-01 00:35,wav1_stabQ_light_fnone,wav1,stabQ,light,optimal,1,NaN,0.151199,Hinf norm (L2 input; modal peak),NaN,5609,588,1.4,1.8,0,
+2026-12-01 00:35,wav1_stabQ_light_capm1+fnone,wav1,stabQ,light,optimal,1,NaN,0.151199,Hinf norm (L2 input; modal peak),NaN,3377,412,1.6,1.9,0,
+2026-12-01 00:35,wav1_stabQ_light_h2+capm1,wav1,stabQ,light,optimal,1,NaN,0.151199,Hinf norm (L2 input; modal peak),NaN,3025,405,1.7,2.0,0,
+2026-12-01 00:36,wav1_stabQ_light_h2+fnone,wav1,stabQ,light,optimal,1,NaN,0.151199,Hinf norm (L2 input; modal peak),NaN,3717,529,1.6,1.9,0,
+2026-12-01 00:36,wav1_stabQ_light_h2+capm1+fnone,wav1,stabQ,light,optimal,1,NaN,0.151199,Hinf norm (L2 input; modal peak),NaN,2397,405,1.6,1.9,0,
+2026-12-01 00:36,wav1_stabQ_light_h2+capm2,wav1,stabQ,light,optimal,1,NaN,0.151199,Hinf norm (L2 input; modal peak),NaN,1481,335,1.6,1.9,0,
+2026-12-01 00:37,wav1_stabQ_light_dD0,wav1,stabQ,light,optimal,1,NaN,0.151199,Hinf norm (L2 input; modal peak),NaN,4837,452,1.4,1.9,0,
+2026-12-01 00:37,wav1_stabQ_light_degQ011,wav1,stabQ,light,optimal,1,NaN,0.151199,Hinf norm (L2 input; modal peak),NaN,1273,285,1.4,2.0,0,
+2026-12-01 00:37,wav1_stabP_light,wav1,stabP,light,infeasible,0,NaN,0.151199,Hinf norm (L2 input; modal peak),NaN,4625,221,1.4,2.3,2,
+2026-12-01 00:37,wav1_stabP_heavy,wav1,stabP,heavy,infeasible,0,NaN,0.151199,Hinf norm (L2 input; modal peak),NaN,10793,323,1.4,2.5,2,
+2026-12-01 00:38,wav1_stabP_light_h2,wav1,stabP,light,unknown,0,NaN,0.151199,Hinf norm (L2 input; modal peak),NaN,4000,227,1.5,2.3,2,
+2026-12-01 00:38,wav1_hinfQ_light,wav1,hinfQ,light,optimal,1,0.15215569,0.151199,Hinf norm (L2 input; modal peak),0.00633,3651,547,1.4,2.6,0,
+2026-12-01 00:38,wav1_hinfQ_light_h2,wav1,hinfQ,light,optimal,1,0.17123537,0.151199,Hinf norm (L2 input; modal peak),0.133,3264,604,1.5,2.2,0,
+2026-12-01 00:38,wav1_hinfQ_stripped,wav1,hinfQ,stripped,optimal,1,0.15215569,0.151199,Hinf norm (L2 input; modal peak),0.00633,3651,547,1.4,1.9,0,
+2026-12-01 00:39,wav1_hinfQ_heavy,wav1,hinfQ,heavy,optimal,1,0.15215592,0.151199,Hinf norm (L2 input; modal peak),0.00633,6503,642,1.4,2.2,0,
+2026-12-01 00:39,wav1_hinfP_light,wav1,hinfP,light,unknown,0,3767.7424,0.151199,Hinf norm (L2 input; modal peak),2.49e+04,8692,453,1.4,2.9,1,
+2026-12-01 00:45,wav2_hinfQ_light,wav2,hinfQ,light,unknown,0,6.3386714,0.0937489,Hinf norm (L2 input; modal peak),66.6,1400311,17135,1.8,336.5,1,
+2026-12-01 00:50,wav2_hinfQ_light_h2,wav2,hinfQ,light,unknown,0,274.39328,0.0937489,Hinf norm (L2 input; modal peak),2.93e+03,1054706,16112,2.0,262.1,1,
+2026-12-01 00:50,wav2_hinfQ_light_capm1,wav2,hinfQ,light,unknown,0,442.82108,0.0937489,Hinf norm (L2 input; modal peak),4.72e+03,29071,2400,1.8,6.6,1,
+2026-12-01 00:55,wav2_hinfQ_light_fnone,wav2,hinfQ,light,unknown,0,10.96877,0.0937489,Hinf norm (L2 input; modal peak),116,782515,17135,1.8,274.2,1,
+2026-12-01 00:55,wav2_hinfQ_light_h2+capm1+fnone,wav2,hinfQ,light,unknown,0,46568.753,0.0937489,Hinf norm (L2 input; modal peak),4.97e+05,13027,2921,2.0,4.5,1,
+2026-12-01 01:00,wav2_stabQ_light_degQ0,wav2,stabQ,light,infeasible,0,NaN,0.0937489,Hinf norm (L2 input; modal peak),NaN,1235841,19133,1.8,261.3,1,
+2026-12-01 01:00,wav2_stabQ_light_degQ0+capm1,wav2,stabQ,light,infeasible,0,NaN,0.0937489,Hinf norm (L2 input; modal peak),NaN,33960,2071,1.8,3.4,1,
+2026-12-01 01:10,wav2_stabQ_light_degQ100,wav2,stabQ,light,infeasible,0,NaN,0.0937489,Hinf norm (L2 input; modal peak),NaN,2411994,26423,2.0,542.5,1,
+2026-12-01 01:12,wav2_stabQ_light_h2+degQ0,wav2,stabQ,light,infeasible,0,NaN,0.0937489,Hinf norm (L2 input; modal peak),NaN,892836,18039,2.0,164.2,1,
+2026-12-01 01:13,wav2_stabQ_light_h2+degQ0+capm1,wav2,stabQ,light,infeasible,0,NaN,0.0937489,Hinf norm (L2 input; modal peak),NaN,18676,1871,2.0,2.9,1,
+2026-12-01 01:13,wav1_stabQ_light_degQ0,wav1,stabQ,light,optimal,1,NaN,0.151199,Hinf norm (L2 input; modal peak),NaN,1357,207,1.4,2.4,1,
+2026-12-01 01:13,wav1_stabQ_light_degQ0+capm1,wav1,stabQ,light,optimal,1,NaN,0.151199,Hinf norm (L2 input; modal peak),NaN,1357,207,1.4,2.4,1,
+2026-12-01 01:14,wav1_stabQ_light_degQ100,wav1,stabQ,light,optimal,1,NaN,0.151199,Hinf norm (L2 input; modal peak),NaN,1361,211,1.4,1.9,0,
+2026-12-01 01:14,wav1_stabQ_light_h2+degQ0,wav1,stabQ,light,infeasible,0,NaN,0.151199,Hinf norm (L2 input; modal peak),NaN,4081,343,1.5,2.6,2,
+2026-12-01 01:14,wav2_stabQ_light_cap0,wav2,stabQ,light,optimal,1,NaN,0.0937489,Hinf norm (L2 input; modal peak),NaN,173560,7469,1.8,13.0,0,
+2026-12-01 01:15,wav2_stabQ_light_cap0+f1,wav2,stabQ,light,optimal,1,NaN,0.0937489,Hinf norm (L2 input; modal peak),NaN,173560,7469,1.8,12.9,0,
+2026-12-01 01:16,wav2_stabQ_light_f1,wav2,stabQ,light,optimal,1,NaN,0.0937489,Hinf norm (L2 input; modal peak),NaN,333080,13581,1.8,42.6,0,
+2026-12-01 01:17,wav2_stabQ_light_capn,wav2,stabQ,light,optimal,1,NaN,0.0937489,Hinf norm (L2 input; modal peak),NaN,333080,13581,1.8,42.5,0,
+2026-12-01 01:18,wav2_stabQ_light_h2+cap0,wav2,stabQ,light,optimal,1,NaN,0.0937489,Hinf norm (L2 input; modal peak),NaN,120672,7311,2.1,10.6,0,
+2026-12-01 01:18,wav1_stabQ_light_cap0,wav1,stabQ,light,optimal,1,NaN,0.151199,Hinf norm (L2 input; modal peak),NaN,6725,508,1.5,1.9,0,
+2026-12-01 01:18,wav1_stabQ_light_capn,wav1,stabQ,light,optimal,1,NaN,0.151199,Hinf norm (L2 input; modal peak),NaN,8061,588,1.5,1.9,0,
+2026-12-01 01:21,wav2_stabQ_light_fa,wav2,stabQ,light,optimal,1,NaN,0.0937489,Hinf norm (L2 input; modal peak),NaN,1331120,19215,1.8,128.9,0,
+2026-12-01 01:22,wav2_stabQ_light_cap0+fa,wav2,stabQ,light,optimal,1,NaN,0.0937489,Hinf norm (L2 input; modal peak),NaN,701360,11487,1.8,39.3,0,
+2026-12-01 01:23,wav2_stabQ_light_h2+cap0+fa,wav2,stabQ,light,optimal,1,NaN,0.0937489,Hinf norm (L2 input; modal peak),NaN,488400,10973,2.0,40.3,0,
+2026-12-01 01:23,wav2_stabQ_light_h2+cap0+f1,wav2,stabQ,light,optimal,1,NaN,0.0937489,Hinf norm (L2 input; modal peak),NaN,120672,7311,2.1,10.6,0,
+2026-12-01 01:24,wav1_hinfDQ_light,wav1,hinfDQ,light,optimal,1,0.15215438,0.151199,Hinf norm (L2 input; modal peak),0.00632,8736,705,1.4,2.6,0,
+2026-12-01 01:25,wav2_hinfDQ_light,wav2,hinfDQ,light,optimal,1,0.097239253,0.0937489,Hinf norm (L2 input; modal peak),0.0372,338555,14523,1.9,53.6,0,
+2026-12-01 01:26,wav2_hinfDQ_light_h2,wav2,hinfDQ,light,optimal,1,0.097158199,0.0937489,Hinf norm (L2 input; modal peak),0.0364,249947,14028,2.0,40.3,0,
+2026-12-01 01:27,wav2_hinfDQ_light_dD0,wav2,hinfDQ,light,optimal,1,0.15439551,0.0937489,Hinf norm (L2 input; modal peak),0.647,609152,12876,1.9,52.7,1,
+2026-12-01 01:36,wav2_hinfDQ_light_fnone,wav2,hinfDQ,light,optimal,1,0.096142091,0.0937489,Hinf norm (L2 input; modal peak),0.0255,1365316,29938,1.9,531.1,1,
+2026-12-01 01:37,wav2_hinfDQ_light_cap0+f1,wav2,hinfDQ,light,optimal,1,0.15889573,0.0937489,Hinf norm (L2 input; modal peak),0.695,586304,10986,1.8,53.6,1,
+2026-12-01 01:38,wav2_hinfDQ_light_cap0+f1+dD0,wav2,hinfDQ,light,optimal,1,0.19765295,0.0937489,Hinf norm (L2 input; modal peak),1.11,356904,8346,1.8,29.2,1,
+2026-12-01 01:38,wav1_stabQ_light_a00,wav1,stabQ,light,optimal,1,NaN,NaN,,NaN,8061,588,1.4,1.9,0,
+2026-12-01 01:39,wav1_stabQ_light_a00+degQ0+fnone+dD0,wav1,stabQ,light,optimal,1,NaN,NaN,,NaN,1632,217,1.4,3.1,2,
+2026-12-01 01:39,wav1_stabQ_light_a00+degQ0+fnone+dD0+capm1,wav1,stabQ,light,unknown,0,NaN,NaN,,NaN,1360,193,1.4,2.7,2,
+2026-12-01 01:40,wav2_stabQ_light_a00,wav2,stabQ,light,optimal,1,NaN,NaN,,NaN,333080,13581,1.9,40.2,0,
+2026-12-01 01:41,wav2_stabQ_light_a00+degQ011+fnone+dD0,wav2,stabQ,light,unknown,0,NaN,NaN,,NaN,330966,11493,1.8,35.8,1,
+2026-12-01 01:41,wav2_stabQ_light_a00+degQ011+fnone+dD0+cap0,wav2,stabQ,light,unknown,0,NaN,NaN,,NaN,180926,7173,3.4,30.6,1,
+2026-12-01 01:42,wav2_stabQ_light_a00+degQ0+fnone+dD0,wav2,stabQ,light,infeasible,0,NaN,NaN,,NaN,174613,7405,3.8,24.5,1,
+2026-12-01 01:43,wav2_stabQ_light_degQ011+fnone+dD0+cap0,wav2,stabQ,light,optimal,1,NaN,0.0937489,Hinf norm (L2 input; modal peak),NaN,65636,5637,3.3,11.5,0,
+2026-12-01 01:43,wav2_stabQ_light_a00+degQ011+fnone+dD0+cap0+h2,wav2,stabQ,light,unknown,0,NaN,NaN,,NaN,107924,6759,2.3,14.6,1,
+2026-12-01 01:44,wav1_hinfQ_light_tree,wav1,hinfQ,light,optimal,1,0.15215438,0.151199,Hinf norm (L2 input; modal peak),0.00632,8736,705,1.8,3.3,0,
+2026-12-01 01:46,wav2_hinfQ_light_tree,wav2,hinfQ,light,optimal,1,0.097239253,0.0937489,Hinf norm (L2 input; modal peak),0.0372,338555,14523,2.6,90.0,0,
+2026-12-01 01:47,wav2_hinfQ_light_h2+tree,wav2,hinfQ,light,optimal,1,0.097158199,0.0937489,Hinf norm (L2 input; modal peak),0.0364,249947,14028,2.7,60.0,0,
+2026-12-01 01:49,wav2_hinfQ_light_cap0+f1+tree,wav2,hinfQ,light,optimal,1,0.15889573,0.0937489,Hinf norm (L2 input; modal peak),0.695,586304,10986,2.6,79.5,1,
+2026-12-01 01:51,wav2_hinfQ_light_fnone+dD0+tree,wav2,hinfQ,light,unknown,0,2.4162737,0.0937489,Hinf norm (L2 input; modal peak),24.8,339964,12876,2.6,75.0,1,
+2026-12-01 01:51,wav1_hinfQ_heavy_tree,wav1,hinfQ,heavy,optimal,1,0.15215438,0.151199,Hinf norm (L2 input; modal peak),0.00632,8736,705,1.6,3.4,0,
+2026-12-01 01:52,wav1_h2nold_light,wav1,h2nold,light,optimal,1,0.14433788,0.151199,Hinf norm (L2 input; modal peak),-0.0454,6191,691,1.5,2.6,0,
+2026-12-01 02:08,wav2_h2nold_light,wav2,h2nold,light,unknown,0,5854.9731,0.0937489,Hinf norm (L2 input; modal peak),6.25e+04,2821458,31003,2.5,939.0,1,
+2026-12-01 02:08,wav2_h2nold_light_h2,wav2,h2nold,light,infeasible,0,NaN,0.0937489,Hinf norm (L2 input; modal peak),NaN,2447938,29890,3.5,24.8,1,
+2026-12-01 02:09,wav1_h2ncold_light,wav1,h2ncold,light,optimal,1,0.14433788,0.151199,Hinf norm (L2 input; modal peak),-0.0454,6191,691,2.4,5.1,0,
+2026-12-01 02:27,wav2_h2ncold_light,wav2,h2ncold,light,unknown,0,5854.9731,0.0937489,Hinf norm (L2 input; modal peak),6.25e+04,2821458,31003,4.0,1084.6,1,
+2026-12-01 02:28,wav1_hinfQdold_light,wav1,hinfQdold,light,optimal,1,0.15215856,0.151199,Hinf norm (L2 input; modal peak),0.00635,3651,523,2.6,4.2,0,
+2026-12-01 02:39,wav2_hinfQdold_light,wav2,hinfQdold,light,unknown,0,3976.9919,0.0937489,Hinf norm (L2 input; modal peak),4.24e+04,1428926,17208,3.2,613.5,1,
+2026-12-01 02:39,wav2_hinfQdold_light_h2,wav2,hinfQdold,light,infeasible,0,NaN,0.0937489,Hinf norm (L2 input; modal peak),NaN,1054706,16095,3.5,15.4,1,
+2026-12-01 02:40,wav1_h2n_light,wav1,h2n,light,optimal,1,0.20865877,0.151199,Hinf norm (L2 input; modal peak),0.38,9582,668,2.4,6.7,1,
+2026-12-01 02:49,wav2_h2n_light,wav2,h2n,light,unknown,0,833.86584,0.0937489,Hinf norm (L2 input; modal peak),8.89e+03,1455830,19613,3.5,532.1,1,
+2026-12-01 02:50,wav2_h2n_light_h2,wav2,h2n,light,infeasible,0,NaN,0.0937489,Hinf norm (L2 input; modal peak),NaN,1069026,18212,3.0,12.9,1,
+2026-12-01 02:50,wav1_h2nc_light,wav1,h2nc,light,optimal,1,0.20865877,0.151199,Hinf norm (L2 input; modal peak),0.38,9582,668,2.6,6.5,1,
+2026-12-01 02:58,wav2_h2nc_light,wav2,h2nc,light,unknown,0,833.86584,0.0937489,Hinf norm (L2 input; modal peak),8.89e+03,1455830,19613,1.8,432.7,1,
+2026-12-01 02:58,wav1_hinfQd_light,wav1,hinfQd,light,optimal,1,0.15208492,0.151199,Hinf norm (L2 input; modal peak),0.00586,13144,816,1.4,2.9,0,
+2026-12-01 03:13,wav2_hinfQd_light,,,,STOPPED,0,,,,,,,,894,,stopped at 27.04 GB after 894 s (cap 1500 s / 20 GB)
+2026-12-01 03:14,wav2_hinfQd_light_h2,wav2,hinfQd,light,infeasible,0,NaN,0.0937489,Hinf norm (L2 input; modal peak),NaN,4951427,39169,3.3,34.7,1,
+2026-12-01 03:16,wav2_hinfQ_light_dD0+tree,wav2,hinfQ,light,optimal,1,0.15439551,0.0937489,Hinf norm (L2 input; modal peak),0.647,609152,12876,2.0,73.3,1,
+2026-12-01 03:34,wav2_hinfQ_light_fnone+tree,wav2,hinfQ,light,optimal,1,0.096142091,0.0937489,Hinf norm (L2 input; modal peak),0.0255,1365316,29938,3.9,1066.2,1,
+2026-12-01 03:36,wav2_hinfQ_light_dD0+degQ011+tree,wav2,hinfQ,light,optimal,1,0.15307012,0.0937489,Hinf norm (L2 input; modal peak),0.633,609076,12805,2.5,112.6,1,
+2026-12-01 03:38,wav2_hinfQ_light_h2+dD0+tree,wav2,hinfQ,light,unknown,0,0.14406762,0.0937489,Hinf norm (L2 input; modal peak),0.537,394682,11953,3.6,74.3,1,
+2026-12-01 03:39,wav2_hinfQ_light_cap0+f1+dD0+r1+tree,wav2,hinfQ,light,optimal,1,0.19765295,0.0937489,Hinf norm (L2 input; modal peak),1.11,356904,8346,3.2,53.7,1,
+2026-12-01 03:43,wav1_hest_light_obs,wav1,hest,light,unknown,0,7236.9711,0.151199,Hinf norm (L2 input; modal peak),4.79e+04,8698,453,1.8,3.5,1,L opvar
+2026-12-01 03:52,wav2_hest_light_obs,,,,STOPPED,0,,,,,,,,533,,stopped at 23.08 GB after 533 s (cap 1200 s / 20 GB)
+2026-12-01 03:53,wav1_hest_light_obs+h2,wav1,hest,light,unknown,0,35.601229,0.151199,Hinf norm (L2 input; modal peak),234,7573,455,2.8,5.6,1,L opvar
+2026-12-01 03:53,wav1_hctrl_light_ctl,wav1,hctrl,light,unknown,0,3566.6237,0.151199,Hinf norm (L2 input; modal peak),2.36e+04,8956,451,2.8,6.1,1,K opvar
+2026-12-01 04:04,wav2_hctrl_light_ctl,,,,STOPPED,0,,,,,,,,626,,stopped at 23.61 GB after 626 s (cap 1200 s / 20 GB)
+2026-12-01 04:05,wav1_hctrl_light_ctl+h2,wav1,hctrl,light,infeasible,0,NaN,0.151199,Hinf norm (L2 input; modal peak),NaN,7813,453,3.0,5.0,1,K double
+2026-12-01 04:05,wav1_h2ndw_light,wav1,h2ndw,light,optimal,1,0.20865877,0.151199,Hinf norm (L2 input; modal peak),0.38,9582,668,1.7,3.2,0,
+2026-12-01 04:05,wav1_h2ncdw_light,wav1,h2ncdw,light,optimal,1,0.20865877,0.151199,Hinf norm (L2 input; modal peak),0.38,9582,668,1.9,3.1,0,
+2026-12-01 04:15,wav2_h2ndw_light,,,,STOPPED,0,,,,,,,,585,,stopped at 21.94 GB after 585 s (cap 1200 s / 20 GB)
+2026-12-01 04:25,wav2_h2ncdw_light,,,,STOPPED,0,,,,,,,,584,,stopped at 25.12 GB after 584 s (cap 1200 s / 20 GB)
+2026-12-01 04:25,wav1_h2n_heavy,wav1,h2n,heavy,optimal,1,0.144338,0.151199,Hinf norm (L2 input; modal peak),-0.0454,11391,837,1.9,3.0,0,
+2026-12-01 04:26,wav1_h2n_light_degQ2,wav1,h2n,light,optimal,1,0.14433788,0.151199,Hinf norm (L2 input; modal peak),-0.0454,6191,691,1.8,3.2,0,
+2026-12-01 07:37,wav1r_stabP_light,wav1r,stabP,light,optimal,1,NaN,0.371882,Hinf norm (L2 input; modal peak; DN),NaN,1120,123,3.5,3.0,0,
+2026-12-01 07:37,wav1r_stabQ_light,wav1r,stabQ,light,optimal,1,NaN,0.371882,Hinf norm (L2 input; modal peak; DN),NaN,5584,513,3.0,3.3,0,
+2026-12-01 07:38,wav1r_hinfP_light,wav1r,hinfP,light,optimal,1,0.37188187,0.371882,Hinf norm (L2 input; modal peak; DN),-3.56e-07,4811,342,2.6,3.5,0,
+2026-12-01 07:38,wav1r_hinfQ_light,wav1r,hinfQ,light,optimal,1,0.3719083,0.371882,Hinf norm (L2 input; modal peak; DN),7.07e-05,6259,630,2.0,3.0,0,
+2026-12-01 07:38,wav1r_hest_light_obs,wav1r,hest,light,optimal,1,0.36514839,0.371882,Hinf norm (L2 input; modal peak; DN),-0.0181,4817,342,2.1,3.2,0,L opvar
+2026-12-01 07:38,wav1r_hctrl_light_ctl,wav1r,hctrl,light,infeasible,0,NaN,NaN,,NaN,7813,425,2.4,3.1,1,K double
+2026-12-01 07:39,wav1r_stabP_light_a00,wav1r,stabP,light,optimal,1,NaN,NaN,,NaN,1120,116,2.9,2.6,0,
+2026-12-01 07:39,wav1r_hest_heavy_obs,wav1r,hest,heavy,optimal,1,0.36514837,0.371882,Hinf norm (L2 input; modal peak; DN),-0.0181,7661,419,3.5,4.1,0,L opvar
+2026-12-01 07:40,wav1r_hctrl_heavy_ctl,wav1r,hctrl,heavy,infeasible,0,NaN,NaN,,NaN,11385,503,3.1,4.9,1,K double
+2026-12-01 07:40,wav1r_hctrl_light_ctl+wt,wav1r,hctrl,light,optimal,1,0.059146763,NaN,,NaN,4530,263,3.1,4.7,0,K opvar
+2026-12-01 07:41,wav1r_hctrl_heavy_ctl+wt,wav1r,hctrl,heavy,optimal,1,0.059147008,NaN,,NaN,7066,315,2.9,4.2,0,K opvar
+2026-12-01 07:41,wav1r_hinfP_light_ctl+wt,wav1r,hinfP,light,optimal,1,0.059250509,NaN,,NaN,4524,263,3.1,3.9,0,
+2026-12-01 07:42,wav1_hestDQ_light_obs,wav1,hestDQ,light,optimal,1,0.00043404905,0.151199,Hinf norm (L2 input; modal peak),-0.997,8742,705,2.5,5.0,0,L opvar
+2026-12-01 07:43,wav1r_hestDQ_light_obs,wav1r,hestDQ,light,optimal,1,0.36514861,0.371882,Hinf norm (L2 input; modal peak; DN),-0.0181,6265,630,2.0,3.4,0,L opvar
+2026-12-01 07:43,wav1_hestDQ_light_obs+h2,wav1,hestDQ,light,optimal,1,0.00043972927,0.151199,Hinf norm (L2 input; modal peak),-0.997,5774,646,2.6,4.8,0,L opvar
+2026-12-01 07:45,wav2_hestDQ_light_obs,wav2,hestDQ,light,optimal,1,0.097256011,0.0937489,Hinf norm (L2 input; modal peak),0.0374,338563,14523,2.6,87.7,0,L opvar
+2026-12-01 07:46,wav2_hestDQ_light_obs+h2,wav2,hestDQ,light,optimal,1,0.09713151,0.0937489,Hinf norm (L2 input; modal peak),0.0361,249955,14028,3.6,58.4,0,L opvar
+2026-12-01 07:46,wav1_hest_light_obs+yv,wav1,hest,light,unknown,0,252464.27,0.151199,Hinf norm (L2 input; modal peak),1.67e+06,8698,453,2.6,6.1,1,L opvar
+2026-12-01 07:47,wav1_hestDQ_light_obs+yv,wav1,hestDQ,light,optimal,1,0.09128746,0.151199,Hinf norm (L2 input; modal peak),-0.396,8742,705,2.5,4.9,0,L opvar
+2026-12-01 07:48,wav1_hest_light_obs+h2+yv,wav1,hest,light,unknown,0,583.7936,0.151199,Hinf norm (L2 input; modal peak),3.86e+03,7573,455,2.9,5.8,1,L opvar
+2026-12-01 07:48,wav1_hestDQ_light_obs+h2+yv,wav1,hestDQ,light,optimal,1,0.15184346,0.151199,Hinf norm (L2 input; modal peak),0.00426,5774,646,2.9,4.7,0,L opvar
+2026-12-01 07:50,wav2_hestDQ_light_obs+yv,wav2,hestDQ,light,optimal,1,0.097256011,0.0937489,Hinf norm (L2 input; modal peak),0.0374,338563,14523,2.2,90.9,0,L opvar
+2026-12-01 07:59,wav2_hest_light_obs+yv,,,,STOPPED,0,,,,,,,,531,,stopped at 22.88 GB after 531 s (cap 1500 s / 20 GB)
+2026-12-01 08:01,wav1r_hctrlDQ_light_ctl+wt,wav1r,hctrlDQ,light,optimal,1,0.059349937,NaN,,NaN,10254,644,2.3,4.2,0,K opvar
+2026-12-01 08:01,wav1r_hctrlDQ_light_ctl,wav1r,hctrlDQ,light,unknown,0,23870.638,NaN,,NaN,18921,944,2.9,5.0,1,K opvar
+2026-12-01 08:01,wav1_hctrlDQ_light_ctl,wav1,hctrlDQ,light,optimal,1,0.15202714,0.151199,Hinf norm (L2 input; modal peak),0.00548,13422,841,2.7,5.7,0,K opvar
+2026-12-01 08:02,wav1_hctrlDQ_light_ctl+h2,wav1,hctrlDQ,light,unknown,0,7368.9893,0.151199,Hinf norm (L2 input; modal peak),4.87e+04,17368,943,2.9,7.2,1,K opvar
+2026-12-01 08:23,wav2_hctrlDQ_light_ctl,,,,STOPPED,0,,,,,,,,1251,,stopped at 21.15 GB after 1251 s (cap 1500 s / 20 GB)
+2026-12-01 08:35,wav2_hctrl_light_ctl+yv,,,,STOPPED,0,,,,,,,,702,,stopped at 23.07 GB after 702 s (cap 1500 s / 20 GB)
+2026-12-01 08:36,wav1_stabQd_light,wav1,stabQd,light,optimal,1,NaN,0.151199,Hinf norm (L2 input; modal peak),NaN,1552,366,3.0,3.5,0,
+2026-12-01 08:52,wav2_stabQd_light,wav2,stabQd,light,infeasible,0,NaN,0.0937489,Hinf norm (L2 input; modal peak),NaN,2440605,27447,3.5,976.0,1,
+2026-12-01 09:04,wav2_stabQd_light_h2,wav2,stabQd,light,optimal,1,NaN,0.0937489,Hinf norm (L2 input; modal peak),NaN,1775200,25947,3.8,671.8,1,
+2026-12-01 09:04,wav1r_stabQd_light,wav1r,stabQd,light,optimal,1,NaN,0.371882,Hinf norm (L2 input; modal peak; DN),NaN,1552,389,3.3,2.8,0,
+2026-12-01 09:05,wav1_hctrlDQ_light_ctl+h2+wt,wav1,hctrlDQ,light,optimal,1,0.027766088,0.151199,Hinf norm (L2 input; modal peak),-0.816,9337,656,3.6,6.0,0,K opvar
+2026-12-01 09:13,wav2_hctrlDQ_light_ctl+h2+wt,wav2,hctrlDQ,light,optimal,1,0.0096089769,0.0937489,Hinf norm (L2 input; modal peak),-0.898,1139855,19930,3.8,454.2,0,K opvar
+2026-12-01 09:43,wav2_hctrl_light_ctl+h2+wt,wav2,hctrl,light,optimal,1,1.000157,0.0937489,Hinf norm (L2 input; modal peak),9.67,3031739,21022,3.3,1786.8,1,K opvar
+2026-12-01 09:52,wav2_hinfQ_light_ctl+h2+wt,wav2,hinfQ,light,optimal,1,0.0063821787,0.0937489,Hinf norm (L2 input; modal peak),-0.932,1139847,19930,3.5,474.0,0,
+2026-12-01 09:58,wav2_hctrlDQ_light_ctl+h2+wt+degQ2,,,,STOPPED,0,,,,,,,,301,,stopped at 28.15 GB after 301 s (cap 2400 s / 24 GB)
+2026-12-01 10:03,wav2_hctrlDQ_heavy_ctl+h2+wt,,,,STOPPED,0,,,,,,,,300,,stopped at 30.45 GB after 300 s (cap 2400 s / 24 GB)
+2026-12-01 10:11,wav2_hctrlDQ_light_ctl+h2+wt+r1,wav2,hctrlDQ,light,optimal,1,0.0096089769,0.0937489,Hinf norm (L2 input; modal peak),-0.898,1139855,19930,3.5,447.2,0,K opvar

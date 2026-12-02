@@ -1,0 +1,10 @@
+--- ctrl_h2n_light (2026-11-30 03:52:33)
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s₁,s₂,s₃)  <--  (∂/∂s₁)² (∂/∂s₂)² (∂/∂s₃)²  x(t,s₁,s₂,s₃)
+ - lpi_ineq: 17942407 decision variables in the certificate (Gram blocks [1601 1601 1601 1601 1601 1601 1601], sized from opts.like); 17947366 in the program.
+ - lpi_ineq: 7140700 decision variables in the certificate (Gram blocks [1010 1010 1010 1010 1010 1010 1010], sized from opts.like); 25088066 in the program.
+Size: 25088068    122806
+ 

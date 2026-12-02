@@ -1,0 +1,175 @@
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\converters\legacy\2D] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar\utility_functions] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar\misc] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\settings_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness\sol] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\inhom] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\qform] 
+Toolbox "sedumi:1.3:pcwin64" added to the Matlab path.
+Toolbox "cddmex:1.0.1:pcwin64" added to the Matlab path.
+Toolbox "yalmip:R20230609:all" added to the Matlab path.
+Toolbox "glpkmex:1.0:pcwin64" added to the Matlab path.
+Toolbox "hysdel:2.0.6:pcwin64" added to the Matlab path.
+Toolbox "mptdoc:3.0.4:all" added to the Matlab path.
+Toolbox "fourier:1.0:pcwin64" added to the Matlab path.
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath (line 96)
+In pietools_path_update (line 43)
+In run (line 112)
+In plate_study (line 30)] 
+--- mvw_hinfP_light_mr0 (01-Dec-2026 07:55:16)
+reference 0.013507727 at om = 19.6879 (static 0.001373994)
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s,s)  <--  (/s)ý(/s)ýx(t,s,s)
+   xf(t,s,s)  <--  (/s)ý(/s)ýx(t,s,s)
+converted in 3.8 s: dim 2, T [2 2]
+D11:
+  opvar with properties:
+
+            C: {[]}
+         vars: {10 cell}
+          dom: [02 double]
+    space_out: [10 logical]
+     space_in: [10 logical]
+      dim_out: 1
+       dim_in: 1
+
+D12:
+  10 opvar array with properties:
+
+            C: {10 cell}
+         vars: {10 cell}
+          dom: [02 double]
+    space_out: [10 logical]
+     space_in: []
+      dim_out: 1
+       dim_in: [01 double]
+
+D21:
+  01 opvar array with properties:
+
+            C: {01 cell}
+         vars: {10 cell}
+          dom: [02 double]
+    space_out: []
+     space_in: [10 logical]
+      dim_out: [01 double]
+       dim_in: 1
+
+ - lpi_ineq: 758900 decision variables in the certificate (Gram blocks [650 290 290 290 290], sized from opts.like); 761401 in the program.
+Size: 761402   12240
+ 
+
+TBB Warning: The number of workers is currently limited to 7. The request for 23 workers is ignored. Further requests for more workers will be silently ignored until the limit changes.
+
+MOSEK Version 11.0.30 (Build date: 2025-11-17 21:19:36)
+Copyright (c) MOSEK ApS, Denmark WWW: mosek.com
+Platform: Windows/64-X86
+
+Problem
+  Name                   :                 
+  Objective sense        : minimize        
+  Type                   : CONIC (conic optimization problem)
+  Constraints            : 12240           
+  Affine conic cons.     : 0               
+  Disjunctive cons.      : 0               
+  Cones                  : 0               
+  Scalar variables       : 1               
+  Matrix variables       : 7 (scalarized: 381631)
+  Integer variables      : 0               
+
+Optimizer started.
+Presolve started.
+Linear dependency checker started.
+Linear dependency checker terminated.
+Eliminator started.
+Freed constraints in eliminator : 0
+Eliminator terminated.
+Eliminator - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - primal attempts        : 1                 successes              : 1               
+Lin. dep.  - dual attempts          : 0                 successes              : 0               
+Lin. dep.  - primal deps.           : 0                 dual deps.             : 0               
+Presolve terminated. Time: 0.00    
+Optimizer  - threads                : 24              
+Optimizer  - solved problem         : the primal      
+Optimizer  - Constraints            : 12084           
+Optimizer  - Cones                  : 1               
+Optimizer  - Scalar variables       : 3                 conic                  : 2               
+Optimizer  - Semi-definite variables: 6                 scalarized             : 381630          
+Factor     - setup time             : 7.42            
+Factor     - dense det. time        : 0.00              GP order time          : 0.00            
+Factor     - nonzeros before factor : 7.22e+07          after factor           : 7.22e+07        
+Factor     - dense dim.             : 0                 flops                  : 9.07e+11        
+Factor     - GP saved nzs           : 8.17e+05          GP saved flops         : 1.07e+10        
+ITE PFEAS    DFEAS    GFEAS    PRSTATUS   POBJ              DOBJ              MU       TIME  
+0   5.9e+00  1.0e+00  1.0e+00  0.00e+00   0.000000000e+00   0.000000000e+00   1.0e+00  8.70  
+1   1.5e+00  2.5e-01  6.6e-02  2.40e+00   7.221211796e-02   4.771241340e-02   2.5e-01  24.77 
+2   2.7e-01  4.5e-02  7.5e-03  9.86e-01   1.213461546e-01   1.269592322e-01   4.5e-02  35.50 
+3   5.0e-02  8.5e-03  1.2e-03  2.51e-01   1.731153219e-01   1.864239785e-01   8.5e-03  44.85 
+4   1.1e-02  1.9e-03  3.0e-04  -4.63e-02  2.672838983e-01   2.884361602e-01   1.9e-03  54.66 
+5   2.2e-03  3.8e-04  7.1e-05  -1.90e-01  4.377315496e-01   4.705586301e-01   3.8e-04  65.40 
+6   4.5e-04  7.7e-05  1.8e-05  -2.60e-01  7.525576605e-01   8.063908189e-01   7.7e-05  75.82 
+7   1.5e-04  2.6e-05  7.1e-06  -2.74e-01  1.118084627e+00   1.192176107e+00   2.6e-05  94.27 
+8   9.5e-05  1.6e-05  4.6e-06  -2.52e-01  1.320816490e+00   1.400779678e+00   1.6e-05  103.48
+9   1.3e-05  2.2e-06  8.0e-07  -2.55e-01  2.422958545e+00   2.555602414e+00   2.2e-06  114.52
+10  1.5e-06  2.5e-07  1.1e-07  -2.33e-01  4.451440582e+00   4.643884234e+00   2.5e-07  124.94
+11  1.5e-07  2.6e-08  1.4e-08  -2.10e-01  8.596895599e+00   8.880738744e+00   2.6e-08  135.63
+12  5.9e-08  9.9e-09  6.1e-09  -2.82e-01  1.270352062e+01   1.309022959e+01   9.9e-09  151.69
+13  9.7e-09  2.6e-09  9.3e-10  -2.51e-01  2.191825136e+01   2.244880494e+01   1.3e-09  160.32
+14  5.0e-09  3.6e-09  4.5e-10  -2.88e-01  3.074736037e+01   3.149692505e+01   5.4e-10  168.13
+15  2.5e-09  1.2e-08  2.2e-10  4.96e-02   3.936181746e+01   3.999609122e+01   2.9e-10  175.75
+16  1.3e-09  1.0e-08  1.2e-10  -2.36e-01  5.130661709e+01   5.210541889e+01   1.4e-10  183.93
+17  5.4e-10  1.4e-08  5.9e-11  -2.37e-01  6.829001638e+01   6.929917411e+01   6.0e-11  192.12
+18  3.6e-10  3.9e-08  3.2e-11  -1.96e-01  8.537105956e+01   8.651595180e+01   3.0e-11  199.21
+19  1.6e-10  1.3e-07  1.4e-11  -1.87e-01  1.138416872e+02   1.151769198e+02   1.3e-11  207.51
+20  1.6e-10  1.4e-07  1.4e-11  -1.64e-01  1.145561792e+02   1.158952936e+02   1.2e-11  222.47
+21  1.6e-10  1.3e-07  1.4e-11  -1.66e-01  1.146453904e+02   1.159849923e+02   1.2e-11  230.94
+22  1.6e-10  1.3e-07  1.4e-11  -1.67e-01  1.146676955e+02   1.160074195e+02   1.2e-11  239.50
+23  1.6e-10  1.3e-07  1.4e-11  -1.67e-01  1.146788496e+02   1.160186345e+02   1.2e-11  248.38
+24  1.6e-10  1.3e-07  1.4e-11  -1.67e-01  1.146844270e+02   1.160242425e+02   1.2e-11  257.74
+25  1.6e-10  1.3e-07  1.4e-11  -1.67e-01  1.146851241e+02   1.160249434e+02   1.2e-11  266.91
+26  1.6e-10  1.3e-07  1.4e-11  -1.67e-01  1.146854727e+02   1.160252939e+02   1.2e-11  275.94
+27  1.6e-10  1.3e-07  1.4e-11  -1.67e-01  1.146856470e+02   1.160254692e+02   1.2e-11  285.13
+28  1.6e-10  1.3e-07  1.4e-11  -1.67e-01  1.146856470e+02   1.160254692e+02   1.2e-11  294.55
+29  1.6e-10  1.3e-07  1.4e-11  -1.67e-01  1.146856470e+02   1.160254692e+02   1.2e-11  303.90
+30  1.6e-10  1.3e-07  1.4e-11  6.45e-01   1.146857156e+02   1.160255345e+02   1.2e-11  313.94
+Optimizer terminated. Time: 323.21  
+
+
+Interior-point solution summary
+  Problem status  : UNKNOWN
+  Solution status : UNKNOWN
+  Primal.  obj: 1.1468571557e+02    nrm: 2e+05    Viol.  con: 4e-05    var: 0e+00    barvar: 0e+00  
+  Dual.    obj: 1.1602553455e+02    nrm: 7e+06    Viol.  con: 0e+00    var: 3e-06    barvar: 3e-02  
+Optimizer summary
+  Optimizer                 -                        time: 323.21  
+    Interior-point          - iterations : 31        time: 323.21  
+    Simplex                 - iterations : 0         time: 0.00    
+    Mixed integer           - relaxations: 0         time: 0.00    
+
+ 
+Residual norm: 0.00022778
+ 
+       cpusec: 323.2150
+         iter: 31
+    feasratio: 0.6451
+         dinf: 0
+         pinf: 0
+       numerr: 2
+       relres: 2.2778e-04
+          eta: 9.8833e-11
+
+  [Hinf_gain P] dw 0: unknown, residual 2.3e-04, eta 9.9e-11, objective 57.342865, 761401 decision variables, 12240 rows, build 9.6 s, solve 324.3 s
+  [Hinf_gain P] unknown: gamma 57.342865 (certified upper bound: 0); numerical lower bound NaN at omega NaN; gap NaN; dual alignment NaN
+ROW mvw_hinfP_light_mr0: unknown value 57.342865 (ref 0.013507727, gap 424418.99 %), ndv 761401, m 12240, conv 3.8 s, solve 334.3 s;  raises 0

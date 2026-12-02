@@ -1,0 +1,52 @@
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath (line 96)
+In pietools_path_update (line 43)
+In run (line 112)
+In plate_study (line 30)] 
+--- mvvctl_hctrl_light_b16 (01-Dec-2026 08:38:39)
+reference 0.21583962 at om = 19.7391 (static 0)
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf₁(t,s₁,s₂)  <--  (∂/∂s₁)² (∂/∂s₂)²  x₁(t,s₁,s₂)
+   xf₂(t,s₁,s₂)  <--  (∂/∂s₁)² (∂/∂s₂)²  x₂(t,s₁,s₂)
+converted in 2.6 s: dim 2, T [2 2]
+D11:
+  2×1 opvar array with properties:
+
+            C: {[]}
+         vars: {1×0 cell}
+          dom: [0×2 double]
+    space_out: [1×0 logical]
+     space_in: [1×0 logical]
+      dim_out: 2
+       dim_in: 1
+
+D12:
+  2×1 opvar array with properties:
+
+            C: {[2×1 sopvar]}
+         vars: {1×0 cell}
+          dom: [0×2 double]
+    space_out: [1×0 logical]
+     space_in: [1×0 logical]
+      dim_out: 2
+       dim_in: 1
+
+D21:
+  0×1 opvar array with properties:
+
+            C: {0×1 cell}
+         vars: {1×0 cell}
+          dom: [0×2 double]
+    space_out: []
+     space_in: [1×0 logical]
+      dim_out: [0×1 double]
+       dim_in: 1
+
+ - lpi_ineq: 762525 decision variables in the certificate (Gram blocks [651 291 291 291 291], sized from opts.like); 765034 in the program.
+Size: 765035   12315
+ 
+
