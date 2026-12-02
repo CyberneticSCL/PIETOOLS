@@ -75,6 +75,9 @@ function ex_search(startsfile, tag, opts)
 %                   (PIETOOLS_PDE_Ex_3D_Coupled_Heat_Eq, light 'P': 28M
 %                   variables, 13.6 min, refused by the size gate) never
 %                   reached its later starts.
+% MMP, 12/02/2026: raises() accepts a vector lpi.ineq.dD (example 73 sets
+%                   [1 1 0]): the move dD+ raises every entry; the scalar test
+%                   d < 3 stopped the search of that row in && at its trades.
 if nargin<3,  opts = struct();  end
 post = isfield(opts,'post') && opts.post;                                   % MMP, 11/21/2026
 setappdata(0,'EXS_POST',post);                                              % MMP, 11/21/2026
@@ -492,7 +495,8 @@ for k = K
     if syn,  U = vecup(U,S,'lpi.var.deg',k,'vdeg+');  end
 end
 d = getf(S,'lpi.ineq.dD');
-if isnumeric(d) && d < 3,  U(end+1) = struct('name','dD+','S',setf(S,'lpi.ineq.dD',d+1),'fam','slack');  end
+% if isnumeric(d) && d < 3,  U(end+1) = struct('name','dD+','S',setf(S,'lpi.ineq.dD',d+1),'fam','slack');  end % MMP, 12/02/2026 (was)
+if isnumeric(d) && all(d < 3),  U(end+1) = struct('name','dD+','S',setf(S,'lpi.ineq.dD',d+1),'fam','slack');  end % MMP, 12/02/2026: vector dD, every entry raised
 P = getf(S,'lpi.ineq.psatz');  if ischar(P),  P = {P,P,P};  end
 up = struct('none','faces1','faces1','auto');
 for k = K
