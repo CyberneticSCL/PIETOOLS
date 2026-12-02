@@ -6,7 +6,7 @@ function [out_var,varargout] = pde_var(varargin)
 % OPTION 1
 % Call e.g.
 %   pde_var x1 x2 input w1 w2 output z1 control u1 sense y1 y2
-% This will asign to each of the specified variables (x1, x2, w1, etc.) a
+% This will assign to each of the specified variables (x1, x2, w1, etc.) a
 % pde_struct object representing a PDE variable. By default, this variable
 % will be a state variable, but this can be changed by adding
 %   input   - to set subsequent variables to exogenous inputs
