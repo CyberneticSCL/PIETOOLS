@@ -84,7 +84,7 @@ c=1;    b=.01;
 %   d/dt phi1(t,s) = phi2_{s}(t,s);
 %   d/dt phi2(t,s) = c*phi1_{s}(t,s) + s*w(t) -b*phi2(t,s);
 eq_dyn = [diff(x,t,1)==-x+u
-          diff(phi,t,1)==[0 1; c 0]*diff(phi,s,1)+[0;s]*w+[0 0;0 -b]*phi];
+          diff(phi,t,1)==[0 1; c^2 0]*diff(phi,s,1)+[0;s]*w+[0 0;0 -b]*phi];
 % Declare output equations
 %            z1(t) = int_{0}^{1} phi1(t,s)ds;
 %            z2(t) = u(t);
@@ -105,7 +105,7 @@ opts.plot = 'no';   % don't plot final solution
 opts.N = 8;         % expand solution using 8 Chebyshev polynomials
 opts.tf = 12;       % simulate up to t = 12
 opts.dt = 3*1e-2;   % use time step of 3*10^-2
-opts.intScheme = 1; % use backward differentiation formula for time integration
+%opts.intScheme = 1; % use backward differentiation formula for time integration
 
 % Declare initial values and values of disturbance and input.
 syms st sx                      % symbolic time and space variables
@@ -178,7 +178,7 @@ lpiscript(PIE,'stability',settings);                                        % YP
 % closed-loop system with state feedback u = K*v, for fundamental (PIE)
 % state v.
 %   [~, Kval, gam_CL] = lpiscript(PIE,'hinf-controller','light');           % YP, DJ, DB, MMP, 11/21/2026 (was)
-[~, Kval, gam_CL] = lpiscript(PIE,'hinf-controller','light');               % YP, DJ, DB, MMP, 11/21/2026
+[~, Kval, gam_CL] = lpiscript(PIE,'hinf-controller',settings);               % YP, DJ, DB, MMP, 11/21/2026
 
 % Now, we construct the closed-loop system using the controller obtained by
 % solving the above LPI and then re-runs the simulations to see if there
