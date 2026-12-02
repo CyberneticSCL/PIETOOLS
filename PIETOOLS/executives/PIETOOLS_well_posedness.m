@@ -1,7 +1,7 @@
 function [prog,P,R,omega,info] = PIETOOLS_well_posedness(PIE,settings)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % [PROG,P,R,OMEGA,INFO] = PIETOOLS_WELL_POSEDNESS(PIE,SETTINGS) tests
-% well-posedness of the 1-D PIE
+% well-posedness of the PIE                                                 % MMP, 11/30/2026
 %
 %       T x_t = A x
 %
@@ -14,14 +14,14 @@ function [prog,P,R,omega,info] = PIETOOLS_well_posedness(PIE,settings)
 % with P and R positive operators and omega = -settings.epneg. While the
 % solver returns UNKNOWN or INFEASIBLE, the program is rebuilt with the
 % degree of both slacks raised by one, up to settings.sop.max_raise_feas
-% (its 1-D entry; or max_raise) times.
+% (its entry of the dimension; or max_raise) times.                         % MMP, 11/30/2026
 %
 % INPUT
-% - PIE:      'pie_struct' object of a PIE in one spatial variable,
+% - PIE:      'pie_struct' object of a PIE (any number of variables),       % MMP, 11/30/2026
 %             initialized when its T is not yet an 'opvar' object; T and An
 %             'opvar' objects; its other operators are not used; K empty
 %             (a constraint K x = 0 on the state, e.g. periodic BCs, is an
-%             error); a PIE in two or more variables is an error;
+%             error);                                                       % MMP, 11/30/2026
 % - settings: (optional) 'struct' of LPI settings:
 %               lpi.pos   the storage row of P and R;
 %               eppos     the margin of P and of the surjectivity condition
@@ -86,6 +86,12 @@ function [prog,P,R,omega,info] = PIETOOLS_well_posedness(PIE,settings)
 % authorship, and a brief description of modifications
 %
 % Initial coding MMP, 10/08/2026
+% MMP, 11/30/2026: The error for a PIE in two or more variables removed
+%                (maintainer, 11/30): the two LPIs, the storage and the
+%                slacks are N-D; dw_feas and max_raise_feas are already
+%                reduced to the entry of the dimension by EXEC_TOOLS. The
+%                margin of R posed as a scalar: [1;1] was the 1-D layout
+%                (R^k, L2) and errors in two or more variables.
 
 % Default settings; complete the options of the executives; check the PIE
 if nargin<2 || isempty(settings)
@@ -97,7 +103,7 @@ label = 'well_posedness';
 st = exec_sop_settings(settings);
 if ~isa(PIE,'pie_struct'),  error('PIETOOLS_well_posedness:pie','The PIE should be a ''pie_struct''.');  end
 PIE = exec_pie(PIE);                        % every operator an 'opvar' or 0
-if PIE.dim>=2,  error('PIETOOLS_well_posedness:dim','Well-posedness analysis of PDEs in two or more variables is currently not supported.');   end
+% if PIE.dim>=2,  error('PIETOOLS_well_posedness:dim','Well-posedness analysis of PDEs in two or more variables is currently not supported.');   end % MMP, 11/30/2026 (was)
 % With a constraint K x = 0 (auxiliary states) the range of T - A is a
 % proper subspace: the surjectivity condition below cannot hold
 if isa(PIE.K,'opvar') && size(PIE.K,1)>0
@@ -113,7 +119,7 @@ if ~isempty(st.sop.eppos_stab),     eppos(:) = st.sop.eppos_stab;   end
 dwbase = st.sop.dw_P;
 if ~isempty(st.sop.dw_feas),    dwbase = st.sop.dw_feas(1);     end
 if ~isempty(st.sop.max_raise_feas)
-    st.sop.max_raise = st.sop.max_raise_feas(1);    % the 1-D entry
+    st.sop.max_raise = st.sop.max_raise_feas(1);    % the entry of the dimension (EXEC_TOOLS) % MMP, 11/30/2026
 end
 
 % The PIE operators, 'opvar' objects
@@ -167,7 +173,8 @@ end
         [prog,Rm] = tl.storage(prog,Tm,'in');
         I1 = tl.eye(1,eppos);
         Pm = Pm + I1;
-        Rm = Rm + tl.eye(2,[1;1]);
+%       Rm = Rm + tl.eye(2,[1;1]);                                          % MMP, 11/30/2026 (was)
+        Rm = Rm + tl.eye(2,1);      % margin 1 on every space (N-D)         % MMP, 11/30/2026
         % Dissipativity Dm1 <= 0 and surjectivity Dm2 >= 0
         Dm1 = Tm'*Pm*Am + Am'*Pm*Tm;
         if omega~=0,    Dm1 = Dm1 - 2*omega*(Tm'*Pm*Tm);    end

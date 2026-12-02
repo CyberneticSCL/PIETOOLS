@@ -112,6 +112,14 @@ function [prog,W,gam,R,Q,info] = PIETOOLS_H2_norm(PIE,settings,form)
 % MMP, 11/21/2026: info.aux returns the operators of the last pass, which an
 %                a posteriori check of the solve needs (maintainer, 11/21: in
 %                the toolbox).
+% MMP, 12/01/2026: An error when the trace space of the form (w for 'o',
+%                'oco'; z for 'c', 'cco') has a spatial variable: TRACE_RN
+%                sums the finite-dimensional block only, so such a bound
+%                omits the distributed part and is not an H2 norm; measured
+%                12/01: the 1-D heat with w in L2 gave 'oco' 3.0e-5 and 'o'
+%                4.5e-4 (exact 0.2041, which 'c' certifies), the 2-D heat
+%                'oco' 1.2e-5, all reported as certified. Record
+%                cleaning/private/settings_1116/nd_settings_1130/h2probe.
 
 % Default settings and form; check the PIE
 if nargin<2 || isempty(settings),  settings = lpisettings('light'); end
@@ -159,6 +167,18 @@ eppos = tl.eppos;
 % The PIE operators, 'opvar' objects, and the identities on w and z
 Tm = PIE.T;     Am = PIE.A;
 Bw = PIE.B1;    Cz = PIE.C1;
+% The trace runs over the space of w ('o', 'oco') or of z ('c', 'cco'),     % MMP, 12/01/2026
+% and TRACE_RN sums its finite-dimensional block only: with a spatial       % MMP, 12/01/2026
+% variable on that space the bound omits the rest and is not an H2 norm     % MMP, 12/01/2026
+% (1-D heat, w in L2: 'oco' 3.0e-5 certified, exact 0.2041), an error       % MMP, 12/01/2026
+trs = [];   trn = 'w';                                                      % MMP, 12/01/2026
+if any(strcmp(form,{'o','oco'})) && isa(Bw,'opvar'),   trs = Bw.space_in;    % MMP, 12/01/2026
+elseif any(strcmp(form,{'c','cco'})) && isa(Cz,'opvar'),  trs = Cz.space_out;  trn = 'z';  end % MMP, 12/01/2026
+if any(trs(:))                                                              % MMP, 12/01/2026
+    error('PIETOOLS_H2_norm:traceSpace',['The trace of form ''%s'' runs over ', ...
+        'the space of %s, which has a spatial variable; the LPI sums the ', ...
+        'finite-dimensional block only. Use a form whose trace space is R^n.'],form,trn); % MMP, 12/01/2026
+end                                                                         % MMP, 12/01/2026
 Iw = tl.ident(PIE.B1,2);    Iz = tl.ident(PIE.C1,1);
 
 % Build and solve, raising the slack degree while the solver returns

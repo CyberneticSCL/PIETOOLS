@@ -39,6 +39,9 @@
 %             'P' or 'Q'; absent or empty, 'Q';
 % - H2_norm_form: (optional) char, the form of the H2 norm LPI, 'o' or the
 %             coercive 'oco'; absent or empty, 'o'.
+% - Hinf_estimator_form, Hinf_control_form: (optional) char, the form of    % MMP, 12/01/2026
+%             the H-infinity synthesis LPI, 'P' or 'Q' (the direct form,    % MMP, 12/01/2026
+%             for a PIE that is PIE-to-PDE stable only); absent or empty, 'P'. % MMP, 12/01/2026
 %
 % OUTPUT (variables in the base workspace), per executive run:
 %   stability:       prog_stability, P_stability, info_stability;
@@ -89,6 +92,9 @@
 % authorship, and a brief description of modifications
 %
 % Initial coding MMP, 10/08/2026, from a script of DJ, 01/12/2025
+% MMP, 12/01/2026: Hinf_estimator_form and Hinf_control_form ('P' when
+%                absent, the former call) pass the form to the synthesis
+%                executives, which gained the direct form 'Q' this day.
 
 % The PIE: from the workspace, the GUI, or a PDE
 if ~exist('PIE','var')
@@ -185,6 +191,9 @@ if exist('Hinf_gain_form','var') && ~isempty(Hinf_gain_form),  gform = Hinf_gain
 % dual takes 'c' or 'cco' (the first letter o -> c)
 hform = 'o';
 if exist('H2_norm_form','var') && ~isempty(H2_norm_form),  hform = H2_norm_form;  end
+% The forms of the H-infinity synthesis LPIs, else 'P'                      % MMP, 12/01/2026
+eform = 'P';    if exist('Hinf_estimator_form','var') && ~isempty(Hinf_estimator_form),  eform = Hinf_estimator_form;  end % MMP, 12/01/2026
+cform = 'P';    if exist('Hinf_control_form','var') && ~isempty(Hinf_control_form),  cform = Hinf_control_form;  end % MMP, 12/01/2026
 
 % Run each executive, assigning its outputs in the base workspace
 for j=1:length(exec)
@@ -209,11 +218,13 @@ elseif strcmp(exec{j},'Hinf_gain_dual')
 elseif contains(exec{j},'Hinf_control')
     % The H-infinity synthesis executives
     outval = '[prog_control, K_control, Hinf_gain_control, P_control, Z_control, info_control]';
-    infun = 'PIETOOLS_Hinf_control(PIE,settings)';
+%   infun = 'PIETOOLS_Hinf_control(PIE,settings)';                          % MMP, 12/01/2026 (was)
+    infun = ['PIETOOLS_Hinf_control(PIE,settings,''',cform,''')'];          % MMP, 12/01/2026
     msg_out = 'The (optimal) feedback control gain operator has been saved as "K_control".';
 elseif contains(exec{j},'Hinf_estimator')
     outval = '[prog_estimator, L_estimator, Hinf_gain_estimator, P_estimator, Z_estimator, info_estimator]';
-    infun = 'PIETOOLS_Hinf_estimator(PIE,settings)';
+%   infun = 'PIETOOLS_Hinf_estimator(PIE,settings)';                        % MMP, 12/01/2026 (was)
+    infun = ['PIETOOLS_Hinf_estimator(PIE,settings,[],''',eform,''')'];     % MMP, 12/01/2026
     msg_out = 'The (optimal) estimator operator has been saved as "L_estimator".';
 elseif contains(exec{j},'H2_norm_o')  ||  strcmp(exec{j},'H2_norm')
     % The H2 norm in the form hform; the dual replaces its first letter by c

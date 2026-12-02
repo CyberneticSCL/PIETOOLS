@@ -1,7 +1,7 @@
 function [prog,L,gam,P,Z,W,info] = PIETOOLS_H2_estimator(PIE,settings)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % [PROG,L,GAM,P,Z,W,INFO] = PIETOOLS_H2_ESTIMATOR(PIE,SETTINGS) computes
-% an observer gain L for the 1-D PIE
+% an observer gain L for the PIE                                            % MMP, 11/30/2026
 %
 %       T x_t = A x + B1 w,      z = C1 x,      y = C2 x + D21 w
 %
@@ -23,12 +23,11 @@ function [prog,L,gam,P,Z,W,info] = PIETOOLS_H2_estimator(PIE,settings)
 % Ku with rows, e.g. from periodic boundary conditions) are not supported.
 %
 % INPUT
-% - PIE:      'pie_struct' object of a PIE in one spatial variable,
+% - PIE:      'pie_struct' object of a PIE (any number of variables),       % MMP, 11/30/2026
 %             initialized when its T is not yet an 'opvar' object; T, A,
 %             B1, C1, C2 and D21 'opvar' objects; Tw and D11 zero or
 %             absent; K, Kw, Ku empty or without rows; its other
-%             operators are not used; a PIE in
-%             two or more variables is an error; C2 with at least one row
+%             operators are not used; C2 with at least one row              % MMP, 11/30/2026
 %             (a sensed output), else an error;
 % - settings: (optional) 'struct' of LPI settings:
 %               lpi.pos   the storage row of P;
@@ -98,6 +97,10 @@ function [prog,L,gam,P,Z,W,info] = PIETOOLS_H2_estimator(PIE,settings)
 % MMP, 11/24/2026: Error for a PIE without sensed output (C2 without rows):
 %                no estimation is possible; the LPI was solved and a bound
 %                returned with no gain. Help: C2 needs a row.
+% MMP, 11/30/2026: The error for a PIE in two or more variables removed
+%                (maintainer, 11/30): the LPI, the storage, the slacks,
+%                TRACE_RN and GETOBSERVER (method 'qp') are N-D, so L is
+%                extracted in every dimension.
 
 % Default settings; check the PIE
 if nargin<2 || isempty(settings),  settings = lpisettings('light'); end
@@ -109,12 +112,12 @@ label = 'H2_estimator';
 
 % Complete the options of the executives and read the tools of the
 % dimension of the PIE (storage of P, margins, degrees of Z); boundary
-% disturbances, a PIE in two or more variables and D11 are errors
+% disturbances and D11 are errors                                           % MMP, 11/30/2026
 st = exec_sop_settings(settings);
 tl = exec_tools(PIE,st);    nv = tl.nv;
 st.sop = tl.sop;    % the options of this dimension
 if ~(PIE.Tw==0),    error('PIETOOLS_H2_estimator:Tw','The H2 LPI cannot be solved with disturbances at the boundary.');  end
-if nv>=2,           error('PIETOOLS_H2_estimator:dim2','H2 estimation of PIEs in two or more variables is not supported.'); end
+% if nv>=2,           error('PIETOOLS_H2_estimator:dim2','H2 estimation of PIEs in two or more variables is not supported.'); end % MMP, 11/30/2026 (was)
 if ~(PIE.D11==0),   error('PIETOOLS_H2_estimator:D11','Feedthrough D11 is not supported.');          end
 eppos = tl.eppos;
 

@@ -16,10 +16,20 @@ function test_executives(quick)
 %       PIETOOLS_stability and PIETOOLS_well_posedness certify, with
 %       the largest real part of the discretized spectrum at -pi^2/2 to 1e-3;
 %   (d) with QUICK false, PIETOOLS_stability (form 'P') certifies the
-%       2-D PIE  x_t = x_s1s1 + x_s2s2 + pi^2 x  with Dirichlet conditions.
+%       2-D PIE  x_t = x_s1s1 + x_s2s2 + pi^2 x  with Dirichlet conditions;
+%   (e) with QUICK false, the 3-D library examples at their shipped         % MMP, 11/30/2026
+%       settings: 74 (transport, direct form), 53 (reaction-diffusion,      % MMP, 11/30/2026
+%       stripped) certify, and the gain of 75 is a certified bound of       % MMP, 11/30/2026
+%       the exact value within a factor 4 (about 8 min in all).             % MMP, 11/30/2026
+%   (f) on the 1-D damped wave  u_tt = u_ss - 2 u_t + w, u(0) = u(1) = 0    % MMP, 12/01/2026
+%       (PIE-to-PDE stable only), the forms 'Q' of PIETOOLS_Hinf_estimator  % MMP, 12/01/2026
+%       (y = int u_t, z = int u) and PIETOOLS_Hinf_control (u through       % MMP, 12/01/2026
+%       s(1-s), z = [int u; u]) certify, and the closed loop with the       % MMP, 12/01/2026
+%       extracted gain certifies, by PIETOOLS_Hinf_gain 'Q', at most the    % MMP, 12/01/2026
+%       synthesis bound plus 1e-3 relative (about 10 s).                    % MMP, 12/01/2026
 %
 % INPUT
-% - quick:  (optional) logical, true (default) to skip check (d).
+% - quick:  (optional) logical, true (default) to skip checks (d) and (e).  % MMP, 11/30/2026
 %
 % OUTPUT
 % none; one printed line per check.
@@ -70,6 +80,19 @@ function test_executives(quick)
 % MMP, 11/12/2026: (b) takes the stock slack of light from
 %                LPISETTINGS_STOCK_SOP (sop.stock): it left the tiers (phase 2
 %                of the knob reduction). The same slack, so the same check.
+% MMP, 11/30/2026: (e) 3-D checks on the library examples 74, 53 and 75 with
+%                their shipped settings (maintainer, 11/30: test 3-D, the gains
+%                too); record cleaning/private/settings_1116/nd_settings_1130.
+% MMP, 12/01/2026: (b) the gain check against the stock value is one-sided
+%                (at most the stock bound): the 'Q' form of PIETOOLS_Hinf_gain
+%                is posed directly since 12/01/2026 and gives 0.0333257, 2e-4
+%                below the stock construction's 0.0333324.
+% MMP, 12/01/2026: (f) the direct forms 'Q' of the H-infinity estimator and
+%                controller (added this day) on the 1-D damped wave, with
+%                the closed loop of the extracted gain; the bound 1e-3 fails
+%                a controller extracted from K*Q' = Z (ratio 1.0072, the
+%                prototype defect), and passes the extraction from K*Q = Z
+%                (1.0005). Record cleaning/private/settings_1116/nd_settings_1130.
 
 % Settings, solver and messages; counter of passed checks
 if nargin<1,    quick = true;   end
@@ -130,7 +153,10 @@ st2.sop.slack = 'stock';                                                    % MM
 % executive without its pie_struct check, on pie2opvar(PIE), settings st.   % MMP, 11/07/2026
 gs = 0.03333235189;                         % stock PIETOOLS_Hinf_gain      % MMP, 11/07/2026
 [~,~,g,info] = PIETOOLS_Hinf_gain(PIE,st2);
-n = check(n,info.certified && abs(g-gs)<=1e-4*gs,sprintf('Hinf_gain stock slack %.8g vs stock %.8g',g,gs));
+% n = check(n,info.certified && abs(g-gs)<=1e-4*gs,sprintf('Hinf_gain stock slack %.8g vs stock %.8g',g,gs)); % MMP, 12/01/2026 (was)
+% One-sided since the 'Q' form is posed directly (PIETOOLS_Hinf_gain,       % MMP, 12/01/2026
+% 12/01/2026): its bound 0.0333257 is 2e-4 below the stock construction's   % MMP, 12/01/2026
+n = check(n,info.certified && g<=gs*(1+1e-4),sprintf('Hinf_gain stock slack %.8g vs stock %.8g (at most)',g,gs)); % MMP, 12/01/2026
 % evalc('[~,~,gs] = PIETOOLS_H2_norm_c(PIE,st);');                          % MMP, 11/07/2026 (was)
 gs = 0.05271563553;                         % stock PIETOOLS_H2_norm_c      % MMP, 11/07/2026
 % [~,~,g,~,~,info] = PIETOOLS_H2_norm_c_sop(PIE,st2);                      % MMP, 10/28/2026 (was)
@@ -164,6 +190,59 @@ if ~quick
 %   n = check(n,info.certified && isa(P,'opvar2d'),sprintf('stability_sop P (2-D): %s, nx %d',info.status,info.shape.nx)); % MMP, 11/04/2026 (was); MMP, 10/28/2026
     n = check(n,info.certified && isa(P,'opvar'),sprintf('stability P (2-D): %s, nx %d',info.status,info.shape.nx)); % MMP, 11/04/2026
 end
+% ---- (e) 3-D: the library examples, with their shipped settings           % MMP, 11/30/2026: BEGIN (e)
+if ~quick
+    % Example 74, transport with reaction, lam 1/4: the direct form at light
+    % (the storage form needs a multiplier of length 2 and cap_delta 2)
+    evalc('[PDE74,st74] = PIETOOLS_PDE_Ex_3D_Transport_Reaction_Eq(0,{});');
+    evalc('PIE74 = convert_PIETOOLS_PDE(PDE74);');
+    st74.sop.verbose = false;
+    [~,P,info] = PIETOOLS_stability(PIE74,st74,'Q');
+    n = check(n,info.certified && isa(P,'opvar'),sprintf('stability Q (3-D transport, lam 1/4): %s, nx %d',info.status,info.shape.nx));
+    % Example 53, reaction-diffusion (DD, DN, ND), lam 1: the storage form
+    % at stripped (about 2 min; light about 4.5 min)
+    evalc('[PDE53,st53] = PIETOOLS_PDE_Ex_3D_Reaction_Diffusion_Eq(0,{});');
+    evalc('PIE53 = convert_PIETOOLS_PDE(PDE53);');
+    st53.sop.verbose = false;
+    [~,P,info] = PIETOOLS_stability(PIE53,st53,'P');
+    n = check(n,info.certified && isa(P,'opvar'),sprintf('stability P (3-D reaction-diffusion, stripped): %s, nx %d',info.status,info.shape.nx));
+    % Example 75, the same plant with a distributed disturbance: the gain at
+    % its shipped settings, an upper bound of the exact 0.0540507 (the L2
+    % norm of the static kernel; 11/30/2026) within a factor 4
+    evalc('[PDE75,st75] = PIETOOLS_PDE_Ex_3D_Reaction_Diffusion_Disturbance(0,{});');
+    evalc('PIE75 = convert_PIETOOLS_PDE(PDE75);');
+    st75.sop.verbose = false;
+    [~,~,g,info] = PIETOOLS_Hinf_gain(PIE75,st75,'P');
+    n = check(n,info.certified && g>=0.0540507*(1-1e-6) && g<=4*0.0540507,sprintf('Hinf_gain P (3-D, shipped st): %.6g vs 0.0540507 exact, nx %d',g,info.shape.nx));
+end                                                                         % MMP, 11/30/2026: END (e)
+% ---- (f) the direct forms of the synthesis executives (1-D damped wave)   % MMP, 12/01/2026: BEGIN (f)
+% x1 = u in H2 with Dirichlet conditions, x2 = u_t in L2, w in L2[0,1]: 'P'
+% certifies no bound on this plant (PIE-to-PDE stable only)
+for ex = {'est','ctl'}
+    clear stateNameGenerator
+    x1 = pde_var(1,s,[0,1]);    x2 = pde_var(1,s,[0,1]);    wd = pde_var('in',1,s,[0,1]);
+    if strcmp(ex{1},'est')
+        zd = pde_var('out',1);   yd = pde_var('sense',1);
+        PDEw = [diff(x1,t,1)==x2;   diff(x2,t,1)==diff(x1,s,2)-2*x2+wd;
+                zd==int(x1,s,[0,1]);    yd==int(x2,s,[0,1]);    subs(x1,s,0)==0;    subs(x1,s,1)==0];
+    else
+        zd = pde_var('out',2);   ud = pde_var('control',1);
+        PDEw = [diff(x1,t,1)==x2;   diff(x2,t,1)==diff(x1,s,2)-2*x2+wd+(s*(1-s))*ud;
+                zd==[int(x1,s,[0,1]); ud];  subs(x1,s,0)==0;    subs(x1,s,1)==0];
+    end
+    evalc('PIEw = convert_PIETOOLS_PDE(PDEw);');
+    PIEc = PIEw;
+    if strcmp(ex{1},'est')      % the error system, D21 = 0: A + L*C2
+        [~,G,g,~,~,info] = PIETOOLS_Hinf_estimator(PIEw,st,'Q');
+        PIEc.A = PIEw.A + G*PIEw.C2;
+    else                        % the closed loop: A + B2*K, C1 + D12*K
+        [~,G,g,~,~,info] = PIETOOLS_Hinf_control(PIEw,st,'Q');
+        PIEc.A = PIEw.A + PIEw.B2*G;    PIEc.C1 = PIEw.C1 + PIEw.D12*G;
+    end
+    [~,~,gc,infoc] = PIETOOLS_Hinf_gain(PIEc,st,'Q');
+    n = check(n,info.certified && isa(G,'opvar') && infoc.certified && gc<=g*(1+1e-3), ...
+              sprintf('Hinf_%s Q (1-D damped wave): %s, gamma %.7g; closed loop %s, %.7g',ex{1},info.status,g,infoc.status,gc));
+end                                                                         % MMP, 12/01/2026: END (f)
 fprintf('test_executives: %d checks passed\n',n);
 end
 

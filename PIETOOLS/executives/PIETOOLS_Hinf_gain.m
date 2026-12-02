@@ -9,9 +9,13 @@ function [prog,R,gam,info] = PIETOOLS_Hinf_gain(PIE,settings,form,gain)
 % FORM selects the LPI; R is a positive operator (in 'Q' the generalized
 % storage T'*Q), Q a free operator:
 %
-%   'Q'   R >= 0, T'*Q = R,
-%         [-gam I, D11', B1'*Q; D11, -gam I, C1; Q'*B1, C1', A'*Q + Q'*A] <= 0;
-%   'Qd'  R >= 0, T*Q = R,
+%   'Q'   R >= 0, T'*Q = R,                                                 % MMP, 12/01/2026 (was)
+%         [-gam I, D11', B1'*Q; D11, -gam I, C1; Q'*B1, C1', A'*Q + Q'*A] <= 0; % MMP, 12/01/2026 (was)
+%   'Q'   R = (T'*Q + Q'*T)/2 >= 0 with T'*Q = Q'*T, Q free at sop.deg_Q    % MMP, 12/01/2026
+%         (the direct form, as PIETOOLS_STABILITY since 11/17/2026),        % MMP, 12/01/2026
+%         [-gam I, D11', B1'*Q; D11, -gam I, C1; Q'*B1, C1', A'*Q + Q'*A] <= 0; % MMP, 12/01/2026
+%   'Qd'  R >= 0, T*Q = R,                                                  % MMP, 12/01/2026 (was)
+%   'Qd'  R = (T*Q + Q'*T')/2 >= 0 with T*Q = Q'*T', Q free at sop.deg_Q,   % MMP, 12/01/2026
 %         [-gam I, D11, C1*Q; D11', -gam I, B1'; Q'*C1', B1, Q'*A' + A*Q] <= 0;
 %   'P'   R >= eppos I,
 %         [K11, D11', K13; D11, -gam I, C1; K13', C1', (R*A)'*T + T'*(R*A)] <= 0,
@@ -35,8 +39,7 @@ function [prog,R,gam,info] = PIETOOLS_Hinf_gain(PIE,settings,form,gain)
 %             variables, initialized when its T is not yet an 'opvar'
 %             object; T, Tw, A, B1, C1 and D11 'opvar' objects (Tw may be
 %             absent), and K, Kw, Ku empty or without rows; its other
-%             operators are not used; in two or more variables, Tw and B1
-%             not both nonzero;
+%             operators are not used;                                       % MMP, 11/30/2026
 % - settings: (optional) 'struct' of LPI settings:
 %               lpi.pos   the storage row of R, in every dimension;
 %                         settings_2d (optional) the 16-basis 2-D degrees,
@@ -125,6 +128,28 @@ function [prog,R,gam,info] = PIETOOLS_Hinf_gain(PIE,settings,form,gain)
 %                K; 'Qd' and 'Pd' are posed as 'Q' and 'P'."
 % DJ, 11/21/2026: Error for a PIE with an algebraic constraint (K, Kw, Ku
 %                with rows);
+% MMP, 11/30/2026: The error for Tw and B1 both nonzero in two or more
+%                variables removed (maintainer, 11/30: "a relic from the old
+%                form-specific executives"): the 'P' form adds the Tw terms
+%                by composition in every dimension. Measured 11/30: the 1-D
+%                heat with a boundary input, 1.3333335 (4/3 exact); the 2-D heat
+%                with an L2 boundary input, 0.2731 at light (0.2651 exact, status
+%                unknown); record cleaning/private/settings_1116/nd_settings_1130.
+% MMP, 12/01/2026: Form 'Q' posed directly, as PIETOOLS_stability since
+%                11/17/2026: Q free with the shape of T at sop.deg_Q ([] =
+%                lpi.var.deg), T'*Q = Q'*T, R = (T'*Q + Q'*T)/2 >= 0 by a
+%                slack sized from its own support, the KYP slack likewise,
+%                base raise 0. Replaced (kept as (was)): R from the storage
+%                row, Q at the degrees of R and the equality T'*Q = R, which
+%                leaves no feasible R in a structured 2-D or 3-D storage: the
+%                2-D gain rows of the library (PDE 45, 46, 47, 71) were
+%                UNKNOWN in every tier (Sister session, 11/18/2026) and the
+%                3-D damped wave UNKNOWN at m 58,776, while the direct form
+%                certifies the 2-D twin of the wave (maintainer, 12/01: "a
+%                failure of the code and needs to be fixed"); 'Qd' likewise on
+%                T' (02:55). 'P',
+%                'Pd' unchanged. Help: the 'Q' and 'Qd' lines. Record
+%                cleaning/private/settings_1116/nd_settings_1130.
 
 % Default settings, form and fixed gain
 if nargin<2 || isempty(settings),  settings = lpisettings('light'); end
@@ -143,10 +168,10 @@ tl = exec_tools(PIE,st);    nv = tl.nv;
 st.sop = tl.sop;    % the options of this dimension
 Tw0 = (PIE.Tw==0);
 
-% Check the form against the PIE: boundary disturbances and the dimension
-if nv>=2 && ~Tw0 && ~(PIE.B1==0)
-    error('PIETOOLS_Hinf_gain:TwB','The PIE takes both the input w and its derivative dw/dt; not supported in two or more variables.');
-end
+% Check the form against the PIE: boundary disturbances                     % MMP, 11/30/2026
+% if nv>=2 && ~Tw0 && ~(PIE.B1==0)                                          % MMP, 11/30/2026 (was)
+%     error('PIETOOLS_Hinf_gain:TwB','The PIE takes both the input w and its derivative dw/dt; not supported in two or more variables.'); % MMP, 11/30/2026 (was)
+% end                                                                       % MMP, 11/30/2026 (was)
 % The constraint K x = 0 on the state, if any (empty for most PIEs). The
 % % dual forms have no term for it: posed as the primal ones                % MMP, 11/21/2026 (was)
 % dual forms have no term for it: an error                                  % MMP, 11/21/2026
@@ -186,6 +211,12 @@ coercive = any(strcmp(form,{'P','Pd'}));
 
 % Degree raise of the slack and the fixed gain, if any
 dwbase = st.sop.dw_Q;   if coercive,    dwbase = st.sop.dw_P;   end
+% The direct 'Q' form: slacks sized from their own support, base raise 0,   % MMP, 12/01/2026
+% Q at sop.deg_Q ([] = lpi.var.deg), as PIETOOLS_stability (header)         % MMP, 12/01/2026
+if ~coercive,   dwbase = 0;     end     % 'Q', 'Qd'                          % MMP, 12/01/2026
+qdeg = st.sop.deg_Q;    if isempty(qdeg),   qdeg = st.lpi.var.deg;  end     % MMP, 12/01/2026
+if ~iscell(qdeg),   qdeg = {qdeg};  end                                     % MMP, 12/01/2026
+qdeg = qdeg{min(nv,end)};                                                   % MMP, 12/01/2026
 gfix = [];  if isfield(st.sop,'gam_fixed') && ~isempty(st.sop.gam_fixed) && st.sop.gam_fixed~=0,    gfix = st.sop.gam_fixed;    end
 
 % The PIE operators, 'opvar' objects, and the identities on w and z
@@ -269,14 +300,30 @@ end
             gamv = gfix;
         end
         % The positive operator R, with its margin
-        [prog,Rm] = tl.storage(prog,Tm,'out');
-        if ~isempty(e) && ~all(e==0),   Rm = Rm + tl.eye(1,e);     end
+%       [prog,Rm] = tl.storage(prog,Tm,'out');                              % MMP, 12/01/2026 (was)
+%       if ~isempty(e) && ~all(e==0),   Rm = Rm + tl.eye(1,e);     end      % MMP, 12/01/2026 (was)
+        if coercive                 % the direct forms build R from Q      % MMP, 12/01/2026
+            [prog,Rm] = tl.storage(prog,Tm,'out');                          % MMP, 12/01/2026
+            if ~isempty(e) && ~all(e==0),   Rm = Rm + tl.eye(1,e);     end  % MMP, 12/01/2026
+        end                                                                 % MMP, 12/01/2026
         % The KYP operator of FORM
         switch form
             case 'Q'
-                [sp,dm] = opvar_space_list(Tm,'out');
-                [prog,Qm] = lpivar(prog,dm,sp,tl.dom,get_lpivar_degs(Rm));
-                prog = lpi_eq(prog,Tm'*Qm-Rm);
+%               [sp,dm] = opvar_space_list(Tm,'out');                       % MMP, 12/01/2026 (was)
+%               [prog,Qm] = lpivar(prog,dm,sp,tl.dom,get_lpivar_degs(Rm));  % MMP, 12/01/2026 (was)
+%               prog = lpi_eq(prog,Tm'*Qm-Rm);                              % MMP, 12/01/2026 (was)
+                % The direct form (header): Q free with the shape of T at   % MMP, 12/01/2026
+                % deg_Q, T'*Q self-adjoint, R = (T'*Q + Q'*T)/2 >= 0 by a slack % MMP, 12/01/2026
+                % sized from its own support. Replaced: R from the storage row % MMP, 12/01/2026
+                % and the equality T'*Q = R, which leaves no feasible R in a % MMP, 12/01/2026
+                % structured 2-D or 3-D storage (the 2-D gain rows and the 3-D % MMP, 12/01/2026
+                % wave UNKNOWN; the stability form failed S3 the same way)  % MMP, 12/01/2026
+                [prog,Qm] = lpivar(prog,Tm,qdeg);          % Q, shape of T  % MMP, 12/01/2026
+                prog = lpi_eq(prog,Tm'*Qm - Qm'*Tm);       % self-adjoint   % MMP, 12/01/2026
+                Rm = 0.5*(Tm'*Qm + Qm'*Tm);                % the storage T'*Q % MMP, 12/01/2026
+                oR = struct('dw',dwbase+dw,'margin',st.sop.margin, ...      % MMP, 12/01/2026
+                            'cap',tl.capfor(Rm));                           % MMP, 12/01/2026
+                prog = lpi_ineq(prog,Rm,oR);               % R >= 0, own support % MMP, 12/01/2026
                 % The state block, with K'*Z + Z'*K if K is given
                 X33 = Am'*Qm + Qm'*Am;
                 if hasK,    [prog,X33] = exec_kmult(prog,X33,Kcon,Tm,tl.dom,Rm);    end
@@ -286,9 +333,18 @@ end
                 wblk = 1;
             case 'Qd'
                 % R = T*Q; the dual KYP operator
-                [sp,dm] = opvar_space_list(Tm,'out');
-                [prog,Qm] = lpivar(prog,dm,sp,tl.dom,get_lpivar_degs(Rm));
-                prog = lpi_eq(prog,Tm*Qm-Rm);
+%               [sp,dm] = opvar_space_list(Tm,'out');                       % MMP, 12/01/2026 (was)
+%               [prog,Qm] = lpivar(prog,dm,sp,tl.dom,get_lpivar_degs(Rm));  % MMP, 12/01/2026 (was)
+%               prog = lpi_eq(prog,Tm*Qm-Rm);                               % MMP, 12/01/2026 (was)
+                % The direct form on T' (header): Q free with the shape of  % MMP, 12/01/2026
+                % T' at deg_Q, T*Q self-adjoint, R = (T*Q + Q'*T')/2 >= 0 by a % MMP, 12/01/2026
+                % slack sized from its own support                          % MMP, 12/01/2026
+                [prog,Qm] = lpivar(prog,Tm',qdeg);                          % MMP, 12/01/2026
+                prog = lpi_eq(prog,Tm*Qm - Qm'*Tm');                        % MMP, 12/01/2026
+                Rm = 0.5*(Tm*Qm + Qm'*Tm');                                 % MMP, 12/01/2026
+                oR = struct('dw',dwbase+dw,'margin',st.sop.margin, ...      % MMP, 12/01/2026
+                            'cap',tl.capfor(Rm));                           % MMP, 12/01/2026
+                prog = lpi_ineq(prog,Rm,oR);                                % MMP, 12/01/2026
                 Km = [-(gamv*Iz),   Dzw,        Cz*Qm;
                        Dzw',        -(gamv*Iw), Bw';
                        Qm'*Cz',     Bw,         Qm'*Am' + Am*Qm];
@@ -323,6 +379,7 @@ end
             li = struct('tag',tag,'degrees',[],'terms',[]);
         else
             o = struct('like',Rm,'dw',dwbase+dw,'margin',st.sop.margin,'cap',tl.capfor(Km));
+            if ~coercive,   o = rmfield(o,'like');  end     % 'Q', 'Qd'     % MMP, 12/01/2026
             [prog,Nm,li] = lpi_ineq(prog,-Km,o);
         end
         % The objective gam, none at a fixed gain

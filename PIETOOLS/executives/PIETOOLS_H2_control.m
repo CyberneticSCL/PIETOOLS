@@ -1,7 +1,7 @@
 function [prog,K,gam,P,Z,W,info] = PIETOOLS_H2_control(PIE,settings)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % [PROG,K,GAM,P,Z,W,INFO] = PIETOOLS_H2_CONTROL(PIE,SETTINGS) computes a
-% state feedback u = K x for the 1-D PIE
+% state feedback u = K x for the PIE                                        % MMP, 11/30/2026
 %
 %       T x_t = A x + B1 w + B2 u,      z = C1 x + D12 u
 %
@@ -19,12 +19,12 @@ function [prog,K,gam,P,Z,W,info] = PIETOOLS_H2_control(PIE,settings)
 % settings.sop.max_raise times.
 %
 % INPUT
-% - PIE:      'pie_struct' object of a PIE in one spatial variable,
+% - PIE:      'pie_struct' object of a PIE (any number of variables),       % MMP, 11/30/2026
 %             initialized when its T is not yet an 'opvar' object; T, A,
 %             B1, B2, C1 and D12 'opvar' objects; Tw, Tu and D11 zero or
 %             absent; K empty (a constraint K x = 0 on the state, e.g.
 %             periodic BCs, is an error); its other operators are not
-%             used; a PIE in two or more variables is an error;
+%             used;                                                         % MMP, 11/30/2026
 % - settings: (optional) 'struct' of LPI settings:
 %               lpi.pos   the storage row of P;
 %               lpi.var   field deg, a 1x3 'cell': deg{1} the degrees of
@@ -88,6 +88,10 @@ function [prog,K,gam,P,Z,W,info] = PIETOOLS_H2_control(PIE,settings)
 % authorship, and a brief description of modifications
 %
 % Initial coding MMP, 10/08/2026
+% MMP, 11/30/2026: The error for a PIE in two or more variables removed
+%                (maintainer, 11/30): the LPI, the storage, the slacks,
+%                TRACE_RN and GETCONTROLLER (method 'qp') are N-D, so K is
+%                extracted in every dimension.
 
 % Default settings; check the PIE
 if nargin<2 || isempty(settings),  settings = lpisettings('light'); end
@@ -98,13 +102,13 @@ PIE = exec_pie(PIE);                        % every operator an 'opvar' or 0
 label = 'H2_control';
 
 % Complete the options of the executives and read the tools of the
-% dimension of the PIE (storage of P, margins, degrees of Z); a PIE in two
-% or more variables, boundary inputs, D11 and a constraint K are errors
+% dimension of the PIE (storage of P, margins, degrees of Z); boundary      % MMP, 11/30/2026
+% inputs, D11 and a constraint K are errors                                 % MMP, 11/30/2026
 st = exec_sop_settings(settings);
 tl = exec_tools(PIE,st);    nv = tl.nv;
 st.sop = tl.sop;    % the options of this dimension
 if ~(PIE.Tw==0),    error('PIETOOLS_H2_control:Tw','The H2 LPI cannot be solved with disturbances at the boundary.');  end
-if nv>=2,           error('PIETOOLS_H2_control:dim2','H2 control of PIEs in two or more variables is not supported.');    end
+% if nv>=2,           error('PIETOOLS_H2_control:dim2','H2 control of PIEs in two or more variables is not supported.');    end % MMP, 11/30/2026 (was)
 if ~(PIE.Tu==0),    error('PIETOOLS_H2_control:Tu','Inputs at the boundary are not supported.');   end
 if ~(PIE.D11==0),   error('PIETOOLS_H2_control:D11','Feedthrough D11 is not supported.');          end
 % A constraint K x = 0 on the state (e.g. periodic BCs) cannot be imposed
