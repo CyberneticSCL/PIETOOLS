@@ -1,13 +1,6 @@
 function [PDE_t,st] = PIETOOLS_PDE_Ex_Reaction_Diffusion_Boundary_ODE_Control(GUI,params) % MMP, 11/21/2026
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
-% [PDE_t,ST] = PIETOOLS_PDE_EX_REACTION_DIFFUSION_BOUNDARY_ODE_CONTROL(GUI,
-% PARAMS) returns the reaction-diffusion equation below, controlled at
-% s = 1 through the ODE state x, with disturbance w and regulated output
-% z, as a 'pde_struct' object, and the recommended settings ST of its
-% H-infinity optimal controller synthesis. It sets Hinf_control = 1 in the
-% base workspace; a nonzero GUI prints that no GUI representation exists.
-%
 % INPUT
 % - GUI:        Binary index {0,1} indicating whether or not a GUI
 %               implementation of the example should be produced.
@@ -17,8 +10,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Reaction_Diffusion_Boundary_ODE_Control(GU
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based 
 %               format.
-% - st:         example-specific settings (lpisettings structure)       % MMP, 11/21/2026
-%               for the tests this file names                               % MMP, 11/21/2026
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
 %
 % %---------------------------------------------------------------------% %
 % % Example reaction-diffusion equation with boundary control through ODE
@@ -61,6 +53,8 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Reaction_Diffusion_Boundary_ODE_Control(GU
 % MMP, 11/21/2026: Changes since PIETOOLS 2025: second output st, the
 %   recommended settings of the H-infinity optimal controller synthesis;
 %   help revised, license added.
+% MMP, 12/02/2026: help reduced to the interface and the model with its
+%   reference (public release); notes on tests and development removed.
 % function [PDE_t] = PIETOOLS_PDE_Ex_Reaction_Diffusion_Boundary_ODE_Control(GUI,params) % MMP, 11/21/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE

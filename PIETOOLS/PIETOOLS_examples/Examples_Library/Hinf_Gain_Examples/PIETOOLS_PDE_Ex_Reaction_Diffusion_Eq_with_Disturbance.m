@@ -1,14 +1,6 @@
 function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Reaction_Diffusion_Eq_with_Disturbance(GUI,params) % MMP, 11/21/2026
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
-% [PDE_t,PDE_b,ST] = PIETOOLS_PDE_EX_REACTION_DIFFUSION_EQ_WITH_DISTURBANCE(
-% GUI,PARAMS) returns the reaction-diffusion PDE below, with disturbance w
-% and integral output z, in the term-based and in the batch format, and
-% the recommended settings ST of its H-infinity gain test. It sets
-% Hinf_gain = 1 and Hinf_gain_form = 'Q' (generalized storage T'Q) in the
-% base workspace. With GUI = 1 it also loads the associated GUI save file
-% into a new PIETOOLS_PDE_GUI window.
-%
 % INPUT
 % - GUI:        Binary index {0,1} indicating whether or not a GUI
 %               implementation of the example should be produced.
@@ -20,8 +12,7 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Reaction_Diffusion_Eq_with_Disturban
 %               format.
 % - PDE_b:      PDE structure defining the example system in the batch
 %               format.
-% - st:         example-specific settings (lpisettings structure)       % MMP, 11/21/2026
-%               for the tests this file names                               % MMP, 11/21/2026
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
 %
 % %---------------------------------------------------------------------% %
 % % Diffusion-Reaction equation from Shivakumar (Example 3):
@@ -67,6 +58,8 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Reaction_Diffusion_Eq_with_Disturban
 %   st do not certify the gain with SeDuMi and the light tier does; help
 %   revised (stated gain 8.1069 corrected to 8.2141, with its formula),
 %   license added.
+% MMP, 12/02/2026: help reduced to the interface and the model with its
+%   reference (public release); notes on tests and development removed.
 % function [PDE_t,PDE_b] = PIETOOLS_PDE_Ex_Reaction_Diffusion_Eq_with_Disturbance(GUI,params) % MMP, 11/21/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE

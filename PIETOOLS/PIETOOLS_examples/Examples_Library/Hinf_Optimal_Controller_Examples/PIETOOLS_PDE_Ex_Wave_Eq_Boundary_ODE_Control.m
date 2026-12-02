@@ -1,13 +1,6 @@
 function [PDE_t,st] = PIETOOLS_PDE_Ex_Wave_Eq_Boundary_ODE_Control(GUI,params) % MMP, 11/21/2026
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
-% [PDE_t,ST] = PIETOOLS_PDE_EX_WAVE_EQ_BOUNDARY_ODE_CONTROL(GUI,PARAMS)
-% returns the wave equation below, controlled at s = 1 through the ODE
-% state xo, with disturbance w and regulated output z, as a 'pde_struct'
-% object, and the recommended settings ST of its H-infinity optimal
-% controller synthesis. It sets Hinf_control = 1 in the base workspace; a
-% nonzero GUI prints that no GUI representation exists.
-%
 % INPUT
 % - GUI:        Binary index {0,1} indicating whether or not a GUI
 %               implementation of the example should be produced.
@@ -17,8 +10,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Wave_Eq_Boundary_ODE_Control(GUI,params) %
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system declared with 
 %               pde_var input format.
-% - st:         example-specific settings (lpisettings structure)       % MMP, 11/21/2026
-%               for the tests this file names                               % MMP, 11/21/2026
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
 %
 % %---------------------------------------------------------------------% %
 % % Wave Equation with boundary control through ODE
@@ -63,6 +55,8 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Wave_Eq_Boundary_ODE_Control(GUI,params) %
 %   recommended settings of the H-infinity optimal controller synthesis;
 %   help revised (order of the regulated outputs corrected to the code),
 %   license added.
+% MMP, 12/02/2026: help reduced to the interface and the model with its
+%   reference (public release); notes on tests and development removed.
 % function [PDE_t] = PIETOOLS_PDE_Ex_Wave_Eq_Boundary_ODE_Control(GUI,params) % MMP, 11/21/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE

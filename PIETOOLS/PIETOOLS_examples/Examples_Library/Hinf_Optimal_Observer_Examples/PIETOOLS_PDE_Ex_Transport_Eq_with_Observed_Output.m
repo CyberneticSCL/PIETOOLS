@@ -1,14 +1,6 @@
 function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Transport_Eq_with_Observed_Output(GUI,params) % MMP, 11/21/2026
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
-% [PDE_t,PDE_b,ST] = PIETOOLS_PDE_EX_TRANSPORT_EQ_WITH_OBSERVED_OUTPUT(GUI,
-% PARAMS) returns the transport equation below, with disturbance w,
-% regulated output z and measured output y, in the term-based and in the
-% batch format, and the recommended settings ST of its H-infinity optimal
-% estimator synthesis. It sets Hinf_estimator = 1 in the base workspace.
-% With GUI = 1 it also loads the associated GUI save file into a new
-% PIETOOLS_PDE_GUI window.
-%
 % INPUT
 % - GUI:        Binary index {0,1} indicating whether or not a GUI
 %               implementation of the example should be produced.
@@ -20,8 +12,7 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Transport_Eq_with_Observed_Output(GU
 %               format.
 % - PDE_b:      PDE structure defining the example system in the batch
 %               format.
-% - st:         example-specific settings (lpisettings structure)       % MMP, 11/21/2026
-%               for the tests this file names                               % MMP, 11/21/2026
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
 %
 % %---------------------------------------------------------------------% %
 % % Example 1D transport:
@@ -63,6 +54,8 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Transport_Eq_with_Observed_Output(GU
 %   recommended settings of the H-infinity optimal estimator synthesis;
 %   help revised (disturbance term corrected to the w(t) of the code),
 %   license added.
+% MMP, 12/02/2026: help reduced to the interface and the model with its
+%   reference (public release); notes on tests and development removed.
 % function [PDE_t,PDE_b] = PIETOOLS_PDE_Ex_Transport_Eq_with_Observed_Output(GUI,params) % MMP, 11/21/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE

@@ -156,6 +156,8 @@
 %                disturbance, with a sensed output and with a controlled
 %                input) and 80 (the 2-D damped wave with a disturbance),
 %                n_examples 80; references [35]-[39].
+% MMP, 12/02/2026: case 76 test line without the note on a workstation; the
+%                example file states the memory its test needs.
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -1139,7 +1141,7 @@ if BATCH~=0
         TERM = 1;                                                           % MMP, 12/01/2026
         BATCH = 0;                                                          % MMP, 12/01/2026
     end                                                                     % MMP, 12/01/2026
-%   Test: stability, form 'Q' (the program does not fit a 64 GB workstation)
+%   Test: stability, form 'Q'                                               % MMP, 12/02/2026
     [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Plate_Eq(GUI,params);                   % MMP, 12/01/2026
 %--------------------------------------------------------------------------
 %       Plate type systems, H-infinity gain

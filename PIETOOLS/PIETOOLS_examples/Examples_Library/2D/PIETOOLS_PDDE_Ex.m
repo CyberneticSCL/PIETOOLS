@@ -1,14 +1,6 @@
 function [PDE_t,st] = PIETOOLS_PDDE_Ex(GUI,params)                          % MMP, 11/21/2026
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDDE Examples
-% [PDE_t,ST] = PIETOOLS_PDDE_EX(GUI,PARAMS) returns the 1-D heat equation
-% with two delayed reaction terms below, the delays written as transport
-% states in a second variable s2, as a 'pde_struct' object, and the
-% recommended settings ST of its H2 norm test. It sets H2_norm = 1,
-% H2_norm_dual = 1 and H2_norm_form = 'oco' (dual form 'cco') in the base
-% workspace; a nonzero GUI prints that no GUI representation exists. The
-% delays tau are set before PARAMS is evaluated, so PARAMS can change them.
-%
 % INPUT
 % - GUI:        Binary index {0,1} indicating whether or not a GUI
 %               implementation of the example should be produced.
@@ -18,8 +10,7 @@ function [PDE_t,st] = PIETOOLS_PDDE_Ex(GUI,params)                          % MM
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based 
 %               format.
-% - st:         example-specific settings (lpisettings structure)       % MMP, 11/21/2026
-%               for the tests this file names                               % MMP, 11/21/2026
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
 %
 % %---------------------------------------------------------------------% %
 % Original 1D PDE: x1_{t}(t,s1) = x1_{s1s1}(t,s1) - 20 x1(t,s1) - 4 x2(t,s1,-1) - 0.1x3(t,s1,-1) + s1(s1-\pi)w(t);
@@ -63,6 +54,8 @@ function [PDE_t,st] = PIETOOLS_PDDE_Ex(GUI,params)                          % MM
 %   the base workspace; the delays tau are set before params is evaluated,
 %   so params can change them; the unused pvar s t removed; help corrected
 %   (states x2, x3, output over [0,pi]), license added.
+% MMP, 12/02/2026: help reduced to the interface and the model with its
+%   reference (public release); notes on tests and development removed.
 % function [PDE_t] = PIETOOLS_PDDE_Ex(GUI,params)                           % MMP, 11/21/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE

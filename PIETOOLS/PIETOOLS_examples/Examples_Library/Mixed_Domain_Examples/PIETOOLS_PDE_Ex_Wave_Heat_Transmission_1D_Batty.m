@@ -1,14 +1,6 @@
 function [PDE_t,st] = PIETOOLS_PDE_Ex_Wave_Heat_Transmission_1D_Batty(GUI,params)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
-% [PDE_t,ST] = PIETOOLS_PDE_EX_WAVE_HEAT_TRANSMISSION_1D_BATTY(GUI,PARAMS)
-% returns the 1-D wave-heat transmission problem below, the wave
-% reflected onto [0,1] in Riemann form, as a 'pde_struct' object, and the
-% recommended settings ST of its stability test. It sets stability = 1 and
-% stability_form = 'P' (storage <T x, P T x>, P >= eppos I) in the base
-% workspace; PARAMS sets nothing (no parameter), and a nonzero GUI prints
-% that no GUI representation exists.
-%
 % INPUT
 % - GUI:        Binary index {0,1} indicating whether or not a GUI
 %               implementation of the example should be produced.
@@ -18,12 +10,11 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Wave_Heat_Transmission_1D_Batty(GUI,params
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based
 %               format.
-% - st:         recommended settings (lpisettings structure) for the
-%               test this file names.
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
 %
 % %---------------------------------------------------------------------% %
 % % Wave-heat transmission in 1D (Batty, Paunonen, Seifert 2016, Dirichlet
-% % variant of Sec. 5; Zhang, Zuazua 2004) [read]:
+% % variant of Sec. 5; Zhang, Zuazua 2004):                                 % MMP, 12/02/2026
 % % PDE         u_{tt} = u_{xx}  on x in [-1,0];   w_{t} = w_{xx}  on x in [0,1]
 % % With BCs    u(t,-1) = 0;   w(t,1) = 0;
 % %             u_{t}(t,0) = w(t,0);   u_{x}(t,0) = w_{x}(t,0).
@@ -34,10 +25,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Wave_Heat_Transmission_1D_Batty(GUI,params
 % % With BCs    v(t,s1=1) = 0;   e(t,s1=0) = -w_{s1}(t,0);
 % %             w(t,s1=1) = 0;   w(t,s1=0) = v(t,s1=0).
 % %
-% % Known result [read]: the energy is non-increasing and decays as
-% % o(t^{-4}) for classical solutions, a sharp rate; the semigroup is not
-% % exponentially stable (spectrum in the open left half-plane,
-% % approaching the imaginary axis). No parameter threshold.
+% % Stable, not exponentially stable: the energy decays as o(t^{-4}).       % MMP, 12/02/2026
 % %---------------------------------------------------------------------% %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -66,6 +54,8 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Wave_Heat_Transmission_1D_Batty(GUI,params
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding MMP - 11/17/2026
+% MMP, 12/02/2026: help reduced to the interface and the model with its
+%   reference (public release); notes on tests and development removed.
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');

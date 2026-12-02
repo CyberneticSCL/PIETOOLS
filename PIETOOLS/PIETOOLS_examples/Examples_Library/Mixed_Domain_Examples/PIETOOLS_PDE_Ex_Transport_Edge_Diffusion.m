@@ -1,13 +1,6 @@
 function [PDE_t, st] = PIETOOLS_PDE_Ex_Transport_Edge_Diffusion(GUI,params)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
-% [PDE_t,ST] = PIETOOLS_PDE_EX_TRANSPORT_EDGE_DIFFUSION(GUI,PARAMS) returns
-% the transport equation on an edge driving a diffusion in the normal
-% direction below, as a 'pde_struct' object, and (second output) the
-% recommended settings ST of its stability test. It sets stability = 1 and
-% stability_form = 'Q' (generalized storage T'Q) in the base workspace; a
-% nonzero GUI prints that no GUI representation exists.
-%
 % INPUT
 % - GUI:        Binary index {0,1} indicating whether or not a GUI
 %               implementation of the example should be produced.
@@ -17,8 +10,7 @@ function [PDE_t, st] = PIETOOLS_PDE_Ex_Transport_Edge_Diffusion(GUI,params)
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based
 %               format.
-% - st:         (optional) recommended settings (lpisettings
-%               structure) for the stability test of this example.
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
 %
 % %---------------------------------------------------------------------% %
 % % Transport on an edge driving a diffusion in the normal direction:
@@ -26,15 +18,9 @@ function [PDE_t, st] = PIETOOLS_PDE_Ex_Transport_Edge_Diffusion(GUI,params)
 % %             x2_{t}(t,s1,s2) = x2_{s2s2} + r2*x2;      (s1,s2) in [0,1]^2
 % % With BCs    x1(t,s1=0) = 0;
 % %             x2(t,s1,s2=0) = x1(t,s1);   x2(t,s1,s2=1) = 0.
-% % x2 carries no derivative in s1 (order 0 in s1, 2 in s2).
 % %
 % % Parameter r2 can be set; default r2 = 0.9*r2*.
-% %
-% % Threshold [derived]: x1(t,.) = 0 for t >= 1 (transport with zero
-% % inflow); from then on each slice x2(t,s1,.) obeys the Dirichlet heat
-% % equation on [0,1] with reaction r2, with eigenvalues r2 - k^2*pi^2,
-% % k >= 1:
-% %   exponentially stable iff r2 < r2* = pi^2.
+% % Exponentially stable if and only if r2 < r2* = pi^2.                    % MMP, 12/02/2026
 % %---------------------------------------------------------------------% %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -63,6 +49,9 @@ function [PDE_t, st] = PIETOOLS_PDE_Ex_Transport_Edge_Diffusion(GUI,params)
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding MMP - 11/17/2026
+% MMP, 12/02/2026: help reduced to the interface and the model with its
+%   reference (public release); notes on tests and development removed.
+% MMP, 12/02/2026: estimated memory requirement of the stated settings.
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -99,6 +88,7 @@ PDE_t = [diff(x1,'t')==-diff(x1,s1);
 
 % Example-specific settings (second output only): the light tier, with
 if nargout>1
+% Estimated memory requirement: about 2 GB.                                 % MMP, 12/02/2026
     st = lpisettings('light');
     st.lpi.ineq.dD = 0;             % slack lift degree at its minimum Dmin
     st.sop.deg_Q{2} = 2;            % Q of degree 2

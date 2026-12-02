@@ -1,14 +1,6 @@
 function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Heat_Eq_with_ODE_Tang(GUI,params) % DB, MMP, 11/21/2026
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
-% [PDE_t,PDE_b,ST] = PIETOOLS_PDE_EX_HEAT_EQ_WITH_ODE_TANG(GUI,PARAMS)
-% returns the ODE-heat equation system below, coupled through both
-% boundaries, in the term-based and in the batch format, and the
-% recommended settings ST of its stability test. It sets stability = 1
-% and stability_form = 'Q' (generalized storage T'Q) in the base
-% workspace. With GUI = 1 it also loads the associated GUI save file into
-% a new PIETOOLS_PDE_GUI window.
-%
 % INPUT
 % - GUI:        Binary index {0,1} indicating whether or not a GUI
 %               implementation of the example should be produced.
@@ -20,8 +12,7 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Heat_Eq_with_ODE_Tang(GUI,params) % 
 %               format.
 % - PDE_b:      PDE structure defining the example system in the batch
 %               format.
-% - st:         example-specific settings (lpisettings structure)       % DB, MMP, 11/21/2026
-%               for the tests this file names                               % DB, MMP, 11/21/2026
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
 %
 % %---------------------------------------------------------------------% %
 % % Coupled ODE-PDE system from Tang (see reference below):
@@ -64,6 +55,8 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Heat_Eq_with_ODE_Tang(GUI,params) % 
 %   the help states the BCs x(0) = -xo, x(1) = k*xo; new output st, the
 %   recommended settings of the stability test; stability_form = 'Q' set
 %   in the base workspace; help and comments revised.
+% MMP, 12/02/2026: help reduced to the interface and the model with its
+%   reference (public release); notes on tests and development removed.
 % function [PDE_t,PDE_b] = PIETOOLS_PDE_Ex_Heat_Eq_with_ODE_Tang(GUI,params) % DB, MMP, 11/21/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE

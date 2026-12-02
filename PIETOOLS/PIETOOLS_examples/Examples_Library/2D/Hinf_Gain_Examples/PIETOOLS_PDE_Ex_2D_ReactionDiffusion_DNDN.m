@@ -1,14 +1,6 @@
 function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_ReactionDiffusion_DNDN(GUI,params) % MMP, 11/21/2026
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
-% [PDE_t,ST] = PIETOOLS_PDE_EX_2D_REACTIONDIFFUSION_DNDN(GUI,PARAMS)
-% returns the 2-D reaction-diffusion equation below, with disturbance w,
-% integral output z, Dirichlet BCs at s1 = a, s2 = c and Neumann BCs at
-% s1 = b, s2 = d, as a 'pde_struct' object, and the recommended settings
-% ST of its H-infinity gain test. It sets Hinf_gain = 1 and Hinf_gain_form
-% = 'P' (storage <T x, R T x>, R >= eppos I) in the base workspace; a
-% nonzero GUI prints that no GUI representation exists.
-%
 % INPUT
 % - GUI:        Binary index {0,1} indicating whether or not a GUI
 %               implementation of the example should be produced.
@@ -18,8 +10,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_ReactionDiffusion_DNDN(GUI,params) % MM
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based 
 %               format.
-% - st:         example-specific settings (lpisettings structure)       % MMP, 11/21/2026
-%               for the tests this file names                               % MMP, 11/21/2026
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
 %
 % %---------------------------------------------------------------------% %
 % % Reaction-diffusion input-output-PDE with 
@@ -70,6 +61,9 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_ReactionDiffusion_DNDN(GUI,params) % MM
 %   recommended settings of the H-infinity gain test; Hinf_gain_form = 'P'
 %   set in the base workspace; help revised, its L2-gain formula corrected
 %   to mu_{m,n}; license added.
+% MMP, 12/02/2026: help reduced to the interface and the model with its
+%   reference (public release); notes on tests and development removed.
+% MMP, 12/02/2026: estimated memory requirement of the stated settings.
 % function [PDE_t] = PIETOOLS_PDE_Ex_2D_ReactionDiffusion_DNDN(GUI,params)  % MMP, 11/21/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
@@ -138,6 +132,7 @@ PDE_t = [diff(x,'t')==r*x+nu*(diff(x,s1,2)+diff(x,s2,2))+w;
 % (heavy tier; storage on the 2-D space from the basis operators aa and bb
 % only, a the multiplier, b the integral, with theta-lengths [2 2] and
 % [1 1] of their monomial vectors; slack lift degree at its minimum Dmin)
+% Estimated memory requirement: about 2 GB.                                 % MMP, 12/02/2026
 st = lpisettings('heavy');                                                  % MMP, 11/21/2026
 st.lpi.pos.len_sos{2} = [2 2;1 1;0 0];                                      % MMP, 11/21/2026
 st.lpi.pos.patterns{2} = 'uniform';                                         % MMP, 11/21/2026

@@ -1,16 +1,6 @@
 function [PDE_t,st] = PIETOOLS_PDE_Ex_3D_Damped_Wave_Eq(GUI,params)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
-% [PDE_t,ST] = PIETOOLS_PDE_EX_3D_DAMPED_WAVE_EQ(GUI,PARAMS) returns the
-% 3-D damped wave equation below, as a first-order system in the
-% displacement x1 and the velocity x2 (both twice differentiable, as in
-% the 2-D damped wave example), with a distributed disturbance w, the
-% integral output z, and x = 0 at s_j = 0 and x_{s_j} = 0 at s_j = 1 in
-% every direction, as a 'pde_struct' object, and the recommended settings
-% ST of its tests. It sets stability = 1, stability_form = 'Q' and
-% Hinf_gain = 0 in the base workspace; a nonzero GUI prints that no GUI
-% representation exists.
-%
 % INPUT
 % - GUI:        Binary index {0,1} indicating whether or not a GUI
 %               implementation of the example should be produced.
@@ -20,8 +10,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_3D_Damped_Wave_Eq(GUI,params)
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based
 %               format.
-% - st:         recommended settings (lpisettings structure) for the tests
-%               this file names.
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
 %
 % %---------------------------------------------------------------------% %
 % % 3D damped wave equation, first-order form:
@@ -32,32 +21,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_3D_Damped_Wave_Eq(GUI,params)
 % %             j = 1, 2, 3   (dirichlet = 1: x1 = x2 = 0 on every face).
 % %
 % % Parameters c (wave speed), a (damping) and dirichlet can be set.
-% %
-% % The wave is PIE-to-PDE stable, not PIE stable: no storage coercive on
-% % the fundamental state decays, so the stability test runs in the
-% % direct form (stability_form 'Q'). The gain test is off: the 'Q' form of
-% % PIETOOLS_Hinf_gain builds its storage R from the storage row and imposes
-% % T'*Q = R, and on this plant it returns unknown in two and three variables
-% % (it certifies the twin in one variable); a Q posed directly, as in
-% % PIETOOLS_stability, certifies the two-variable twin and is not in the
-% % gain executive.
-% %
-% % Modes (dirichlet = 0): products sin((k1-1/2)*pi*s1) sin((k2-1/2)*pi*s2)
-% % sin((k3-1/2)*pi*s3), kj >= 1, with Laplacian eigenvalue mu_k =
-% % pi^2*((k1-1/2)^2 + (k2-1/2)^2 + (k3-1/2)^2) >= 3*pi^2/4; each mode obeys
-% % q'' + 2*a*q' + c^2*mu_k*q = 0, so for a^2 < 3*pi^2*c^2/4 every mode is
-% % underdamped and the decay rate is exactly a; the system is
-% % exponentially stable if and only if a > 0.
-% % Transfer operator from w in L2 to z: norm(G(i*om)) = sqrt(sum_k phat_k^2 /
-% % abs(c^2*mu_k - om^2 + 2*a*i*om)^2), phat_k^2 = prod_j 2/((kj-1/2)^2*pi^2).
-% % For a = 1, c = 1 the H-infinity norm is the resonance peak at om = 2.328,
-% % 0.145568 (static gain 0.0999485); for a = 2, c = 1 the peak is at om = 0
-% % and the norm is the static gain 0.0999485.
-% % Modes (dirichlet = 1): products of sin(kj*pi*sj), mu_k = pi^2*(k1^2 +
-% % k2^2 + k3^2) >= 3*pi^2, phat_k^2 = prod_j 8/(kj^2*pi^2) over odd kj;
-% % for a = c = 1 the H-infinity norm is 0.0684307 at om = 5.255 (static
-% % gain 0.0249871), for a = 2, c = 1 it is 0.0363921 at om = 4.6565.
-% % (Modal series, 20 modes per direction, 11/30-12/01/2026.)
+% % Exponentially stable if and only if a > 0.                              % MMP, 12/02/2026
 % %---------------------------------------------------------------------% %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % PIETOOLS - PIETOOLS_PDE_Ex_3D_Damped_Wave_Eq
@@ -83,14 +47,18 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_3D_Damped_Wave_Eq(GUI,params)
 % authorship, and a brief description of modifications
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding MMP - 11/30/2026
+% MMP, 12/02/2026: help reduced to the interface and the model with its
+%   reference (public release); notes on tests and development removed.
+% MMP, 12/02/2026: estimated memory requirement of the stated settings, in
+%                place of the note on a compute node and a workstation.
 
 % Initialize variables
 pvar s1 s2 s3
 
 %%% Executive Function:
 evalin('base','stability = 1;');
-evalin('base','stability_form = ''Q'';');   % the direct form: the wave is PIE-to-PDE stable, not PIE stable
-evalin('base','Hinf_gain = 0;');            % the 'Q' gain form returns unknown on this plant in 2 and 3 variables (header)
+evalin('base','stability_form = ''Q'';');   % form of the stability test    % MMP, 12/02/2026
+evalin('base','Hinf_gain = 0;');                                            % MMP, 12/02/2026
 
 % Default parameters, overridden by the assignment strings in params
 c = 1;  a = 1;  dirichlet = 0;   % dirichlet = 1: x1 = x2 = 0 on every face
@@ -129,11 +97,9 @@ end
 
 
 % Example-specific settings: the light tier with the face terms of the
-% slack one weight degree below the plain term (the set of the 2-D entry)
-% and the lift at its least degree; the 3-D term set of the tier (seven
-% equal blocks) gives a program an order of magnitude larger. The
-% stability LPI needs a compute node with more than 64 GB of memory; it
-% does not fit a workstation.
+% slack one weight degree below the plain term and the lift at its least    % MMP, 12/02/2026
+% degree.                                                                   % MMP, 12/02/2026
+% Estimated memory requirement: about 14 GB.                                % MMP, 12/02/2026
 st = lpisettings('light');
 st.lpi.ineq.psatz{3} = 'faces1';
 st.lpi.ineq.dD = [1 1 0];

@@ -1,14 +1,6 @@
 function [PDE_t,st] = PIETOOLS_PDE_Ex_Transport_Eq_with_Disturbance2(GUI,params) % MMP, 11/21/2026
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
-% [PDE_t,ST] = PIETOOLS_PDE_EX_TRANSPORT_EQ_WITH_DISTURBANCE2(GUI,PARAMS)
-% returns the transport equation below, with distributed disturbance
-% (s-s^2)*w and integral output z, as an initialized 'pde_struct' object,
-% and the recommended settings ST of its H2 norm test. It sets H2_norm =
-% 1, H2_norm_dual = 1 and H2_norm_form = 'oco' (dual form 'cco')            % MMP, 11/22/2026
-% in the base workspace; a nonzero GUI prints that no GUI                   % MMP, 11/22/2026
-% representation exists.                                                    % MMP, 11/22/2026
-%
 % INPUT
 % - GUI:        Binary index {0,1} indicating whether or not a GUI
 %               implementation of the example should be produced.
@@ -18,8 +10,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Transport_Eq_with_Disturbance2(GUI,params)
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system using the pde_var
 %               structure.
-% - st:         example-specific settings (lpisettings structure)       % MMP, 11/21/2026
-%               for the tests this file names                               % MMP, 11/21/2026
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
 %
 % %---------------------------------------------------------------------% %
 %  PDE :        x_{t} = x_{s} + (s-s^2)w(t)
@@ -62,6 +53,8 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Transport_Eq_with_Disturbance2(GUI,params)
 %   the form 'c' the dual test certified the bound at no setting tried
 %   under an acceptance that also bounds the residual of the solve. st: the
 %   smallest storage found that certifies both tests.
+% MMP, 12/02/2026: help reduced to the interface and the model with its
+%   reference (public release); notes on tests and development removed.
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');

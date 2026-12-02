@@ -1,13 +1,6 @@
 function [PDE_t, st] = PIETOOLS_PDE_Ex_2D_Heat_Eq_with_ODE(GUI,params)      % MMP, 11/21/2026
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
-% [PDE_t,ST] = PIETOOLS_PDE_EX_2D_HEAT_EQ_WITH_ODE(GUI,PARAMS) returns the
-% 2-D heat equation below, coupled to an ODE through the value x2(0,0), as
-% a 'pde_struct' object, and (second output) the recommended settings ST
-% of its stability test. It sets stability = 1 and stability_form = 'Q'
-% (generalized storage T'Q) in the base workspace; a nonzero GUI prints
-% that no GUI representation exists.
-%
 % INPUT
 % - GUI:        Binary index {0,1} indicating whether or not a GUI
 %               implementation of the example should be produced.
@@ -17,7 +10,7 @@ function [PDE_t, st] = PIETOOLS_PDE_Ex_2D_Heat_Eq_with_ODE(GUI,params)      % MM
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based 
 %               format.
-% - st:         (optional) recommended settings for the stability test      % MMP, 11/21/2026
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
 %
 % %---------------------------------------------------------------------% %
 % % 2D heat equation coupled to ODE
@@ -60,6 +53,9 @@ function [PDE_t, st] = PIETOOLS_PDE_Ex_2D_Heat_Eq_with_ODE(GUI,params)      % MM
 %   the recommended settings of the stability test; stability_form = 'Q'
 %   set in the base workspace; help revised (OUTPUT lists no PDE_b, which
 %   is not returned), license added.
+% MMP, 12/02/2026: help reduced to the interface and the model with its
+%   reference (public release); notes on tests and development removed.
+% MMP, 12/02/2026: estimated memory requirement of the stated settings.
 % function [PDE_t] = PIETOOLS_PDE_Ex_2D_Heat_Eq_with_ODE(GUI,params)        % MMP, 11/21/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
@@ -140,6 +136,7 @@ PDE_t = [diff(x1,'t')==(A+B*K)*x1 +B*subs(x2,[s1;s2],[0;0]);
 % (second output only; light tier; slack lift degree at its minimum Dmin;
 % Q of degree 0)
 if nargout>1                                                                % MMP, 11/21/2026
+% Estimated memory requirement: about 1 GB.                                 % MMP, 12/02/2026
     st = lpisettings('light');                                              % MMP, 11/21/2026
     st.lpi.ineq.dD = 0;                                                     % MMP, 11/21/2026
     st.sop.deg_Q{2} = 0;                                                    % MMP, 11/21/2026

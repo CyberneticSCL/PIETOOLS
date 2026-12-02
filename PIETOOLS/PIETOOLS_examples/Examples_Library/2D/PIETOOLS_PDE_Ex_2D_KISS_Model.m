@@ -1,13 +1,6 @@
 function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_KISS_Model(GUI,params)             % MMP, 11/21/2026
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
-% [PDE_t,ST] = PIETOOLS_PDE_EX_2D_KISS_MODEL(GUI,PARAMS) returns the 2-D
-% KISS model below, a reaction-diffusion equation with Dirichlet BCs, as a
-% 'pde_struct' object, and the recommended settings ST of its stability
-% test. It sets stability = 1 and stability_form = 'Q' (generalized
-% storage T'Q) in the base workspace; a nonzero GUI prints that no GUI
-% representation exists.
-%
 % INPUT
 % - GUI:        Binary index {0,1} indicating whether or not a GUI
 %               implementation of the example should be produced.
@@ -17,8 +10,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_KISS_Model(GUI,params)             % MM
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based 
 %               format.
-% - st:         example-specific settings (lpisettings structure)       % MMP, 11/21/2026
-%               for the tests this file names                               % MMP, 11/21/2026
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
 %
 % %---------------------------------------------------------------------% %
 % % KISS Model from Holmes (1994):
@@ -60,6 +52,9 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_KISS_Model(GUI,params)             % MM
 %   recommended settings of the stability test; stability_form = 'Q' set in
 %   the base workspace; help revised (OUTPUT lists no PDE_b, which is not
 %   returned), license added.
+% MMP, 12/02/2026: help reduced to the interface and the model with its
+%   reference (public release); notes on tests and development removed.
+% MMP, 12/02/2026: estimated memory requirement of the stated settings.
 % function [PDE_t] = PIETOOLS_PDE_Ex_2D_KISS_Model(GUI,params)              % MMP, 11/21/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
@@ -109,6 +104,7 @@ PDE_t = [diff(x,'t')==lam*x+c1*diff(x,s1,2)+c2*diff(x,s2,2);
 
 % Example-specific settings                                                 % MMP, 11/21/2026
 % (stripped tier; Q of degree 0 in the multiplier, 1 in the integrals)
+% Estimated memory requirement: about 2 GB.                                 % MMP, 12/02/2026
 st = lpisettings('stripped');                                               % MMP, 11/21/2026
 st.sop.deg_Q{2} = [0 1 1];                                                  % MMP, 11/21/2026
 

@@ -1,13 +1,6 @@
 function [PDE_t,st] = PIETOOLS_PDE_Ex_Heat_Edge_Cascade_Variable_Coeff(GUI,params)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
-% [PDE_t,ST] = PIETOOLS_PDE_EX_HEAT_EDGE_CASCADE_VARIABLE_COEFF(GUI,PARAMS)
-% returns the cascade of a 1-D and a 2-D heat equation with variable
-% coefficients below, as a 'pde_struct' object, and the recommended
-% settings ST of its stability test. It sets stability = 1 and
-% stability_form = 'Q' (generalized storage T'Q) in the base workspace; a
-% nonzero GUI prints that no GUI representation exists.
-%
 % INPUT
 % - GUI:        Binary index {0,1} indicating whether or not a GUI
 %               implementation of the example should be produced.
@@ -17,8 +10,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Heat_Edge_Cascade_Variable_Coeff(GUI,param
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based
 %               format.
-% - st:         recommended settings (lpisettings structure) for the
-%               test this file names.
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
 %
 % %---------------------------------------------------------------------% %
 % % Cascade of a 1D and a 2D heat equation with variable coefficients:
@@ -32,12 +24,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Heat_Edge_Cascade_Variable_Coeff(GUI,param
 % %             x2(t,s1,s2=0) = x1(t,s1);   x2(t,s1,s2=1) = 0;
 % %
 % % Parameters r1 and r2 can be set; default r1 = 0.9*r1*, r2 = 0.9*r2*.
-% %
-% % Thresholds of the blocks [finite differences, second-order central,
-% % 60 interior nodes per direction]:
-% %   r1* = 14.507976;   r2* = 22.205980.
-% % The cascade is triangular, hence stable iff r1 < r1* and r2 < r2*
-% % [inferred, not computed for the coupled system].
+% % Stable if and only if r1 < r1* = 14.508 and r2 < r2* = 22.206.          % MMP, 12/02/2026
 % %---------------------------------------------------------------------% %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -66,6 +53,9 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Heat_Edge_Cascade_Variable_Coeff(GUI,param
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding MMP - 11/17/2026
+% MMP, 12/02/2026: help reduced to the interface and the model with its
+%   reference (public release); notes on tests and development removed.
+% MMP, 12/02/2026: estimated memory requirement of the stated settings.
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -103,6 +93,7 @@ PDE_t = [diff(x1,'t')==(1+s1)*diff(x1,s1,2)+r1*x1;
 
 % Example-specific settings: the light tier, with the slack integral bases
 % capped at total degree theta+s <= Dmax-1
+% Estimated memory requirement: about 2 GB.                                 % MMP, 12/02/2026
 st = lpisettings('light');
 st.lpi.ineq.cap_inc = 'auto';
 

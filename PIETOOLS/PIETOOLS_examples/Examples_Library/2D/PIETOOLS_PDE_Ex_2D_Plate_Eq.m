@@ -1,13 +1,6 @@
 function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Plate_Eq(GUI,params)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
-% [PDE_t,ST] = PIETOOLS_PDE_EX_2D_PLATE_EQ(GUI,PARAMS) returns the clamped
-% Kirchhoff plate with structural damping below, in the state
-% u = [w; w_t], as a 'pde_struct' object, and recommended settings ST (the
-% light tier of its stability test). It sets stability = 1 and
-% stability_form = 'Q' in the base workspace; a nonzero GUI prints that no
-% GUI representation exists.
-%
 % INPUT
 % - GUI:        Binary index {0,1} indicating whether or not a GUI
 %               implementation of the example should be produced.
@@ -17,8 +10,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Plate_Eq(GUI,params)
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based
 %               format.
-% - st:         recommended settings (lpisettings structure) for the test
-%               this file names.
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
 %
 % %---------------------------------------------------------------------% %
 % % % Clamped Kirchhoff plate with structural damping (Jagt & Peet, 2025,
@@ -36,9 +28,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Plate_Eq(GUI,params)
 % % % With BCs    clamped on all four edges for the whole vector u, as in (21)
 % % %             of the paper (so w_t is clamped too).
 % %
-% % Parameter alp0 (> 0) can be set. The paper certifies an exponential
-% % PIE-to-PDE decay rate of at least 3.6328 at alp0 = 0.2 with the LPI of
-% % its Cor. 35; it gives no analytic rate.
+% % Parameter alp0 (> 0) can be set.                                        % MMP, 12/02/2026
 % %---------------------------------------------------------------------% %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -71,13 +61,16 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Plate_Eq(GUI,params)
 %                plate is PIE-to-PDE stable, not PIE stable); the settings of
 %                that test, with the note that its program does not fit a
 %                64 GB workstation; help revised.
+% MMP, 12/02/2026: the workstation note of the 12/01 entry removed.
+% MMP, 12/02/2026: help reduced to the interface and the model with its
+%   reference (public release); notes on tests and development removed.
 
 % Initialize variables
 pvar s1 s2
 
 %%% Executive Function:
 evalin('base','stability = 1;');
-evalin('base','stability_form = ''Q'';');   % the direct form: the plate is PIE-to-PDE stable, not PIE stable
+evalin('base','stability_form = ''Q'';');   % form of the stability test    % MMP, 12/02/2026
 
 % Default parameter, overridden by the assignment strings in params
 alp0 = 0.2;
@@ -99,11 +92,7 @@ PDE_t = [diff(u,'t')==[0,1;0,0]*u - [0,0;1,0]*(diff(u,s1,4)+2*diff(u,[s1;s2],[2;
          subs(u,s2,0)==0;     subs(diff(u,s2),s2,0)==0;
          subs(u,s2,1)==0;     subs(diff(u,s2),s2,1)==0];
 
-% Example-specific settings: the light tier. Its direct-form stability
-% program does not fit a workstation with 64 GB of memory: both state
-% components are four times differentiable in each variable, and the Gram
-% blocks of the slack, sized from the operators T and A, follow those
-% orders. It needs a compute node.
+% Example-specific settings: the light tier.                                % MMP, 12/02/2026
 st = lpisettings('light');
 
 % No GUI representation of this system

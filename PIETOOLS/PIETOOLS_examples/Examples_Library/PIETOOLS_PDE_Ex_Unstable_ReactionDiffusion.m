@@ -1,14 +1,6 @@
 function [PDE_t,st] = PIETOOLS_PDE_Ex_Unstable_ReactionDiffusion(GUI,params) % MMP, 11/21/2026
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
-% [PDE_t,ST] = PIETOOLS_PDE_EX_UNSTABLE_REACTIONDIFFUSION(GUI,PARAMS)
-% returns the unstable reaction-diffusion equation below, with
-% disturbance w, regulated output z and measured output y, as a
-% 'pde_struct' object, and the recommended settings ST of its H2 optimal
-% estimator synthesis. It sets H2_estimator = 1 in the base workspace;
-% PARAMS is not used. A nonzero GUI raises an error (no GUI file exists
-% for this example).
-%
 % INPUT
 % - GUI:        Binary index {0,1} indicating whether or not a GUI
 %               implementation of the example should be produced.
@@ -18,8 +10,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Unstable_ReactionDiffusion(GUI,params) % M
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based 
 %               format.
-% - st:         example-specific settings (lpisettings structure)       % MMP, 11/21/2026
-%               for the tests this file names                               % MMP, 11/21/2026
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
 %
 % %---------------------------------------------------------------------% %
 %  PDE :        x_{t} = 3x+(s^2+0.2)x_{ss} -(s^2)/2w(t)
@@ -62,6 +53,8 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Unstable_ReactionDiffusion(GUI,params) % M
 %   2025 code loaded the GUI file of the Euler-Bernoulli beam example);
 %   help revised (OUTPUT lists no PDE_b, which is not returned; no
 %   parameter can be set), license added.
+% MMP, 12/02/2026: help reduced to the interface and the model with its
+%   reference (public release); notes on tests and development removed.
 % function       [PDE_t] = PIETOOLS_PDE_Ex_Unstable_ReactionDiffusion(GUI,params) % MMP, 11/21/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE

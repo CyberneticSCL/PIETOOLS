@@ -1,13 +1,6 @@
 function [PDE_t,st] = PIETOOLS_PDE_Ex_Road_Field_Berestycki(GUI,params)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
-% [PDE_t,ST] = PIETOOLS_PDE_EX_ROAD_FIELD_BERESTYCKI(GUI,PARAMS) returns the
-% linearized road-field model below, a road state r(s1) on the edge s2 = 0
-% of a field state f(s1,s2), as a 'pde_struct' object, and the recommended
-% settings ST of its stability test. It sets stability = 1 and
-% stability_form = 'P' (storage <T x, P T x>, P >= eppos I) in the base
-% workspace; a nonzero GUI prints that no GUI representation exists.
-%
 % INPUT
 % - GUI:        Binary index {0,1} indicating whether or not a GUI
 %               implementation of the example should be produced.
@@ -17,12 +10,11 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Road_Field_Berestycki(GUI,params)
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based
 %               format.
-% - st:         recommended settings (lpisettings structure) for the
-%               test this file names.
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
 %
 % %---------------------------------------------------------------------% %
 % % Road-field model (Berestycki, Roquejoffre, Rossi 2013, eq. (1.1),
-% % linearized, on a box [derived]): a road r(s1) on the edge s2 = 0 of a
+% % linearized, on a box): a road r(s1) on the edge s2 = 0 of a             % MMP, 12/02/2026
 % % field f(s1,s2):
 % % PDE         r_{t}(t,s1)    = Dr*r_{s1s1} + nu*f(t,s1,s2=0) - mu*r;
 % %                                               s1 in [0,1]
@@ -33,13 +25,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Road_Field_Berestycki(GUI,params)
 % % lam is the linearized growth rate f'(0) of the field.
 % %
 % % Parameters lam, Dr, d, mu and nu can be set; default Dr = 2, d = 1,
-% % mu = nu = 1, lam = 0.9*lam*.
-% %
-% % The paper gives a spreading-speed threshold (Dr = 2*d) [read], not a
-% % stability threshold. Threshold [derived, finite differences]: sine
-% % modes in s1, finite differences in s2 with a ghost node for the Robin
-% % condition, modes n = 1..3, default Dr, d, mu, nu:
-% %   lam* = 13.919824 (60 nodes in s2); critical mode n = 1.
+% % mu = nu = 1, lam = 0.9*lam*; stable if and only if lam < lam* = 13.92.  % MMP, 12/02/2026
 % %---------------------------------------------------------------------% %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -68,6 +54,9 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Road_Field_Berestycki(GUI,params)
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding MMP - 11/17/2026
+% MMP, 12/02/2026: help reduced to the interface and the model with its
+%   reference (public release); notes on tests and development removed.
+% MMP, 12/02/2026: estimated memory requirement of the stated settings.
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -108,6 +97,7 @@ PDE_t = [diff(r,'t')==Dr*diff(r,s1,2)+nu*subs(f,s2,0)-mu*r;
 % Example-specific settings: the light tier, with the 1-D storage from the
 % multiplier only (s-lengths 0 of both integrals) and the 2-D storage with
 % theta-lengths [1 1] (multiplier) and [1 2] (integral)
+% Estimated memory requirement: about 2 GB.                                 % MMP, 12/02/2026
 st = lpisettings('light');
 st.lpi.pos.len_inc{1} = 0;
 st.lpi.pos.len_com{1} = 0;

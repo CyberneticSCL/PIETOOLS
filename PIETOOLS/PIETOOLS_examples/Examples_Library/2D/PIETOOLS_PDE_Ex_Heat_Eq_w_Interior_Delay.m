@@ -1,14 +1,6 @@
 function [PDE_t, st] = PIETOOLS_PDE_Ex_Heat_Eq_w_Interior_Delay(GUI,params) % DJ, MMP, 11/21/2026
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
-% [PDE_t,ST] = PIETOOLS_PDE_EX_HEAT_EQ_W_INTERIOR_DELAY(GUI,PARAMS) returns
-% the reaction-diffusion equation below with a delayed reaction term, the
-% delay written as a transport state x2(s1,s2), as a 'pde_struct' object,
-% and (second output) the recommended settings ST of its stability test.
-% It sets stability = 1 and stability_form = 'Q' (generalized storage T'Q)
-% in the base workspace; a nonzero GUI prints that no GUI representation
-% exists.
-%
 % INPUT
 % - GUI:        Binary index {0,1} indicating whether or not a GUI
 %               implementation of the example should be produced.
@@ -18,9 +10,7 @@ function [PDE_t, st] = PIETOOLS_PDE_Ex_Heat_Eq_w_Interior_Delay(GUI,params) % DJ
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based 
 %               format.
-% - st:         (optional) recommended settings (lpisettings            % DJ, MMP, 11/21/2026
-%               structure) for the stability test of this example,          % DJ, MMP, 11/21/2026
-%               returned only when requested (nargout > 1).                 % DJ, MMP, 11/21/2026
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
 %
 % %---------------------------------------------------------------------% %
 % % Diffusive Equation with Delay in Dynamics (Caliskan 2009):
@@ -75,6 +65,9 @@ function [PDE_t, st] = PIETOOLS_PDE_Ex_Heat_Eq_w_Interior_Delay(GUI,params) % DJ
 %   optional second output st, the recommended settings of the stability
 %   test; stability_form = 'Q' set in the base workspace; help revised
 %   (OUTPUT lists no PDE_b, which is not returned), license added.
+% MMP, 12/02/2026: help reduced to the interface and the model with its
+%   reference (public release); notes on tests and development removed.
+% MMP, 12/02/2026: estimated memory requirement of the stated settings.
 % function [PDE_t] = PIETOOLS_PDE_Ex_Heat_Eq_w_Interior_Delay(GUI,params)   % DJ, MMP, 11/21/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
@@ -158,6 +151,7 @@ PDE_t = [diff(x1,'t')==c*diff(x1,s1,2)+a0*x1-a1*subs(x2,s2,tau);
 % Q of degree 1 in the multiplier, 2 in the integrals; slack integral
 % bases capped at total degree theta+s <= Dmax-1)
 if nargout>1                                                                % DJ, MMP, 11/21/2026
+% Estimated memory requirement: about 2 GB.                                 % MMP, 12/02/2026
     st = lpisettings('light');                                              % DJ, MMP, 11/21/2026
     st.lpi.ineq.dD = 0;                                                     % DJ, MMP, 11/21/2026
     st.sop.deg_Q{2} = [1 2 2];                                              % DJ, MMP, 11/21/2026

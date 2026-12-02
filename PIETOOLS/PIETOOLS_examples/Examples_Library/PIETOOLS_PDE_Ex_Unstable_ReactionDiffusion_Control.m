@@ -1,13 +1,6 @@
 function [PDE_t,st] = PIETOOLS_PDE_Ex_Unstable_ReactionDiffusion_Control(GUI,params) % MMP, 11/21/2026
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
-% [PDE_t,ST] = PIETOOLS_PDE_EX_UNSTABLE_REACTIONDIFFUSION_CONTROL(GUI,PARAMS)
-% returns the unstable reaction-diffusion equation below, with control
-% input u, disturbance w and regulated output z, as a 'pde_struct' object,
-% and the recommended settings ST of its H2 optimal controller synthesis.
-% It sets H2_control = 1 in the base workspace; PARAMS is not used, and a
-% nonzero GUI raises an error (no GUI file exists for this example).
-%
 % INPUT
 % - GUI:        Binary index {0,1} indicating whether or not a GUI
 %               implementation of the example should be produced.
@@ -16,8 +9,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Unstable_ReactionDiffusion_Control(GUI,par
 %
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the pde_var structure.
-% - st:         example-specific settings (lpisettings structure)       % MMP, 11/21/2026
-%               for the tests this file names                               % MMP, 11/21/2026
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
 %
 % %---------------------------------------------------------------------% %
 %  PDE:          x_{t} = 3x+(s^2+0.2)x_{ss} +s*u(t) +s^2w(t)
@@ -56,6 +48,8 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Unstable_ReactionDiffusion_Control(GUI,par
 %   recommended settings of the H2 optimal controller synthesis; help
 %   revised (control term s*u added to the PDE, as in the code), license
 %   added.
+% MMP, 12/02/2026: help reduced to the interface and the model with its
+%   reference (public release); notes on tests and development removed.
 % function [PDE_t] = PIETOOLS_PDE_Ex_Unstable_ReactionDiffusion_Control(GUI,params) % MMP, 11/21/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE

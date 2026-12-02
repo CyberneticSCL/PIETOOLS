@@ -1,14 +1,6 @@
 function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Heat_Eq_with_ODE_Das(GUI,params) % MMP, 11/21/2026
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
-% [PDE_t,PDE_b,ST] = PIETOOLS_PDE_EX_HEAT_EQ_WITH_ODE_DAS(GUI,PARAMS)
-% returns the heat equation coupled with a 4-state ODE below (Das et al.,
-% Example 2), in the term-based and in the batch format, and the
-% recommended settings ST of its stability tests. It sets stability = 1,
-% stability_dual = 1 and stability_form = 'Q' (generalized storage T'Q;
-% dual form 'Qd') in the base workspace. With GUI = 1 it also loads the
-% associated GUI save file into a new PIETOOLS_PDE_GUI window.
-%
 % INPUT
 % - GUI:        Binary index {0,1} indicating whether or not a GUI
 %               implementation of the example should be produced.
@@ -20,8 +12,7 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Heat_Eq_with_ODE_Das(GUI,params) % M
 %               format.
 % - PDE_b:      PDE structure defining the example system in the batch
 %               format.
-% - st:         example-specific settings (lpisettings structure)       % MMP, 11/21/2026
-%               for the stability tests                                     % MMP, 11/21/2026
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
 %
 % %---------------------------------------------------------------------% %
 % % Heat Equation coupled with ODE from Das (Example 2):
@@ -30,11 +21,8 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Heat_Eq_with_ODE_Das(GUI,params) % M
 % % with BCs   x(s=a) = 0
 % %            x(s=b) = 0
 % %
-% %
 % % Parameters lam, a and b (domain) can be set.
-% % Stable for lam < 9.7946. The paper (Das et al. 2018, arXiv 1812.07186,  % MMP, 11/21/2026
-% % Sec. 6.2) has +Bxr, which is stable only for lam < -5.7799 against its  % MMP, 11/21/2026
-% % claim lam < pi^2; the sign of Bxr is taken as a typo.                   % MMP, 11/21/2026
+% % Stable for lam < 9.7946 (the sign of Bxr differs from the paper).       % MMP, 12/02/2026
 % %---------------------------------------------------------------------% %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -69,6 +57,8 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Heat_Eq_with_ODE_Das(GUI,params) % M
 %   system is stable for lam < 9.7946; new output st, the recommended
 %   settings of the stability tests; stability_form = 'Q' set in the base
 %   workspace; help and comments revised.
+% MMP, 12/02/2026: help reduced to the interface and the model with its
+%   reference (public release); notes on tests and development removed.
 % function [PDE_t,PDE_b] = PIETOOLS_PDE_Ex_Heat_Eq_with_ODE_Das(GUI,params) % MMP, 11/21/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE

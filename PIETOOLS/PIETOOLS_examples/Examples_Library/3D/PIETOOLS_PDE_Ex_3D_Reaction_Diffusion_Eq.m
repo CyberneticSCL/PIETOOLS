@@ -1,13 +1,6 @@
 function [PDE_t,st] = PIETOOLS_PDE_Ex_3D_Reaction_Diffusion_Eq(GUI,params)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
-% [PDE_t,ST] = PIETOOLS_PDE_EX_3D_REACTION_DIFFUSION_EQ(GUI,PARAMS)
-% returns the 3-D reaction-diffusion equation below, with Dirichlet and
-% Neumann BCs, as a 'pde_struct' object, and the recommended settings ST
-% of its stability test. It sets stability = 1 and stability_form = 'P'
-% (storage <T x, P T x>, P >= eppos I) in the base workspace; a nonzero
-% GUI prints that no GUI representation exists.
-%
 % INPUT
 % - GUI:        Binary index {0,1} indicating whether or not a GUI
 %               implementation of the example should be produced.
@@ -17,8 +10,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_3D_Reaction_Diffusion_Eq(GUI,params)
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based 
 %               format.
-% - st:         recommended settings (lpisettings structure) for the
-%               stability test of this example.
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
 %
 % %---------------------------------------------------------------------% %
 % % 3D reaction-diffusion equation:
@@ -63,6 +55,9 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_3D_Reaction_Diffusion_Eq(GUI,params)
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding DJ - 11/02/2026
+% MMP, 12/02/2026: help reduced to the interface and the model with its
+%   reference (public release); notes on tests and development removed.
+% MMP, 12/02/2026: estimated memory requirement of the stated settings.
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -98,6 +93,7 @@ PDE_t = [diff(x,'t')==C*(diff(x,s1,2)+diff(x,s2,2)+diff(x,s3,2)) + lam*x;
 
 
 % Example-specific settings: the stripped tier
+% Estimated memory requirement: about 9 GB.                                 % MMP, 12/02/2026
 st = lpisettings('stripped');
 
 % No GUI representation of this system

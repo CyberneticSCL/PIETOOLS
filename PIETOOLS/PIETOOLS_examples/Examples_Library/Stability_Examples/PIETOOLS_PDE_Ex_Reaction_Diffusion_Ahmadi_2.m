@@ -1,14 +1,6 @@
 function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Reaction_Diffusion_Ahmadi_2(GUI,params) % DB, MMP, 11/21/2026
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
-% [PDE_t,PDE_b,ST] = PIETOOLS_PDE_EX_REACTION_DIFFUSION_AHMADI_2(GUI,
-% PARAMS) returns the 3-state reaction-diffusion equation below with an
-% s-dependent coupling Cm, in the term-based and in the batch format, and
-% the recommended settings ST of its stability test. It sets stability =
-% 1, stability_dual = 0 and stability_form = 'P' (storage <T x, P T x>,
-% P >= eppos I) in the base workspace. With GUI = 1 it also loads the
-% associated GUI save file into a new PIETOOLS_PDE_GUI window.
-%
 % INPUT
 % - GUI:        Binary index {0,1} indicating whether or not a GUI
 %               implementation of the example should be produced.
@@ -20,8 +12,7 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Reaction_Diffusion_Ahmadi_2(GUI,para
 %               format.
 % - PDE_b:      PDE structure defining the example system in the batch
 %               format.
-% - st:         example-specific settings (lpisettings structure)       % DB, MMP, 11/21/2026
-%               for the tests this file names                               % DB, MMP, 11/21/2026
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
 %
 % %---------------------------------------------------------------------% %
 % % Adapted Example B (Diffusion-Reaction equation) from Ahmadi:
@@ -63,6 +54,8 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Reaction_Diffusion_Ahmadi_2(GUI,para
 %   recommended settings of the stability test; stability_form = 'P' set
 %   in the base workspace; default R written as 30 (was 21+9, the same
 %   value); help and comments revised.
+% MMP, 12/02/2026: help reduced to the interface and the model with its
+%   reference (public release); notes on tests and development removed.
 % function [PDE_t,PDE_b] = PIETOOLS_PDE_Ex_Reaction_Diffusion_Ahmadi_2(GUI,params) % DB, MMP, 11/21/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE

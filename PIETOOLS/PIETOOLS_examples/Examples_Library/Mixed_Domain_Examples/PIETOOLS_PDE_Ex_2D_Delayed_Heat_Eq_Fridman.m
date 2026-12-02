@@ -1,13 +1,6 @@
 function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Delayed_Heat_Eq_Fridman(GUI,params)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
-% [PDE_t,ST] = PIETOOLS_PDE_EX_2D_DELAYED_HEAT_EQ_FRIDMAN(GUI,PARAMS)
-% returns the 2-D heat equation with an interior delay below, the delay
-% written as a transport state x2(s1,s2,s3), as a 'pde_struct' object, and
-% the recommended settings ST of its stability test. It sets stability = 1
-% and stability_form = 'Q' (generalized storage T'Q) in the base
-% workspace; a nonzero GUI prints that no GUI representation exists.
-%
 % INPUT
 % - GUI:        Binary index {0,1} indicating whether or not a GUI
 %               implementation of the example should be produced.
@@ -17,8 +10,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Delayed_Heat_Eq_Fridman(GUI,params)
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based
 %               format.
-% - st:         recommended settings (lpisettings structure) for the
-%               test this file names.
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
 %
 % %---------------------------------------------------------------------% %
 % % 2D heat equation with an interior delay (2D extension of Fridman,
@@ -32,17 +24,9 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Delayed_Heat_Eq_Fridman(GUI,params)
 % %             x2_{t} = -x2_{s3};
 % % With BCs    x1 = x2 = 0 at s1 = 0, pi and at s2 = 0, pi;
 % %             x2(t,s1,s2,s3=0) = x1(t,s1,s2).
-% % The 2D state x1 is the datum of the 3D state x2 on the face s3 = 0.
 % %
 % % Parameters r and tau can be set; default r = 2.9, tau = 0.9*tau*.
-% %
-% % Threshold [derived from the modes, exact]: the sine mode (m,n) obeys
-% % y' = a*y - y(t-tau), a = r-m^2-n^2, with delay margin
-% % arccos(a)/sqrt(1-a^2) for a in (-1,1), and stable for every delay for
-% % a <= -1. For r = 2.9 the minimum is attained at (m,n) = (1,1), a = 0.9:
-% %   stable iff tau < tau* = 1.034726,
-% % the threshold of the 1D version with r = 1.9, which
-% % Fridman, Orlov 2009, Remark 4, show to be tight [read].
+% % For r = 2.9, stable if and only if tau < tau* = 1.034726.               % MMP, 12/02/2026
 % %---------------------------------------------------------------------% %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -71,6 +55,8 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Delayed_Heat_Eq_Fridman(GUI,params)
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding MMP - 11/17/2026
+% MMP, 12/02/2026: help reduced to the interface and the model with its
+%   reference (public release); notes on tests and development removed.
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');

@@ -1,14 +1,6 @@
 function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Reaction_Diffusion_Ahmadi(GUI,params) % DB, MMP, 11/22/2026
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
-% [PDE_t,PDE_b,ST] = PIETOOLS_PDE_EX_REACTION_DIFFUSION_AHMADI(GUI,PARAMS)
-% returns the 2-state reaction-diffusion equation below, in the term-based
-% and in the batch format, and the recommended settings ST of its
-% stability tests. It sets stability = 1, stability_dual = 1 and
-% stability_form = 'P' (storage <T x, P T x>, P >= eppos I; dual form
-% 'Pd') in the base workspace. With GUI = 1 it also loads the associated
-% GUI save file into a new PIETOOLS_PDE_GUI window.
-%
 % INPUT
 % - GUI:        Binary index {0,1} indicating whether or not a GUI
 %               implementation of the example should be produced.
@@ -20,8 +12,7 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Reaction_Diffusion_Ahmadi(GUI,params
 %               format.
 % - PDE_b:      PDE structure defining the example system in the batch
 %               format.
-% - st:         example-specific settings (lpisettings structure)       % DB, MMP, 11/22/2026
-%               for the tests this file names                               % DB, MMP, 11/22/2026
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
 %
 % %---------------------------------------------------------------------% %
 % % Example Diffusion-reaction from Ahmadi (see reference below):
@@ -65,6 +56,8 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Reaction_Diffusion_Ahmadi(GUI,params
 %   tests; stability_form = 'P' set in the base workspace; with GUI = 1 the
 %   load check tests logval (it tested the undefined logvals); help and
 %   comments revised.
+% MMP, 12/02/2026: help reduced to the interface and the model with its
+%   reference (public release); notes on tests and development removed.
 % function [PDE_t,PDE_b] = PIETOOLS_PDE_Ex_Reaction_Diffusion_Ahmadi(GUI,params) % DB, MMP, 11/22/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE

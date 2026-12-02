@@ -1,13 +1,6 @@
 function [PDE_t, st] = PIETOOLS_PDE_Ex_Age_Structured_Diffusion_Kang(GUI,params)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
-% [PDE_t,ST] = PIETOOLS_PDE_EX_AGE_STRUCTURED_DIFFUSION_KANG(GUI,PARAMS)
-% returns the age-structured diffusion equation below, with a renewal
-% (nonlocal) BC in age, as a 'pde_struct' object, and the recommended
-% settings ST of its stability test. It sets stability = 1 and
-% stability_form = 'Q' (generalized storage T'Q) in the base workspace; a
-% nonzero GUI prints that no GUI representation exists.
-%
 % INPUT
 % - GUI:        Binary index {0,1} indicating whether or not a GUI
 %               implementation of the example should be produced.
@@ -17,25 +10,19 @@ function [PDE_t, st] = PIETOOLS_PDE_Ex_Age_Structured_Diffusion_Kang(GUI,params)
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based
 %               format.
-% - st:         (optional) recommended settings (lpisettings
-%               structure) for the stability test of this example.
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
 %
 % %---------------------------------------------------------------------% %
 % % Age-structured population with spatial diffusion (linear McKendrick
-% % model with diffusion; Kang 2022) [standard linear form, unverified],
+% % model with diffusion; Kang 2022),                                       % MMP, 12/02/2026
 % % s1 = age a, s2 = space x:
 % % PDE         q_{t}(t,s1,s2) = -q_{s1} + d*q_{s2s2} - mu*q;
 % %                                               (s1,s2) in [0,1]^2
 % % With BCs    q(t,s1=0,s2) = b*int_0^1 q(t,s1,s2) ds1;   (renewal)
 % %             q(t,s1,s2=0) = 0;   q(t,s1,s2=1) = 0;
-% % q is first order in s1 and second order in s2.
 % %
 % % Parameters b, d and mu can be set; default d = 0.1, mu = 1,
-% % b = 0.9*b*.
-% %
-% % Threshold [derived from the modes, exact]: in the sine modes in s2 the
-% % first mode decays iff R_eff = b*(1-exp(-c))/c < 1, c = mu + d*pi^2:
-% %   stable iff b < b* = c/(1-exp(-c)) = 2.302685   (c = 1.986960).
+% % b = 0.9*b*; stable if and only if b < b* = 2.302685 (d = 0.1, mu = 1).  % MMP, 12/02/2026
 % %---------------------------------------------------------------------% %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -64,6 +51,9 @@ function [PDE_t, st] = PIETOOLS_PDE_Ex_Age_Structured_Diffusion_Kang(GUI,params)
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding MMP - 11/17/2026
+% MMP, 12/02/2026: help reduced to the interface and the model with its
+%   reference (public release); notes on tests and development removed.
+% MMP, 12/02/2026: estimated memory requirement of the stated settings.
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -98,6 +88,7 @@ PDE_t = [diff(q,'t')==-diff(q,s1)+d*diff(q,s2,2)-mu*q;
 
 % Example-specific settings (second output only): the light tier, with
 if nargout>1
+% Estimated memory requirement: about 1 GB.                                 % MMP, 12/02/2026
     st = lpisettings('light');
     st.lpi.ineq.dD = 0;             % slack lift degree at its minimum Dmin
     st.sop.deg_Q{2} = [0 1 1];      % Q of degree 0 (multiplier), 1 (integrals)

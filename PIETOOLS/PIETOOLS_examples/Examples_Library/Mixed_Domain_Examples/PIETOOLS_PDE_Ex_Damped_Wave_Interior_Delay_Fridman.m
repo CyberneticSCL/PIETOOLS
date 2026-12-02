@@ -1,14 +1,6 @@
 function [PDE_t, st] = PIETOOLS_PDE_Ex_Damped_Wave_Interior_Delay_Fridman(GUI,params)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
-% [PDE_t,ST] = PIETOOLS_PDE_EX_DAMPED_WAVE_INTERIOR_DELAY_FRIDMAN(GUI,
-% PARAMS) returns the damped wave equation with an interior delay below,
-% the delay written as a transport state y(s1,s2), as a 'pde_struct'
-% object, and (second output) the recommended settings ST of its
-% stability test. It sets stability = 1 and stability_form = 'Q'
-% (generalized storage T'Q) in the base workspace; a nonzero GUI prints
-% that no GUI representation exists.
-%
 % INPUT
 % - GUI:        Binary index {0,1} indicating whether or not a GUI
 %               implementation of the example should be produced.
@@ -18,8 +10,7 @@ function [PDE_t, st] = PIETOOLS_PDE_Ex_Damped_Wave_Interior_Delay_Fridman(GUI,pa
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based
 %               format.
-% - st:         (optional) recommended settings (lpisettings
-%               structure) for the stability test of this example.
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
 %
 % %---------------------------------------------------------------------% %
 % % Damped wave equation with an interior delay (Fridman, Orlov 2009,
@@ -33,19 +24,9 @@ function [PDE_t, st] = PIETOOLS_PDE_Ex_Damped_Wave_Interior_Delay_Fridman(GUI,pa
 % %             v_{t} = 0.1*z_{s1s1} - 2*v - y(t,s1,s2=tau);
 % %             y_{t} = -y_{s2};
 % % With BCs    z = y = 0 at s1 = 0, pi;   y(t,s1,s2=0) = z(t,s1).
-% % (v carries no derivative in s1.)
 % %
 % % Parameter tau can be set; default tau = 0.9*tau*.
-% %
-% % Threshold [derived from the modes]: mode k obeys
-% % y'' + 2y' + 0.1*k^2*y + y(t-tau) = 0. A crossing of the imaginary axis
-% % requires 0.1*k^2 < 1; the per-mode delay margins are 2.881401 (k = 1),
-% % 3.497930 (k = 2), 8.758610 (k = 3), and modes k >= 4 are stable for
-% % every delay:
-% %   stable iff tau < tau* = 2.881401.
-% % Rightmost root of mode 1: -0.1949 at 0.5*tau*, -0.0200 at 0.9*tau*,
-% % +0.0155 at 1.1*tau*. The paper reports stability with decay rate 0.8
-% % for tau <= 0.31 [read], a different question.
+% % Stable if and only if tau < tau* = 2.881401.                            % MMP, 12/02/2026
 % %---------------------------------------------------------------------% %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -79,6 +60,9 @@ function [PDE_t, st] = PIETOOLS_PDE_Ex_Damped_Wave_Interior_Delay_Fridman(GUI,pa
 %   capped at degree Dmax-1: the smallest setting found that certifies
 %   stability under an acceptance that also bounds the residual of the
 %   solve.
+% MMP, 12/02/2026: help reduced to the interface and the model with its
+%   reference (public release); notes on tests and development removed.
+% MMP, 12/02/2026: estimated memory requirement of the stated settings.
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -118,6 +102,7 @@ PDE_t = [diff(z,'t')==v;
 % Example-specific settings (second output only): the light tier, with      % MMP, 11/22/2026
 % the changes below                                                         % MMP, 11/22/2026
 if nargout>1
+% Estimated memory requirement: about 1 GB.                                 % MMP, 12/02/2026
     st = lpisettings('light');
     st.lpi.ineq.dD = 0;             % slack lift degree at its minimum Dmin
 %   st.sop.deg_Q{2} = [2 1 1];      % Q of degree 2 (multiplier), 1 (integrals) % MMP, 11/22/2026 (was)

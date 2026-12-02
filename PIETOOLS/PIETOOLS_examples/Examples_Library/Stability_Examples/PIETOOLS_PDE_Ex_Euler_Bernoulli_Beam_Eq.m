@@ -1,16 +1,6 @@
 function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Euler_Bernoulli_Beam_Eq(index,GUI,params) % DB, MMP, 11/21/2026
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
-% [PDE_t,PDE_b,ST] = PIETOOLS_PDE_EX_EULER_BERNOULLI_BEAM_EQ(INDEX,GUI,
-% PARAMS) returns the cantilevered Euler-Bernoulli beam below, in the
-% state-space form INDEX selects, and the recommended settings ST of its
-% stability tests. It sets stability = 1 and stability_dual = 1 in the
-% base workspace, and stability_form = 'P' (storage <T x, P T x>,
-% P >= eppos I) for INDEX 13, 13.1 or 'Q' (generalized storage T'Q) for
-% INDEX 13.2; the dual tests take the forms 'Pd', 'Qd'. With GUI = 1
-% (INDEX 13, 13.1) it also loads the associated GUI save file into a new
-% PIETOOLS_PDE_GUI window.
-%
 % INPUT
 % - index:      13 or 13.1: states x1 = u_{t}, x2 = u_{ss}, in the batch
 %               and in the term-based format; 13.2: the state u, 4th
@@ -26,8 +16,7 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Euler_Bernoulli_Beam_Eq(index,GUI,pa
 %               format.
 % - PDE_b:      PDE structure defining the example system in the batch
 %               format.
-% - st:         example-specific settings (lpisettings structure)       % DB, MMP, 11/21/2026
-%               for the tests this file names, by case                      % DB, MMP, 11/21/2026
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
 %
 % %---------------------------------------------------------------------% %
 % % Euler-Bernoulli beam equation from Peet (Example 8.1.0.1)
@@ -73,6 +62,8 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Euler_Bernoulli_Beam_Eq(index,GUI,pa
 %   error; new output st, the recommended settings of the stability tests
 %   by case; stability_form = 'P' (13, 13.1) or 'Q' (13.2) set in the base
 %   workspace; help and comments revised.
+% MMP, 12/02/2026: help reduced to the interface and the model with its
+%   reference (public release); notes on tests and development removed.
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');

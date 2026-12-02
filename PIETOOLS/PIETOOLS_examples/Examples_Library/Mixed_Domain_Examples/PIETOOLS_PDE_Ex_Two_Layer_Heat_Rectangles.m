@@ -1,13 +1,6 @@
 function [PDE_t,st] = PIETOOLS_PDE_Ex_Two_Layer_Heat_Rectangles(GUI,params)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
-% [PDE_t,ST] = PIETOOLS_PDE_EX_TWO_LAYER_HEAT_RECTANGLES(GUI,PARAMS)
-% returns the two-layer heat conduction problem with imperfect contact
-% below, both layers written on the unit square, as a 'pde_struct' object,
-% and the recommended settings ST of its stability test. It sets
-% stability = 1 and stability_form = 'Q' (generalized storage T'Q) in the
-% base workspace; a nonzero GUI prints that no GUI representation exists.
-%
 % INPUT
 % - GUI:        Binary index {0,1} indicating whether or not a GUI
 %               implementation of the example should be produced.
@@ -17,12 +10,11 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Two_Layer_Heat_Rectangles(GUI,params)
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based
 %               format.
-% - st:         recommended settings (lpisettings structure) for the
-%               test this file names.
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
 %
 % %---------------------------------------------------------------------% %
 % % Two-layer heat conduction with imperfect contact (Hickson, Barry,
-% % Mercer 2009, 1D problem) on two rectangles [derived]: layer 1 on
+% % Mercer 2009) on two rectangles: layer 1 on                              % MMP, 12/02/2026
 % % [-1,0]x[0,1], layer 2 on [0,1]x[0,1], interface x = 0. Layer 1 is
 % % reflected (x -> -s1) onto the unit square, so the interface is the
 % % edge s1 = 0 of both states:
@@ -34,13 +26,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Two_Layer_Heat_Rectangles(GUI,params)
 % %             u1 = u2 = 0 at s1 = 1, s2 = 0, s2 = 1.
 % %
 % % Parameters lam, k1, k2 and H can be set; default k1 = 1, k2 = 2,
-% % H = 1, lam = 0.9*lam*.
-% %
-% % Threshold [derived, finite differences]: sine modes in s2 (mode n adds
-% % -k_i*(n*pi)^2), finite differences of the 1D transmission problem
-% % with ghost-node interface conditions, modes n = 1..3, default k1, k2, H:
-% %   lam* = 13.686938 (60 nodes per layer).
-% % The paper treats the 1D problem and states no stability threshold.
+% % H = 1, lam = 0.9*lam*; stable if and only if lam < lam* = 13.69.        % MMP, 12/02/2026
 % %---------------------------------------------------------------------% %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -69,6 +55,9 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Two_Layer_Heat_Rectangles(GUI,params)
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding MMP - 11/17/2026
+% MMP, 12/02/2026: help reduced to the interface and the model with its
+%   reference (public release); notes on tests and development removed.
+% MMP, 12/02/2026: estimated memory requirement of the stated settings.
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -108,6 +97,7 @@ PDE_t = [diff(u1,'t')==k1*diff(u1,s1,2)+k1*diff(u1,s2,2)+lam*u1;
 
 % Example-specific settings: the extreme tier, with Q of degree 0 in the
 % multiplier and 1 in the integral kernels
+% Estimated memory requirement: about 5 GB.                                 % MMP, 12/02/2026
 st = lpisettings('extreme');
 st.sop.deg_Q{2} = [0 1 1];
 

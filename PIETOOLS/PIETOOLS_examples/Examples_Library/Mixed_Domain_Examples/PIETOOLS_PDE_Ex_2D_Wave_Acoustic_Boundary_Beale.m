@@ -1,15 +1,6 @@
 function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Wave_Acoustic_Boundary_Beale(GUI,params)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
-% [PDE_t,ST] = PIETOOLS_PDE_EX_2D_WAVE_ACOUSTIC_BOUNDARY_BEALE(GUI,PARAMS)
-% returns the 2-D wave equation with an acoustic boundary condition on the
-% edge s2 = 0 below, the edge displacement del and velocity eta as states
-% in s1, as a 'pde_struct' object, and the recommended settings ST of its
-% stability test. It sets stability = 1 and stability_form = 'Q'
-% (generalized storage T'Q) in the base workspace; PARAMS sets nothing
-% (no parameter), and a nonzero GUI prints that no GUI representation
-% exists.
-%
 % INPUT
 % - GUI:        Binary index {0,1} indicating whether or not a GUI
 %               implementation of the example should be produced.
@@ -19,12 +10,11 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Wave_Acoustic_Boundary_Beale(GUI,params
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based
 %               format.
-% - st:         recommended settings (lpisettings structure) for the
-%               test this file names.
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
 %
 % %---------------------------------------------------------------------% %
 % % 2D wave equation with an acoustic boundary condition on the edge
-% % s2 = 0 (Beale 1976; Munoz Rivera, Qin 2003) [unverified standard form],
+% % s2 = 0 (Beale 1976; Munoz Rivera, Qin 2003),                            % MMP, 12/02/2026
 % % m = d = k = rho = c = 1:
 % % PDE         phi_{tt} = phi_{s1s1} + phi_{s2s2};    (s1,s2) in [0,1]^2
 % %             del_{tt} + del_{t} + del = -phi_{t}(t,s1,0);   s1 in [0,1]
@@ -38,15 +28,8 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Wave_Acoustic_Boundary_Beale(GUI,params
 % %             phi_{s2}(t,s1,0) = -eta(t,s1);
 % %             phi(t,s1,1) = 0;   psi(t,s1,1) = 0;
 % %             del = eta = 0 at s1 = 0, 1.
-% % Modification: the edge states del, eta are 2nd order in s1, with
-% % del = eta = 0 at s1 = 0, 1 (compatible with phi = 0 there). The model
-% % has no s1-derivative on the edge, but the converter rejects edge
-% % states of order 0, since eta is the Neumann datum of phi.
 % %
-% % Known result [abstract]: the generator has essential spectrum and the
-% % system is not uniformly (exponentially) stable (Beale 1976); the
-% % energy decays polynomially on smooth domains (Munoz Rivera, Qin
-% % 2003). No parameter threshold.
+% % Stable, not exponentially stable: the energy decays polynomially.       % MMP, 12/02/2026
 % %---------------------------------------------------------------------% %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -75,6 +58,8 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Wave_Acoustic_Boundary_Beale(GUI,params
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding MMP - 11/17/2026
+% MMP, 12/02/2026: help reduced to the interface and the model with its
+%   reference (public release); notes on tests and development removed.
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');

@@ -1,15 +1,6 @@
 function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Wave_Eq_Disturbance(GUI,params)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
-% [PDE_t,ST] = PIETOOLS_PDE_EX_2D_WAVE_EQ_DISTURBANCE(GUI,PARAMS) returns
-% the 2-D damped wave equation below, as a first-order system in the
-% displacement x1 and the velocity x2, with a distributed disturbance w,
-% the integral output z and Dirichlet BCs on every edge, as a 'pde_struct'
-% object, and the recommended settings ST of its tests. It sets
-% stability = 1, stability_form = 'Q', Hinf_gain = 1 and Hinf_gain_form =
-% 'Q' in the base workspace; a nonzero GUI prints that no GUI
-% representation exists.
-%
 % INPUT
 % - GUI:        Binary index {0,1} indicating whether or not a GUI
 %               implementation of the example should be produced.
@@ -19,37 +10,18 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Wave_Eq_Disturbance(GUI,params)
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based
 %               format.
-% - st:         recommended settings (lpisettings structure) for the tests
-%               this file names.
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
 %
 % %---------------------------------------------------------------------% %
-% % 2D damped wave equation, first-order form:
+% % 2D damped wave equation, first-order form (the undamped wave is         % MMP, 12/02/2026
+% % Example 1 of M. M. Peet, arXiv:2603.17536, 2026):                       % MMP, 12/02/2026
 % % PDE         x1_{t}  = x2
 % %             x2_{t}  = c^2*(x1_{s1s1} + x1_{s2s2}) - 2*a*x2 + w
 % % OUT         z       = int_{[0,1]^2} x1 ds
 % % With BCs    x1 = 0 on every edge of [0,1]^2.
 % %
 % % Parameters c (wave speed) and a (damping) can be set.
-% %
-% % The wave is PIE-to-PDE stable, not PIE stable (M. M. Peet,
-% % Hierarchical Stability and Lyapunov Conditions for Linear PDEs,
-% % arXiv:2603.17536, 2026, Example 1: the undamped wave in this state,
-% % x1 the displacement and x2 the velocity, with the generalized storage
-% % T'*Q): no storage coercive on the fundamental state decays, so both
-% % tests run in the direct form. The 2-D damped wave in the state
-% % [phi; phi_t] is Sec. 7.2.2 of D. Jagt and M. M. Peet (2025), the file
-% % PIETOOLS_PDE_Ex_2D_Wave_Eq_Damped.
-% %
-% % Modes: products sin(k1*pi*s1) sin(k2*pi*s2) with Laplacian eigenvalue
-% % mu_k = pi^2*(k1^2 + k2^2) >= 2*pi^2; each mode obeys q'' + 2*a*q' +
-% % c^2*mu_k*q = 0, so for a^2 < 2*pi^2*c^2 every mode is underdamped and
-% % the decay rate is exactly a; the system is exponentially stable if and
-% % only if a > 0.
-% % Transfer operator from w in L2 to z: norm(G(i*om)) = sqrt(sum_k phat_k^2 /
-% % abs(c^2*mu_k - om^2 + 2*a*i*om)^2), phat_k^2 = prod_j 8/(kj^2*pi^2) over odd
-% % kj (even modes integrate to zero). For a = 1, c = 1 the H-infinity
-% % norm is the resonance peak at om = 4.212, 0.0937489 (static gain
-% % 0.0412615). (Modal series, 21 odd modes per direction, 12/01/2026.)
+% % Exponentially stable if and only if a > 0; gamma = 0.0937 for a = c = 1. % MMP, 12/02/2026
 % %---------------------------------------------------------------------% %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % PIETOOLS - PIETOOLS_PDE_Ex_2D_Wave_Eq_Disturbance
@@ -75,13 +47,17 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Wave_Eq_Disturbance(GUI,params)
 % authorship, and a brief description of modifications
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding MMP - 12/01/2026
+% MMP, 12/02/2026: help reduced to the interface and the model with its
+%   reference (public release); notes on tests and development removed.
+% MMP, 12/02/2026: estimated memory requirement of the stated settings;
+%                'on the workstation' removed.
 
 % Initialize variables
 pvar s1 s2
 
 %%% Executive Function:
 evalin('base','stability = 1;');
-evalin('base','stability_form = ''Q'';');   % the direct form: the wave is PIE-to-PDE stable, not PIE stable
+evalin('base','stability_form = ''Q'';');   % form of the stability test    % MMP, 12/02/2026
 evalin('base','Hinf_gain = 1;');
 evalin('base','Hinf_gain_form = ''Q'';');   % the direct form of the gain test
 
@@ -111,10 +87,8 @@ PDE_t = [diff(x1,'t')==x2;
          subs(x1,s2,0)==0;   subs(x1,s2,1)==0];
 
 
-% Example-specific settings: the light tier, whose 2-D entry (face terms
-% one weight degree below the plain term, no cap on the slack) certifies
-% both tests on the workstation. The gain needs that lift: without the
-% face terms and with the lift at its least degree it returns unknown.
+% Example-specific settings: the light tier.                                % MMP, 12/02/2026
+% Estimated memory requirement: about 7 GB.                                 % MMP, 12/02/2026
 st = lpisettings('light');
 
 % No GUI representation of this system

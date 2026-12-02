@@ -1,13 +1,6 @@
 function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Linear_Turing_Pair(GUI,params)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
-% [PDE_t,ST] = PIETOOLS_PDE_EX_2D_LINEAR_TURING_PAIR(GUI,PARAMS) returns
-% the linear 2-D Turing system below, with Neumann (bc = 'N') or Dirichlet
-% (bc = 'D') BCs, as a 'pde_struct' object, and the recommended settings
-% ST of its stability test. It sets stability = 1 and stability_form = 'P'
-% (storage <T x, P T x>, P >= eppos I) in the base workspace; a nonzero
-% GUI prints that no GUI representation exists.
-%
 % INPUT
 % - GUI:        Binary index {0,1} indicating whether or not a GUI
 %               implementation of the example should be produced.
@@ -17,8 +10,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Linear_Turing_Pair(GUI,params)
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based
 %               format.
-% - st:         recommended settings (lpisettings structure) for the
-%               test this file names.
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
 %
 % %---------------------------------------------------------------------% %
 % % Linear Turing system: two 2D states coupled in-domain (Turing 1952;
@@ -29,14 +21,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Linear_Turing_Pair(GUI,params)
 % %             bc = 'D': x = 0 on all edges, with J replaced by 2*J.
 % %
 % % Parameters d and bc can be set; default bc = 'N', d = 0.9*d*.
-% %
-% % Threshold [derived from the modes, exact]: cosine mode with
-% % k^2 = pi^2*(m^2+n^2) is stable iff tr_k = -10-(1+d)*k^2 < 0 and
-% % det_k = (20-k^2)*(-30-d*k^2) + 750 > 0. tr_k < 0 for every k, and
-% % det_k changes sign first at k^2 = pi^2:
-% %   stable iff d < d* = 4.461640   (same d* for bc = 'D').
-% % Maximum real part over the modes m,n <= 20: -0.759 (0.9*d*),
-% % -0.070 (0.99*d*), +0.069 (1.01*d*).
+% % Stable if and only if d < d* = 4.461640.                                % MMP, 12/02/2026
 % %---------------------------------------------------------------------% %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -69,6 +54,9 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Linear_Turing_Pair(GUI,params)
 %   passes on the spaces in one and two variables: the smallest setting
 %   found that certifies stability under an acceptance that also bounds the
 %   residual of the solve.
+% MMP, 12/02/2026: help reduced to the interface and the model with its
+%   reference (public release); notes on tests and development removed.
+% MMP, 12/02/2026: estimated memory requirement of the stated settings.
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -112,6 +100,7 @@ end
 % the 16-basis construction of the 'light' level (settings_2d), and no      % MMP, 11/22/2026
 % slack weight raise of the feasibility passes on the spaces in one         % MMP, 11/22/2026
 % and two variables                                                         % MMP, 11/22/2026
+% Estimated memory requirement: about 4 GB.                                 % MMP, 12/02/2026
 st = lpisettings('light');
 st.settings_2d = settings_2d_stock('light');
 st.sop.dw_feas = [0 0 1];                                                   % MMP, 11/22/2026

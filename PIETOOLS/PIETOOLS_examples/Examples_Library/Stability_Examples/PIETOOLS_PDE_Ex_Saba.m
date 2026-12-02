@@ -1,14 +1,6 @@
 function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Saba(index,GUI,params)          % MMP, 11/21/2026
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
-% [PDE_t,PDE_b,ST] = PIETOOLS_PDE_EX_SABA(INDEX,GUI,PARAMS) returns the
-% 2-state linear hyperbolic system below with the parameters selected by
-% INDEX, in the term-based and in the batch format, and the recommended
-% settings ST of its stability test. It sets stability = 1 and
-% stability_form = 'P' (storage <T x, P T x>, P >= eppos I) in the base
-% workspace. With GUI = 1 it also loads the associated GUI save file into
-% a new PIETOOLS_PDE_GUI window.
-%
 % INPUT
 % - index:      4 or 4.1, 4.2, 4.3, 4.4, 4.5: the parameter sets of the
 %               body; any other value raises an error.
@@ -22,8 +14,7 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Saba(index,GUI,params)          % MM
 %               format.
 % - PDE_b:      PDE structure defining the example system in the batch
 %               format.
-% - st:         example-specific settings (lpisettings structure)       % MMP, 11/21/2026
-%               for the test this file names, by case                       % MMP, 11/21/2026
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
 %
 % %---------------------------------------------------------------------% %
 % % Saba 2019 examples (see reference below): 
@@ -64,6 +55,8 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Saba(index,GUI,params)          % MM
 %   in place of 2.048; new output st, the recommended settings of the
 %   stability test by case; stability_form = 'P' set in the base
 %   workspace; help and comments revised.
+% MMP, 12/02/2026: help reduced to the interface and the model with its
+%   reference (public release); notes on tests and development removed.
 % function [PDE_t,PDE_b] = PIETOOLS_PDE_Ex_Saba(index,GUI,params)           % MMP, 11/21/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE

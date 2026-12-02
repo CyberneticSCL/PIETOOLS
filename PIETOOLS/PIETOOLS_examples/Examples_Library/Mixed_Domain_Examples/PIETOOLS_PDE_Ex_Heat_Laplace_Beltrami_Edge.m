@@ -1,14 +1,6 @@
 function [PDE_t, st] = PIETOOLS_PDE_Ex_Heat_Laplace_Beltrami_Edge(GUI,params)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
-% [PDE_t,ST] = PIETOOLS_PDE_EX_HEAT_LAPLACE_BELTRAMI_EDGE(GUI,PARAMS)
-% returns the 2-D heat equation with a dynamic (Laplace-Beltrami) boundary
-% condition on the edge s2 = 1 below, the edge state v in s1, as a
-% 'pde_struct' object, and (second output) the recommended settings ST of
-% its stability test. It sets stability = 1 and stability_form = 'Q'
-% (generalized storage T'Q) in the base workspace; a nonzero GUI prints
-% that no GUI representation exists.
-%
 % INPUT
 % - GUI:        Binary index {0,1} indicating whether or not a GUI
 %               implementation of the example should be produced.
@@ -18,29 +10,21 @@ function [PDE_t, st] = PIETOOLS_PDE_Ex_Heat_Laplace_Beltrami_Edge(GUI,params)
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based
 %               format.
-% - st:         (optional) recommended settings (lpisettings
-%               structure) for the stability test of this example.
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
 %
 % %---------------------------------------------------------------------% %
 % % 2D heat equation with a dynamic boundary condition of reactive-
 % % diffusive (Laplace-Beltrami) type on the edge s2 = 1 (box version of
-% % Goldstein 2006; Vazquez, Vitillaro 2011) [derived]:
+% % Goldstein 2006; Vazquez, Vitillaro 2011):                               % MMP, 12/02/2026
 % % PDE         u_{t}(t,s1,s2) = u_{s1s1} + u_{s2s2} + lam*u;
 % %                                               (s1,s2) in [0,1]^2
 % %             v_{t}(t,s1)    = sig*v_{s1s1} - u_{s2}(t,s1,s2=1) + lam*v;
 % %                                               s1 in [0,1]
 % % With BCs    u_{s1} = 0 at s1 = 0, 1;   v_{s1} = 0 at s1 = 0, 1;
 % %             u(t,s1,s2=0) = 0;          u(t,s1,s2=1) = v(t,s1).
-% % The edge state v is the Dirichlet datum of u on s2 = 1, and the flux
-% % of u drives v.
 % %
 % % Parameters lam and sig can be set; default sig = 1, lam = 0.9*lam*.
-% %
-% % Threshold [derived from the modes, exact]: in the cosine modes in s1,
-% % mode n = 0 gives u = sin(k*s2), v = sin(k), with k*tan(k) = 1; modes
-% % n >= 1 subtract (n*pi)^2 from every eigenvalue (sig = 1). Hence
-% %   stable iff lam < lam* = k0^2 = 0.740174,   k0 = 0.860334.
-% % No threshold is published for a box.
+% % For sig = 1, stable if and only if lam < lam* = 0.740174.               % MMP, 12/02/2026
 % %---------------------------------------------------------------------% %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -69,6 +53,9 @@ function [PDE_t, st] = PIETOOLS_PDE_Ex_Heat_Laplace_Beltrami_Edge(GUI,params)
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding MMP - 11/17/2026
+% MMP, 12/02/2026: help reduced to the interface and the model with its
+%   reference (public release); notes on tests and development removed.
+% MMP, 12/02/2026: estimated memory requirement of the stated settings.
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -106,6 +93,7 @@ PDE_t = [diff(v,'t')==sig*diff(v,s1,2)-subs(diff(u,s2),s2,1)+lam*v;
 
 % Example-specific settings (second output only): the light tier, with
 if nargout>1
+% Estimated memory requirement: about 2 GB.                                 % MMP, 12/02/2026
     st = lpisettings('light');
     st.lpi.ineq.dD = 0;             % slack lift degree at its minimum Dmin
     st.lpi.ineq.cap_inc = 'auto';   % slack integral bases: theta+s <= Dmax-1

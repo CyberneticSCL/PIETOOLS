@@ -1,13 +1,6 @@
 function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_NS_Antonelli(GUI,params)           % MMP, 11/21/2026
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
-% [PDE_t,ST] = PIETOOLS_PDE_EX_2D_NS_ANTONELLI(GUI,PARAMS) returns the
-% linearized 2-D isentropic compressible Navier-Stokes equations below
-% (states x1 = v1, x2 = v2, x3 = p) as a 'pde_struct' object, and the
-% recommended settings ST of its stability test. It sets stability = 1 and
-% stability_form = 'Q' (generalized storage T'Q) in the base workspace; a
-% nonzero GUI prints that no GUI representation exists.
-%
 % INPUT
 % - GUI:        Binary index {0,1} indicating whether or not a GUI
 %               implementation of the example should be produced.
@@ -17,8 +10,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_NS_Antonelli(GUI,params)           % MM
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based 
 %               format.
-% - st:         example-specific settings (lpisettings structure)       % MMP, 11/21/2026
-%               for the tests this file names                               % MMP, 11/21/2026
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
 %
 % %---------------------------------------------------------------------% %
 % % Isentropic compressible Navier-Stokes, linearized around pE=1, and
@@ -63,6 +55,9 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_NS_Antonelli(GUI,params)           % MM
 %   recommended settings of the stability test; stability_form = 'Q' set in
 %   the base workspace; help revised (OUTPUT lists no PDE_b, which is not
 %   returned), license added.
+% MMP, 12/02/2026: help reduced to the interface and the model with its
+%   reference (public release); notes on tests and development removed.
+% MMP, 12/02/2026: estimated memory requirement of the stated settings.
 % function [PDE_t] = PIETOOLS_PDE_Ex_2D_NS_Antonelli(GUI,params)            % MMP, 11/21/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
@@ -179,6 +174,7 @@ PDE_t = [diff(x1,'t')==-s2*diff(x1,s1)-x2-(1/M^2)*diff(x3,s1)+nu*(diff(x1,s1,2)+
 
 
 % Example-specific settings: the light tier                                 % MMP, 11/21/2026
+% Estimated memory requirement: about 9 GB.                                 % MMP, 12/02/2026
 st = lpisettings('light');                                                  % MMP, 11/21/2026
 
 % No GUI representation of this system

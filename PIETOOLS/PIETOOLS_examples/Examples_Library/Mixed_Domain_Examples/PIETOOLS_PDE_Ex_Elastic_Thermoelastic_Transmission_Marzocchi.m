@@ -1,13 +1,6 @@
 function [PDE_t,st] = PIETOOLS_PDE_Ex_Elastic_Thermoelastic_Transmission_Marzocchi(GUI,params)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
-% [PDE_t,ST] = PIETOOLS_PDE_EX_ELASTIC_THERMOELASTIC_TRANSMISSION_MARZOCCHI(
-% GUI,PARAMS) returns the 1-D elastic-thermoelastic transmission problem
-% below, both parts written on s1 in [0,L], as a 'pde_struct' object, and
-% the recommended settings ST of its stability test. It sets stability = 1
-% and stability_form = 'P' (storage <T x, P T x>, P >= eppos I) in the
-% base workspace; a nonzero GUI prints that no GUI representation exists.
-%
 % INPUT
 % - GUI:        Binary index {0,1} indicating whether or not a GUI
 %               implementation of the example should be produced.
@@ -17,13 +10,12 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Elastic_Thermoelastic_Transmission_Marzocc
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based
 %               format.
-% - st:         recommended settings (lpisettings structure) for the
-%               test this file names.
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
 %
 % %---------------------------------------------------------------------% %
 % % Elastic-thermoelastic transmission problem, 1D (Marzocchi, Munoz
-% % Rivera, Naso 2002) [unverified standard form], a = b = k = alpha =
-% % beta = 1:
+% % Rivera, Naso 2002), a = b = k = alpha = beta = 1, with a free end at    % MMP, 12/02/2026
+% % x = 0:                                                                  % MMP, 12/02/2026
 % % PDE         u_{tt} = u_{xx}                         x in [0,L]
 % %             v_{tt} = v_{xx} - theta_{x},
 % %             theta_{t} = theta_{xx} - v_{xt}         x in [L,2L]
@@ -36,15 +28,8 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Elastic_Thermoelastic_Transmission_Marzocc
 % %             th_{t} = th_{s1s1} - q_{s1};
 % % With BCs    e1(t,s1=0) = 0;   q(t,s1=L) = 0;   th(t,0) = th(t,L) = 0;
 % %             p(t,s1=L) = q(t,s1=0);   e1(t,s1=L) = e2(t,s1=0);
-% % Modification: a free end at x = 0 (e1(0) = 0) replaces the clamped end
-% % of the paper, which leaves the uniform-strain mode as an equilibrium of
-% % the Riemann form (a zero eigenvalue of the PIE).
 % %
 % % Parameter L can be set; default L = 0.5.
-% %
-% % The paper shows exponential decay of the energy for the clamped
-% % problem [secondary citations and abstract]. Exponential stability of
-% % the modified system is not established here; no threshold.
 % %---------------------------------------------------------------------% %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -73,6 +58,8 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Elastic_Thermoelastic_Transmission_Marzocc
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding MMP - 11/17/2026
+% MMP, 12/02/2026: help reduced to the interface and the model with its
+%   reference (public release); notes on tests and development removed.
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');

@@ -1,12 +1,6 @@
 function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Wave_Eq_Damped(GUI,params)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
-% [PDE_t,ST] = PIETOOLS_PDE_EX_2D_WAVE_EQ_DAMPED(GUI,PARAMS) returns the
-% damped 2-D wave equation below, in the state u = [phi; phi_t], as a
-% 'pde_struct' object, and recommended settings ST (the light tier). It
-% sets no executive flag; a nonzero GUI prints that no GUI representation
-% exists.
-%
 % INPUT
 % - GUI:        Binary index {0,1} indicating whether or not a GUI
 %               implementation of the example should be produced.
@@ -16,8 +10,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Wave_Eq_Damped(GUI,params)
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based
 %               format.
-% - st:         recommended settings (lpisettings structure); the file
-%               sets no executive flag.
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
 %
 % %---------------------------------------------------------------------% %
 % % % 2D wave equation with stabilizing feedback (Jagt & Peet, 2025, Sec. 7.2.2,
@@ -36,13 +29,8 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Wave_Eq_Damped(GUI,params)
 % % % (19) of the paper.
 % %
 % % Parameter kap (>= 0) can be set. For kap > 0 the system is exponentially
-% % PIE-to-PDE stable with maximal rate kap (paper, Appx. C.2): phi =
-% % exp(-kap*t)*psi with psi an undamped wave; kap = 0 is the undamped wave
-% % itself, which is not exponentially stable. The paper certifies the rate
-% % with the LPI of its Cor. 35.
-% %
-% % Reference values (paper, Table 2): the maximal certified rate for
-% % kap = 1..7 is 0.9999, 1.9998, 2.9874, 3.9973, 4.9980, 5.9906, 6.9645.
+% % stable with rate kap; kap = 0 is the undamped wave, which is not        % MMP, 12/02/2026
+% % exponentially stable.                                                   % MMP, 12/02/2026
 % %---------------------------------------------------------------------% %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -71,6 +59,8 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Wave_Eq_Damped(GUI,params)
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding MMP - 09/28/2026
+% MMP, 12/02/2026: help reduced to the interface and the model with its
+%   reference (public release); notes on tests and development removed.
 
 % Initialize variables
 pvar s1 s2

@@ -1,15 +1,6 @@
 function [PDE_t, st] = PIETOOLS_PDE_Ex_Damped_Wave_Interior_Delay_Riemann_Fridman(GUI,params)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
-% [PDE_t,ST] = PIETOOLS_PDE_EX_DAMPED_WAVE_INTERIOR_DELAY_RIEMANN_FRIDMAN(
-% GUI,PARAMS) returns the damped wave equation with an interior delay
-% below in first-order (Riemann) form on the half interval, the delay
-% written as a transport state y(s1,s2), as a 'pde_struct' object, and
-% (second output) the recommended settings ST of its stability test. It
-% sets stability = 1 and stability_form = 'Q' (generalized storage T'Q)
-% in the base workspace; a nonzero GUI prints that no GUI representation
-% exists.
-%
 % INPUT
 % - GUI:        Binary index {0,1} indicating whether or not a GUI
 %               implementation of the example should be produced.
@@ -19,8 +10,7 @@ function [PDE_t, st] = PIETOOLS_PDE_Ex_Damped_Wave_Interior_Delay_Riemann_Fridma
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based
 %               format.
-% - st:         (optional) recommended settings (lpisettings
-%               structure) for the stability test of this example.
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
 %
 % %---------------------------------------------------------------------% %
 % % Damped wave equation with an interior delay (Fridman, Orlov 2009,
@@ -29,8 +19,8 @@ function [PDE_t, st] = PIETOOLS_PDE_Ex_Damped_Wave_Interior_Delay_Riemann_Fridma
 % %                                                       s in [0,pi]
 % % With BCs    z(t,s=0) = 0;   z(t,s=pi) = 0;
 % %
-% % Restricted to the modes symmetric about s = pi/2 (the odd sine modes,
-% % which contain the critical mode k = 1): s1 in [0,pi/2], z(t,0) = 0,
+% % Restricted to the modes symmetric about s = pi/2 (the odd sine modes):  % MMP, 12/02/2026
+% % s1 in [0,pi/2], z(t,0) = 0,                                             % MMP, 12/02/2026
 % % z_{s}(t,pi/2) = 0. Let e = z_{s}, v = z_{t}, and
 % % y(t,s1,s2) = e(t-s2,s1), s2 in [0,tau], so that
 % % z(t-tau,s1) = int_0^s1 y(t,r,tau) dr:
@@ -40,9 +30,7 @@ function [PDE_t, st] = PIETOOLS_PDE_Ex_Damped_Wave_Interior_Delay_Riemann_Fridma
 % % With BCs    v(t,s1=0) = 0;   e(t,s1=pi/2) = 0;   y(t,s1,s2=0) = e(t,s1).
 % %
 % % Parameter tau can be set; default tau = 0.9*tau*.
-% %
-% % Threshold [derived from the modes]: stable iff tau < tau* = 2.881401,
-% % the delay margin of mode k = 1.
+% % Stable if and only if tau < tau* = 2.881401.                            % MMP, 12/02/2026
 % %---------------------------------------------------------------------% %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -71,6 +59,9 @@ function [PDE_t, st] = PIETOOLS_PDE_Ex_Damped_Wave_Interior_Delay_Riemann_Fridma
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding MMP - 11/17/2026
+% MMP, 12/02/2026: help reduced to the interface and the model with its
+%   reference (public release); notes on tests and development removed.
+% MMP, 12/02/2026: estimated memory requirement of the stated settings.
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -110,6 +101,7 @@ PDE_t = [diff(e,'t')==diff(v,s1);
 
 % Example-specific settings (second output only): the light tier, with
 if nargout>1
+% Estimated memory requirement: about 1 GB.                                 % MMP, 12/02/2026
     st = lpisettings('light');
     st.lpi.ineq.dD = 0;             % slack lift degree at its minimum Dmin
     st.sop.deg_Q{2} = [1 2 2];      % Q of degree 1 (multiplier), 2 (integrals)

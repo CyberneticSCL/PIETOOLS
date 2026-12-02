@@ -1,14 +1,6 @@
 function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Timoshenko_Beam_2(GUI,params)   % DB, MMP, 11/21/2026
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
-% [PDE_t,PDE_b,ST] = PIETOOLS_PDE_EX_TIMOSHENKO_BEAM_2(GUI,PARAMS) returns
-% the Timoshenko beam below in hyperbolic/diffusive form, all coefficients
-% 1, in the term-based and in the batch format, and the recommended
-% settings ST of its dual stability test. It sets stability_dual = 1 and
-% stability_form = 'Q' (the dual form 'Qd') in the base workspace. With
-% GUI = 1 it also loads the associated GUI save file into a new
-% PIETOOLS_PDE_GUI window.
-%
 % INPUT
 % - GUI:        Binary index {0,1} indicating whether or not a GUI
 %               implementation of the example should be produced.
@@ -20,8 +12,7 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Timoshenko_Beam_2(GUI,params)   % DB
 %               format.
 % - PDE_b:      PDE structure defining the example system in the batch
 %               format.
-% - st:         example-specific settings (lpisettings structure)       % DB, MMP, 11/21/2026
-%               for the dual stability test                                 % DB, MMP, 11/21/2026
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
 %
 % %---------------------------------------------------------------------% %
 % % Timoschenko Beam equation Example (hyperbolic/diffusive) from Peet:
@@ -40,7 +31,7 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Timoshenko_Beam_2(GUI,params)   % DB
 % %            x4_{t} = x3
 % % with BCs   x4(0) = 0, x4_{s}(1) = 0, x3(0) = 0, x1(0) = 0, x2(1)-x4(1) = 0
 % %
-% % With x4_{ss}: at c = 0 the conservative beam, stable, not               % DB, MMP, 11/21/2026
+% % At c = 0 the beam is conservative: stable, not                          % MMP, 12/02/2026
 % % exponentially stable (Peet, Automatica 2021, Sec. 11.1); stable         % DB, MMP, 11/21/2026
 % % for c > 0 (Peet et al. 2019, Sec. 8.1).                                 % DB, MMP, 11/21/2026
 % %---------------------------------------------------------------------% %
@@ -78,6 +69,8 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Timoshenko_Beam_2(GUI,params)   % DB
 %   st, the recommended settings of the dual stability test;
 %   stability_form = 'Q' set in the base workspace; help and comments
 %   revised.
+% MMP, 12/02/2026: help reduced to the interface and the model with its
+%   reference (public release); notes on tests and development removed.
 % function [PDE_t,PDE_b] = PIETOOLS_PDE_Ex_Timoshenko_Beam_2(GUI,params)    % DB, MMP, 11/21/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE

@@ -1,14 +1,6 @@
 function [PDE_t,st] = PIETOOLS_PDE_Ex_3D_Reaction_Diffusion_Disturbance(GUI,params)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
-% [PDE_t,ST] = PIETOOLS_PDE_EX_3D_REACTION_DIFFUSION_DISTURBANCE(GUI,PARAMS)
-% returns the 3-D reaction-diffusion equation of example 53 with a
-% distributed disturbance w, the integral output z, the sensed integral
-% output y, and Dirichlet and Neumann BCs, as a 'pde_struct' object, and
-% the recommended settings ST of its test. It sets Hinf_gain = 1 and
-% Hinf_gain_form = 'P' in the base workspace; a nonzero GUI prints that
-% no GUI representation exists.
-%
 % INPUT
 % - GUI:        Binary index {0,1} indicating whether or not a GUI
 %               implementation of the example should be produced.
@@ -18,8 +10,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_3D_Reaction_Diffusion_Disturbance(GUI,para
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based
 %               format.
-% - st:         recommended settings (lpisettings structure) for the test
-%               this file names.
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
 %
 % %---------------------------------------------------------------------% %
 % % 3D reaction-diffusion equation with disturbance:
@@ -31,16 +22,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_3D_Reaction_Diffusion_Disturbance(GUI,para
 % %             x_{s3}(s3=0) = 0;   x(s3=1) = 0;
 % %
 % % Parameters C, lam can be set.
-% %
-% % Stable if and only if lam < 3*pi^2*C/2 = 14.8044 for C = 1 (example
-% % 53). The system is positive, so its L2 gain is the static gain of the
-% % map w in L2 -> z: norm(G(0)) = sqrt(sum_k phat_k^2 / (C*mu_k - lam)^2),
-% % mu_k = pi^2*(k1^2 + (k2-1/2)^2 + (k3-1/2)^2) and phat_k^2 the squared
-% % integrals of the normalized modes sin(k1*pi*s1) sin((k2-1/2)*pi*s2)
-% % cos((k3-1/2)*pi*s3): 2*((1-(-1)^k1)/(k1*pi))^2 * 2/((k2-1/2)*pi)^2 *
-% % 2/((k3-1/2)*pi)^2. For C = 1, lam = 1: 0.0540507 (60 modes per
-% % direction; 11/30/2026). With a uniform input w(t) in place of w(t,s)
-% % the static gain is sum_k phat_k^2/(C*mu_k - lam) = 0.0442025.
+% % Stable for lam < 3*pi^2*C/2; gamma = 0.0541 for C = 1, lam = 1.         % MMP, 12/02/2026
 % %---------------------------------------------------------------------% %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -67,6 +49,9 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_3D_Reaction_Diffusion_Disturbance(GUI,para
 % authorship, and a brief description of modifications
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding MMP - 11/30/2026
+% MMP, 12/02/2026: help reduced to the interface and the model with its
+%   reference (public release); notes on tests and development removed.
+% MMP, 12/02/2026: estimated memory requirement of the stated settings.
 
 % Initialize variables
 pvar s1 s2 s3
@@ -102,6 +87,7 @@ PDE_t = [diff(x,'t')==C*(diff(x,s1,2)+diff(x,s2,2)+diff(x,s3,2)) + lam*x + w;
 
 
 % Example-specific settings: the light tier
+% Estimated memory requirement: about 7 GB.                                 % MMP, 12/02/2026
 st = lpisettings('light');
 
 % No GUI representation of this system

@@ -1,14 +1,6 @@
 function [PDE_t,st] = PIETOOLS_PDE_Ex_Wave_Delayed_Boundary_Damping_Xu(GUI,params)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
-% [PDE_t,ST] = PIETOOLS_PDE_EX_WAVE_DELAYED_BOUNDARY_DAMPING_XU(GUI,PARAMS)
-% returns the wave equation with partially delayed boundary damping below,
-% in Riemann form with the delayed boundary velocity as a transport state
-% y(s2), as a 'pde_struct' object, and the recommended settings ST of its
-% stability test. It sets stability = 1 and stability_form = 'Q'
-% (generalized storage T'Q) in the base workspace; a nonzero GUI prints
-% that no GUI representation exists.
-%
 % INPUT
 % - GUI:        Binary index {0,1} indicating whether or not a GUI
 %               implementation of the example should be produced.
@@ -18,8 +10,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Wave_Delayed_Boundary_Damping_Xu(GUI,param
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based
 %               format.
-% - st:         recommended settings (lpisettings structure) for the
-%               test this file names.
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
 %
 % %---------------------------------------------------------------------% %
 % % Wave equation with partially delayed boundary damping (Xu, Yung, Li
@@ -36,15 +27,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Wave_Delayed_Boundary_Damping_Xu(GUI,param
 % %             y(t,s2=0) = v(t,s1=1);
 % %
 % % Parameters mu, k and tau can be set; default mu = 0.6, k = 1, tau = 2.
-% %
-% % Threshold [abstract]: for mu > 1/2 some gain k gives exponential
-% % stability for every delay; for mu = 1/2 at most asymptotic stability;
-% % for mu < 1/2 instability.
-% % Spectrum [derived, exact]: w = sinh(lam*s1) gives
-% % cosh(lam) + k*sinh(lam)*(mu + (1-mu)*exp(-lam*tau)) = 0; for tau = 2,
-% % X = exp(2*lam) solves a quadratic. For k = 1, tau = 2 the spectral
-% % abscissa is 0.0957 (mu = 0.4), 0 (mu = 0.5), -0.105968 (mu = 0.6),
-% % -0.301728 (mu = 0.75): exponentially stable iff mu > mu* = 1/2.
+% % For k = 1 and tau = 2, exponentially stable if and only if mu > 1/2.    % MMP, 12/02/2026
 % %---------------------------------------------------------------------% %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -73,6 +56,9 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Wave_Delayed_Boundary_Damping_Xu(GUI,param
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding MMP - 11/17/2026
+% MMP, 12/02/2026: help reduced to the interface and the model with its
+%   reference (public release); notes on tests and development removed.
+% MMP, 12/02/2026: estimated memory requirement of the stated settings.
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -114,6 +100,7 @@ PDE_t = [diff(e,'t')==diff(v,s1);
 % its minimum Dmin, the 2-D slack with the plain term only (psatz 'none'),
 % Q of degree 0, and up to 2 raises in one or two variables, each raising
 % the degree of Q (raise_Q 'deg')
+% Estimated memory requirement: about 1 GB.                                 % MMP, 12/02/2026
 st = lpisettings('light');
 st.lpi.ineq.dD = 0;
 st.lpi.ineq.psatz{2} = 'none';
