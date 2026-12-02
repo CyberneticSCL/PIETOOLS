@@ -133,6 +133,12 @@ function [P] = polyopvar(varargin) %constructor
 % on by the identity operator. DIMS may be omitted:
 %   P = POLYOPVAR(VARNAME,VARS,DOM,DEPMAT).
 % P = POLYOPVAR() returns an empty 'polyopvar' object.
+% P = POLYOPVAR(U) returns the PDE state U, declared with pde_var, as a
+% 'polyopvar' state named 'x<ID>' for its identifier ID. 
+% P = POLYOPVAR(U,PIE) names the PDE state, and gives its variables, as
+% in the PIE.
+% P = POLYOPVAR(U,PIE,'pie') expresses the state in terms of the PIE state.
+% U may also be a stack [U1;U2;...] of states, giving the stacked output.
 % Without output, POLYOPVAR('x1(s1,s2)','x2(s1)',...), or
 %   polyopvar x1(s1,s2) x2(s1)
 % declares each state, and its spatial variables as 'pvar' objects with
@@ -153,6 +159,11 @@ function [P] = polyopvar(varargin) %constructor
 %
 % OUTPUTS
 % - P:          sum(dims) x 1 'polyopvar' object [x_1;...;x_p].
+    if nargin>=1 && isa(varargin{1},'pde_struct')
+        % A PDE state declared with pde_var --> convert to polyopvar
+        P = pdevar2polyopvar(varargin{:});
+        return
+    end
     if nargout==0
         % Declare state variables as
         %   polyopvar x1(s1,s2) x2(s1) x3(s3)
