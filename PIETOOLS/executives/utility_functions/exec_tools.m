@@ -82,7 +82,9 @@ function tl = exec_tools(PIE,st)
 %           capfor         function handle, cap = capfor(X): the
 %                          per-direction caps of the slack bases of an
 %                          inequality on X, Jmax(T) + cap_delta of this
-%                          dimension on the variables of X, with Jmax(T)
+%                          dimension plus 2 (len_a - 1), len_a the          % MMP, 11/30/2026
+%                          multiplier theta-length of the storage row,      % MMP, 11/30/2026
+%                          on the variables of X, with Jmax(T)              % MMP, 11/30/2026
 %                          the largest total degree per direction of a
 %                          kernel monomial of PIE.T; [] (no bound) when
 %                          cap_delta is empty or NaN, X has no variable,
@@ -115,6 +117,12 @@ function tl = exec_tools(PIE,st)
 % authorship, and a brief description of modifications
 %
 % Initial coding MMP, 10/08/2026
+% MMP, 11/30/2026: The pair cap of capfor raised by the degree of the
+%                multiplier of the storage row, 2 (len_a - 1): a transport
+%                with reaction needs a multiplier of length 2 and then the
+%                cap 2 (measured 2-D and 3-D, 11/30); every diffusion case
+%                (len_a = 1) is unchanged. Record
+%                cleaning/private/settings_1116/nd_settings_1130.
 
 % Dimension and spatial variables of the PIE
 nv = PIE.dim;
@@ -205,7 +213,18 @@ tl.capfor = @(X) [];
 cd = [];    if isstruct(tl.sop) && isfield(tl.sop,'cap_delta'),     cd = tl.sop.cap_delta;  end
 if ~isempty(cd) && ~isnan(cd)
     Tc = PIE.T;     [~,~,ti] = get_lift_degs(Tc,struct());  % an 'opvar'
-    ct = max(ti.Jmax,0) + cd;
+    % The multiplier theta-length of the storage row of this dimension (1   % MMP, 11/30/2026
+    % without a row): a multiplier Z'QZ of degree 2 (len_a - 1) needs the   % MMP, 11/30/2026
+    % pair cap raised by that degree (transport with reaction: cap 2 with   % MMP, 11/30/2026
+    % length 2 certifies in 2-D and 3-D, caps 0 and 1 do not; unchanged on  % MMP, 11/30/2026
+    % every diffusion case, where len_a = 1)                                % MMP, 11/30/2026
+    la = ones(1,nv);                                                        % MMP, 11/30/2026
+    if isfield(st,'lpi') && isfield(st.lpi,'pos') && isfield(st.lpi.pos,'len_sos') % MMP, 11/30/2026
+        r = st.lpi.pos.len_sos{min(nv,end)};    la = reshape(r(1,:),1,[]);  % MMP, 11/30/2026
+        if numel(la)<nv,    la = [la, repmat(la(end),1,nv-numel(la))];  end % MMP, 11/30/2026
+    end                                                                     % MMP, 11/30/2026
+%   ct = max(ti.Jmax,0) + cd;                                               % MMP, 11/30/2026 (was)
+    ct = max(ti.Jmax,0) + cd + 2*(la-1);                                    % MMP, 11/30/2026
     tl.capfor = @(X) cap_for(X,Tc.vars,ct);
 end
 end

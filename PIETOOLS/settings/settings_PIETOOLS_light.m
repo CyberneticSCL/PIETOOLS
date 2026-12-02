@@ -55,6 +55,15 @@ function st = settings_PIETOOLS_light()
 % authorship, and a brief description of modifications
 %
 % Initial coding MMP, 10/28/2026
+% MMP, 11/30/2026: 3-D entry of len_sos: the b theta-length 2 -> 1 (the
+%                s-length 2 kept). Measured on the workstation (64 GB): the rows
+%                of the 3-D stability program of the mixed-condition heat
+%                (example 53) fall from 41,951 to 22,508 (270 -> 228 s) and
+%                the gain program of example 75 from 53,381 to 30,141 (340 ->
+%                423 s) at a bound 0.0858 -> 0.0881 (exact 0.0541); the
+%                all-Dirichlet heat (example 54) stays at 7.0M variables (the
+%                lift sets them) and needs the stripped tier there. Record:
+%                cleaning/private/settings_1116/nd_settings_1130.
 
 % Light tier. Entry k (cell) or column k (row): a space or inequality in
 % k variables, the last entry for every higher k.
@@ -62,11 +71,12 @@ function st = settings_PIETOOLS_light()
 % monomial vectors, 0 = absent; letters a the multiplier, b the upper
 % integral (the full integral where no space carries c), c the lower
 % integral; s the variables of the space, theta those of the registry.
+% len_sos 3-D entry before 11/30/2026: [1 1 1;2 2 2;0 0 0] (b theta-length 2) % MMP, 11/30/2026 (was)
 st.lpi.pos = struct( ...
    'len_R',    1, ...                                   % R^q: the identity
    'len_inc',  {{2,       [0 0],         [0 0 0]}}, ...             % s-length of c
    'len_com',  {{2,       [2 2],         [2 2 2]}}, ...             % s-length of b
-   'len_sos',  {{[2;2;2], [1 1;2 2;0 0], [1 1 1;2 2 2;0 0 0]}}, ... % theta-lengths of a;b;c
+   'len_sos',  {{[2;2;2], [1 1;2 2;0 0], [1 1 1;1 1 1;0 0 0]}}, ... % theta-lengths of a;b;c % MMP, 11/30/2026
    'patterns', {{'all',   'separable',   'uniform'}}, ...           % letter patterns
    'cap',      {{Inf,     [Inf Inf],     [Inf Inf Inf]}}, ...       % theta_k+s_k caps
    'len_cross', {{1,      1,             1}}, ...        % non-owned, 1: none
