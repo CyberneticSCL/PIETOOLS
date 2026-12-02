@@ -1,0 +1,52 @@
+02:23:06 t=15s mem=1.29GB
+02:23:17 t=26s mem=2.11GB
+02:23:28 t=37s mem=1.8GB
+02:23:39 t=48s mem=2.93GB
+02:23:50 t=59s mem=4.64GB
+02:24:01 t=70s mem=6.9GB
+02:24:12 t=81s mem=7.08GB
+02:24:23 t=92s mem=7.13GB
+02:24:34 t=103s mem=7.14GB
+02:24:44 t=114s mem=7.23GB
+02:24:56 t=125s mem=7.28GB
+02:25:07 t=136s mem=7.34GB
+02:25:18 t=147s mem=7.35GB
+02:25:28 t=158s mem=7.35GB
+02:25:39 t=169s mem=7.36GB
+02:25:50 t=180s mem=7.36GB
+02:26:01 t=191s mem=7.36GB
+02:26:12 t=201s mem=7.38GB
+02:26:23 t=212s mem=7.38GB
+02:26:34 t=223s mem=7.38GB
+02:26:45 t=234s mem=7.4GB
+02:26:56 t=245s mem=7.41GB
+02:27:07 t=256s mem=7.41GB
+02:27:18 t=267s mem=7.41GB
+02:27:29 t=278s mem=7.41GB
+02:27:40 t=289s mem=7.44GB
+02:27:51 t=300s mem=7.45GB
+02:28:02 t=311s mem=7.46GB
+02:28:13 t=322s mem=7.46GB
+02:28:24 t=333s mem=7.47GB
+02:28:35 t=344s mem=7.47GB
+02:28:46 t=355s mem=7.47GB
+02:28:57 t=366s mem=7.47GB
+02:29:08 t=377s mem=7.47GB
+02:29:19 t=388s mem=7.47GB
+02:29:30 t=399s mem=7.47GB
+02:29:41 t=410s mem=7.47GB
+02:29:52 t=421s mem=7.47GB
+02:30:03 t=432s mem=7.48GB
+02:30:14 t=443s mem=7.48GB
+02:30:25 t=454s mem=7.48GB
+02:30:35 t=465s mem=-1GB
+MATLAB exited at t=465s
+peak working set 7.48 GB
+##### case 74  PIETOOLS_PDE_Ex_3D_Transport_Reaction_Eq  02-Dec-2026 02:23:01
+##### case 74  stability: optimal NaN (ndv 4248, st)
+ETA 74 pass dw 0: optimal, divergent 0, numerr 0, relres 2.41e-06, eta 4.47e-09, obj NaN, ndv 4248, m 7608, build 2.7 s, solve 0.5 s
+ETA 74 verdict: optimal, eta 4.47e-09, gate true, case time 9.6 s
+##### case 75  PIETOOLS_PDE_Ex_3D_Reaction_Diffusion_Disturbance  02-Dec-2026 02:23:08
+##### case 75  Hinf_gain: optimal 0.0880466 (ndv 953209, st)
+ETA 75 pass dw 0: optimal, divergent 0, numerr 0, relres 6.82e-07, eta 2.61e-09, obj 0.088046586, ndv 953209, m 30141, build 30.6 s, solve 412.8 s
+ETA 75 verdict: optimal, eta 2.61e-09, gate true, case time 445.3 s

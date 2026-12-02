@@ -1,0 +1,2 @@
+time,key,step,move,outcome,status,exst,eta,fr,passes,ndv,m,gam,seconds,note
+03:11:02,PDE:75,0,start1 P light examplest,start fails,unknown,optimal,2.24e-09,0.188,1,953209,30141,0.088090168,701.5,

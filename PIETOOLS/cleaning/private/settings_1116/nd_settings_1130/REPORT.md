@@ -150,7 +150,7 @@ The executives report "certified" from the solver flags alone. The census gate (
 | 2-D direct estimator with h2, 0.0971315 | 4.5e-7 | fails |
 | Sol 2886224, the same controller at deg_Q 2: 0.0034396 | 7.9e-6 (relres 2.7e-3) | fails; MOSEK near-optimal acceptance |
 
-Every other certificate in this report passes: 73 stability 5.3e-8, 55 1.3e-10, 80 stability 1.7e-9, 77 stability 4.5e-8, 78 7.8e-11, 79 4.5e-10, the 2-D direct estimator 0.097256 3.5e-8, every 1-D direct run, and the four 2-D library gain rows rerun on the workstation (45 1.2e-8, 46 5.0e-8, 47 6.4e-9, 71 1.0e-8).
+Every other certificate in this report passes: 74 stability 4.5e-9 and 75 gain 2.6e-9 (audited 12/02), 73 stability 5.3e-8, 55 1.3e-10, 80 stability 1.7e-9, 77 stability 4.5e-8, 78 7.8e-11, 79 4.5e-10, the 2-D direct estimator 0.097256 3.5e-8, every 1-D direct run, and the four 2-D library gain rows rerun on the workstation (45 1.2e-8, 46 5.0e-8, 47 6.4e-9, 71 1.0e-8).
 
 Sol jobs of section 8: 2886225 (heavy controller) timed out at 4 h; the clamped plate 2828916 ended dw 0 UNKNOWN after 12.1 h (relres 3e-2) and is now at dw 1 (82.5M variables, m 170,519), which cannot finish in the time left; 2828917 (k36) is still in its first solve.
 

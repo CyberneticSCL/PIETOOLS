@@ -1,0 +1,54 @@
+t=15s mem=1.28GB
+t=27s mem=2.49GB
+t=38s mem=3.03GB
+t=49s mem=4.39GB
+t=60s mem=5.66GB
+t=71s mem=8.97GB
+STOP at t=71s mem=8.97GB
+peak working set 8.97 GB
+===== diary
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath (line 96)
+In pietools_path_update (line 43)
+In run (line 112)
+In plate_jagt (line 22)] 
+--- plate_jagt tr_dD0 (2026-12-01 17:13:28)
+
+Encountered 2 state components: 
+ x₁(t,s1,s2),    of size 1, differentiable up to order (4,4) in variables (s1,s2);
+ x₂(t,s1,s2),    of size 1, differentiable up to order (4,4) in variables (s1,s2);
+
+Encountered 16 boundary conditions: 
+ F₁(t,s2) = 0,    of size 1;
+ F₂(t,s2) = 0,    of size 1;
+ F₃(t,s2) = 0,    of size 1;
+ F₄(t,s2) = 0,    of size 1;
+ F₅(t,s2) = 0,    of size 1;
+ F₆(t,s2) = 0,    of size 1;
+ F₇(t,s2) = 0,    of size 1;
+ F₈(t,s2) = 0,    of size 1;
+ F₉(t,s1) = 0,    of size 1;
+ F₁₀(t,s1) = 0,   of size 1;
+ F₁₁(t,s1) = 0,   of size 1;
+ F₁₂(t,s1) = 0,   of size 1;
+ F₁₃(t,s1) = 0,   of size 1;
+ F₁₄(t,s1) = 0,   of size 1;
+ F₁₅(t,s1) = 0,   of size 1;
+ F₁₆(t,s1) = 0,   of size 1;
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf₁(t,s₁,s₂)  <--  (∂/∂s₁)⁴ (∂/∂s₂)⁴  x₁(t,s₁,s₂)
+   xf₂(t,s₁,s₂)  <--  (∂/∂s₁)⁴ (∂/∂s₂)⁴  x₂(t,s₁,s₂)
+
+ --- Conversion to PIE was successful --- 
+ - lpi_ineq: 4194304 decision variables in the certificate (Gram blocks 2048, sized from the operator); 4199488 in the program.
+ - lpi_ineq: 5308416 decision variables in the certificate (Gram blocks 2304, sized from the operator); 9507904 in the program.
+Running simplification process:
+Old A size: 9507904  116981
+New A size: 9505801  104688
+Size: 9505801   104688
+ 
+

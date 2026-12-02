@@ -1,0 +1,10 @@
+key,kind,form,tier,mods,best
+PDE:73,stab,Q,light,"examplest",1
+PDE:74,stab,Q,light,"examplest",1
+PDE:75,value,P,light,"examplest",0.088046586
+PDE:77,stab,Q,light,"examplest",1
+PDE:77/Hinf_gain,value,Q,light,"examplest",0.24342693
+PDE:78,value,P,light,"examplest",0.0054049387
+PDE:79,value,P,light,"examplest",0.0099719142
+PDE:80,stab,Q,light,"examplest",1
+PDE:80/Hinf_gain,value,Q,light,"examplest",0.097239253

@@ -1,0 +1,45 @@
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath (line 96)
+In pietools_path_update (line 43)
+In run (line 112)
+In plate_jagt (line 22)] 
+--- plate_jagt q1_dD0_faces1_al2_ep3.6328 (2026-12-01 18:48:07)
+
+Encountered 2 state components: 
+ x₁(t,s1,s2),    of size 1, differentiable up to order (4,4) in variables (s1,s2);
+ x₂(t,s1,s2),    of size 1, differentiable up to order (4,4) in variables (s1,s2);
+
+Encountered 16 boundary conditions: 
+ F₁(t,s2) = 0,    of size 1;
+ F₂(t,s2) = 0,    of size 1;
+ F₃(t,s2) = 0,    of size 1;
+ F₄(t,s2) = 0,    of size 1;
+ F₅(t,s2) = 0,    of size 1;
+ F₆(t,s2) = 0,    of size 1;
+ F₇(t,s2) = 0,    of size 1;
+ F₈(t,s2) = 0,    of size 1;
+ F₉(t,s1) = 0,    of size 1;
+ F₁₀(t,s1) = 0,   of size 1;
+ F₁₁(t,s1) = 0,   of size 1;
+ F₁₂(t,s1) = 0,   of size 1;
+ F₁₃(t,s1) = 0,   of size 1;
+ F₁₄(t,s1) = 0,   of size 1;
+ F₁₅(t,s1) = 0,   of size 1;
+ F₁₆(t,s1) = 0,   of size 1;
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf₁(t,s₁,s₂)  <--  (∂/∂s₁)⁴ (∂/∂s₂)⁴  x₁(t,s₁,s₂)
+   xf₂(t,s₁,s₂)  <--  (∂/∂s₁)⁴ (∂/∂s₂)⁴  x₂(t,s₁,s₂)
+
+ --- Conversion to PIE was successful --- 
+ - lpi_ineq: 9502720 decision variables in the certificate (Gram blocks [2048 1152 1152 1152 1152], sized from the operator); 9503120 in the program.
+ - lpi_ineq: 1078272 decision variables in the certificate (Gram blocks [864 288 288 288 288], sized from the operator); 10581392 in the program.
+Running simplification process:
+Old A size: 10581392  66215
+New A size: 10581141  62826
+Size: 10581141     62826
+ 
+

@@ -1,0 +1,3 @@
+id,file,executive,status,value,ndv,m,seconds,source,note
+50,PIETOOLS_PDDE_Ex,H2_norm,optimal,0.87911934,503633,7477,465.6,st,""
+50,PIETOOLS_PDDE_Ex,H2_norm_dual,infeasible,3.9753309,1660065,12446,465.6,st,""

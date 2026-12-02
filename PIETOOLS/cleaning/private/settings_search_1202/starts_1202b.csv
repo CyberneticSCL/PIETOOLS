@@ -1,0 +1,7 @@
+key,kind,form,tier,mods,best
+PDE:77/Hinf_gain,value,Q,light,"examplest",0.24342693
+PDE:77/Hinf_gain,value,Q,light,"st.sop.deg_Q{2} = [0 1 1]; st.lpi.ineq.dD = 0; st.sos_opts.params.MSK_DPAR_INTPNT_CO_TOL_PFEAS = 1e-10; st.sos_opts.params.MSK_DPAR_INTPNT_CO_TOL_DFEAS = 1e-10; st.sos_opts.params.MSK_DPAR_INTPNT_CO_TOL_REL_GAP = 1e-10",0.24342693
+PDE:80/Hinf_gain,value,Q,light,"examplest",0.097239253
+PDE:80/Hinf_gain,value,Q,light,"st.sos_opts.params.MSK_DPAR_INTPNT_CO_TOL_PFEAS = 1e-10; st.sos_opts.params.MSK_DPAR_INTPNT_CO_TOL_DFEAS = 1e-10; st.sos_opts.params.MSK_DPAR_INTPNT_CO_TOL_REL_GAP = 1e-10",0.097239253
+PDE:78,value,P,light,"examplest",0.0054049387
+PDE:79,value,P,light,"examplest",0.0099851164

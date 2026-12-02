@@ -1,0 +1,29 @@
+time,key,step,move,outcome,status,exst,eta,fr,passes,ndv,m,gam,seconds,note
+02:56:33,PDE:74,0,start1 Q light examplest,start,certified,optimal,4.46e-09,1,1,4248,7608,NaN,7.3,
+02:56:35,PDE:74,1,dD0,not smaller,error,,NaN,NaN,NaN,4248,7608,NaN,NaN,LB_SIZE ndv=4248 m=7608 above the gate (ndv 4247; m 45000): not solved
+02:56:36,PDE:74,2,degQ1.1,not smaller,error,,NaN,NaN,NaN,4248,7608,NaN,NaN,LB_SIZE ndv=4248 m=7608 above the gate (ndv 4247; m 45000): not solved
+02:56:38,PDE:74,3,degQ1.2,not smaller,error,,NaN,NaN,NaN,4248,7608,NaN,NaN,LB_SIZE ndv=4248 m=7608 above the gate (ndv 4247; m 45000): not solved
+02:56:39,PDE:74,4,degQ1.3,not smaller,error,,NaN,NaN,NaN,4248,7608,NaN,NaN,LB_SIZE ndv=4248 m=7608 above the gate (ndv 4247; m 45000): not solved
+02:56:40,PDE:74,5,psatz1,not smaller,error,,NaN,NaN,NaN,4248,7608,NaN,NaN,LB_SIZE ndv=4248 m=7608 above the gate (ndv 4247; m 45000): not solved
+02:56:42,PDE:74,6,wmin1,not smaller,error,,NaN,NaN,NaN,4248,7608,NaN,NaN,LB_SIZE ndv=4248 m=7608 above the gate (ndv 4247; m 45000): not solved
+02:56:43,PDE:74,7,raiseQ1,not smaller,error,,NaN,NaN,NaN,4248,7608,NaN,NaN,LB_SIZE ndv=4248 m=7608 above the gate (ndv 4247; m 45000): not solved
+02:56:44,PDE:74,8,degQ2.1,not smaller,error,,NaN,NaN,NaN,4248,7608,NaN,NaN,LB_SIZE ndv=4248 m=7608 above the gate (ndv 4247; m 45000): not solved
+02:56:46,PDE:74,9,degQ2.2,not smaller,error,,NaN,NaN,NaN,4248,7608,NaN,NaN,LB_SIZE ndv=4248 m=7608 above the gate (ndv 4247; m 45000): not solved
+02:56:47,PDE:74,10,degQ2.3,not smaller,error,,NaN,NaN,NaN,4248,7608,NaN,NaN,LB_SIZE ndv=4248 m=7608 above the gate (ndv 4247; m 45000): not solved
+02:56:48,PDE:74,11,psatz2,not smaller,error,,NaN,NaN,NaN,4248,7608,NaN,NaN,LB_SIZE ndv=4248 m=7608 above the gate (ndv 4247; m 45000): not solved
+02:56:50,PDE:74,12,wmin2,not smaller,error,,NaN,NaN,NaN,4248,7608,NaN,NaN,LB_SIZE ndv=4248 m=7608 above the gate (ndv 4247; m 45000): not solved
+02:56:51,PDE:74,13,raiseQ2,not smaller,error,,NaN,NaN,NaN,4248,7608,NaN,NaN,LB_SIZE ndv=4248 m=7608 above the gate (ndv 4247; m 45000): not solved
+02:56:53,PDE:74,14,degQ3.1,kept,certified,optimal,7.69e-10,0.977,1,3977,7209,NaN,1.6,
+02:56:55,PDE:74,15,degQ3.2,kept,unknown,optimal,8.64e-10,1.75,1,3373,1497,NaN,1.6,post passes: stage 2 certified fr 0.999 exst optimal eta 6.8e-08 ndec 3248 m 675; P margin: residual of the solve 9.8e-12; eppos2 0.0001; residual of the solve 4.2e-11; largest D 0.011; slack of the solve; residue [0 0] zeroed; slack entries [252 1470] (solve: 2800)
+02:56:57,PDE:74,16,degQ3.3,fails,infeasible,infeasible,1,-1,1,3275,801,NaN,1.4,
+02:56:58,PDE:74,17,psatz3,not smaller,error,,NaN,NaN,NaN,3373,1497,NaN,NaN,LB_SIZE ndv=3373 m=1497 above the gate (ndv 3372; m 45000): not solved
+02:56:59,PDE:74,18,capinc,not smaller,error,,NaN,NaN,NaN,3373,1497,NaN,NaN,LB_SIZE ndv=3373 m=1497 above the gate (ndv 3372; m 45000): not solved
+02:57:00,PDE:74,19,x:wcross1+degQ3.3,fails,infeasible,infeasible,1,-1,1,3275,801,NaN,1.2,
+02:57:02,PDE:74,20,t:dD++degQ3.3,fails,infeasible,infeasible,1,-1,1,3275,801,NaN,1.1,
+02:57:03,PDE:74,21,t:wmin+1+degQ3.3,fails,infeasible,infeasible,1,-1,1,3275,801,NaN,1.1,
+02:57:04,PDE:74,22,t:raiseQ+1+degQ3.3,fails,infeasible,infeasible,1,-1,1,3275,801,NaN,1.1,
+02:57:05,PDE:74,23,t:psatz+2+degQ3.3,fails,infeasible,infeasible,1,-1,1,3275,801,NaN,1.1,
+02:57:06,PDE:74,24,t:wmin+2+degQ3.3,fails,infeasible,infeasible,1,-1,1,3275,801,NaN,1.1,
+02:57:08,PDE:74,25,t:raiseQ+2+degQ3.3,fails,infeasible,infeasible,1,-1,1,3275,801,NaN,1.2,
+02:57:09,PDE:74,26,t:wmin+3+degQ3.3,fails,infeasible,infeasible,1,-1,1,3275,801,NaN,1.1,
+02:57:11,PDE:74,27,t:raiseQ+3+degQ3.3,fails,infeasible,infeasible,1,-1,2,3275,801,NaN,2.2,

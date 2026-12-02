@@ -1,0 +1,28 @@
+time,key,step,move,outcome,status,exst,eta,fr,passes,ndv,m,gam,seconds,note
+02:59:31,PDE:77,0,start1 Q light examplest,start,certified,optimal,3.59e-08,0.984,1,66884,5885,NaN,11.3,
+02:59:33,PDE:77,1,degQ1.1,not smaller,error,,NaN,NaN,NaN,66884,5885,NaN,NaN,LB_SIZE ndv=66884 m=5885 above the gate (ndv 66883; m 60000): not solved
+02:59:35,PDE:77,2,degQ1.2,not smaller,error,,NaN,NaN,NaN,66884,5885,NaN,NaN,LB_SIZE ndv=66884 m=5885 above the gate (ndv 66883; m 60000): not solved
+02:59:36,PDE:77,3,degQ1.3,not smaller,error,,NaN,NaN,NaN,66884,5885,NaN,NaN,LB_SIZE ndv=66884 m=5885 above the gate (ndv 66883; m 60000): not solved
+02:59:38,PDE:77,4,psatz1,not smaller,error,,NaN,NaN,NaN,66884,5885,NaN,NaN,LB_SIZE ndv=66884 m=5885 above the gate (ndv 66883; m 60000): not solved
+02:59:39,PDE:77,5,wmin1,not smaller,error,,NaN,NaN,NaN,66884,5885,NaN,NaN,LB_SIZE ndv=66884 m=5885 above the gate (ndv 66883; m 60000): not solved
+02:59:40,PDE:77,6,raiseQ1,not smaller,error,,NaN,NaN,NaN,66884,5885,NaN,NaN,LB_SIZE ndv=66884 m=5885 above the gate (ndv 66883; m 60000): not solved
+02:59:49,PDE:77,7,degQ2.2,kept,certified,optimal,9.48e-09,1.04,1,66660,5117,NaN,8.2,
+02:59:56,PDE:77,8,degQ2.3,not smaller,error,,NaN,NaN,NaN,194596,7073,NaN,NaN,LB_SIZE ndv=194596 m=7073 above the gate (ndv 66659; m 60000): not solved
+03:00:09,PDE:77,9,psatz2,not smaller,error,,NaN,NaN,NaN,269668,10745,NaN,NaN,LB_SIZE ndv=269668 m=10745 above the gate (ndv 66659; m 60000): not solved
+03:00:10,PDE:77,10,wmin2,not smaller,error,,NaN,NaN,NaN,66660,5117,NaN,NaN,LB_SIZE ndv=66660 m=5117 above the gate (ndv 66659; m 60000): not solved
+03:00:11,PDE:77,11,raiseQ2,not smaller,error,,NaN,NaN,NaN,66660,5117,NaN,NaN,LB_SIZE ndv=66660 m=5117 above the gate (ndv 66659; m 60000): not solved
+03:00:13,PDE:77,12,capinc,not smaller,error,,NaN,NaN,NaN,66660,5117,NaN,NaN,LB_SIZE ndv=66660 m=5117 above the gate (ndv 66659; m 60000): not solved
+03:00:19,PDE:77,13,x:wcross1+degQ2.3,not smaller,error,,NaN,NaN,NaN,194596,7073,NaN,NaN,LB_SIZE ndv=194596 m=7073 above the gate (ndv 66659; m 60000): not solved
+03:00:31,PDE:77,14,x:wcross1+psatz2,not smaller,error,,NaN,NaN,NaN,269668,10745,NaN,NaN,LB_SIZE ndv=269668 m=10745 above the gate (ndv 66659; m 60000): not solved
+03:00:43,PDE:77,15,t:degQ+1.1+psatz2,not smaller,error,,NaN,NaN,NaN,269668,10745,NaN,NaN,LB_SIZE ndv=269668 m=10745 above the gate (ndv 66659; m 60000): not solved
+03:00:55,PDE:77,16,t:degQ+1.2+psatz2,not smaller,error,,NaN,NaN,NaN,269668,10745,NaN,NaN,LB_SIZE ndv=269668 m=10745 above the gate (ndv 66659; m 60000): not solved
+03:01:07,PDE:77,17,t:degQ+1.3+psatz2,not smaller,error,,NaN,NaN,NaN,269668,10745,NaN,NaN,LB_SIZE ndv=269668 m=10745 above the gate (ndv 66659; m 60000): not solved
+03:01:19,PDE:77,18,t:degQ+2.1+psatz2,not smaller,error,,NaN,NaN,NaN,269712,10745,NaN,NaN,LB_SIZE ndv=269712 m=10745 above the gate (ndv 66659; m 60000): not solved
+03:01:27,PDE:77,19,t:degQ+2.2+psatz2,fails,unknown,optimal,1.03e-07,2.39,1,53572,5885,NaN,8.1,post fails: stage 2 not run fr NaN exst  eta NaN ndec NaN m NaN; not checked: form Q needs its storage equality; and the solve has eta 1e-07 > 1e-7
+03:01:39,PDE:77,20,t:degQ+2.3+psatz2,not smaller,error,,NaN,NaN,NaN,269764,11411,NaN,NaN,LB_SIZE ndv=269764 m=11411 above the gate (ndv 66659; m 60000): not solved
+03:01:41,PDE:77,21,t:dD++degQ2.3,not smaller,error,,NaN,NaN,NaN,149796,9371,NaN,NaN,LB_SIZE ndv=149796 m=9371 above the gate (ndv 66659; m 60000): not solved
+03:01:48,PDE:77,22,t:wmin+1+degQ2.3,not smaller,error,,NaN,NaN,NaN,194596,7073,NaN,NaN,LB_SIZE ndv=194596 m=7073 above the gate (ndv 66659; m 60000): not solved
+03:01:55,PDE:77,23,t:raiseQ+1+degQ2.3,not smaller,error,,NaN,NaN,NaN,194596,7073,NaN,NaN,LB_SIZE ndv=194596 m=7073 above the gate (ndv 66659; m 60000): not solved
+03:01:57,PDE:77,24,t:psatz+2+degQ2.3,not smaller,error,,NaN,NaN,NaN,93476,4323,NaN,NaN,LB_SIZE ndv=93476 m=4323 above the gate (ndv 66659; m 60000): not solved
+03:02:04,PDE:77,25,t:wmin+2+degQ2.3,not smaller,error,,NaN,NaN,NaN,194596,7073,NaN,NaN,LB_SIZE ndv=194596 m=7073 above the gate (ndv 66659; m 60000): not solved
+03:02:11,PDE:77,26,t:raiseQ+2+degQ2.3,not smaller,error,,NaN,NaN,NaN,194596,7073,NaN,NaN,LB_SIZE ndv=194596 m=7073 above the gate (ndv 66659; m 60000): not solved

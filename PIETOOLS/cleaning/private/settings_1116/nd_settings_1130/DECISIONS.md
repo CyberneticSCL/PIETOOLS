@@ -1078,3 +1078,13 @@ which work and try taking away until they don't"):
   UNKNOWN 3.02 (eta 1.7e-4): no 3-D 'Q' estimator certificate ('P' certifies 0.0871294 there).
   2-D prototype controller (2940826): K(Q) residual 0.303, closed loop CERTIFIED 0.0544433 (eta
   5.9e-8), 4.2 times its synthesis bound and above the open loop 0.0063822; K(Q') running.
+- R54. 12/02 02:20-02:31. Maintainer: "run the eta check on 74 and 75" (R49 left out these 11/30
+  certificates). eta_7475.m: the library path of libcheck_sol with the shipped st, then info.hist of
+  the flagged executive (run_eta_7475.sh; peak working set of the MATLAB process 7.48 GB).
+  74 stability 'Q' light: optimal, eta 4.5e-9 (relres 2.4e-6; 4,248 variables, m 7,608, 9.6 s): passes.
+  75 gain 'P' light: optimal 0.088046586 (exact 0.0540507, +62.9 %), eta 2.6e-9 (relres 6.8e-7;
+  953,209 variables, m 30,141, 445 s): passes.
+  Sol results of 12/01 missing from R53: 2940826 K(Q') residual 0.0545, closed loop certified
+  0.0127329 (eta 8.3e-8), 0.974 of the synthesis bound 0.0130765 and above the open loop 0.0063822
+  (MaxRSS 69.6 GiB); 2941303 (3-D 'Q' controller, 22.7M variables) TIMEOUT at 4 h, MaxRSS 120.5 GiB,
+  no result.

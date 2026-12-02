@@ -1,0 +1,2 @@
+time,key,step,move,outcome,status,exst,eta,fr,passes,ndv,m,gam,seconds,note
+03:32:07,PDE:80/Hinf_gain,0,start1 Q light st.sos_opts.params.MSK_DPAR_INTPNT_CO_TOL_PFEAS = 1e-9,start fails,certified,optimal,1.4e-07,0.999,1,338554,14523,0.097239925,96.8,
