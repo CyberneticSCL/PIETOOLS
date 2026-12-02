@@ -26,6 +26,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Plate_Eq_with_Observed_Output(GUI,param
 % %
 % % Parameter a (the damping, > 0) can be set.
 % %---------------------------------------------------------------------% %
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % PIETOOLS - PIETOOLS_PDE_Ex_2D_Plate_Eq_with_Observed_Output
 %

@@ -30,6 +30,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged(GUI,params)
 % % Parameter a (the damping, > 0) can be set.
 % % Exponentially stable for a > 0; gamma = 0.2161 for a = 1.               % MMP, 12/02/2026
 % %---------------------------------------------------------------------% %
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % PIETOOLS - PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged
 %

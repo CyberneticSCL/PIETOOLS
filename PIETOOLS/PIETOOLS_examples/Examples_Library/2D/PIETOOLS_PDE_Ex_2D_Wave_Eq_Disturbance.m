@@ -23,6 +23,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Wave_Eq_Disturbance(GUI,params)
 % % Parameters c (wave speed) and a (damping) can be set.
 % % Exponentially stable if and only if a > 0; gamma = 0.0937 for a = c = 1. % MMP, 12/02/2026
 % %---------------------------------------------------------------------% %
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % PIETOOLS - PIETOOLS_PDE_Ex_2D_Wave_Eq_Disturbance
 %

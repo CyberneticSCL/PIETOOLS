@@ -26,6 +26,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Plate_Eq_with_Controlled_Input(GUI,para
 % % Parameters a (the damping, > 0) and r (the weight of the control
 % % effort, > 0) can be set.
 % %---------------------------------------------------------------------% %
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % PIETOOLS - PIETOOLS_PDE_Ex_2D_Plate_Eq_with_Controlled_Input
 %

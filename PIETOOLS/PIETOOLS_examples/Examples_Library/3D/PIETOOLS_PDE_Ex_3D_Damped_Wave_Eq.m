@@ -23,6 +23,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_3D_Damped_Wave_Eq(GUI,params)
 % % Parameters c (wave speed), a (damping) and dirichlet can be set.
 % % Exponentially stable if and only if a > 0.                              % MMP, 12/02/2026
 % %---------------------------------------------------------------------% %
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % PIETOOLS - PIETOOLS_PDE_Ex_3D_Damped_Wave_Eq
 %
