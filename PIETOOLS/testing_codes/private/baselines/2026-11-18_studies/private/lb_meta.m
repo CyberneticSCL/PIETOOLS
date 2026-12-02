@@ -31,6 +31,11 @@ function M = lb_meta()
 % NOTES
 %   - Values in 'doc' are quoted from the library comments; they are not
 %     results. Notes marked (inferred) are derived here, not quoted.
+%
+% MMP, 12/02/2026: rows 73-80, the library examples added 11/30-12/01, so
+%                  that ex_search can run on them (maintainer, 12/02: "run
+%                  the settings search on the new examples"; records in
+%                  cleaning/private/settings_search_1202).
 
 P = 'PIETOOLS_PDE_Ex_';
 % {id, function, idxarg, param, setter, doc, docdual, docnum, lo, hi, bisect, note}
@@ -120,6 +125,14 @@ pde = {
  '70',  [P,'2D_Wave_Acoustic_Boundary_Beale'],0,'','','not uniformly stable','',NaN,NaN,NaN,0,'mixed'
  '71',  [P,'2D_Heat_Eq_Exact_Gain_Lidstrom'],0,'','','exact gain','',NaN,NaN,NaN,0,'mixed (Hinf_gain)'
  '72',  [P,'Transport_Edge_Diffusion'],0,'','','default r2 = 0.9 r2*','',NaN,NaN,NaN,0,'mixed (S17); [PDE,st] application settings'
+ '73',  [P,'3D_Damped_Wave_Eq'],0,'','','PIE-to-PDE stable (a = 1)','',NaN,NaN,NaN,0,'3-D, stability Q (12/01)'                  % MMP, 12/02/2026
+ '74',  [P,'3D_Transport_Reaction_Eq'],0,'','','stable (lam = 1/4)','',NaN,NaN,NaN,0,'3-D, stability Q (11/30)'                    % MMP, 12/02/2026
+ '75',  [P,'3D_Reaction_Diffusion_Disturbance'],0,'','','exact gain 0.0540507','',NaN,NaN,NaN,0,'3-D, Hinf_gain P (11/30)'        % MMP, 12/02/2026
+ '76',  [P,'2D_Plate_Eq'],0,'','','PIE-to-PDE stable (alp0 = 0.2)','',NaN,NaN,NaN,0,'2-D, stability Q; no certificate (12/01)'   % MMP, 12/02/2026
+ '77',  [P,'2D_Plate_Eq_Hinged'],0,'','','modal gain 0.21612','',NaN,NaN,NaN,0,'2-D, stability and Hinf_gain Q (12/01)'          % MMP, 12/02/2026
+ '78',  [P,'2D_Plate_Eq_with_Observed_Output'],0,'','','','',NaN,NaN,NaN,0,'2-D, Hinf_estimator (12/01)'                         % MMP, 12/02/2026
+ '79',  [P,'2D_Plate_Eq_with_Controlled_Input'],0,'','','','',NaN,NaN,NaN,0,'2-D, Hinf_control (12/01)'                          % MMP, 12/02/2026
+ '80',  [P,'2D_Wave_Eq_Disturbance'],0,'','','modal gain 0.0937489','',NaN,NaN,NaN,0,'2-D, stability and Hinf_gain Q (12/01)'    % MMP, 12/02/2026
  % MMP, 11/19/2026: example files outside examples_PDE_library_PIETOOLS (maintainer: "Add all 7",
  % "Don't add duplicates"); ids X1-X3 outside the switch numbering
  'X1',  [P,'Reaction_Diffusion_Robin'],0,'lam','lam=%.10g;','unstable for lam > 1.7071 (c1=c2=1; default 1.705)','',1.7071,0.75*1.7071,1.25*1.7071,1,'outside the library (11/19)'
