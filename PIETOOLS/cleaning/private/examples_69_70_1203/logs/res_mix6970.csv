@@ -1,0 +1,4 @@
+id,file,executive,status,eta,gate,value,ndv,m,seconds,source,note
+69a,v69a,stability,optimal,4.27e-08,certified,NaN,267060,23714,78.0,st,""
+69b,v69b,stability,optimal,7.85e-08,certified,NaN,1150980,54558,1020.0,st,""
+70a,v70a,stability,optimal,7.13e-10,certified,NaN,187116,14833,32.4,st,""
