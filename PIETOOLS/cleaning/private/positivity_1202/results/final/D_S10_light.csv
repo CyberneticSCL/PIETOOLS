@@ -1,0 +1,4 @@
+fam,name,tier,nv,ncomp,ep,kind,lam,lam_gal,lam_w,certified,refuted,status,eta,dw,ndv,m,t,peakGB,res,lamPop,B,S,margin,ep_posed,verdict,note
+"S10","T'T","light",2,1,0,"none",NaN,NaN,NaN,0,0,"optimal",6.871404209e-09,0,187920,2965,192.4313638,3.685913086,NaN,NaN,1.462631345e-06,0.03499118166,-1.462631345e-06,0,"ok",""
+"S10","-T'T","light",2,1,0,"none",NaN,NaN,NaN,0,0,"infeasible",0.999998811,1,751680,5101,155.1107698,3.685913086,NaN,NaN,NaN,0.03499118166,NaN,0,"ok",""
+"S10","Lyap P, eppos/2","light",2,1,5e-05,"none",NaN,NaN,NaN,1,0,"optimal",1.475107764e-08,0,348145,3457,13.990804,3.685913086,3.669336535e-09,NaN,9.119585731e-09,0.01591942068,4.999088041e-05,5e-05,"ok",""

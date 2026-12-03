@@ -1,0 +1,575 @@
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\converters\legacy\2D] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar\utility_functions] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar\misc] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\settings_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness\sol] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\inhom] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\qform] 
+Toolbox "hysdel:2.0.6:pcwin64" added to the Matlab path.
+Toolbox "mptdoc:3.0.4:all" added to the Matlab path.
+Toolbox "fourier:1.0:pcwin64" added to the Matlab path.
+Toolbox "sedumi:1.3:pcwin64" added to the Matlab path.
+Toolbox "cddmex:1.0.1:pcwin64" added to the Matlab path.
+Toolbox "yalmip:R20230609:all" added to the Matlab path.
+Toolbox "glpkmex:1.0:pcwin64" added to the Matlab path.
+## path: 30 names resolve once, in C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/3e8b02a2-a851-4f29-8488-9ab369ddaa8d/scratchpad/head_081bd209/PIETOOLS
+## LEGACY_CHECK 29-Nov-2026 03:25:51, MATLAB 25.2.0.2998904 (R2025b)
+[Warning: An opvar has no field 'R'; setting it changes the blocks as in the 1-D or 2-D field layout. Setting components this way may not be supported in future versions.] 
+[> In indexing (line 151)
+In legacy_check>o_fields (line 165)
+In legacy_check>probe (line 149)
+In legacy_check (line 21)] 
+[Warning: An opvar has no field 'R'; it is computed from the blocks as in the 1-D or 2-D field layout. Extracting components this way may not be supported in future versions.] 
+[> In indexing (line 117)
+In legacy_check>o_fields (line 166)
+In legacy_check>probe (line 149)
+In legacy_check (line 21)] 
+         O1 warnings: write 'opvar:opvarField', read 'opvar:opvarField'; P.I = [0 1], var1 = s
+O1     | PASS | expect ok                         | got ok                                   | 
+O2     | PASS | expect opvar:setDim               | got opvar:setDim                         | 'dim' follows from the components; set those instead.
+O3     | PASS | expect badKernelVar               | got opvar:badKernelVar                   | 'R.R1' depends on 's1'; it may only depend on {s, s_dum}.
+O4     | PASS | expect ok                         | got ok                                   | 
+O5     | PASS | expect ok                         | got ok                                   | 
+O6     | PASS | expect nonScalarNumeric           | got mtimes:nonScalarNumeric              | A numeric factor must be scalar; multiplication by a matrix changes the spaces and must be
+O7     | PASS | expect horzcatBadOperand          | got opvar:horzcatBadOperand              | Cannot horzcat a 'opvar' with a 'double'. Operands must be opvar/dopvar containers or sopv
+O8     | PASS | expect plus:badInput              | got plus:badInput                        | Both summands must be opvar objects.
+O9     | PASS | expect mat2opvar:call2025         | got mat2opvar:call2025                   | MAT2OPVAR(MAT,DIMS,SPACES,DOM) needs four inputs and, with two or more counts, one entry o
+O10    | PASS | expect error                      | got MATLAB:fieldnames:InvalidInput       | Invalid input argument of type 'double'. Input must be a structure or a Java or COM object
+O11    | PASS | expect ok                         | got ok                                   | 
+O12    | PASS | expect parenAssign                | got opvar:parenAssign                    | Paren assignment P(...) = X is not supported for opvar: it would build an array of contain
+L1     | PASS | expect ok                         | got ok                                   | 
+L2     | PASS | expect ok                         | got ok                                   | 
+L3     | PASS | expect poslpivar:call2025         | got poslpivar:call2025                   | POSLPIVAR(PROG,N,D,OPTIONS) of PIETOOLS 2025 is not supported. Declare P on the output spa
+L4     | PASS | expect lpivar:call2025            | got lpivar:call2025                      | LPIVAR(PROG,N,D,OPTS) of PIETOOLS 2025 is not supported. Declare Z with the spaces of an '
+L5     | PASS | expect ok                         | got ok                                   | 
+L6     | PASS | expect lpi_ineq:call2025          | got lpi_ineq:call2025                    | opts.pure and opts.sep are options of lpi_ineq in PIETOOLS 2025, not read in this release:
+ - lpi_ineq: 784 decision variables in the certificate (Gram blocks 28, sized from 1 operator(s) of poslpivar); 848 in the program.
+L7     | PASS | expect ok                         | got ok                                   | 
+L8     | PASS | expect ok                         | got ok                                   | 
+L9     | PASS | expect error                      | got error(no id)                         | Third input is not recognized; the only supported option is 'symmetric'.
+S1     | PASS | expect ok                         | got ok                                   | 
+S2     | PASS | expect ok                         | got ok                                   | 
+S3     | PASS | expect exec_sop_settings:retired  | got exec_sop_settings:retired            | settings.options1 was retired; use lpi.pos.
+S4     | PASS | expect exec_sop_settings:retired  | got exec_sop_settings:retired            | settings.dd1 was retired; use lpi.pos.
+S5     | PASS | expect ok                         | got ok                                   | 
+S6     | PASS | expect ok                         | got ok                                   | 
+E1     | PASS | 21 of 21 retired names stop with <name>:retired
+E2     | PASS | expect ok                         | got ok                                   | 
+E3     | PASS | expect getController:call2025     | got getController:call2025               | getController(P,Z,TOL) is the call of PIETOOLS 2025; the third input is now a struct of op
+E4     | PASS | expect ok                         | got ok                                   | 
+ - lpi_ineq: 180 decision variables in the certificate (Gram blocks [12 6], sized from opts.like); 280 in the program.
+Size: 280   35
+ 
+
+TBB Warning: The number of workers is currently limited to 7. The request for 23 workers is ignored. Further requests for more workers will be silently ignored until the limit changes.
+
+MOSEK Version 11.0.30 (Build date: 2025-11-17 21:19:36)
+Copyright (c) MOSEK ApS, Denmark WWW: mosek.com
+Platform: Windows/64-X86
+
+Problem
+  Name                   :                 
+  Objective sense        : minimize        
+  Type                   : CONIC (conic optimization problem)
+  Constraints            : 35              
+  Affine conic cons.     : 0               
+  Disjunctive cons.      : 0               
+  Cones                  : 0               
+  Scalar variables       : 0               
+  Matrix variables       : 3 (scalarized: 154)
+  Integer variables      : 0               
+
+Optimizer started.
+Presolve started.
+Linear dependency checker started.
+Linear dependency checker terminated.
+Eliminator started.
+Freed constraints in eliminator : 0
+Eliminator terminated.
+Eliminator - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - primal attempts        : 1                 successes              : 1               
+Lin. dep.  - dual attempts          : 0                 successes              : 0               
+Lin. dep.  - primal deps.           : 0                 dual deps.             : 0               
+Presolve terminated. Time: 0.00    
+Optimizer  - threads                : 24              
+Optimizer  - solved problem         : the primal      
+Optimizer  - Constraints            : 35              
+Optimizer  - Cones                  : 0               
+Optimizer  - Scalar variables       : 0                 conic                  : 0               
+Optimizer  - Semi-definite variables: 3                 scalarized             : 154             
+Factor     - setup time             : 0.00            
+Factor     - dense det. time        : 0.00              GP order time          : 0.00            
+Factor     - nonzeros before factor : 606               after factor           : 622             
+Factor     - dense dim.             : 0                 flops                  : 9.93e+04        
+ITE PFEAS    DFEAS    GFEAS    PRSTATUS   POBJ              DOBJ              MU       TIME  
+0   1.8e+00  1.0e+00  1.0e+00  0.00e+00   0.000000000e+00   0.000000000e+00   1.0e+00  0.00  
+1   3.6e-01  2.0e-01  1.4e-01  5.10e-01   0.000000000e+00   1.886273411e-01   2.0e-01  0.00  
+2   8.6e-02  4.8e-02  1.7e-02  6.69e-01   0.000000000e+00   5.235386693e-02   4.8e-02  0.00  
+3   1.4e-02  7.9e-03  1.2e-03  8.70e-01   0.000000000e+00   1.039546644e-02   7.9e-03  0.00  
+4   1.9e-03  1.1e-03  6.4e-05  9.17e-01   0.000000000e+00   1.788455864e-03   1.1e-03  0.00  
+5   1.7e-04  9.6e-05  1.8e-06  9.89e-01   0.000000000e+00   1.593397255e-04   9.6e-05  0.00  
+6   7.5e-06  4.2e-06  1.6e-08  9.98e-01   0.000000000e+00   6.801059352e-06   4.2e-06  0.00  
+7   2.2e-07  1.2e-07  8.0e-11  9.93e-01   0.000000000e+00   2.051490835e-07   1.2e-07  0.00  
+8   1.8e-08  1.0e-08  1.9e-12  9.80e-01   0.000000000e+00   1.770499514e-08   1.0e-08  0.00  
+9   1.1e-09  7.3e-10  2.7e-14  9.93e-01   0.000000000e+00   1.040521757e-09   6.2e-10  0.01  
+Optimizer terminated. Time: 0.01    
+
+
+Interior-point solution summary
+  Problem status  : PRIMAL_AND_DUAL_FEASIBLE
+  Solution status : OPTIMAL
+  Primal.  obj: 0.0000000000e+00    nrm: 3e+00    Viol.  con: 4e-09    barvar: 0e+00  
+  Dual.    obj: 1.0405217798e-09    nrm: 2e+01    Viol.  con: 0e+00    barvar: 1e-09  
+Optimizer summary
+  Optimizer                 -                        time: 0.01    
+    Interior-point          - iterations : 9         time: 0.01    
+    Simplex                 - iterations : 0         time: 0.00    
+    Mixed integer           - relaxations: 0         time: 0.00    
+
+ 
+Residual norm: 6.1963e-09
+ 
+       cpusec: 0.0053
+         iter: 9
+    feasratio: 0.9925
+         dinf: 0
+         pinf: 0
+       numerr: 0
+       relres: 6.1963e-09
+          eta: 4.8248e-10
+
+  [stability P] dw 0: optimal, residual 6.2e-09, eta 4.8e-10, objective NaN, 280 decision variables, 35 rows, build 0.5 s, solve 0.1 s
+  [stability P] optimal: certificate at epneg 0: 1; numerical spectrum max Re -9.8696
+         E5 stability (2022 call): pinf 0 dinf 0, P.R.R0 is polynomial
+E5     | PASS | expect ok                         | got ok                                   | 
+ - lpi_ineq: 785 decision variables in the certificate (Gram blocks [23 16], sized from opts.like); 929 in the program.
+Size: 930  138
+ 
+
+MOSEK Version 11.0.30 (Build date: 2025-11-17 21:19:36)
+Copyright (c) MOSEK ApS, Denmark WWW: mosek.com
+Platform: Windows/64-X86
+
+Problem
+  Name                   :                 
+  Objective sense        : minimize        
+  Type                   : CONIC (conic optimization problem)
+  Constraints            : 138             
+  Affine conic cons.     : 0               
+  Disjunctive cons.      : 0               
+  Cones                  : 0               
+  Scalar variables       : 44              
+  Matrix variables       : 4 (scalarized: 468)
+  Integer variables      : 0               
+
+Optimizer started.
+Presolve started.
+Linear dependency checker started.
+Linear dependency checker terminated.
+Eliminator started.
+Freed constraints in eliminator : 1
+Eliminator terminated.
+Eliminator - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - primal attempts        : 1                 successes              : 1               
+Lin. dep.  - dual attempts          : 0                 successes              : 0               
+Lin. dep.  - primal deps.           : 0                 dual deps.             : 0               
+Presolve terminated. Time: 0.00    
+Optimizer  - threads                : 24              
+Optimizer  - solved problem         : the primal      
+Optimizer  - Constraints            : 96              
+Optimizer  - Cones                  : 1               
+Optimizer  - Scalar variables       : 17                conic                  : 16              
+Optimizer  - Semi-definite variables: 3                 scalarized             : 467             
+Factor     - setup time             : 0.00            
+Factor     - dense det. time        : 0.00              GP order time          : 0.00            
+Factor     - nonzeros before factor : 2970              after factor           : 3116            
+Factor     - dense dim.             : 0                 flops                  : 4.95e+05        
+ITE PFEAS    DFEAS    GFEAS    PRSTATUS   POBJ              DOBJ              MU       TIME  
+0   1.8e+00  1.0e+00  1.0e+00  0.00e+00   0.000000000e+00   0.000000000e+00   1.0e+00  0.00  
+1   4.0e-01  2.3e-01  6.8e-02  1.42e+00   2.725909327e-01   1.856479596e-01   2.3e-01  0.00  
+2   1.2e-01  6.7e-02  8.7e-03  1.67e+00   1.325808471e-01   1.129355919e-01   6.7e-02  0.00  
+3   2.9e-02  1.7e-02  1.1e-03  1.31e+00   1.243521391e-01   1.205836409e-01   1.7e-02  0.00  
+4   5.4e-03  3.1e-03  8.7e-05  1.08e+00   1.232779335e-01   1.226150583e-01   3.1e-03  0.00  
+5   1.6e-03  9.2e-04  1.7e-05  8.17e-01   1.226349988e-01   1.224780340e-01   9.2e-04  0.00  
+6   6.6e-04  3.8e-04  5.9e-06  4.86e-01   1.206949840e-01   1.206599802e-01   3.8e-04  0.01  
+7   2.3e-04  1.3e-04  1.4e-06  7.32e-01   1.195738249e-01   1.195663213e-01   1.3e-04  0.01  
+8   1.2e-04  6.8e-05  5.8e-07  6.07e-01   1.189144815e-01   1.189180329e-01   6.8e-05  0.01  
+9   3.9e-05  2.2e-05  1.1e-07  8.94e-01   1.184326558e-01   1.184337685e-01   2.2e-05  0.01  
+10  2.0e-05  1.1e-05  4.9e-08  6.57e-01   1.181989375e-01   1.182030751e-01   1.1e-05  0.01  
+11  5.8e-06  3.3e-06  8.5e-09  8.61e-01   1.180211954e-01   1.180230199e-01   3.3e-06  0.01  
+12  2.2e-06  1.3e-06  2.6e-09  6.96e-01   1.179349542e-01   1.179367675e-01   1.3e-06  0.01  
+13  7.2e-07  4.1e-07  5.2e-10  8.50e-01   1.178920441e-01   1.178928310e-01   4.1e-07  0.01  
+14  3.0e-07  1.7e-07  1.7e-10  7.01e-01   1.178710137e-01   1.178715989e-01   1.7e-07  0.01  
+15  8.9e-08  5.1e-08  3.0e-11  8.61e-01   1.178595941e-01   1.178598090e-01   5.1e-08  0.01  
+16  4.8e-08  2.5e-08  1.1e-11  8.45e-01   1.178555804e-01   1.178557036e-01   2.4e-08  0.01  
+17  2.6e-08  8.1e-09  2.1e-12  9.44e-01   1.178530429e-01   1.178530841e-01   8.0e-09  0.01  
+18  2.6e-08  8.1e-09  2.1e-12  9.44e-01   1.178530429e-01   1.178530841e-01   8.0e-09  0.02  
+19  2.6e-08  8.1e-09  2.1e-12  9.44e-01   1.178530429e-01   1.178530841e-01   8.0e-09  0.02  
+20  2.5e-08  8.2e-09  2.0e-12  1.00e+00   1.178530354e-01   1.178530764e-01   7.9e-09  0.02  
+Optimizer terminated. Time: 0.02    
+
+
+Interior-point solution summary
+  Problem status  : PRIMAL_AND_DUAL_FEASIBLE
+  Solution status : OPTIMAL
+  Primal.  obj: 1.1785303538e-01    nrm: 2e+01    Viol.  con: 2e-07    var: 0e+00    barvar: 0e+00  
+  Dual.    obj: 1.1785307643e-01    nrm: 1e+01    Viol.  con: 0e+00    var: 2e-08    barvar: 2e-08  
+Optimizer summary
+  Optimizer                 -                        time: 0.02    
+    Interior-point          - iterations : 21        time: 0.02    
+    Simplex                 - iterations : 0         time: 0.00    
+    Mixed integer           - relaxations: 0         time: 0.00    
+
+ 
+Residual norm: 2.7747e-07
+ 
+       cpusec: 0.0227
+         iter: 21
+    feasratio: 0.9998
+         dinf: 0
+         pinf: 0
+       numerr: 0
+       relres: 2.7747e-07
+          eta: 2.7034e-09
+
+  [Hinf_gain Q] dw 0: optimal, residual 2.8e-07, eta 2.7e-09, objective 0.08333468, 929 decision variables, 138 rows, build 0.8 s, solve 0.1 s
+  [Hinf_gain Q] optimal: gamma 0.08333468 (certified upper bound: 1); numerical lower bound 0.083333333 at omega 4.79e-08; gap 1.62e-05; dual alignment 1.000
+         E6 Hinf_gain (2025 call): gam = 0.0833347
+E6     | PASS | expect ok                         | got ok                                   | 
+ - lpi_ineq: 320 decision variables in the certificate (Gram blocks [16 8], sized from the operator); 343 in the program.
+ - lpi_ineq: 1053 decision variables in the certificate (Gram blocks [27 18], sized from the operator); 1396 in the program.
+Size: 1396   123
+ 
+
+MOSEK Version 11.0.30 (Build date: 2025-11-17 21:19:36)
+Copyright (c) MOSEK ApS, Denmark WWW: mosek.com
+Platform: Windows/64-X86
+
+Problem
+  Name                   :                 
+  Objective sense        : minimize        
+  Type                   : CONIC (conic optimization problem)
+  Constraints            : 123             
+  Affine conic cons.     : 0               
+  Disjunctive cons.      : 0               
+  Cones                  : 0               
+  Scalar variables       : 23              
+  Matrix variables       : 4 (scalarized: 721)
+  Integer variables      : 0               
+
+Optimizer started.
+Presolve started.
+Linear dependency checker started.
+Linear dependency checker terminated.
+Eliminator started.
+Freed constraints in eliminator : 8
+Eliminator terminated.
+Eliminator - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - primal attempts        : 1                 successes              : 1               
+Lin. dep.  - dual attempts          : 0                 successes              : 0               
+Lin. dep.  - primal deps.           : 3                 dual deps.             : 0               
+Presolve terminated. Time: 0.00    
+Optimizer  - threads                : 24              
+Optimizer  - solved problem         : the primal      
+Optimizer  - Constraints            : 101             
+Optimizer  - Cones                  : 1               
+Optimizer  - Scalar variables       : 9                 conic                  : 9               
+Optimizer  - Semi-definite variables: 4                 scalarized             : 721             
+Factor     - setup time             : 0.00            
+Factor     - dense det. time        : 0.00              GP order time          : 0.00            
+Factor     - nonzeros before factor : 2867              after factor           : 2867            
+Factor     - dense dim.             : 0                 flops                  : 8.62e+05        
+ITE PFEAS    DFEAS    GFEAS    PRSTATUS   POBJ              DOBJ              MU       TIME  
+0   2.0e+00  1.0e+00  1.0e+00  0.00e+00   0.000000000e+00   0.000000000e+00   1.0e+00  0.00  
+1   6.1e-01  3.1e-01  2.8e-01  1.38e-01   0.000000000e+00   3.248881008e-01   3.1e-01  0.00  
+2   1.2e-01  5.9e-02  2.6e-02  5.22e-01   0.000000000e+00   8.309429181e-02   5.9e-02  0.00  
+3   1.0e-02  5.2e-03  8.2e-04  7.81e-01   0.000000000e+00   1.297653915e-02   5.2e-03  0.00  
+4   1.2e-04  5.9e-05  1.0e-06  9.74e-01   0.000000000e+00   1.612997710e-04   5.9e-05  0.00  
+5   8.3e-06  4.2e-06  1.9e-08  1.00e+00   0.000000000e+00   1.111986149e-05   4.2e-06  0.00  
+6   6.9e-07  3.5e-07  4.5e-10  1.01e+00   0.000000000e+00   9.127844274e-07   3.5e-07  0.01  
+7   8.4e-08  4.2e-08  1.9e-11  1.01e+00   0.000000000e+00   1.109581207e-07   4.2e-08  0.01  
+8   1.0e-08  5.2e-09  8.1e-13  1.00e+00   0.000000000e+00   1.368653310e-08   5.1e-09  0.01  
+9   1.5e-09  1.0e-09  4.6e-14  9.98e-01   0.000000000e+00   2.046139878e-09   7.5e-10  0.01  
+Optimizer terminated. Time: 0.01    
+
+
+Interior-point solution summary
+  Problem status  : PRIMAL_AND_DUAL_FEASIBLE
+  Solution status : OPTIMAL
+  Primal.  obj: 0.0000000000e+00    nrm: 4e+00    Viol.  con: 3e-09    var: 0e+00    barvar: 0e+00  
+  Dual.    obj: 2.0461399242e-09    nrm: 6e+00    Viol.  con: 0e+00    var: 8e-10    barvar: 2e-09  
+Optimizer summary
+  Optimizer                 -                        time: 0.01    
+    Interior-point          - iterations : 9         time: 0.01    
+    Simplex                 - iterations : 0         time: 0.00    
+    Mixed integer           - relaxations: 0         time: 0.00    
+
+ 
+Residual norm: 1.1639e-08
+ 
+       cpusec: 0.0076
+         iter: 9
+    feasratio: 0.9978
+         dinf: 0
+         pinf: 0
+       numerr: 0
+       relres: 1.1639e-08
+          eta: 4.2157e-10
+
+  [stability Q] dw 0: optimal, residual 1.2e-08, eta 4.2e-10, objective NaN, 1396 decision variables, 123 rows, build 0.3 s, solve 0.0 s
+  [stability Q] optimal: certificate at epneg 0: 1; numerical spectrum max Re -9.8696
+         E7 lpiscript(PIE,'stability','light'): pinf 0 dinf 0
+E7     | PASS | expect ok                         | got ok                                   | 
+Warning: Number of observed outputs is neither defined explicitly nor through parameters. Defaulting to zero
+Warning: Number of regulated outputs is neither defined explicitly nor through parameters. Defaulting to zero
+Warning: Number of ODE states is neither defined explicitly nor through parameters. Defaulting to zero
+E0 not defined. Defaulting to zero
+A is undefined. Defaulting to zero
+Ea is undefined. Defaulting to zero
+Eb is undefined. Defaulting to zero
+Ec is undefined. Defaulting to zero
+B11 is undefined. Defaulting to zero
+B12 is undefined. Defaulting to zero
+E is undefined. Defaulting to zero
+B21 is undefined. Defaulting to zero
+B22 is undefined. Defaulting to zero
+Bx is undefined. Defaulting to zero
+Bu is undefined. Defaulting to zero
+C1 is undefined. Defaulting to zero
+C10 is undefined. Defaulting to zero
+Ca1 is undefined. Defaulting to zero
+Cb1 is undefined. Defaulting to zero
+Cc1 is undefined. Defaulting to zero
+D11 is undefined. Defaulting to zero
+D12 is undefined. Defaulting to zero
+C2 is undefined. Defaulting to zero
+C20 is undefined. Defaulting to zero
+Ca2 is undefined. Defaulting to zero
+Cb2 is undefined. Defaulting to zero
+Cc2 is undefined. Defaulting to zero
+D21 is undefined. Defaulting to zero
+D22 is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+P1     | PASS | expect ok                         | got ok                                   | 
+Warning: Number of ODE state variables is neither defined explicitly nor through parameters. Defaulting to zero
+Warning: Number of inputs is neither defined explicitly nor through parameters. Defaulting to zero
+Warning: Number of regulated outputs is neither defined explicitly nor through parameters. Defaulting to zero
+Warning: Number of observed outputs is neither defined explicitly nor through parameters. Defaulting to zero
+Warning: Number of PDE 2 ODE interconnection signals is neither defined explicitly nor through parameters. Defaulting to zero
+A is undefined. Defaulting to zero
+Bxw is undefined. Defaulting to zero
+Bxu is undefined. Defaulting to zero
+Bxr is undefined. Defaulting to zero
+Cv is undefined. Defaulting to zero
+Dvu is undefined. Defaulting to zero
+Cz is undefined. Defaulting to zero
+Dzw is undefined. Defaulting to zero
+Dzu is undefined. Defaulting to zero
+Dzr is undefined. Defaulting to zero
+Cy is undefined. Defaulting to zero
+Dyw is undefined. Defaulting to zero
+Dyu is undefined. Defaulting to zero
+Dyr is undefined. Defaulting to zero
+Bpv is undefined. Defaulting to zero
+Bpb is undefined. Defaulting to zero
+Drv is undefined. Defaulting to zero
+Drb is undefined. Defaulting to zero
+PDE output structure Crp is undefined. Defaulting to zero
+PDE BC structure Ebp is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+P2     | PASS | expect ok                         | got ok                                   | 
+Initialized sys() object of type "pde"
+P3     | PASS | expect ok                         | got ok                                   | 
+P4     | PASS | expect ok                         | got ok                                   | 
+Warning: option  ploteig is not defined. Setting to a default value of no
+Warning: option  ifexact is not defined. Setting to a default value of 0
+Solving PDE problem in legacy batch format
+Warning: nb number is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputs is not defined. Defaulting to zero
+E0 not defined. Defaulting to zero
+A is undefined. Defaulting to zero
+Ea is undefined. Defaulting to zero
+Eb is undefined. Defaulting to zero
+Ec is undefined. Defaulting to zero
+B11 is undefined. Defaulting to zero
+B12 is undefined. Defaulting to zero
+E is undefined. Defaulting to zero
+B21 is undefined. Defaulting to zero
+B22 is undefined. Defaulting to zero
+Bx is undefined. Defaulting to zero
+Bu is undefined. Defaulting to zero
+C1 is undefined. Defaulting to zero
+C10 is undefined. Defaulting to zero
+Ca1 is undefined. Defaulting to zero
+Cb1 is undefined. Defaulting to zero
+Cc1 is undefined. Defaulting to zero
+D11 is undefined. Defaulting to zero
+D12 is undefined. Defaulting to zero
+C2 is undefined. Defaulting to zero
+C20 is undefined. Defaulting to zero
+Ca2 is undefined. Defaulting to zero
+Cb2 is undefined. Defaulting to zero
+Cc2 is undefined. Defaulting to zero
+D21 is undefined. Defaulting to zero
+D22 is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+         P5 batch: max |u - exact| at tf = 0.1: 2.64e-06 (max |exact| 0.603)
+P5     | PASS | expect ok                         | got ok                                   | 
+Warning: option  ploteig is not defined. Setting to a default value of no
+Warning: option  ifexact is not defined. Setting to a default value of 0
+Solving PDE problem in legacy terms format
+Warning: number of control inputs is not defined. Defaulting to zero
+Warning: number of ODE state variables is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputsis not defined. Defaulting to zero
+Warning: Number of PDE 2 ODE interconnection signals is neither defined explicitly nor through parameters. Defaulting to zero
+A is undefined. Defaulting to zero
+Bxw is undefined. Defaulting to zero
+Bxu is undefined. Defaulting to zero
+Bxr is undefined. Defaulting to zero
+Cv is undefined. Defaulting to zero
+Dvu is undefined. Defaulting to zero
+Cz is undefined. Defaulting to zero
+Dzw is undefined. Defaulting to zero
+Dzu is undefined. Defaulting to zero
+Dzr is undefined. Defaulting to zero
+Cy is undefined. Defaulting to zero
+Dyw is undefined. Defaulting to zero
+Dyu is undefined. Defaulting to zero
+Dyr is undefined. Defaulting to zero
+Bpv is undefined. Defaulting to zero
+Bpb is undefined. Defaulting to zero
+Drv is undefined. Defaulting to zero
+Drb is undefined. Defaulting to zero
+PDE output structure Crp is undefined. Defaulting to zero
+PDE BC structure Ebp is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+         P6 terms: max |u - exact| at tf = 0.1: 2.64e-06 (max |exact| 0.603)
+P6     | PASS | expect ok                         | got ok                                   | 
+Warning: option  ploteig is not defined. Setting to a default value of no
+Warning: option  ifexact is not defined. Setting to a default value of 0
+Solving PDE problem
+
+Encountered 1 state component: 
+ x(t,s),    of size 1, differentiable up to order (2) in variables (s);
+
+Encountered 1 exogenous input: 
+ w(t),    of size 1;
+
+Encountered 1 regulated output: 
+ z(t),    of size 1;
+
+Encountered 2 boundary conditions: 
+ F(t) = 0, of size 1;
+ F(t) = 0, of size 1;
+
+The order of the state components x has not changed.
+P7     | PASS | expect sym                        | got symbolic:sym:sym:errmsg7             | Unable to convert 'struct' to 'sym'.
+Warning: option  ploteig is not defined. Setting to a default value of no
+Warning: option  ifexact is not defined. Setting to a default value of 0
+Solving PDE problem
+
+Encountered 1 state component: 
+ x(t,s),    of size 1, differentiable up to order (2) in variables (s);
+
+Encountered 1 exogenous input: 
+ w(t),    of size 1;
+
+Encountered 1 regulated output: 
+ z(t),    of size 1;
+
+Encountered 2 boundary conditions: 
+ F(t) = 0, of size 1;
+ F(t) = 0, of size 1;
+
+The order of the state components x has not changed.
+
+The order of the exogenous inputs w has not changed.
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s)    <--  (/s)ýx(t,s)
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+Value of regulated finite-dimensional output 1 at a final time 0.100000 is   0.2373
+         P7b max |x(tf)| 0.3727 (exact 0.3727)
+P7b    | PASS | expect ok                         | got ok                                   | 
+Adi undefined, defaulting to 0
+B1 undefined, defaulting to 0
+B1i undefined, defaulting to 0
+B1di undefined, defaulting to 0
+B2 undefined, defaulting to 0
+B2i undefined, defaulting to 0
+B2di undefined, defaulting to 0
+C1 undefined, defaulting to 0
+C1i undefined, defaulting to 0
+C1di undefined, defaulting to 0
+D11 undefined, defaulting to 0
+D11i undefined, defaulting to 0
+D11di undefined, defaulting to 0
+D12 undefined, defaulting to 0
+D12i undefined, defaulting to 0
+D12di undefined, defaulting to 0
+C2 undefined, defaulting to 0
+C2i undefined, defaulting to 0
+C2di undefined, defaulting to 0
+D21 undefined, defaulting to 0
+D21i undefined, defaulting to 0
+D21di undefined, defaulting to 0
+22 undefined, defaulting to 0
+D22i undefined, defaulting to 0
+D22di undefined, defaulting to 0
+Br1{1} undefined, defaulting to 0
+Br2{1} undefined, defaulting to 0
+Adi undefined, defaulting to 0
+B1 undefined, defaulting to 0
+B1i undefined, defaulting to 0
+B1di undefined, defaulting to 0
+B2 undefined, defaulting to 0
+B2i undefined, defaulting to 0
+B2di undefined, defaulting to 0
+C1 undefined, defaulting to 0
+C1i undefined, defaulting to 0
+C1di undefined, defaulting to 0
+D11 undefined, defaulting to 0
+D11i undefined, defaulting to 0
+D11di undefined, defaulting to 0
+D12 undefined, defaulting to 0
+D12i undefined, defaulting to 0
+D12di undefined, defaulting to 0
+C2 undefined, defaulting to 0
+C2i undefined, defaulting to 0
+C2di undefined, defaulting to 0
+D21 undefined, defaulting to 0
+D21i undefined, defaulting to 0
+D21di undefined, defaulting to 0
+22 undefined, defaulting to 0
+D22i undefined, defaulting to 0
+D22di undefined, defaulting to 0
+WARNING: convert_PIETOOLS_DDE2PIE is no longer supported! Direct conversion of DDE to PIE is NOT recommended and may result in very large computation times!!! Please use minimize_PIETOOLS_DDE2PIE instead!
+         P8 legacy route warning: ""; exist(minimize_PIETOOLS_DDE2PIE) = 0
+P8     | PASS | expect ok                         | got ok                                   | 
+P9     | PASS | expect error                      | got error(no id)                         | The order of the components in the PIE cannot be specified; the components of the PDE are 
+## LEGACY_CHECK DONE 29-Nov-2026 03:25:59

@@ -1,0 +1,3 @@
+fam,name,tier,nv,ncomp,ep,kind,lam,lam_gal,lam_w,certified,refuted,status,eta,dw,ndv,m,t,peakGB,res,lamPop,B,S,margin,ep_posed,verdict,note
+"H2","p -4.145 a -1.24 d-0.001 shifted","light",3,2,0,"exact",0.004428258437,NaN,NaN,1,0,"optimal",3.429642674e-13,0,567,75,1.877636,1.136505127,3.698031938e-13,NaN,1.730897735e-11,8.200373391,-1.730897735e-11,0,"ok",""
+"H2","p -4.145 a -1.24 d+0.001 shifted","light",3,2,0,"exact",-0.004428258437,NaN,NaN,0,0,"infeasible",1,0,567,75,0.433104,1.158245087,NaN,NaN,NaN,8.182660357,NaN,0,"ok",""

@@ -1,0 +1,7 @@
+fam,name,tier,nv,ncomp,ep,kind,lam,lam_gal,lam_w,certified,refuted,status,eta,dw,ndv,m,t,peakGB,res,lamPop,verdict,note
+"K5","n 1 d-1e-3 shifted","light",2,1,0,"galerkin",NaN,0.001,NaN,1,0,"optimal",6.164226447e-09,0,11745,633,0.3201911,1.246513367,1.669223146e-08,NaN,"ok",""
+"K5","n 1 d+1e-3 shifted","light",2,1,0,"galerkin",NaN,-0.001,NaN,0,0,"infeasible",1,1,11745,633,0.5203818,1.257339478,NaN,NaN,"ok",""
+"K5","n 2 d-1e-3","light",2,2,0.5179224019,"galerkin",NaN,0.5189224019,NaN,1,0,"optimal",7.906067632e-09,0,46980,2507,1.1207762,1.467399597,1.696869604e-08,NaN,"ok",""
+"K5","n 2 d+1e-3","light",2,2,0.5199224019,"galerkin",NaN,0.5189224019,NaN,0,0,"infeasible",1,1,46980,2507,4.9452056,1.668334961,NaN,NaN,"ok",""
+"K5","n 3 d-1e-3 shifted","light",2,3,0,"galerkin",NaN,0.001824247625,NaN,1,0,"optimal",6.632236129e-10,0,105705,5622,5.0583452,2.308609009,1.05766233e-09,NaN,"ok",""
+"K5","n 3 d+1e-3 shifted","light",2,3,0,"galerkin",NaN,-0.001824247625,NaN,0,0,"unknown",5.780378421e-07,1,105705,5622,28.1922685,2.488582611,NaN,NaN,"ok",""

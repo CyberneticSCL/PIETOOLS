@@ -1,0 +1,7 @@
+fam,name,tier,nv,ncomp,ep,kind,lam,lam_gal,lam_w,certified,refuted,status,eta,dw,ndv,m,t,peakGB,res,lamPop,verdict,note
+"S5","T'T","light",1,2,0,"galerkin",NaN,1.181982453e-06,5.386310955e-06,1,0,"optimal",2.077871855e-09,0,250,31,0.1228074,1.466194153,5.043473292e-09,5.38637114e-06,"ok",""
+"S5","-T'T","light",1,2,0,"galerkin",NaN,-2.186660686,-2.186660686,0,1,"infeasible",0.9999999995,0,250,31,0.0948924,1.466312408,NaN,NaN,"ok",""
+"S5","I-0.9T'T/lmax","light",1,2,0,"galerkin",NaN,0.1,0.1,1,0,"optimal",2.33668683e-12,0,377,36,0.1455605,1.466487885,5.569988915e-12,0.1,"ok",""
+"S5","I-1.1T'T/lmax","light",1,2,0,"galerkin",NaN,-0.1,-0.1,0,1,"infeasible",1,0,377,36,0.1030146,1.468849182,NaN,NaN,"ok",""
+"S5","Lyap P, eppos/2","light",1,2,5e-05,"galerkin",NaN,0.0003399328034,0.0003399328034,1,0,"optimal",2.204316189e-09,0,709,52,0.1742113,1.486934662,3.953637331e-12,0.0002899328075,"ok",""
+"S5","Lyap P, above lam","light",1,2,0.0103399328,"galerkin",NaN,0.0003399328034,0.0003399328034,0,1,"infeasible",0.9999968515,0,709,52,0.1167271,1.487056732,NaN,NaN,"ok",""

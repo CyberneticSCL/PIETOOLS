@@ -1,0 +1,3 @@
+fam,name,tier,nv,ncomp,ep,kind,lam,lam_gal,lam_w,certified,refuted,status,eta,dw,ndv,m,t,peakGB,res,lamPop,verdict,note
+"H1","I-0.5J3 d-0.001","light",3,1,0.499,"exact",0.5,NaN,NaN,1,0,"optimal",5.952938429e-10,0,1892800,27070,693.2530913,12.74143219,4.491095273e-10,NaN,"ok",""
+"H1","I-0.5J3 d+0.001","light",3,1,0.501,"exact",0.5,NaN,NaN,0,0,"unknown",0.0002802315946,0,1892800,27070,2507.34411,13.12205887,NaN,NaN,"ok",""

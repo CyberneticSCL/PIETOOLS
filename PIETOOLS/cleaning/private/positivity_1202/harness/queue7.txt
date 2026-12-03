@@ -1,0 +1,4 @@
+# Queue 7, after queue 6: the chain on non-unit domains (S8-S10); 3-D I - 0.1J on a box of volume 3 (lam 0.7), d = -1e-3, +1e-3; the summary of results/final
+D3f	setenv('PV_RESULTS','C:/Users/mpeet/OneDrive/Documents/GitHub/PIETOOLS/PIETOOLS/cleaning/private/positivity_1202/results/final'); pv_D('C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/3e8b02a2-a851-4f29-8488-9ab369ddaa8d/scratchpad/head_be7afdc6/PIETOOLS',{'S8','S9','S10'})
+H4f	setenv('PV_RESULTS','C:/Users/mpeet/OneDrive/Documents/GitHub/PIETOOLS/PIETOOLS/cleaning/private/positivity_1202/results/final'); pv_C('C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/3e8b02a2-a851-4f29-8488-9ab369ddaa8d/scratchpad/head_be7afdc6/PIETOOLS',{'H4'},{'light'},1,'sweep',[],[-1e-3 1e-3])
+SUMf	setenv('PV_RESULTS','C:/Users/mpeet/OneDrive/Documents/GitHub/PIETOOLS/PIETOOLS/cleaning/private/positivity_1202/results/final'); pv_summary()

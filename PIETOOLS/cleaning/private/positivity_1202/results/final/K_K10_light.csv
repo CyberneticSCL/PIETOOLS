@@ -1,0 +1,3 @@
+fam,name,tier,nv,ncomp,ep,kind,lam,lam_gal,lam_w,certified,refuted,status,eta,dw,ndv,m,t,peakGB,res,lamPop,B,S,margin,ep_posed,verdict,note
+"K10","I-0.9T2'T2/lmax on [0,1]^2 d-1e-3","light",2,1,0.099,"exact",0.1,NaN,NaN,0,0,"optimal",1.610263732e-08,0,198505,3031,16.7054202,2.083820343,NaN,NaN,0.0005022027543,19.57683883,0.09849779725,0.099,"ok",""
+"K10","I-0.9T2'T2/lmax on [0,1]^2 d+1e-3","light",2,1,0.101,"exact",0.1,NaN,NaN,0,0,"optimal",4.503515951e-09,1,794020,5215,96.2927599,3.617149353,NaN,NaN,0.03794439525,19.57483883,0.06305560475,0.101,"ok",""

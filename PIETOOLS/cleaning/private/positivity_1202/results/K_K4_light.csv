@@ -1,0 +1,11 @@
+fam,name,tier,nv,ncomp,ep,kind,lam,lam_gal,lam_w,certified,refuted,status,eta,dw,ndv,m,t,peakGB,res,lamPop,verdict,note
+"K4","deg 2 d-1e-3 shifted","light",2,1,0,"grid",0.002301807689,NaN,NaN,1,0,"optimal",6.940181194e-09,0,145,25,0.896615,1.132980347,1.12849977e-08,NaN,"ok",""
+"K4","deg 2 d+1e-3 shifted","light",2,1,0,"grid",-0.002301807689,NaN,NaN,0,0,"infeasible",0.9999999957,1,580,49,0.3185062,1.145519257,NaN,NaN,"ok",""
+"K4","deg 3 d-1e-3 shifted","light",2,1,0,"grid",0.001501219687,NaN,NaN,1,0,"optimal",3.736167369e-09,0,580,49,0.068782,1.147285461,7.672360574e-09,NaN,"ok",""
+"K4","deg 3 d+1e-3 shifted","light",2,1,0,"grid",-0.001501219687,NaN,NaN,0,0,"infeasible",1,1,1649,81,0.221779,1.158676147,NaN,NaN,"ok",""
+"K4","deg 4 d-1e-3 shifted","light",2,1,0,"grid",0.001,NaN,NaN,1,0,"optimal",1.615681082e-08,0,580,49,0.0533669,1.161510468,1.713516035e-08,NaN,"ok",""
+"K4","deg 4 d+1e-3 shifted","light",2,1,0,"grid",-0.001,NaN,NaN,0,0,"infeasible",1,1,1649,81,0.1049469,1.164104462,NaN,NaN,"ok",""
+"K4","deg 5 d-1e-3","light",2,1,0.3790235855,"grid",0.3800235855,NaN,NaN,1,0,"optimal",4.409423305e-09,0,1649,81,0.0380571,1.164104462,6.869250299e-09,NaN,"ok",""
+"K4","deg 5 d+1e-3","light",2,1,0.3810235855,"grid",0.3800235855,NaN,NaN,0,0,"infeasible",0.1901876757,1,3796,121,0.1700816,1.166446686,NaN,NaN,"ok",""
+"K4","deg 6 d-1e-3 shifted","light",2,1,0,"grid",0.003508866369,NaN,NaN,1,0,"optimal",1.422464588e-08,0,1649,81,0.043415,1.166957855,2.277643835e-08,NaN,"ok",""
+"K4","deg 6 d+1e-3 shifted","light",2,1,0,"grid",-0.003508866369,NaN,NaN,0,0,"unknown",1.273593524e-10,1,3796,121,0.1638387,1.167366028,NaN,NaN,"ok",""
