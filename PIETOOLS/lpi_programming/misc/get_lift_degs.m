@@ -144,6 +144,10 @@ function [deg,terms,info] = get_lift_degs(P,opts)
 % authorship, and a brief description of modifications
 %
 % Initial coding MMP, 10/08/2026
+% MMP, 12/02/2026: 'auto' on an operator without spatial variables (R^q
+%   alone) poses the plain term alone: there is no weight, and the face
+%   branch errored on min(w) of the empty w (the call LPI_INEQ makes for
+%   such an operator, found by PIETOOLS_positivity on a matrix).
 
 % Options; the defaults of dD, dw and wR
 if nargin<2 || isempty(opts),   opts = struct();    end
@@ -346,7 +350,9 @@ if isnumeric(ps)
 else
     switch lower(char(ps))
         case 'auto'
-            if nv==1,   codes = [0 1];  offs = [0 1];
+            if nv==0,   codes = 0;  offs = 0;   % R^q alone: no weight      % MMP, 12/02/2026
+%           if nv==1,   codes = [0 1];  offs = [0 1];                       % MMP, 12/02/2026 (was)
+            elseif nv==1,   codes = [0 1];  offs = [0 1];                   % MMP, 12/02/2026
             else        % faces one below the plain term when every weight allows it, else at w
                 codes = [0, 3:2*nv+2];  offs = [0, double(min(w)>=2)*ones(1,2*nv)];
             end
