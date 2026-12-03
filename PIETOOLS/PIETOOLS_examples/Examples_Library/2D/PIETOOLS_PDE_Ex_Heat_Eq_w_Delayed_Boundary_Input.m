@@ -65,6 +65,11 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Heat_Eq_w_Delayed_Boundary_Input(GUI,param
 % MMP, 12/02/2026: help reduced to the interface and the model with its
 %   reference (public release); notes on tests and development removed.
 % function [PDE_t] = PIETOOLS_PDE_Ex_Heat_Eq_w_Delayed_Boundary_Input(GUI,params) % MMP, 11/21/2026 (was)
+% MMP, 12/03/2026: expand_delays = true by default (the delay as the
+%   transport state x2 of the model above), with the settings of the
+%   form 'Q'; with expand_delays = false the stability test runs in the
+%   form 'P' with a reduced storage, whose result may read as unknown
+%   and can be verified a posteriori; estimated memory of both settings.
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -92,7 +97,8 @@ end
 % % % Construct the PDE.
 % false: keep the delayed input u(t-tau); true: write the delay as the
 % transport state x2
-expand_delays = false;
+% expand_delays = false;                                                    % MMP, 12/03/2026 (was)
+expand_delays = true;                                                       % MMP, 12/03/2026
 if ~expand_delays
     %%% pde_var input format with delay
     clear stateNameGenerator
@@ -160,7 +166,21 @@ else
 end
 
 % Example-specific settings: the light tier                                 % MMP, 11/21/2026
+% Estimated memory requirement: about 1 GB.                                 % MMP, 12/03/2026
 st = lpisettings('light');                                                  % MMP, 11/21/2026
+if ~expand_delays                                                           % MMP, 12/03/2026
+    % The delay kept as a delay: form 'P' with a reduced storage            % MMP, 12/03/2026
+    % (upper-integral s-length 0; theta-lengths [1;2;0] (multiplier;        % MMP, 12/03/2026
+    % upper; lower integral); at most one raise of the feasibility          % MMP, 12/03/2026
+    % passes). The test may report its result as unknown, a marginal        % MMP, 12/03/2026
+    % certificate that can be verified a posteriori: fix the storage        % MMP, 12/03/2026
+    % returned in info.aux and solve for the slack alone.                   % MMP, 12/03/2026
+    % Estimated memory requirement: about 1 GB.                             % MMP, 12/03/2026
+    evalin('base','stability_form = ''P'';');  % form of the stability test % MMP, 12/03/2026
+    st.lpi.pos.len_com{1} = 0;                                              % MMP, 12/03/2026
+    st.lpi.pos.len_sos{1} = [1;2;0];                                        % MMP, 12/03/2026
+    st.sop.max_raise_feas = [1 1 0];                                        % MMP, 12/03/2026
+end                                                                         % MMP, 12/03/2026
 
 % No GUI representation of this system
 if GUI~=0

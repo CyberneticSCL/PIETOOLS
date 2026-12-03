@@ -72,6 +72,11 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Timoshenko_Beam_2(GUI,params)   % DB
 % MMP, 12/02/2026: help reduced to the interface and the model with its
 %   reference (public release); notes on tests and development removed.
 % function [PDE_t,PDE_b] = PIETOOLS_PDE_Ex_Timoshenko_Beam_2(GUI,params)    % DB, MMP, 11/21/2026 (was)
+% MMP, 12/03/2026: the primal stability test (stability = 1, form 'Q'),
+%   with Q of degree [0 1 1] (a constant multiplier and integral kernels
+%   of degree 1), in place of the dual test, which does not certify at
+%   these settings; st in the entry of 11/21/2026 is now the setting of
+%   the primal test.
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -81,7 +86,8 @@ root = fileparts(loc);
 pvar s
 
 %%% Executive Function:
-evalin('base','stability_dual= 1;');
+% evalin('base','stability_dual= 1;');                                      % MMP, 12/03/2026 (was)
+evalin('base','stability = 1;');                                            % MMP, 12/03/2026
 evalin('base','stability_form = ''Q'';');  % form of the stability test     % DB, MMP, 11/21/2026
 
 
@@ -221,6 +227,7 @@ PDE_t.BC{5}.term{1}.C = [1,-1];
 % (veryheavy tier; slack lift degree at its minimum Dmin)
 st = lpisettings('veryheavy');                                              % DB, MMP, 11/21/2026
 st.lpi.ineq.dD = 0;                                                         % DB, MMP, 11/21/2026
+st.sop.deg_Q{1} = [0 1 1];  % Q: constant multiplier, kernels of degree 1   % MMP, 12/03/2026
 
 if GUI
     %%% Associated GUI save file
