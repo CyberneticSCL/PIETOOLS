@@ -1,0 +1,26 @@
+group	nfiles	product	certain
+(root)	6	MATLAB	1
+(root)	6	Symbolic Math Toolbox	1
+GUI	4	MATLAB	1
+PIESIM	60	MATLAB	1
+PIESIM	60	Symbolic Math Toolbox	1
+PIESIM	60	Curve Fitting Toolbox	1
+PIESOS	239	MATLAB	1
+PIESOS	239	Symbolic Math Toolbox	1
+PIETOOLS_demos	65	MATLAB	1
+PIETOOLS_demos	65	Symbolic Math Toolbox	1
+PIETOOLS_examples	114	MATLAB	1
+SOSTOOLS400	218	MATLAB	1
+SOSTOOLS400	218	Optimization Toolbox	1
+SOSTOOLS400	218	Symbolic Math Toolbox	1
+SOSTOOLS400	218	Statistics and Machine Learning Toolbox	1
+converters	38	MATLAB	1
+executives	50	MATLAB	1
+executives	50	Control System Toolbox	1
+executives	50	Optimization Toolbox	1
+lpi_programming	33	MATLAB	1
+parser	90	MATLAB	1
+settings	9	MATLAB	1
+sopvar	178	MATLAB	1
+testing_codes	584	MATLAB	1
+testing_codes	584	Symbolic Math Toolbox	1

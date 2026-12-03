@@ -1,0 +1,159 @@
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\converters\legacy\2D] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar\utility_functions] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar\misc] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\settings_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness\sol] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\inhom] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\qform] 
+Toolbox "hysdel:2.0.6:pcwin64" added to the Matlab path.
+Toolbox "mptdoc:3.0.4:all" added to the Matlab path.
+Toolbox "fourier:1.0:pcwin64" added to the Matlab path.
+Toolbox "sedumi:1.3:pcwin64" added to the Matlab path.
+Toolbox "cddmex:1.0.1:pcwin64" added to the Matlab path.
+Toolbox "yalmip:R20230609:all" added to the Matlab path.
+Toolbox "glpkmex:1.0:pcwin64" added to the Matlab path.
+sd_setup_path: C:\Users\mpeet\AppData\Local\Temp\claude\363c499c6332a503\874c85cb-c18d-4876-bea3-39cdd053e21f\scratchpad\symdep\proto\PIETOOLS, full path
+sin(pi x) on [0.2,0.9]           N  8 p 0: adaptive 1.12e-16, grid-N coefficients 7.81e-17 (max |f^(p)| 0.988)
+sin(pi x) on [0.2,0.9]           N  8 p 1: adaptive 1.96e-14, grid-N coefficients 8.21e-08 (max |f^(p)| 2.99)
+sin(pi x) on [0.2,0.9]           N  8 p 2: adaptive 1.2e-12, grid-N coefficients 2.76e-06 (max |f^(p)| 9.75)
+sin(pi x) on [0.2,0.9]           N  8 p 3: adaptive 4.4e-11, grid-N coefficients 3.51e-05 (max |f^(p)| 29.5)
+sin(pi x) on [0.2,0.9]           N  8 p 4: adaptive 1.08e-09, grid-N coefficients 0.000566 (max |f^(p)| 96.2)
+sin(pi x) on [0.2,0.9]           N 16 p 0: adaptive 2.22e-16, grid-N coefficients 1.56e-16 (max |f^(p)| 0.998)
+sin(pi x) on [0.2,0.9]           N 16 p 1: adaptive 1.96e-14, grid-N coefficients 1.55e-15 (max |f^(p)| 2.99)
+sin(pi x) on [0.2,0.9]           N 16 p 2: adaptive 1.19e-12, grid-N coefficients 1.33e-13 (max |f^(p)| 9.83)
+sin(pi x) on [0.2,0.9]           N 16 p 3: adaptive 4.4e-11, grid-N coefficients 7.54e-12 (max |f^(p)| 29.5)
+sin(pi x) on [0.2,0.9]           N 16 p 4: adaptive 1.07e-09, grid-N coefficients 4.05e-10 (max |f^(p)| 96.6)
+sin(5pi/4 x+pi/8) on [-1,1]      N  8 p 0: adaptive 2.34e-16, grid-N coefficients 1.41e-16 (max |f^(p)| 0.948)
+sin(5pi/4 x+pi/8) on [-1,1]      N  8 p 1: adaptive 4.48e-14, grid-N coefficients 0.011 (max |f^(p)| 3.93)
+sin(5pi/4 x+pi/8) on [-1,1]      N  8 p 2: adaptive 2.06e-12, grid-N coefficients 0.0686 (max |f^(p)| 15.4)
+sin(5pi/4 x+pi/8) on [-1,1]      N  8 p 3: adaptive 5.96e-11, grid-N coefficients 0.343 (max |f^(p)| 56.7)
+sin(5pi/4 x+pi/8) on [-1,1]      N  8 p 4: adaptive 1.14e-09, grid-N coefficients 1.39 (max |f^(p)| 220)
+sin(5pi/4 x+pi/8) on [-1,1]      N 16 p 0: adaptive 2.27e-16, grid-N coefficients 1.41e-16 (max |f^(p)| 0.976)
+sin(5pi/4 x+pi/8) on [-1,1]      N 16 p 1: adaptive 4.48e-14, grid-N coefficients 5.38e-09 (max |f^(p)| 3.93)
+sin(5pi/4 x+pi/8) on [-1,1]      N 16 p 2: adaptive 2.14e-12, grid-N coefficients 7.32e-08 (max |f^(p)| 14.9)
+sin(5pi/4 x+pi/8) on [-1,1]      N 16 p 3: adaptive 5.59e-11, grid-N coefficients 1.46e-06 (max |f^(p)| 60.5)
+sin(5pi/4 x+pi/8) on [-1,1]      N 16 p 4: adaptive 1.05e-09, grid-N coefficients 1.99e-05 (max |f^(p)| 238)
+-x^2 on [-1,1]                   N  8 p 0: adaptive 1.11e-16, grid-N coefficients 7.85e-17 (max |f^(p)| 1)
+-x^2 on [-1,1]                   N  8 p 1: adaptive 2.78e-17, grid-N coefficients 2.35e-16 (max |f^(p)| 2)
+-x^2 on [-1,1]                   N  8 p 2: adaptive 0, grid-N coefficients 3.58e-15 (max |f^(p)| 2)
+-x^2 on [-1,1]                   N  8 p 3: adaptive 0, grid-N coefficients 0 (max |f^(p)| 0)
+-x^2 on [-1,1]                   N  8 p 4: adaptive 0, grid-N coefficients 8.03e-13 (max |f^(p)| 0)
+-x^2 on [-1,1]                   N 16 p 0: adaptive 1.11e-16, grid-N coefficients 3.93e-17 (max |f^(p)| 1)
+-x^2 on [-1,1]                   N 16 p 1: adaptive 2.22e-16, grid-N coefficients 7.35e-16 (max |f^(p)| 2)
+-x^2 on [-1,1]                   N 16 p 2: adaptive 0, grid-N coefficients 2.63e-14 (max |f^(p)| 2)
+-x^2 on [-1,1]                   N 16 p 3: adaptive 0, grid-N coefficients 1.52e-12 (max |f^(p)| 0)
+-x^2 on [-1,1]                   N 16 p 4: adaptive 0, grid-N coefficients 6.23e-11 (max |f^(p)| 0)
+x^10 on [0,1]                    N  8 p 0: adaptive 0, grid-N coefficients 0 (max |f^(p)| 1)
+x^10 on [0,1]                    N  8 p 1: adaptive 8.63e-16, grid-N coefficients 0.000503 (max |f^(p)| 10)
+x^10 on [0,1]                    N  8 p 2: adaptive 8.68e-15, grid-N coefficients 0.00303 (max |f^(p)| 90)
+x^10 on [0,1]                    N  8 p 3: adaptive 4.48e-14, grid-N coefficients 0.0132 (max |f^(p)| 720)
+x^10 on [0,1]                    N  8 p 4: adaptive 1.66e-13, grid-N coefficients 0.0488 (max |f^(p)| 5.04e+03)
+x^10 on [0,1]                    N 16 p 0: adaptive 1.11e-16, grid-N coefficients 8.66e-17 (max |f^(p)| 1)
+x^10 on [0,1]                    N 16 p 1: adaptive 8.63e-16, grid-N coefficients 9.4e-16 (max |f^(p)| 10)
+x^10 on [0,1]                    N 16 p 2: adaptive 8.68e-15, grid-N coefficients 1.28e-14 (max |f^(p)| 90)
+x^10 on [0,1]                    N 16 p 3: adaptive 4.48e-14, grid-N coefficients 1.46e-13 (max |f^(p)| 720)
+x^10 on [0,1]                    N 16 p 4: adaptive 1.66e-13, grid-N coefficients 2.14e-12 (max |f^(p)| 5.04e+03)
+Gaussian sigma 0.2 on [-1,1]     N  8 p 0: adaptive 2.23e-16, grid-N coefficients 1.81e-16 (max |f^(p)| 1.99)
+Gaussian sigma 0.2 on [-1,1]     N  8 p 1: adaptive 4.89e-14, grid-N coefficients 0.375 (max |f^(p)| 5.98)
+Gaussian sigma 0.2 on [-1,1]     N  8 p 2: adaptive 5.96e-12, grid-N coefficients 1.93 (max |f^(p)| 49.9)
+Gaussian sigma 0.2 on [-1,1]     N  8 p 3: adaptive 2.36e-09, grid-N coefficients 15.9 (max |f^(p)| 71.5)
+Gaussian sigma 0.2 on [-1,1]     N  8 p 4: adaptive 1.8e-08, grid-N coefficients 5.41 (max |f^(p)| 3.74e+03)
+Gaussian sigma 0.2 on [-1,1]     N 16 p 0: adaptive 2.23e-16, grid-N coefficients 1.86e-16 (max |f^(p)| 1.99)
+Gaussian sigma 0.2 on [-1,1]     N 16 p 1: adaptive 6.26e-14, grid-N coefficients 0.0211 (max |f^(p)| 4.67)
+Gaussian sigma 0.2 on [-1,1]     N 16 p 2: adaptive 5.96e-12, grid-N coefficients 0.278 (max |f^(p)| 49.9)
+Gaussian sigma 0.2 on [-1,1]     N 16 p 3: adaptive 5.12e-10, grid-N coefficients 2.89 (max |f^(p)| 330)
+Gaussian sigma 0.2 on [-1,1]     N 16 p 4: adaptive 1.8e-08, grid-N coefficients 12.7 (max |f^(p)| 3.74e+03)
+J0(2.4048 x) on [1e-4,1] (ex. 39) N  8 p 0: adaptive 1.94e-16, grid-N coefficients 3.81e-16 (max |f^(p)| 1)
+J0(2.4048 x) on [1e-4,1] (ex. 39) N  8 p 1: adaptive 6.61e-14, grid-N coefficients 6.21e-07 (max |f^(p)| 1.39)
+J0(2.4048 x) on [1e-4,1] (ex. 39) N  8 p 2: adaptive 4.27e-12, grid-N coefficients 1.45e-05 (max |f^(p)| 2.89)
+J0(2.4048 x) on [1e-4,1] (ex. 39) N  8 p 3: adaptive 1.74e-10, grid-N coefficients 0.000314 (max |f^(p)| 5.67)
+J0(2.4048 x) on [1e-4,1] (ex. 39) N  8 p 4: adaptive 4.51e-09, grid-N coefficients 0.00305 (max |f^(p)| 12.5)
+J0(2.4048 x) on [1e-4,1] (ex. 39) N 16 p 0: adaptive 3.26e-16, grid-N coefficients 1.9e-16 (max |f^(p)| 1)
+J0(2.4048 x) on [1e-4,1] (ex. 39) N 16 p 1: adaptive 6.59e-14, grid-N coefficients 7.17e-15 (max |f^(p)| 1.4)
+J0(2.4048 x) on [1e-4,1] (ex. 39) N 16 p 2: adaptive 4.27e-12, grid-N coefficients 3.74e-13 (max |f^(p)| 2.89)
+J0(2.4048 x) on [1e-4,1] (ex. 39) N 16 p 3: adaptive 1.73e-10, grid-N coefficients 1.57e-11 (max |f^(p)| 5.71)
+J0(2.4048 x) on [1e-4,1] (ex. 39) N 16 p 4: adaptive 4.51e-09, grid-N coefficients 3.35e-10 (max |f^(p)| 12.5)
+cos(x) on [0,2pi]                N  8 p 0: adaptive 0, grid-N coefficients 0 (max |f^(p)| 1)
+cos(x) on [0,2pi]                N  8 p 1: adaptive 1.78e-14, grid-N coefficients 0.00052 (max |f^(p)| 0.926)
+cos(x) on [0,2pi]                N  8 p 2: adaptive 6.97e-13, grid-N coefficients 0.00433 (max |f^(p)| 1)
+cos(x) on [0,2pi]                N  8 p 3: adaptive 2.3e-11, grid-N coefficients 0.0451 (max |f^(p)| 0.825)
+cos(x) on [0,2pi]                N  8 p 4: adaptive 3.72e-10, grid-N coefficients 0.156 (max |f^(p)| 1)
+cos(x) on [0,2pi]                N 16 p 0: adaptive 0, grid-N coefficients 0 (max |f^(p)| 1)
+cos(x) on [0,2pi]                N 16 p 1: adaptive 1.65e-14, grid-N coefficients 1.93e-11 (max |f^(p)| 1)
+cos(x) on [0,2pi]                N 16 p 2: adaptive 6.97e-13, grid-N coefficients 3.57e-10 (max |f^(p)| 1)
+cos(x) on [0,2pi]                N 16 p 3: adaptive 1.94e-11, grid-N coefficients 1.48e-08 (max |f^(p)| 0.977)
+cos(x) on [0,2pi]                N 16 p 4: adaptive 3.72e-10, grid-N coefficients 1.93e-07 (max |f^(p)| 1)
+beam mode cosh-cos+k(sin-sinh), ex. 14 N  8 p 0: adaptive 1.89e-12, grid-N coefficients 7.08e-13 (max |f^(p)| 2)
+beam mode cosh-cos+k(sin-sinh), ex. 14 N  8 p 1: adaptive 1.04e-11, grid-N coefficients 0.0447 (max |f^(p)| 11)
+beam mode cosh-cos+k(sin-sinh), ex. 14 N  8 p 2: adaptive 3.43e-10, grid-N coefficients 0.24 (max |f^(p)| 60.5)
+beam mode cosh-cos+k(sin-sinh), ex. 14 N  8 p 3: adaptive 8.36e-09, grid-N coefficients 1.19 (max |f^(p)| 332)
+beam mode cosh-cos+k(sin-sinh), ex. 14 N  8 p 4: adaptive 1.32e-07, grid-N coefficients 2.86 (max |f^(p)| 1.83e+03)
+beam mode cosh-cos+k(sin-sinh), ex. 14 N 16 p 0: adaptive 1.96e-12, grid-N coefficients 1.09e-12 (max |f^(p)| 2)
+beam mode cosh-cos+k(sin-sinh), ex. 14 N 16 p 1: adaptive 1.04e-11, grid-N coefficients 1.89e-07 (max |f^(p)| 11)
+beam mode cosh-cos+k(sin-sinh), ex. 14 N 16 p 2: adaptive 3.43e-10, grid-N coefficients 2.5e-06 (max |f^(p)| 60.5)
+beam mode cosh-cos+k(sin-sinh), ex. 14 N 16 p 3: adaptive 8.36e-09, grid-N coefficients 4.74e-05 (max |f^(p)| 332)
+beam mode cosh-cos+k(sin-sinh), ex. 14 N 16 p 4: adaptive 1.32e-07, grid-N coefficients 0.00044 (max |f^(p)| 1.83e+03)
+sin(0.2pi) exp(-0.5pi^2 t)       FD rel err 1.5e-10
+sqrt(t+1)                        FD rel err 4.29e-11
+0.5/sqrt(t+1)                    FD rel err 5.87e-11
+t^5                              FD rel err 7.92e-11
+exp(-t) sin(2 pi t)              FD rel err 2.23e-10
+sin(5t) exp(-t)                  FD rel err 1.34e-10
+Gaussian pulse c=1, sigma 0.2    FD rel err 3.37e-09
+sin(pi t)/(t+eps) (DEMO6)        FD rel err 4.4e-11
+sd_setup_path: C:\Users\mpeet\AppData\Local\Temp\claude\363c499c6332a503\874c85cb-c18d-4876-bea3-39cdd053e21f\scratchpad\symdep\proto\PIETOOLS, full path
+
+1D_ex14: max|x| HEAD 77.2205, sym-free 77.2205, max|diff| 3.02e-08
+  state 1: error vs exact: HEAD 0.205, sym-free 0.205 (max|exact| 77.4)
+  state 2: error vs exact: HEAD 0.103, sym-free 0.103 (max|exact| 25.6)
+  ic 2 on the grid: |sym (exact arithmetic) - handle (floating point)| max 1.06e-10, max|ic| 60.5
+
+1D_ex15: max|x| HEAD 777.855, sym-free 777.855, max|diff| 2.16e-09
+  state 1: error vs exact: HEAD 3.13, sym-free 3.13 (max|exact| 775)
+  state 2: error vs exact: HEAD 0.205, sym-free 0.205 (max|exact| 77.4)
+  ic 1 on the grid: |sym (exact arithmetic) - handle (floating point)| max 3.46e-09, max|ic| 1.83e+03
+
+1D_ex16: max|x| HEAD 77.2201, sym-free 77.2201, max|diff| 6.58e-06
+  state 1: error vs exact: HEAD 0.0031, sym-free 0.00311 (max|exact| 0.848)
+  state 2: error vs exact: HEAD 0.205, sym-free 0.205 (max|exact| 77.4)
+  ic 1 on the grid: |sym (exact arithmetic) - handle (floating point)| max 3.92e-12, max|ic| 2
+
+2D_ex08: max|x| HEAD 2.02637e+41, sym-free 2.91931e+41, max|diff| 9.16e+40
+
+2D_ex16: max|x| HEAD 30.9906, sym-free 30.9906, max|diff| 1.63e-05
+
+2D_ex22: max|x| HEAD 0.17131, sym-free 0.17131, max|diff| 1.07e-07
+d1_double_proto_sym1         d1_double_head_sym1      numeric inputs: prototype vs HEAD              final 0  timedep 0  identical true
+d1_sym_proto_sym1            d1_sym_head_sym1         sym inputs: prototype vs HEAD                  final 0  timedep 0  identical true
+d1_poly_sym_proto_sym1       d1_poly_sym_head_sym1    sym polynomial inputs: prototype vs HEAD       final 0  timedep 0  identical true
+d1_samples_proto_sym1        d1_samples_head_sym1     sampled input: prototype vs HEAD               final 0  timedep 0  identical true
+d1_dist_sin_proto_sym1       d1_dist_sin_head_sym1    opts.dist sin: handles vs sym default          final 0  timedep 0  identical true
+d1_dist_sinc_proto_sym1      d1_dist_sinc_head_sym1   opts.dist sinc: handles vs sym default         final 0  timedep 0  identical true
+bc_sym_proto_sym1            bc_sym_head_sym1         boundary input, sym: prototype vs HEAD         final 0  timedep 0  identical true
+d9_sym_proto_sym1            d9_sym_head_sym1         2D, sym: prototype vs HEAD                     final 0  timedep 0  identical true
+pie_sym_proto_sym1           pie_sym_head_sym1        PIE input, sym: prototype vs HEAD              final 0  timedep 0  identical true
+d1_int2_sym_proto_sym1       d1_int2_sym_head_sym1    intScheme 2: quadrature vs symbolic int        final 5.36e-17  timedep 5.36e-17  identical false
+d1_handle_proto_sym0         d1_sym_head_sym1         handles (no toolbox) vs sym (HEAD)             final 6.57e-16  timedep 8.76e-16  identical false
+d1_pair_proto_sym0           d1_sym_head_sym1         {w,dw/dt} handles (no toolbox) vs sym (HEAD)   final 6.57e-16  timedep 8.76e-16  identical false
+d1_handle_proto_sym0         d1_pair_proto_sym0       derivative by differences vs exact             final 0  timedep 0  identical true
+d1_poly_proto_sym0           d1_poly_sym_head_sym1    polynomial objects (no toolbox) vs sym (HEAD)  final 5.09e-16  timedep 7.54e-16  identical false
+d1_int2_handle_proto_sym0    d1_int2_sym_head_sym1    intScheme 2, handles+quadrature vs sym+int     final 3.22e-16  timedep 3.22e-16  identical false
+bc_handle_proto_sym0         bc_sym_head_sym1         boundary input, handles (no toolbox) vs sym    final 1.81e-11  timedep 2.87e-11  identical false
+bc_pair_proto_sym0           bc_sym_head_sym1         boundary input, {w,dw/dt} (no toolbox) vs sym  final 1.45e-15  timedep 3.59e-15  identical false
+d9_handle_proto_sym0         d9_sym_head_sym1         2D, handle w (no toolbox) vs sym (HEAD)        final 2.25e-13  timedep 1.84e-12  identical false
+pie_handle_proto_sym0        pie_sym_head_sym1        PIE input, handles (no toolbox) vs sym         final 1.81e-11  timedep 2.87e-11  identical false
+dde_handle_proto_sym0        dde_sym_head_sym1        DDE, handle w (no toolbox) vs sym (HEAD)       final 0  timedep 0  identical true
+dde_poly_proto_sym0          dde_sym_head_sym1        DDE, polynomial w (no toolbox) vs sym (HEAD)   final 0  timedep 0  identical true
+dde_sym_proto_sym1           dde_sym_head_sym1        DDE, sym: prototype vs HEAD                    final 0  timedep 0  identical true
+d1_double_proto_sym0         d1_double_proto_sym1     toolbox off vs on, numeric                     final 0  timedep 0  identical true
+d1_handle_proto_sym0         d1_handle_proto_sym1     toolbox off vs on, handles                     final 0  timedep 0  identical true
+d9_handle_proto_sym0         d9_handle_proto_sym1     toolbox off vs on, 2D handle                   final 0  timedep 0  identical true
+d9_handle_head_sym1          d9_sym_head_sym1         HEAD: handle w (replaced by 0) vs sym w        final 1  timedep 1  identical false
+pie_handle_head_sym1         pie_sym_head_sym1        HEAD: handle w (replaced by 0) vs sym w        final 1  timedep 1  identical false
+(a) F1: 73 examples, 73 ok on both trees, 73 identical in solution, Dop and coeff

@@ -1,0 +1,62 @@
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\converters\legacy\2D] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar\utility_functions] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar\misc] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\settings_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness\sol] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\inhom] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\qform] 
+Toolbox "hysdel:2.0.6:pcwin64" added to the Matlab path.
+Toolbox "mptdoc:3.0.4:all" added to the Matlab path.
+Toolbox "fourier:1.0:pcwin64" added to the Matlab path.
+Toolbox "sedumi:1.3:pcwin64" added to the Matlab path.
+Toolbox "cddmex:1.0.1:pcwin64" added to the Matlab path.
+Toolbox "yalmip:R20230609:all" added to the Matlab path.
+Toolbox "glpkmex:1.0:pcwin64" added to the Matlab path.
+lf_before.mat (hide 0) against lf_after_full.mat (hide 0)
+h2  demo8      ok 1/1  h2 0.101574900036675 / 0.101574900036674  rel diff 3.28e-15
+h2  heat       ok 1/1  h2 0.187468007290894 / 0.187468007290942  rel diff 2.54e-13
+h2  demo1      ok 1/1  h2 3.65148481309661 / 3.65148481309897  rel diff 6.46e-13
+h2  reaction   ok 1/1  h2 0.232030657483147 / 0.232030657483151  rel diff 1.97e-14
+h2  unstable   ok 1/1  h2 0.24795931446218 / 0.247959314462151  rel diff 1.18e-13
+sim w boundary  ok 1/1  max|diff| 0   
+sim u boundary  ok 1/1  max|diff| 0   
+sim w domain    ok 1/1  max|diff| 0   
+lf_before.mat (hide 0) against lf_after_hidden.mat (hide 1)
+h2  demo8      ok 1/1  h2 0.101574900036675 / 0.101574900036674  rel diff 3.28e-15
+h2  heat       ok 1/1  h2 0.187468007290894 / 0.187468007290942  rel diff 2.54e-13
+h2  demo1      ok 1/1  h2 3.65148481309661 / 3.65148481309897  rel diff 6.46e-13
+h2  reaction   ok 1/1  h2 0.232030657483147 / 0.232030657483151  rel diff 1.97e-14
+h2  unstable   ok 1/1  h2 0.24795931446218 / 0.247959314462151  rel diff 1.18e-13
+sim w boundary  ok 1/1  max|diff| 0   
+sim u boundary  ok 1/1  max|diff| 0   
+sim w domain    ok 1/1  max|diff| 0   
+HEAD pie_witness.m: 1 messages
+     156 NASGU      Value assigned to variable might be unused.
+tree pie_witness.m: 1 messages
+     161 NASGU      Value assigned to variable might be unused.
+HEAD PIESIM_initial_setup.m: 9 messages
+      79 NASGU      Value assigned to variable might be unused.
+     189 ISCL       To improve performance, use 'isscalar' instead of length comparison.
+     254 ISCL       To improve performance, use 'isscalar' instead of length comparison.
+     271 ALIGN      This keyword might not be aligned with its matching END on line 301.
+     272 ALIGN      This keyword might not be aligned with its matching END on line 300.
+     281 ISCL       To improve performance, use 'isscalar' instead of length comparison.
+     303 ALIGN      This keyword might not be aligned with its matching END on line 333.
+     304 ALIGN      This keyword might not be aligned with its matching END on line 332.
+     313 ISCL       To improve performance, use 'isscalar' instead of length comparison.
+tree PIESIM_initial_setup.m: 9 messages
+      83 NASGU      Value assigned to variable might be unused.
+     193 ISCL       To improve performance, use 'isscalar' instead of length comparison.
+     258 ISCL       To improve performance, use 'isscalar' instead of length comparison.
+     275 ALIGN      This keyword might not be aligned with its matching END on line 308.
+     276 ALIGN      This keyword might not be aligned with its matching END on line 307.
+     285 ISCL       To improve performance, use 'isscalar' instead of length comparison.
+     310 ALIGN      This keyword might not be aligned with its matching END on line 343.
+     311 ALIGN      This keyword might not be aligned with its matching END on line 342.
+     320 ISCL       To improve performance, use 'isscalar' instead of length comparison.

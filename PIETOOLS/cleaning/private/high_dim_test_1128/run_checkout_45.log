@@ -1,0 +1,60 @@
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\converters\legacy\2D] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar\utility_functions] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar\misc] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\settings_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness\sol] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\inhom] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\qform] 
+Toolbox "hysdel:2.0.6:pcwin64" added to the Matlab path.
+Toolbox "mptdoc:3.0.4:all" added to the Matlab path.
+Toolbox "fourier:1.0:pcwin64" added to the Matlab path.
+Toolbox "sedumi:1.3:pcwin64" added to the Matlab path.
+Toolbox "cddmex:1.0.1:pcwin64" added to the Matlab path.
+Toolbox "yalmip:R20230609:all" added to the Matlab path.
+Toolbox "glpkmex:1.0:pcwin64" added to the Matlab path.
+test file: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\testing_codes\private\converters\tests\high_dim\test_high_dim_pde.m
+opvar:     C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\@opvar\opvar.m
+MATLAB 25.2.0.2998904 (R2025b), 29-Nov-2026 00:21:39
+checkcode: committed 1 messages, fixed 0, same ids: 0
+
+H4_dir         4D  pass      convert    4.41 s  check    3.82 s  xf blocks [4D] | BC 4.2e-16, D 2.9e-13, A_rand 1.8e-15
+H4_mixed       4D  pass      convert    5.78 s  check    5.37 s  xf blocks [4D] | BC 2.8e-14, D 5.0e-14, A_rand 5.3e-15, Z_rand 1.1e-14
+T4_transport   4D  pass      convert    1.95 s  check    1.40 s  xf blocks [4D] | BC 0.0e+00, D 1.5e-16, A_rand 1.7e-16
+V4_vector      4D  pass      convert    2.25 s  check    2.20 s  xf blocks [4D] | BC 2.9e-15, D 4.3e-15, A_rand 1.1e-15
+V4_noncommute  4D  rejected  convert    0.34 s  check     NaN s  The inverses of the (admissible) boundary conditions along s3 and s1 do not commute.
+O4_orders      4D  pass      convert    1.82 s  check    2.35 s  xf blocks [4D] | BC 1.4e-16, D 1.7e-14, A_rand 4.1e-15
+VO4_varorder   4D  pass      convert    2.41 s  check    2.39 s  xf blocks [2D 4D] | BC 2.1e-15, D 2.9e-15, A_rand 1.1e-15
+M4_face        4D  pass      convert    6.06 s  check    5.54 s  xf blocks [0D 2D 3D 4D] | BC 4.1e-16, D 1.6e-13, A_rand 2.3e-15
+M4_product     4D  pass      convert    3.00 s  check    4.93 s  xf blocks [2D 2D 2D 4D] | BC 3.8e-16, D 1.9e-13, A_rand 2.7e-15
+W4_inputs      4D  pass      convert    3.51 s  check    5.42 s  xf blocks [4D] | BC 1.4e-15, D 4.4e-14, A_rand 1.7e-15, Z_rand 3.6e-16, Y_rand 9.7e-17
+W4_input_coef  4D  rejected  convert    0.53 s  check     NaN s  The inputs in the boundary conditions along s4 cannot all be written as derivatives of inputs of the PDE: this needs each condition with an input to have a single element of a single input as right-hand side, depending on some of the variables other than the one the condition is along.
+P4_periodic    4D  pass      convert    3.75 s  check    8.19 s  xf blocks [3D 4D] | T 2.0e-14, A 1.5e-15, K 3.8e-17, C 0.0e+00
+P4_periodic2   4D  pass      convert    3.62 s  check   25.70 s  xf blocks [2D 3D 3D 4D] | T 4.6e-14, A 7.4e-14, K 5.9e-17, C 0.0e+00
+E4_corner      4D  pass      convert    1.94 s  check    3.63 s  xf blocks [4D] | BC 4.2e-16, D 2.9e-13, A_rand 1.8e-15
+BVP4           4D  pass      convert    0.58 s  check    2.39 s  xf blocks [4D] | BC 5.9e-15, D 9.1e-14
+
+Added 1 state components: 
+   x(t,s1,s2,s3,ntau_4)   := x(t+ntau_4,s1,s2,s3);
+
+ Warning: No BCs have been imposed on the newly added state components representing the delayed PDE states. 
+          Results of e.g. stability tests may be very conservative.
+
+
+All spatial variables have been rescaled to exist on the interval [-1,1].
+D3_delay       4D  pass      convert    3.01 s  check     NaN s  xf blocks [3D 4D]
+E4_tangential  4D  rejected  convert    0.18 s  check     NaN s  The condition BC{1} involves a derivative of a state along a direction other than s1; this is not supported.
+E4_fewBCs      4D  rejected  convert    0.15 s  check     NaN s  Boundary conditions along s3: The number of boundary conditions (1) should be at least the total order of the states (2). The order of a state along s3 is the largest of the order declared in pde_var, the order of its derivatives along s3, and one more than the order of a derivative evaluated at a boundary (e.g. x_s(0) requires order 2).
+H5_dir         5D  pass      convert   62.79 s  check   11.60 s  xf blocks [5D] | BC 3.0e-16, D 1.3e-13, A_rand 1.3e-15
+H5_coupled     5D  pass      convert   65.62 s  check   12.24 s  xf blocks [0D 1D 5D] | BC 4.3e-16, D 2.5e-13, A_rand 2.0e-15
+M5_face        5D  pass      convert   99.96 s  check   17.91 s  xf blocks [0D 1D 4D 5D] | BC 6.0e-16, D 1.6e-13, A_rand 1.6e-15
+BVP5           5D  pass      convert    0.43 s  check    6.26 s  xf blocks [5D] | BC 3.0e-16, D 1.3e-13
+E5_trivial     5D  rejected  convert    0.24 s  check     NaN s  Boundary conditions along s5: A boundary condition reduces to 0=0 (e.g. x(0)==x(0)), and imposes nothing. States that are free along a direction are not supported; specify conditions on the boundary values.
+
+23 systems: 18 pass, 5 rejected as required, 0 skipped, 0 FAIL.
+total 399.6 s

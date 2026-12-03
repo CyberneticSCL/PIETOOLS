@@ -1,0 +1,13 @@
+tree	demo	status	seconds	saved	message
+head	DEMO1_stability_and_simulation	PASS	14.2	solution	
+head	DEMO5_Hinf_optimal_estimator	PASS	4.7	solution	
+head	DEMO6_Hinf_optimal_control	PASS	3.1	solution_CL solution_OL	
+head	DEMO7_observer_based_control	PASS	2.9	solution_CL solution_OL	
+head	DEMO9_L2_gain_analysis	PASS	34.6	solution	
+head	DEMO13_Hinf_OFcontrol	PASS	7.5	solution_cl	
+proto	DEMO1_stability_and_simulation	PASS	9.6	solution	
+proto	DEMO5_Hinf_optimal_estimator	PASS	3.5	solution	
+proto	DEMO6_Hinf_optimal_control	PASS	2.2	solution_CL solution_OL	
+proto	DEMO7_observer_based_control	PASS	2.3	solution_CL solution_OL	
+proto	DEMO9_L2_gain_analysis	PASS	30.9	solution	
+proto	DEMO13_Hinf_OFcontrol	PASS	7.7	solution_cl	

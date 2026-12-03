@@ -1,0 +1,1025 @@
+diff --git a/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/head/PIETOOLS/PIESIM/PIESIM_routines/2D/Discretization_Of_Operators/PIESIM_9PI2Mat_cheb_2D.m b/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/proto/PIETOOLS/PIESIM/PIESIM_routines/2D/Discretization_Of_Operators/PIESIM_9PI2Mat_cheb_2D.m
+index c69c2d5..55f9ca5 100644
+--- a/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/head/PIETOOLS/PIESIM/PIESIM_routines/2D/Discretization_Of_Operators/PIESIM_9PI2Mat_cheb_2D.m
++++ b/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/proto/PIETOOLS/PIESIM/PIESIM_routines/2D/Discretization_Of_Operators/PIESIM_9PI2Mat_cheb_2D.m
+@@ -84,7 +84,8 @@ if nargin<=5
+ end
+ 
+ % Symbolic x, y for the variable integration limits
+-syms sx sy
++% syms sx sy   % PROTO: PIESIM_integral_projection1D tests only lim(1)==-1; any value other
++sx = NaN; sy = NaN;   % than -1 marks the variable limit, as sx, sy did (PROTO)
+ 
+ % Numbers of row and column states
+ ns_row=size(prow,2);
+diff --git a/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/head/PIETOOLS/PIESIM/PIESIM_routines/2D/Discretization_Of_Operators/PIESIM_NonPoly2Mat_cheb_2D.m b/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/proto/PIETOOLS/PIESIM/PIESIM_routines/2D/Discretization_Of_Operators/PIESIM_NonPoly2Mat_cheb_2D.m
+index 11150c4..d794db6 100644
+--- a/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/head/PIETOOLS/PIESIM/PIESIM_routines/2D/Discretization_Of_Operators/PIESIM_NonPoly2Mat_cheb_2D.m
++++ b/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/proto/PIETOOLS/PIESIM/PIESIM_routines/2D/Discretization_Of_Operators/PIESIM_NonPoly2Mat_cheb_2D.m
+@@ -51,7 +51,8 @@
+ %   state block has prod(N-p+1) rows; the function line carries the file
+ %   name (was PIESIM_NonPOLy2Mat_cheb_2D); help and comments revised.
+ function A=PIESIM_NonPoly2Mat_cheb_2D(N, Rop, p, gridall)
+-syms sx sy
++% syms sx sy   % PROTO: sx, sy in PIESIM_eval_fun
++if isa(Rop,'function_handle'), Rop = {Rop}; end   % PROTO: Rop(m,i) would call a handle
+ ns=size(p,2);
+ no=size(Rop,2);
+ 
+@@ -60,7 +61,8 @@ for m=ns:-1:1
+     Alocal(1:prod(N-p(m)+1),1:no)=0;
+ 
+     for i=1:no 
+-    var_force=double(subs(subs(Rop(m,i),sx,gridall.x{p(m)+1}),sy,gridall.y{p(m)+1}'));
++%   var_force=double(subs(subs(Rop(m,i),sx,gridall.x{p(m)+1}),sy,gridall.y{p(m)+1}'));   % PROTO (was)
++    var_force=PIESIM_eval_fun(Rop(m,i),gridall.x{p(m)+1},gridall.y{p(m)+1});            % PROTO
+     Alocal(:,i)=reshape(fcgltran2d(var_force,1),[],1);
+     end % i loop
+ 
+diff --git a/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/head/PIETOOLS/PIESIM/PIESIM_routines/2D/Discretization_Of_Operators/PIESIM_discretize_icf_2D.m b/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/proto/PIETOOLS/PIESIM/PIESIM_routines/2D/Discretization_Of_Operators/PIESIM_discretize_icf_2D.m
+index e141530..6388c9b 100644
+--- a/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/head/PIETOOLS/PIESIM/PIESIM_routines/2D/Discretization_Of_Operators/PIESIM_discretize_icf_2D.m
++++ b/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/proto/PIETOOLS/PIESIM/PIESIM_routines/2D/Discretization_Of_Operators/PIESIM_discretize_icf_2D.m
+@@ -62,7 +62,7 @@
+ 
+ function coeff=PIESIM_discretize_icf_2D(uinput,psize,gridall)
+ 
+-syms sx sy st;
++% syms sx sy st;   % PROTO: names 'st' below; sx, sy in PIESIM_eval_fun
+ 
+ % Define local variables
+ 
+@@ -104,21 +104,24 @@ acheb_glob{1}=[];
+ 
+ % x states only 
+ for i=1:nx
+-     acheb=fcht(double(subs(ic(n0+i),gridall.x{px(i)+1})));
++%    acheb=fcht(double(subs(ic(n0+i),gridall.x{px(i)+1})));              % PROTO (was)
++     acheb=fcht(PIESIM_eval_fun(ic(n0+i),gridall.x{px(i)+1}));            % PROTO
+      acheb_glob_x{i}=reshape(acheb, [], 1);
+      clear('acheb');
+ end
+ 
+-% y states only 
++% y states only
+ for i=1:ny
+-     acheb=fcht(double(subs(ic(n0+nx+i),gridall.y{py(i)+1})));
++%    acheb=fcht(double(subs(ic(n0+nx+i),gridall.y{py(i)+1})));           % PROTO (was)
++     acheb=fcht(PIESIM_eval_fun(ic(n0+nx+i),gridall.y{py(i)+1}));         % PROTO
+      acheb_glob_y{i}=reshape(acheb, [], 1);
+      clear('acheb');
+ end
+ 
+ % 2D states (x,y)
+ for i=1:n2
+-     acheb=fcgltran2d(double(subs(subs(ic(n0+nx+ny+i),sx,gridall.x{p(1,i)+1}),sy,gridall.y{p(2,i)+1}')),1);
++%    acheb=fcgltran2d(double(subs(subs(ic(n0+nx+ny+i),sx,gridall.x{p(1,i)+1}),sy,gridall.y{p(2,i)+1}')),1);   % PROTO (was)
++     acheb=fcgltran2d(PIESIM_eval_fun(ic(n0+nx+ny+i),gridall.x{p(1,i)+1},gridall.y{p(2,i)+1}),1);   % PROTO
+      acheb_glob{i}=reshape(acheb, [], 1);
+      clear('acheb');
+ end
+@@ -133,7 +136,7 @@ if (n0>0)
+     if (size(ic,1)>1) 
+         ic=ic';
+     end
+-acheb_f0=cat(1,double(ic(1:n0))',acheb_f0);
++acheb_f0=cat(1,cellfun(@double,ic(1:n0))',acheb_f0);                 % PROTO: ic a cell (was double(ic(1:n0))')
+ end
+ 
+ coeff.acheb_f0=acheb_f0;
+@@ -161,7 +164,7 @@ coeff.w=1;
+          for kk=1:psize.nwx
+              k=k+1;
+              if (~uinput.wsep{k})
+-                 uinput.wspace{k}=subs(uinput.w{k},st,0);
++                 uinput.wspace{k}=subs(uinput.w{k},'st',0);   % PROTO: 'st' was st
+              end
+              coeff.w(index:index+N(1),k)=PIESIM_NonPoly2Mat_cheb(N(1), uinput.wspace{k}, 0, gridall.x);
+              index=index+N(1)+1;
+@@ -170,7 +173,7 @@ coeff.w=1;
+          for kk=1:psize.nwy
+              k=k+1;
+               if (~uinput.wsep{k})
+-                 uinput.wspace{k}=subs(uinput.w{k},st,0);
++                 uinput.wspace{k}=subs(uinput.w{k},'st',0);   % PROTO: 'st' was st
+              end
+              coeff.w(index:index+N(2),k)=PIESIM_NonPoly2Mat_cheb(N(2), uinput.wspace{k}, 0, gridall.y);
+              index=index+N(2)+1;
+@@ -179,7 +182,7 @@ coeff.w=1;
+          for kk=1:psize.nw2
+              k=k+1;
+               if (~uinput.wsep{k})
+-                 uinput.wspace{k}=subs(uinput.w{k},st,0);
++                 uinput.wspace{k}=subs(uinput.w{k},'st',0);   % PROTO: 'st' was st
+              end
+              coeff.w(index:index+prod(N+1)-1,k)=PIESIM_NonPoly2Mat_cheb_2D(N, uinput.wspace{k}, 0, gridall);
+              index=index+prod(N+1);
+diff --git a/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/head/PIETOOLS/PIESIM/PIESIM_routines/2D/Postprocessing/PIESIM_plot_solution_2D.m b/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/proto/PIETOOLS/PIESIM/PIESIM_routines/2D/Postprocessing/PIESIM_plot_solution_2D.m
+index c236dfb..abfbc3a 100644
+--- a/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/head/PIETOOLS/PIESIM/PIESIM_routines/2D/Postprocessing/PIESIM_plot_solution_2D.m
++++ b/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/proto/PIETOOLS/PIESIM/PIESIM_routines/2D/Postprocessing/PIESIM_plot_solution_2D.m
+@@ -123,7 +123,8 @@ function PIESIM_plot_solution_2D(solution, psize, uinput, grid, opts);
+ %   uinput.ifexact; at tf = 0 the final states are plotted (was no plot);
+ %   titles show solution.tf; error plot with color bar, font size 22.
+ 
+-syms sx sy;
++% syms sx sy;   % PROTO: subs takes the names; reached only with a sym exact solution
++sx = 'sx'; sy = 'sy';
+ 
+ line_width = 2.5;
+ marker_size = 2*line_width;
+diff --git a/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/head/PIETOOLS/PIESIM/PIESIM_routines/2D/Postprocessing/PIESIM_transform_to_solution_2D.m b/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/proto/PIETOOLS/PIESIM/PIESIM_routines/2D/Postprocessing/PIESIM_transform_to_solution_2D.m
+index dd21df5..786ab1f 100644
+--- a/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/head/PIETOOLS/PIESIM/PIESIM_routines/2D/Postprocessing/PIESIM_transform_to_solution_2D.m
++++ b/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/proto/PIETOOLS/PIESIM/PIESIM_routines/2D/Postprocessing/PIESIM_transform_to_solution_2D.m
+@@ -143,7 +143,7 @@ function solution=PIESIM_transform_to_solution_2D(psize, PIE, Dop, uinput, grida
+ % integration schemes
+ %----------------------------------------
+ 
+-    syms st;
++    % syms st;   % PROTO: the name 'st' in subs below (non-separable inputs, sym only)
+ 
+ % Define local variables
+     N=psize.N;
+@@ -210,7 +210,7 @@ function solution=PIESIM_transform_to_solution_2D(psize, PIE, Dop, uinput, grida
+              if (uinput.wsep{k})
+         wvec(k,1)=uinput.w{k}(tf); 
+              else
+-        uinput.wspace{k}=subs(uinput.w{k},st,tf);
++        uinput.wspace{k}=subs(uinput.w{k},'st',tf);   % PROTO: 'st' was st
+         % Relate the disturbance index to its type
+         group = find(k <= cum_nwg, 1);
+         index=cum_nwp(group-1) +(k-cum_nwg(group-1)-1)*Np(group)+1;  
+@@ -234,7 +234,7 @@ function solution=PIESIM_transform_to_solution_2D(psize, PIE, Dop, uinput, grida
+         for k = 1:numel(uinput.u)
+              if (uinput.usep{k})
+         uvec(k,1)=uinput.u{k}(tf); 
+-             else uinput.uspace{k}=subs(uinput.u{k},st,tf);
++             else uinput.uspace{k}=subs(uinput.u{k},'st',tf);   % PROTO: 'st' was st
+         % Relate the control input index to its type
+         group = find(k <= cum_nug, 1);
+         index=cum_nup(group-1) +(k-cum_nug(group-1)-1)*Np(group)+1;  
+@@ -424,7 +424,7 @@ if (opts.intScheme==1&opts.tf~=0)
+              if (uinput.wsep{k})
+         wvec(k,1)=uinput.w{k}(tt); 
+          else
+-        uinput.wspace{k}=subs(uinput.w{k},st,tt);
++        uinput.wspace{k}=subs(uinput.w{k},'st',tt);   % PROTO: 'st' was st
+         % Relate the disturbance index to its type
+         group = find(k <= cum_nwg, 1);
+         index=cum_nwp(group-1) +(k-cum_nwg(group-1)-1)*Np(group)+1;  
+@@ -448,7 +448,7 @@ if (opts.intScheme==1&opts.tf~=0)
+              if (uinput.usep{k})
+     uvec(k,1)=uinput.u{k}(tt); 
+              else
+-                  uinput.uspace{k}=subs(uinput.u{k},st,tt);
++                  uinput.uspace{k}=subs(uinput.u{k},'st',tt);   % PROTO: 'st' was st
+         % Relate the control input index to its type
+         group = find(k <= cum_nug, 1);
+         index=cum_nup(group-1) +(k-cum_nug(group-1)-1)*Np(group)+1;  
+diff --git a/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/head/PIETOOLS/PIESIM/PIESIM_routines/Discretization_Of_Operators/PIESIM_NonPoly2Mat_cheb.m b/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/proto/PIETOOLS/PIESIM/PIESIM_routines/Discretization_Of_Operators/PIESIM_NonPoly2Mat_cheb.m
+index 08284fb..8be3df1 100644
+--- a/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/head/PIETOOLS/PIESIM/PIESIM_routines/Discretization_Of_Operators/PIESIM_NonPoly2Mat_cheb.m
++++ b/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/proto/PIETOOLS/PIESIM/PIESIM_routines/Discretization_Of_Operators/PIESIM_NonPoly2Mat_cheb.m
+@@ -49,6 +49,7 @@
+ 
+ function A=PIESIM_NonPoly2Mat_cheb(N, Rop, p, grid)
+ 
++if isa(Rop,'function_handle'), Rop = {Rop}; end   % PROTO: Rop(m,i) would call a handle
+ ns=size(p,2);
+ no=size(Rop,2);
+ 
+@@ -57,7 +58,8 @@ for m=ns:-1:1
+ 
+     Alocal(1:rsize,1:no)=0;
+     for i=1:no 
+-        var_force=double(subs(Rop(m,i),grid{p(m)+1}));
++%       var_force=double(subs(Rop(m,i),grid{p(m)+1}));                   % PROTO (was)
++        var_force=PIESIM_eval_fun(Rop(m,i),grid{p(m)+1});                 % PROTO: double, sym, handle, polynomial
+         Alocal(:,i)=fcht(var_force);
+     end % i loop
+ 
+diff --git a/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/head/PIETOOLS/PIESIM/PIESIM_routines/Discretization_Of_Operators/PIESIM_discretize_icf.m b/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/proto/PIETOOLS/PIESIM/PIESIM_routines/Discretization_Of_Operators/PIESIM_discretize_icf.m
+index 9aa7b8e..45e9a73 100644
+--- a/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/head/PIETOOLS/PIESIM/PIESIM_routines/Discretization_Of_Operators/PIESIM_discretize_icf.m
++++ b/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/proto/PIETOOLS/PIESIM/PIESIM_routines/Discretization_Of_Operators/PIESIM_discretize_icf.m
+@@ -90,7 +90,8 @@ p = repelem(0:length(psize.n)-1, psize.n);
+ ic=uinput.ic;
+ 
+ for i=1:nx
+-     acheb=fcht(double(subs(ic(n0+i),gridall{p(i)+1})));
++%    acheb=fcht(double(subs(ic(n0+i),gridall{p(i)+1})));                 % PROTO (was)
++     acheb=fcht(PIESIM_eval_fun(ic(n0+i),gridall{p(i)+1}));               % PROTO: any form, ic a cell
+      acheb_glob{i}=reshape(acheb, [], 1);
+      clear('acheb');
+ end
+@@ -105,7 +106,7 @@ if (n0>0)
+     if (size(ic,1)>1) 
+         ic=ic';
+     end
+-acheb_f0=cat(1,double(ic(1:n0))',acheb_f0);
++acheb_f0=cat(1,cellfun(@double,ic(1:n0))',acheb_f0);                 % PROTO: ic a cell (was double(ic(1:n0))')
+ end
+ 
+ coeff.acheb_f0=acheb_f0;
+diff --git a/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/proto/PIETOOLS/PIESIM/PIESIM_routines/PIESIM_Setup/PIESIM_diff_fun.m b/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/proto/PIETOOLS/PIESIM/PIESIM_routines/PIESIM_Setup/PIESIM_diff_fun.m
+new file mode 100644
+index 0000000..e7cbdcf
+--- /dev/null
++++ b/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/proto/PIETOOLS/PIESIM/PIESIM_routines/PIESIM_Setup/PIESIM_diff_fun.m
+@@ -0,0 +1,125 @@
++function g = PIESIM_diff_fun(f, pv, dom)
++% PROTOTYPE (symbolic_dependency_1129) – derivative of a function of space.
++% g = PIESIM_diff_fun(f, p, dom):        1D, d^p f/dx^p, dom = [a b];
++% g = PIESIM_diff_fun(f, [px py], dom):  2D, d^px/dx^px d^py/dy^py f, dom = [a b; c d].
++% f as in PIESIM_eval_fun. 'double', 'sym' and 'polynomial': exact (sym: diff in sx, sy, as
++% PIESIM did). 'function_handle': the derivative of the Chebyshev interpolant of f on dom (2D:
++% tensor interpolant for @(x,y); @(x) or @(y) for a state of x or of y only), with the number of
++% nodes doubled from 17 (at most 1025 per direction) until the trailing coefficients fall below
++% 1e-14 of the largest or reach the rounding level of f (cheb_coeffs1); returned as a handle of
++% x (and y).
++if iscell(f), f = f{1}; end
++if all(pv==0), g = f; return; end
++switch class(f)
++    case 'double'
++        g = 0*f;
++    case 'sym'
++        g = diff(f,'sx',pv(1));
++        if numel(pv)>1, g = diff(g,'sy',pv(2)); end
++    case 'polynomial'
++        g = f;
++        for k = 1:numel(pv)
++            v = pvar_dir(g, k, numel(pv));
++            for j = 1:pv(k)
++                if isempty(v), g = 0; return; end
++                g = diff(g, polynomial({v}));
++            end
++        end
++    case 'function_handle'
++        if numel(pv)==1 || nargin(f)==1
++            k = find(pv,1);  if numel(pv)>1 && nnz(pv)>1
++                error('PIESIM: a function of one variable cannot be differentiated in x and y.'); end
++            c = cheb_coeffs1(f, dom(k,:));
++            c = cheb_diff(c, pv(k), dom(k,:));
++            a = dom(k,1);  b = dom(k,2);
++            g = @(x) cheb_eval(c, (2*x-(a+b))/(b-a));
++        else
++            C = cheb_coeffs2(f, dom);
++            C = cheb_diff(C, pv(1), dom(1,:));          % along x (rows)
++            C = cheb_diff(C.', pv(2), dom(2,:)).';      % along y (columns)
++            a = dom(1,1); b = dom(1,2); c0 = dom(2,1); d0 = dom(2,2);
++            g = @(x,y) cheb_eval2(C, (2*x-(a+b))/(b-a), (2*y-(c0+d0))/(d0-c0));
++        end
++    otherwise
++        error('PIESIM: a function of space must be double, sym, polynomial or a function handle, not %s.', class(f));
++end
++end
++
++function v = pvar_dir(p, k, nd)
++% Name of the variable of polynomial p in direction k (1 x, 2 y); '' if p does not depend on it
++v = '';
++if nd==1, names = p.varname(:)';
++elseif k==1, names = {'sx','s1','s','x'};
++else, names = {'sy','s2','y'};
++end
++hit = intersect(names, p.varname);
++if ~isempty(hit), v = hit{1}; end
++end
++
++function c = cheb_coeffs1(f, ab)
++% Chebyshev coefficients of f on [a,b]: nodes doubled from 17 until the last three coefficients
++% fall below 1e-14 of the largest, or stop falling by 10x per doubling (the rounding level of
++% f, e.g. cancellation in its formula, is reached); coefficients below 10 times that level are
++% dropped, so that the differentiation does not amplify rounding noise.
++a = ab(1); b = ab(2); tp = Inf;
++for M = 2.^(4:10)
++    x = cos(pi*(0:M)'/M);
++    c = fcht(f(0.5*(b-a)*x+0.5*(b+a)) + zeros(M+1,1));
++    s = max([abs(c);realmin]);  t = max(abs(c(end-2:end)))/s;
++    if t <= 1e-14 || t > 0.1*tp, break; end
++    tp = t;
++end
++lev = max(1e-15, 10*min(t,tp)*(t > 1e-14));
++k = find(abs(c) > lev*s, 1, 'last');
++c = c(1:max(k,1));
++end
++
++function C = cheb_coeffs2(f, dom)
++% Tensor Chebyshev coefficients of f(x,y) on dom: the same rule per direction
++Mx = 16; My = 16; tpx = Inf; tpy = Inf; gx = true; gy = true;
++for it = 1:7
++    x = cos(pi*(0:Mx)'/Mx);  y = cos(pi*(0:My)'/My);
++    [XX,YY] = ndgrid(0.5*(dom(1,2)-dom(1,1))*x+0.5*sum(dom(1,:)), 0.5*(dom(2,2)-dom(2,1))*y+0.5*sum(dom(2,:)));
++    V = f(XX,YY) + zeros(size(XX));
++    C = zeros(Mx+1,My+1);
++    for j = 1:My+1, C(:,j) = fcht(V(:,j)); end
++    for i = 1:Mx+1, C(i,:) = fcht(C(i,:)').'; end
++    s = max([abs(C(:));realmin]);
++    tx = max(max(abs(C(end-2:end,:))))/s;  ty = max(max(abs(C(:,end-2:end))))/s;
++    gx = gx && tx > 1e-14 && tx <= 0.1*tpx && Mx < 1024;
++    gy = gy && ty > 1e-14 && ty <= 0.1*tpy && My < 1024;
++    if ~gx && ~gy, break; end
++    if gx, Mx = 2*Mx; tpx = tx; end
++    if gy, My = 2*My; tpy = ty; end
++end
++lev = max(1e-15, 10*max(tx*(tx>1e-14), ty*(ty>1e-14)));
++kx = find(max(abs(C),[],2) > lev*s, 1, 'last');  ky = find(max(abs(C),[],1) > lev*s, 1, 'last');
++C = C(1:max(kx,1), 1:max(ky,1));
++end
++
++function c = cheb_diff(c, p, ab)
++% p-th derivative of the Chebyshev series with coefficients c (columns) on [a,b]:
++% d_{k-1} = d_{k+1} + 2k c_k, k = n-1,...,1, then d_0/2, times 2/(b-a) per derivative
++for it = 1:p
++    n = size(c,1);
++    if n<=1, c = zeros(1,size(c,2)); continue; end
++    d = zeros(n+1,size(c,2));
++    for k = n-1:-1:1
++        d(k,:) = d(k+2,:) + 2*k*c(k+1,:);
++    end
++    d(1,:) = d(1,:)/2;
++    c = d(1:n-1,:)*(2/(ab(2)-ab(1)));
++end
++end
++
++function v = cheb_eval(c, x)
++% sum_k c_k T_k(x), x in [-1,1]
++t = acos(max(-1,min(1,x(:))));
++v = reshape(cos(t*(0:numel(c)-1))*c, size(x));
++end
++
++function v = cheb_eval2(C, x, y)
++% sum_kl C_kl T_k(x) T_l(y) at the points (x,y)
++tx = acos(max(-1,min(1,x(:))));  ty = acos(max(-1,min(1,y(:))));
++v = reshape(sum((cos(tx*(0:size(C,1)-1))*C) .* cos(ty*(0:size(C,2)-1)), 2), size(x));
++end
+diff --git a/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/head/PIETOOLS/PIESIM/PIESIM_routines/PIESIM_Setup/PIESIM_disturbance_check.m b/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/proto/PIETOOLS/PIESIM/PIESIM_routines/PIESIM_Setup/PIESIM_disturbance_check.m
+index 7a00c85..34a0191 100644
+--- a/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/head/PIETOOLS/PIESIM/PIESIM_routines/PIESIM_Setup/PIESIM_disturbance_check.m
++++ b/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/proto/PIETOOLS/PIESIM/PIESIM_routines/PIESIM_Setup/PIESIM_disturbance_check.m
+@@ -52,7 +52,8 @@ function uinput = PIESIM_disturbance_check(varargin)
+ % Initial coding: YP 1/4/2026
+ 
+ % Symbolic time and space variables of the input expressions
+-syms st sx sy;
++% syms st sx sy;   % PROTO: created in the sym branch below, so that inputs without sym
++%                  % need no Symbolic Math Toolbox
+ 
+ % Problem structure, user inputs and problem size
+ structure=varargin{1};
+@@ -86,12 +87,13 @@ nu0=psize.nu0;
+             else
+             disp('Control inputs are not defined. Defaulting to a user-specified signal type');
+                 switch uinput.control
++                    % PROTO: {signal, derivative} handles, as matlabFunction wrote them from sym
+                     case 'constant'
+-                        [uinput.u{1:nu}]=deal(1+0*st);
++                        [uinput.u{1:nu}]=deal({@(t) 1.0, @(t) 0.0});            % PROTO: was 1+0*st
+                     case 'sin'
+-                        [uinput.u{1:nu}]=deal(sin(st));
++                        [uinput.u{1:nu}]=deal({@(t) sin(t), @(t) cos(t)});      % PROTO: was sin(st)
+                     case 'sinc'
+-                        [uinput.u{1:nu}]=deal(sinc(st));
++                        [uinput.u{1:nu}]=deal({@(t) sin(t.*pi)./(t.*pi), @(t) cos(t.*pi)./t-(1.0./t.^2.*sin(t.*pi))./pi}); % PROTO: was sinc(st)
+                     otherwise
+                         disp('The specified signal type for control inputs is not supported. Defaulting to zero');
+                        [uinput.u{1:nu}]=deal(0);
+@@ -127,7 +129,7 @@ nu0=psize.nu0;
+ 
+          for k=1:nu
+      % Check that the input is of appropriate type 
+-        if ~isdouble(uinput.u{k}) & ~isa(uinput.u{k}, 'sym') 
++        if ~is_input_form(uinput.u{k})                                     % PROTO: was double or sym only
+             fprintf('Warning: uinput.u for the input %d is neither ''double'' nor ''sym''. Defaulting to zero.\n', k);
+             uinput.u{k}=0;
+         end
+@@ -156,12 +158,13 @@ nu0=psize.nu0;
+             else
+             disp('Disturbances are not defined. Defaulting to a user-specified signal type');
+                 switch uinput.dist
++                    % PROTO: {signal, derivative} handles, as matlabFunction wrote them from sym
+                     case 'constant'
+-                        [uinput.w{1:nw}]=deal(1+0*st);
++                        [uinput.w{1:nw}]=deal({@(t) 1.0, @(t) 0.0});            % PROTO: was 1+0*st
+                     case 'sin'
+-                        [uinput.w{1:nw}]=deal(sin(st));
++                        [uinput.w{1:nw}]=deal({@(t) sin(t), @(t) cos(t)});      % PROTO: was sin(st)
+                     case 'sinc'
+-                        [uinput.w{1:nw}]=deal(sinc(st));
++                        [uinput.w{1:nw}]=deal({@(t) sin(t.*pi)./(t.*pi), @(t) cos(t.*pi)./t-(1.0./t.^2.*sin(t.*pi))./pi}); % PROTO: was sinc(st)
+                     otherwise
+                         disp('The specified signal type for disturbances is not supported. Defaulting to zero');
+                        [uinput.w{1:nw}] = deal(0);
+@@ -195,7 +198,7 @@ nu0=psize.nu0;
+ 
+     for k=1:nw
+      % Check that the disturbance is of appropriate type 
+-        if ~isdouble(uinput.w{k}) & ~isa(uinput.w{k}, 'sym')
++        if ~is_input_form(uinput.w{k})                                     % PROTO: was double or sym only
+             fprintf('Warning: uinput.w for the input %d is neither ''double'' nor ''sym''. Defaulting to zero.\n', k);
+             uinput.w{k}=0;
+         end
+@@ -227,10 +230,13 @@ nu0=psize.nu0;
+ 
+          if~issorted(u_order)
+          uinput.u = uinput.u(u_order); % Reorder control inputs if needed
++         % PROTO: a spatial part given by the user (non-sym input) moves with its input
++         if isfield(uinput,'uspace'), uinput.uspace(end+1:nu)={[]}; uinput.uspace = uinput.uspace(u_order); end
+          end
+ 
+          if~issorted(w_order)
+          uinput.w = uinput.w(w_order); % Reorder disturbances if needed
++         if isfield(uinput,'wspace'), uinput.wspace(end+1:nw)={[]}; uinput.wspace = uinput.wspace(w_order); end   % PROTO
+          end
+ 
+          end   % PDE
+@@ -248,7 +254,8 @@ nu0=psize.nu0;
+         dom=PIE.dom;
+             end
+          end % if k<=nw0
+-    if(~isdouble(uinput.w{k}))
++    if isa(uinput.w{k},'sym')                                              % PROTO: was ~isdouble
++  st = sym('st'); sx = sym('sx'); sy = sym('sy');                          % PROTO: was syms at the top
+   entry=uinput.w{k};
+     if(has(entry,sx)|has(entry,sy))
+         split = cell2sym(children(entry));
+@@ -293,12 +300,12 @@ nu0=psize.nu0;
+     end %  (has(entry,sx)|has(entry,sy)) 
+ 
+     else % uinput.w{k} is double
+-        % Double
++        % Double (PROTO: or function handle, {handle, derivative}, polynomial in t)
+         if (isempty(dom))
+-        uinput.wspace{k}=sym(0);
+-        else
+-        uinput.wspace{k}=sym(1);  
+-        end
++        uinput.wspace{k}=0;                                                % PROTO: was sym(0)
++        elseif ~(isfield(uinput,'wspace') && k<=numel(uinput.wspace) && ~isempty(uinput.wspace{k}))
++        uinput.wspace{k}=1;                                                % PROTO: was sym(1)
++        end   % PROTO: else keep the spatial part the user gave in uinput.wspace{k}
+     end % (~isdouble(uinput.w{k}))
+ 
+     end % for k
+@@ -315,7 +322,8 @@ nu0=psize.nu0;
+         dom=PIE.dom;
+             end
+          end % if k<=nu0
+-    if(~isdouble(uinput.u{k}))
++    if isa(uinput.u{k},'sym')                                              % PROTO: was ~isdouble
++  st = sym('st'); sx = sym('sx'); sy = sym('sy');                          % PROTO: was syms at the top
+   entry=uinput.u{k};
+     if(has(entry,sx)|has(entry,sy))
+         split = cell2sym(children(entry));
+@@ -360,16 +368,28 @@ nu0=psize.nu0;
+     end %  (has(entry,sx)|has(entry,sy)) 
+ 
+     else % uinput.w{k} is double
+-        % Double
++        % Double (PROTO: or function handle, {handle, derivative}, polynomial in t)
+         if (isempty(dom))
+-        uinput.uspace{k}=sym(0);
+-        else
+-        uinput.uspace{k}=sym(1);  
+-        end
++        uinput.uspace{k}=0;                                                % PROTO: was sym(0)
++        elseif ~(isfield(uinput,'uspace') && k<=numel(uinput.uspace) && ~isempty(uinput.uspace{k}))
++        uinput.uspace{k}=1;                                                % PROTO: was sym(1)
++        end   % PROTO: else keep the spatial part the user gave in uinput.uspace{k}
+     end % (~isdouble(uinput.u{k}))
+ 
+     end % for k
+ 
++end
++
++% PROTO: BEGIN local function is_input_form
++function ok = is_input_form(v)
++% True for the accepted forms of an input: double (constant or 2 x m samples), sym, function
++% handle of t, {handle, derivative handle}, polynomial in one variable (t)
++ok = isdouble(v) || isa(v,'sym') || isa(v,'function_handle') || ...
++     (isa(v,'polynomial') && numel(v.varname)<=1) || ...
++     (iscell(v) && numel(v)==2 && all(cellfun(@(f) isa(f,'function_handle'), v)));
++end
++% PROTO: END local function is_input_form
++
+  
+ 
+  
+diff --git a/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/proto/PIETOOLS/PIESIM/PIESIM_routines/PIESIM_Setup/PIESIM_eval_fun.m b/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/proto/PIETOOLS/PIESIM/PIESIM_routines/PIESIM_Setup/PIESIM_eval_fun.m
+new file mode 100644
+index 0000000..40b66d1
+--- /dev/null
++++ b/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/proto/PIETOOLS/PIESIM/PIESIM_routines/PIESIM_Setup/PIESIM_eval_fun.m
+@@ -0,0 +1,53 @@
++function v = PIESIM_eval_fun(f, X, Y)
++% PROTOTYPE (symbolic_dependency_1129) – values of a function of space on a grid, as 'double'.
++% v = PIESIM_eval_fun(f, X):    1D, v of size(X), f at the points X;
++% v = PIESIM_eval_fun(f, X, Y): 2D, v of size numel(X) x numel(Y), f on the tensor grid X x Y.
++% f: 'double' (constant), 'sym' in sx (and sy) – evaluated as PIESIM did, with subs –,
++%    'polynomial' (variables sx|s1|s|x for x, sy|s2|y for y; any single variable in 1D),
++%    'function_handle' (@(x) in 1D, @(x,y) in 2D, vectorized), or a 1x1 cell of one of these.
++% A constant is expanded to the grid (subs did the same).
++if iscell(f), f = f{1}; end
++twoD = nargin>2;
++switch class(f)
++    case 'double'
++        if twoD, v = f + zeros(numel(X),numel(Y)); else, v = f + zeros(size(X)); end
++    case 'sym'
++        if twoD, v = double(subs(subs(f,'sx',X(:)),'sy',Y(:)'));
++        else,    v = double(subs(f,X)); end
++    case 'function_handle'
++        if twoD
++            [XX,YY] = ndgrid(X(:),Y(:));
++            v = f(XX,YY) + zeros(size(XX));
++        else
++            v = f(X) + zeros(size(X));
++        end
++    case 'polynomial'
++        if twoD
++            [XX,YY] = ndgrid(X(:),Y(:));
++            v = reshape(polyval_pts(f,{XX(:),YY(:)}), size(XX));
++        else
++            v = reshape(polyval_pts(f,{X(:)}), size(X));
++        end
++    otherwise
++        error('PIESIM: a function of space must be double, sym, polynomial or a function handle, not %s.', class(f));
++end
++end
++
++function v = polyval_pts(p, Z)
++% Scalar polynomial p at the points Z{1} (x) [, Z{2} (y)]: sum_k c_k prod_j z_j^d_kj
++c = full(p.coefficient);  d = full(p.degmat);  n = numel(Z{1});
++m = ones(n, size(d,1));
++for j = 1:numel(p.varname)
++    m = m .* (Z{pdir(p.varname{j}, numel(Z))} .^ (d(:,j)'));
++end
++v = m*c;
++end
++
++function k = pdir(name, nd)
++% Direction of a polynomial variable: 1 (x) or 2 (y)
++if nd==1, k = 1;
++elseif any(strcmp(name,{'sx','s1','s','x'})), k = 1;
++elseif any(strcmp(name,{'sy','s2','y'})), k = 2;
++else, error('PIESIM: polynomial variable %s is neither x (sx, s1) nor y (sy, s2).', name);
++end
++end
+diff --git a/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/head/PIETOOLS/PIESIM/PIESIM_routines/PIESIM_Setup/PIESIM_initial_setup.m b/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/proto/PIETOOLS/PIESIM/PIESIM_routines/PIESIM_Setup/PIESIM_initial_setup.m
+index 58888a5..4f92a33 100644
+--- a/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/head/PIETOOLS/PIESIM/PIESIM_routines/PIESIM_Setup/PIESIM_initial_setup.m
++++ b/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/proto/PIETOOLS/PIESIM/PIESIM_routines/PIESIM_Setup/PIESIM_initial_setup.m
+@@ -76,9 +76,11 @@
+ 
+ function [uinput,psize]=PIESIM_initial_setup(uinput,psize,PIE,type)
+ % Symbolic time and space variables
+-syms st sx sy sym_array;
+-
+-sym_array=[sx,sy];
++% syms st sx sy sym_array;   % PROTO: sym variables are created only in the sym branches
++% sym_array=[sx,sy];
++% PROTO: initial conditions as a cell, one function of space per state (double, sym,
++% polynomial or function handle)
++if ~iscell(uinput.ic), uinput.ic = num2cell(uinput.ic); end
+ 
+ % Account for multiplicity of disturbances
+ w_tab = subsasgn(repelem(PIE.w_tab, PIE.w_tab(:,2), 1), struct('type','()','subs',{{':',2}}), 1);
+@@ -118,7 +120,8 @@ end
+  end
+ 
+      for i=1:ns
+-      uinput.ic(psize.n0+i) =  diff(uinput.ic(psize.n0+i),sx,p(i));
++%     uinput.ic(psize.n0+i) =  diff(uinput.ic(psize.n0+i),sx,p(i));     % PROTO (was)
++      uinput.ic{psize.n0+i} = PIESIM_diff_fun(uinput.ic{psize.n0+i},p(i),[uinput.a uinput.b]);   % PROTO
+      end
+ 
+ else
+@@ -129,8 +132,9 @@ else
+ 
+ for i=1:ns
+     ii=psize.n0+i;
+-    ic_PDE_xder =  diff(uinput.ic(ii),sx,psize.x_tab(ii,end-1));
+-    uinput.ic(ii) =  diff(ic_PDE_xder,sy,psize.x_tab(ii,end));
++%   ic_PDE_xder =  diff(uinput.ic(ii),sx,psize.x_tab(ii,end-1));         % PROTO (was)
++%   uinput.ic(ii) =  diff(ic_PDE_xder,sy,psize.x_tab(ii,end));           % PROTO (was)
++    uinput.ic{ii} = PIESIM_diff_fun(uinput.ic{ii},psize.x_tab(ii,end-1:end),uinput.dom);   % PROTO
+ end
+ 
+ % Compare the size of disturbances after PIE conversion to original size
+@@ -166,12 +170,13 @@ end
+ for i=1:psize.nw
+     if uinput.wsep{i}
+         % Differentiate the separated spatial component of disturbance
+-    w_xder =  diff(uinput.wspace{i},sx,w_tab(i,end-1));
+-    uinput.wspace{i} =  diff(w_xder,sy,w_tab(i,end));
++%   w_xder =  diff(uinput.wspace{i},sx,w_tab(i,end-1));                  % PROTO (was)
++%   uinput.wspace{i} =  diff(w_xder,sy,w_tab(i,end));                    % PROTO (was)
++    uinput.wspace{i} = PIESIM_diff_fun(uinput.wspace{i},w_tab(i,end-1:end),uinput.dom);   % PROTO
+     else
+-        % Differentiate the entire non-separable disturbance
+-    w_xder =  diff(uinput.w{i},sx,w_tab(i,end-1));
+-    uinput.w{i} =  diff(w_xder,sy,w_tab(i,end));
++        % Differentiate the entire non-separable disturbance (sym only)
++    w_xder =  diff(uinput.w{i},'sx',w_tab(i,end-1));                     % PROTO: 'sx' was sx
++    uinput.w{i} =  diff(w_xder,'sy',w_tab(i,end));                       % PROTO: 'sy' was sy
+     end %  if uinput.wsep{i}
+ end % for i=1:psize.nw
+ 
+@@ -184,14 +189,21 @@ for i=1:idx_shift
+   pos_in_reordered_array = find(uinput.w_order == w_tab(i,1)); % w_tab corresponds to original PDE ordering
+   idx_parent=pos_in_reordered_array+idx_shift;
+   if (uinput.wsep{idx_parent}) % corner value correponds to a separable disturbance
++  if isa(uinput.wspace{i},'sym'), sym_array=[sym('sx'),sym('sy')];        % PROTO: sym only
+   corner_value=double(subs(uinput.wspace{i},sym_array(is_bval),PIE.dom(is_bval,1)));
++  elseif isa(uinput.wspace{i},'function_handle') && nargin(uinput.wspace{i})==1   % PROTO: @(x) or @(y)
++  corner_value=uinput.wspace{i}(PIE.dom(is_bval,1));
++  else, corner_value=PIESIM_eval_fun(uinput.wspace{i},PIE.dom(1,1),PIE.dom(2,1)); end   % PROTO
+   uinput.wspace{i}=[];
+-  if (length(uinput.w{i})==1)  % sym or constant; else samples [t; w]       % YP, MMP, 11/21/2026
++  if isa(uinput.w{i},'function_handle'), f=uinput.w{i}; uinput.w{i}=@(t) corner_value*f(t);   % PROTO
++  elseif iscell(uinput.w{i}), f=uinput.w{i}; uinput.w{i}={@(t) corner_value*f{1}(t), @(t) corner_value*f{2}(t)};   % PROTO
++  elseif (length(uinput.w{i})==1)  % sym or constant; else samples [t; w]   % YP, MMP, 11/21/2026
+   uinput.w{i}=corner_value*uinput.w{i};
+   else
+   uinput.w{i}(2,:)=corner_value*uinput.w{i}(2,:);  % row 1: the times       % YP, MMP, 11/21/2026
+   end
+   else %corner value correponds to a non-separable disturbance
++  sym_array=[sym('sx'),sym('sy')];                                         % PROTO: non-separable = sym
+   uinput.w{i}=subs(uinput.w{i},sym_array(is_bval),PIE.dom(is_bval,1));
+   end % if (uinput.wsep(idx_parent))
+ end % i=1:idx_shift
+@@ -230,12 +242,13 @@ end % i=1:idx_shift
+ for i=1:psize.nu
+     if uinput.usep{i}
+         % Differentiate the separated spatial component of disturbance
+-    u_xder =  diff(uinput.uspace{i},sx,u_tab(i,end-1));
+-    uinput.uspace{i} =  diff(u_xder,sy,u_tab(i,end));
++%   u_xder =  diff(uinput.uspace{i},sx,u_tab(i,end-1));                  % PROTO (was)
++%   uinput.uspace{i} =  diff(u_xder,sy,u_tab(i,end));                    % PROTO (was)
++    uinput.uspace{i} = PIESIM_diff_fun(uinput.uspace{i},u_tab(i,end-1:end),uinput.dom);   % PROTO
+     else
+-        % Differentiate the entire non-separable disturbance
+-    u_xder =  diff(uinput.u{i},sx,u_tab(i,end-1));
+-    uinput.u{i} =  diff(u_xder,sy,u_tab(i,end));
++        % Differentiate the entire non-separable disturbance (sym only)
++    u_xder =  diff(uinput.u{i},'sx',u_tab(i,end-1));                     % PROTO: 'sx' was sx
++    uinput.u{i} =  diff(u_xder,'sy',u_tab(i,end));                       % PROTO: 'sy' was sy
+     end %  if uinput.usep{i}
+ end % for i=1:psize.nu
+ 
+@@ -249,14 +262,21 @@ for i=1:idx_shift
+   pos_in_reordered_array = find(uinput.u_order == u_tab(i,1)); % w_tab corresponds to original PDE ordering
+   idx_parent=pos_in_reordered_array+idx_shift;
+   if (uinput.usep{idx_parent}) % corner value correponds to a separable disturbance
++  if isa(uinput.uspace{i},'sym'), sym_array=[sym('sx'),sym('sy')];        % PROTO: sym only
+   corner_value=double(subs(uinput.uspace{i},sym_array(is_bval),PIE.dom(is_bval,1)));
++  elseif isa(uinput.uspace{i},'function_handle') && nargin(uinput.uspace{i})==1   % PROTO: @(x) or @(y)
++  corner_value=uinput.uspace{i}(PIE.dom(is_bval,1));
++  else, corner_value=PIESIM_eval_fun(uinput.uspace{i},PIE.dom(1,1),PIE.dom(2,1)); end   % PROTO
+   uinput.uspace{i}=[];
+-  if (length(uinput.u{i})==1)  % sym or constant; else samples [t; u]       % YP, MMP, 11/21/2026
++  if isa(uinput.u{i},'function_handle'), f=uinput.u{i}; uinput.u{i}=@(t) corner_value*f(t);   % PROTO
++  elseif iscell(uinput.u{i}), f=uinput.u{i}; uinput.u{i}={@(t) corner_value*f{1}(t), @(t) corner_value*f{2}(t)};   % PROTO
++  elseif (length(uinput.u{i})==1)  % sym or constant; else samples [t; u]   % YP, MMP, 11/21/2026
+   uinput.u{i}=corner_value*uinput.u{i};
+   else
+   uinput.u{i}(2,:)=corner_value*uinput.u{i}(2,:);  % row 1: the times       % YP, MMP, 11/21/2026
+   end
+   else %corner value correponds to a non-separable disturbance
++  sym_array=[sym('sx'),sym('sy')];                                         % PROTO: non-separable = sym
+   uinput.u{i}=subs(uinput.u{i},sym_array(is_bval),PIE.dom(is_bval,1));
+   end % if (uinput.wsep(idx_parent))
+ end % i=1:idx_shift
+@@ -274,8 +294,15 @@ end % if not PIE
+          if uinput.wsep{k}
+          % Symbolic disturbances
+         if isa(uinput.w{k}, 'sym')
++        st = sym('st');                                                    % PROTO: was syms at the top
+         uinput.w{k}=matlabFunction(uinput.w{k},'Vars', st);
+         uinput.wdot{k}=matlabFunction(diff(uinput.w{k},st),'Vars', st);
++        elseif isa(uinput.w{k},'function_handle')                          % PROTO: handle of t;
++        uinput.wdot{k}=central_diff(uinput.w{k});                          % PROTO: derivative by differences
++        elseif iscell(uinput.w{k})                                         % PROTO: {w, dw/dt}
++        uinput.wdot{k}=uinput.w{k}{2};  uinput.w{k}=uinput.w{k}{1};        % PROTO
++        elseif isa(uinput.w{k},'polynomial') && ~isdouble(uinput.w{k})     % PROTO: polynomial in t,
++        [uinput.w{k},uinput.wdot{k}]=poly_t_handles(uinput.w{k});          % PROTO: exact
+         else
+             % Double type disturbances of size 1 (constant in time) 
+             if (length(uinput.w{k})==1)
+@@ -294,7 +321,7 @@ end % if not PIE
+          else
+              % non-separable disturbances, symbolic by default
+              % Leave uinput.w, uinput.wdot symbolic
+-        uinput.wdot{k}=diff(uinput.w{k},st);
++        uinput.wdot{k}=diff(uinput.w{k},'st');                             % PROTO: 'st' was st
+          end % uinput.wsep{k}
+ 
+         end % for k
+@@ -306,8 +333,15 @@ end % if not PIE
+          if uinput.usep{k}
+          % Symbolic disturbances
+         if isa(uinput.u{k}, 'sym')
++        st = sym('st');                                                    % PROTO: was syms at the top
+         uinput.u{k}=matlabFunction(uinput.u{k},'Vars', st);
+         uinput.udot{k}=matlabFunction(diff(uinput.u{k},st),'Vars', st);
++        elseif isa(uinput.u{k},'function_handle')                          % PROTO: handle of t;
++        uinput.udot{k}=central_diff(uinput.u{k});                          % PROTO: derivative by differences
++        elseif iscell(uinput.u{k})                                         % PROTO: {u, du/dt}
++        uinput.udot{k}=uinput.u{k}{2};  uinput.u{k}=uinput.u{k}{1};        % PROTO
++        elseif isa(uinput.u{k},'polynomial') && ~isdouble(uinput.u{k})     % PROTO: polynomial in t,
++        [uinput.u{k},uinput.udot{k}]=poly_t_handles(uinput.u{k});          % PROTO: exact
+         else
+             % Double type distubrances of size 1 (constant in time) 
+             if (length(uinput.u{k})==1)
+@@ -326,8 +360,26 @@ end % if not PIE
+          else
+              % non-separable disturbances, symbolic by default
+              % Leave uinput.w, uinput.wdot symbolic
+-        uinput.udot{k}=diff(uinput.u{k},st);
++        uinput.udot{k}=diff(uinput.u{k},'st');                             % PROTO: 'st' was st
+          end % uinput.wsep{k}
+ 
+         end % for k
+-     end % isfield(uinput,'u')
+\ No newline at end of file
++     end % isfield(uinput,'u')
++
++end
++
++% PROTO: BEGIN local functions central_diff, poly_t_handles
++function df = central_diff(f)
++% d/dt of a handle of t by central differences, step eps^(1/3)*max(1,|t|): error of order
++% 1e-11 relative for a smooth f
++df = @(t) (f(t+6.06e-6*max(1,abs(t))) - f(t-6.06e-6*max(1,abs(t))))./(2*6.06e-6*max(1,abs(t)));
++end
++
++function [f, df] = poly_t_handles(p)
++% Handles of t for a polynomial p in one variable and for its derivative (exact)
++c = full(p.coefficient);  d = full(p.degmat);
++if isempty(d), d = zeros(size(c,1),1); end
++f  = @(t) reshape((t(:).^(d'))*c, size(t));
++df = @(t) reshape((t(:).^max(d'-1,0))*(c.*d), size(t));
++end
++% PROTO: END local functions
+\ No newline at end of file
+diff --git a/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/head/PIETOOLS/PIESIM/PIESIM_routines/PIESIM_Setup/PIESIM_input_check.m b/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/proto/PIETOOLS/PIESIM/PIESIM_routines/PIESIM_Setup/PIESIM_input_check.m
+index 84190b2..44a9948 100644
+--- a/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/head/PIETOOLS/PIESIM/PIESIM_routines/PIESIM_Setup/PIESIM_input_check.m
++++ b/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/proto/PIETOOLS/PIESIM/PIESIM_routines/PIESIM_Setup/PIESIM_input_check.m
+@@ -98,7 +98,7 @@ function [structure, uinput, opts, psize]=PIESIM_input_check(varargin)
+ %   model giving one and not the other failed on a size mismatch in the
+ %   time integration.
+ 
+-syms st sx sy;
++% syms st sx sy;   % PROTO: unused in this function
+ structure=varargin{1};
+ uinput=varargin{2};
+ opts=varargin{3};
+@@ -326,14 +326,15 @@ end
+     ireorder=0;
+ 
+   
+-        if ~isempty(symvar(sym(uinput.ic))) && any(~ismember(symvar(uinput.ic),{'sx';'sy'}))
++        if isa(uinput.ic,'sym') && ~isempty(symvar(sym(uinput.ic))) && any(~ismember(symvar(uinput.ic),{'sx';'sy'}))   % PROTO: check sym only
+             error('Initial conditions for PDE must be symbolic expressions in sx (and sy for 2D PDEs)');
+         elseif length(uinput.ic)>(n0 + ns)
+         disp('Warning: Number of initial conditions is greater than the number of states. Extra initial conditions will be ignored.');
+         uinput.ic(n0+ns+1:length(uinput.ic))=[];
+         elseif length(uinput.ic)<(n0 + ns)
+         disp('Warning: Number of initial conditions is less than the number of states. Defaulting the rest to zer.');
+-        uinput.ic(length(uinput.ic)+1:n0+ns)=sym(0);
++        if iscell(uinput.ic), uinput.ic(length(uinput.ic)+1:n0+ns)={0};   % PROTO: cell of functions
++        else, uinput.ic(length(uinput.ic)+1:n0+ns)=0; end                  % PROTO: was sym(0)
+         end
+         if ~issorted(x_order)
+         uinput.ic = uinput.ic(x_order); % Reorder initial conditions to match new ordering of state components.
+@@ -502,7 +503,8 @@ elseif (opts.type=='DDE')
+     elseif(length(uinput.ic)<n0+nx)
+          disp('Warning: Number of initial conditions is less than the number of states');
+          disp('Defalting the rest to zero');
+-         uinput.ic(length(uinput.ic)+1:n0+nx)=0;
++         if iscell(uinput.ic), uinput.ic(length(uinput.ic)+1:n0+nx)={0};   % PROTO: cell of functions
++         else, uinput.ic(length(uinput.ic)+1:n0+nx)=0; end
+     elseif(length(uinput.ic)>n0+nx)
+          disp('Warning: Number of initial conditions on DDE states is greater than the number of DDE states');
+          disp('Extra initial conditions will be ignored');
+@@ -672,7 +674,8 @@ elseif (opts.type=='PIE')
+     elseif(length(uinput.ic)<n0+nx)
+          disp('Warning: Number of initial conditions is less than the number of states');
+          disp('Defalting the rest to zero');
+-         uinput.ic(length(uinput.ic)+1:n0+nx)=0;
++         if iscell(uinput.ic), uinput.ic(length(uinput.ic)+1:n0+nx)={0};   % PROTO: cell of functions
++         else, uinput.ic(length(uinput.ic)+1:n0+nx)=0; end
+     elseif(length(uinput.ic)>n0+nx)
+          disp('Warning: Number of initial conditions on PIE states is greater than the number of PIE states');
+          disp('Extra initial conditions will be ignored');
+@@ -722,7 +725,7 @@ function [structure, uinput, opts, psize] = PIESIM_input_check_PDE_batch(varargi
+ %   b, ic, w, u (cells) and Bpw_nonpol; opts (N scalar, ifexact); psize
+ %   with fields n = [n0 n1 n2], nu, nw, n0, nr0, no0, N, dim = 1.
+ 
+-syms st sx;
++% syms st sx;   % PROTO: unused in this function
+ structure=varargin{1};
+ uinput=varargin{2};
+ opts=varargin{3};
+@@ -806,7 +809,7 @@ if ~isfield(uinput,'ic')
+     disp('Warning: PDE initial conditions are not defined. Defaulting to zero');
+     uinput.ic(n0+1:n0+ns)=0;
+  end
+-elseif ~isempty(symvar(sym(uinput.ic))) && any(~ismember(symvar(uinput.ic),{'sx'}))
++elseif isa(uinput.ic,'sym') && ~isempty(symvar(sym(uinput.ic))) && any(~ismember(symvar(uinput.ic),{'sx'}))   % PROTO: check sym only
+     error('Initial conditions for PDE must be symbolic expressions in sx');
+ end
+ 
+@@ -814,7 +817,8 @@ end
+ if(length(uinput.ic)<n0+ns)
+     disp('Warning: Number of initial conditions is less than the number of states');
+     disp('Defalting the rest to zero');
+-    uinput.ic(length(uinput.ic)+1:n0+ns)=0;
++    if iscell(uinput.ic), uinput.ic(length(uinput.ic)+1:n0+ns)={0};    % PROTO: cell of functions
++    else, uinput.ic(length(uinput.ic)+1:n0+ns)=0; end
+ end
+ 
+ if(length(uinput.ic)>n0+ns)
+@@ -968,7 +972,7 @@ function [structure, uinput, opts, psize] = PIESIM_input_check_PDE_terms_legacy(
+ %   u (cells) and Bpw_nonpol; opts (N scalar, ifexact); psize with fields
+ %   nu, nw, n0, nr0, no0, N, n = n_pde, dim = 1.
+ 
+-syms st sx;
++% syms st sx;   % PROTO: st only made the zero defaults below sym
+ structure=varargin{1};
+ uinput=varargin{2};
+ opts=varargin{3};
+@@ -1032,7 +1036,7 @@ if (psize.n.nw>0)
+      end
+     if (size(uinput.w,2)<psize.n.nw)
+         disp('Warning: Size of user-defined disturbances is smaller than PDE.n.nw. Initializing missing inputs to zero');
+-        uinput.w{1,size(uinput.w,2)+1:psize.n.nw}=0*st;
++        uinput.w(1,size(uinput.w,2)+1:psize.n.nw)={0};   % PROTO: was {...}=0*st
+     end
+     end % if ~isfield(uinput,'w')
+     end % psize.n.nw>0
+@@ -1054,7 +1058,7 @@ if (psize.n.nu>0)
+      end
+     if (size(uinput.u,2)<psize.n.nu)
+         disp('Warning: Size of user-defined disturbances is smaller than PDE.n.nw. Initializing missing inputs to zero');
+-        uinput.u{1,size(uinput.u,2)+1:psize.n.nu}=0*st;
++        uinput.u(1,size(uinput.u,2)+1:psize.n.nu)={0};   % PROTO: was {...}=0*st
+     end
+     end % if ~isfield(uinput,'u')
+     end % psize.n.nu>0
+@@ -1114,7 +1118,7 @@ ns = sum(psize.n);
+     disp('Warning: PDE initial conditions are not defined. Defaulting to zero');
+     uinput.ic(n0+1:n0+ns)=0;
+  end
+-elseif ~isempty(symvar(sym(uinput.ic))) && any(~ismember(symvar(uinput.ic),{'sx'}))
++elseif isa(uinput.ic,'sym') && ~isempty(symvar(sym(uinput.ic))) && any(~ismember(symvar(uinput.ic),{'sx'}))   % PROTO: check sym only
+     error('Initial conditions for PDE must be symbolic expressions in sx');
+ end
+ 
+@@ -1122,7 +1126,8 @@ end
+ if(length(uinput.ic)<n0+ns)
+     disp('Warning: Number of initial conditions is less than the number of states');
+     disp('Defalting the rest to zero');
+-    uinput.ic(length(uinput.ic)+1:n0+ns)=0;
++    if iscell(uinput.ic), uinput.ic(length(uinput.ic)+1:n0+ns)={0};    % PROTO: cell of functions
++    else, uinput.ic(length(uinput.ic)+1:n0+ns)=0; end
+ end
+ 
+ if(length(uinput.ic)>n0+ns)
+diff --git a/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/head/PIETOOLS/PIESIM/PIESIM_routines/Postprocessing/PIESIM_plot_solution.m b/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/proto/PIETOOLS/PIESIM/PIESIM_routines/Postprocessing/PIESIM_plot_solution.m
+index 69afde1..ddba065 100644
+--- a/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/head/PIETOOLS/PIESIM/PIESIM_routines/Postprocessing/PIESIM_plot_solution.m
++++ b/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/proto/PIETOOLS/PIESIM/PIESIM_routines/Postprocessing/PIESIM_plot_solution.m
+@@ -96,7 +96,7 @@ function figs = PIESIM_plot_solution(solution, psize, uinput, grid, opts);
+ %   opts.ifexact replaces uinput.ifexact; printed values name the
+ %   finite-dimensional outputs.
+ 
+-syms sx;
++% syms sx;   % PROTO: the exact solution is evaluated below without sym variables
+ 
+ line_width = 2.5;
+ marker_size = 2*line_width;
+@@ -303,9 +303,11 @@ if ~strcmp(opts.type,'DDE') && ~isempty(solution.final.primary{2})
+     % One subplot per state: numerical solution on grid; exact solution at
+     % tf on exact_grid if opts.ifexact
+     for n=1:nx
+-        if (opts.ifexact==true)
+-            exsol_grid_time = subs(uinput.exact(n),sx,exact_grid);
++        if (opts.ifexact==true) && isa(uinput.exact,'sym')                 % PROTO: sym exact solution
++            exsol_grid_time = subs(uinput.exact(n),'sx',exact_grid);         % PROTO: 'sx' was sx
+             exsol_grid = double(subs(exsol_grid_time,solution.tf));
++        elseif (opts.ifexact==true)                                         % PROTO: cell of handles @(t,x)
++            exsol_grid = uinput.exact{n}(solution.tf,exact_grid) + zeros(size(exact_grid));
+         end
+         subplot(1,nx,n);
+         box on
+diff --git a/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/head/PIETOOLS/PIESIM/PIESIM_routines/Time_Integrators/PIESIM_int_bdf.m b/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/proto/PIETOOLS/PIESIM/PIESIM_routines/Time_Integrators/PIESIM_int_bdf.m
+index 94c4552..1d265fa 100644
+--- a/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/head/PIETOOLS/PIESIM/PIESIM_routines/Time_Integrators/PIESIM_int_bdf.m
++++ b/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/proto/PIETOOLS/PIESIM/PIESIM_routines/Time_Integrators/PIESIM_int_bdf.m
+@@ -87,7 +87,7 @@
+ 
+ function solcoeff=PIESIM_int_bdf(psize, opts, uinput, coeff, gridall, Dop)
+ % Time variable of the non-separable inputs
+-syms st;
++% syms st;   % PROTO: the name 'st' in subs below (non-separable inputs, sym only)
+ nw=psize.nw;
+ % 2D: offsets in coeff.w, coeff.u; inputs ordered by kind of space
+ % (R, L2[x], L2[y], L2[x,y]), Np(g) coefficients per input of kind g
+@@ -181,7 +181,7 @@ t=0;
+              if (uinput.wsep{k})
+         wvec(k,1)=uinput.w{k}(t);
+              else
+-        uinput.wspace{k}=subs(uinput.w{k},st,t);
++        uinput.wspace{k}=subs(uinput.w{k},'st',t);   % PROTO: 'st' was st
+         % Relate the disturbance index to its type
+         group = find(k <= cum_nwg, 1);
+         index=cum_nwp(group-1) +(k-cum_nwg(group-1)-1)*Np(group)+1;  
+@@ -205,7 +205,7 @@ t=0;
+                 if (uinput.wsep{k})
+           wdotvec(k,1)=uinput.wdot{k}(t);
+                 else
+-        uinput.wspace{k}=subs(uinput.wdot{k},st,t);
++        uinput.wspace{k}=subs(uinput.wdot{k},'st',t);   % PROTO: 'st' was st
+         % Relate the disturbance index to its type
+         group = find(k <= cum_nwg, 1);
+         index=cum_nwp(group-1) +(k-cum_nwg(group-1)-1)*Np(group)+1;  
+@@ -230,7 +230,7 @@ t=0;
+           for k = 1:numel(uinput.u)
+                 if (uinput.usep{k})
+           uvec(k,1)=uinput.u{k}(t);
+-                else  uinput.uspace{k}=subs(uinput.u{k},st,t);
++                else  uinput.uspace{k}=subs(uinput.u{k},'st',t);   % PROTO: 'st' was st
+         % Relate the control input index to its type
+         group = find(k <= cum_nug, 1);
+         index=cum_nup(group-1) +(k-cum_nug(group-1)-1)*Np(group)+1;  
+@@ -253,7 +253,7 @@ t=0;
+                 if (uinput.usep{k})
+           udotvec(k,1)=uinput.udot{k}(t);
+                 else
+- uinput.uspace{k}=subs(uinput.udot{k},st,t);
++ uinput.uspace{k}=subs(uinput.udot{k},'st',t);   % PROTO: 'st' was st
+         % Relate the disturbance index to its type
+         group = find(k <= cum_nug, 1);
+         index=cum_nup(group-1) +(k-cum_nug(group-1)-1)*Np(group)+1;  
+diff --git a/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/head/PIETOOLS/PIESIM/PIESIM_routines/Time_Integrators/PIESIM_int_symbolic.m b/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/proto/PIETOOLS/PIESIM/PIESIM_routines/Time_Integrators/PIESIM_int_symbolic.m
+index 30758eb..3a2f7dc 100644
+--- a/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/head/PIETOOLS/PIESIM/PIESIM_routines/Time_Integrators/PIESIM_int_symbolic.m
++++ b/C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/874c85cb-c18d-4876-bea3-39cdd053e21f/scratchpad/symdep/proto/PIETOOLS/PIESIM/PIESIM_routines/Time_Integrators/PIESIM_int_symbolic.m
+@@ -68,7 +68,7 @@
+ function solcoeff=PIESIM_int_symbolic(psize, opts, uinput, coeff, Dop)
+         % st: time variable of the inputs; tt: upper limit of the
+         % convolution integrals
+-        syms tt intsym st;
++        % syms tt intsym st;   % PROTO: integral (core MATLAB) replaces the symbolic integrals
+ 
+         nw=psize.nw;
+         nu=psize.nu;
+@@ -104,8 +104,9 @@ function solcoeff=PIESIM_int_symbolic(psize, opts, uinput, coeff, Dop)
+              for i=1:size(uinput.w,2);      
+              % w{i}, wdot{i}, u{i}, udot{i}: handles of t, evaluated at st  % YP, MMP, 11/21/2026
+ %            intsym=int(exp(lambda*(tt-st))*uinput.w(i),st,[0,tt]);         % YP, MMP, 11/21/2026 (was)
+-             intsym=int(exp(lambda*(tt-st))*uinput.w{i}(st),st,[0,tt]);     % YP, MMP, 11/21/2026
+-             wvec(i,1)=double(subs(intsym,tt,tf));
++%            intsym=int(exp(lambda*(tt-st))*uinput.w{i}(st),st,[0,tt]);   % PROTO (was)
++%            wvec(i,1)=double(subs(intsym,tt,tf));   % PROTO (was)
++             wvec(i,1)=integral(@(s) exp(lambda*(tf-s)).*uinput.w{i}(s),0,tf,'RelTol',1e-12,'AbsTol',1e-14);   % PROTO
+              end        
+              end 
+              
+@@ -113,8 +114,9 @@ function solcoeff=PIESIM_int_symbolic(psize, opts, uinput, coeff, Dop)
+              if (isempty(Twcheb)==0&any(Twcheb,'all')~=0)
+              for i=1:size(uinput.wdot,2);      
+ %            intsym=int(exp(lambda*(tt-st))*uinput.wdot(i),st,[0,tt]);      % YP, MMP, 11/21/2026 (was)
+-             intsym=int(exp(lambda*(tt-st))*uinput.wdot{i}(st),st,[0,tt]);  % YP, MMP, 11/21/2026
+-             wdotvec(i,1)=double(subs(intsym,tt,tf));
++%            intsym=int(exp(lambda*(tt-st))*uinput.wdot{i}(st),st,[0,tt]);   % PROTO (was)
++%            wdotvec(i,1)=double(subs(intsym,tt,tf));   % PROTO (was)
++             wdotvec(i,1)=integral(@(s) exp(lambda*(tf-s)).*uinput.wdot{i}(s),0,tf,'RelTol',1e-12,'AbsTol',1e-14);   % PROTO
+              end 
+              end
+             
+@@ -133,8 +135,9 @@ function solcoeff=PIESIM_int_symbolic(psize, opts, uinput, coeff, Dop)
+              if (isempty(B2cheb)==0&any(B2cheb,'all')~=0)
+              for i=1:size(uinput.u,2);      
+ %            intsym=int(exp(lambda*(tt-st))*uinput.u(i),st,[0,tt]);         % YP, MMP, 11/21/2026 (was)
+-             intsym=int(exp(lambda*(tt-st))*uinput.u{i}(st),st,[0,tt]);     % YP, MMP, 11/21/2026
+-             uvec(i,1)=double(subs(intsym,tt,tf));
++%            intsym=int(exp(lambda*(tt-st))*uinput.u{i}(st),st,[0,tt]);   % PROTO (was)
++%            uvec(i,1)=double(subs(intsym,tt,tf));   % PROTO (was)
++             uvec(i,1)=integral(@(s) exp(lambda*(tf-s)).*uinput.u{i}(s),0,tf,'RelTol',1e-12,'AbsTol',1e-14);   % PROTO
+              end        
+              end 
+              
+@@ -142,8 +145,9 @@ function solcoeff=PIESIM_int_symbolic(psize, opts, uinput, coeff, Dop)
+              if (isempty(Tucheb)==0&any(Tucheb,'all')~=0)
+              for i=1:size(uinput.udot,2);      
+ %            intsym=int(exp(lambda*(tt-st))*uinput.udot(i),st,[0,tt]);      % YP, MMP, 11/21/2026 (was)
+-             intsym=int(exp(lambda*(tt-st))*uinput.udot{i}(st),st,[0,tt]);  % YP, MMP, 11/21/2026
+-             udotvec(i,1)=double(subs(intsym,tt,tf));
++%            intsym=int(exp(lambda*(tt-st))*uinput.udot{i}(st),st,[0,tt]);   % PROTO (was)
++%            udotvec(i,1)=double(subs(intsym,tt,tf));   % PROTO (was)
++             udotvec(i,1)=integral(@(s) exp(lambda*(tf-s)).*uinput.udot{i}(s),0,tf,'RelTol',1e-12,'AbsTol',1e-14);   % PROTO
+              end 
+              end
+             

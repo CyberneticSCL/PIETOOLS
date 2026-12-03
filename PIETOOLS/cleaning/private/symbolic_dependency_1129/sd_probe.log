@@ -1,0 +1,45 @@
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\converters\legacy\2D] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar\utility_functions] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar\misc] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\settings_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness\sol] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\inhom] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\qform] 
+Toolbox "hysdel:2.0.6:pcwin64" added to the Matlab path.
+Toolbox "mptdoc:3.0.4:all" added to the Matlab path.
+Toolbox "fourier:1.0:pcwin64" added to the Matlab path.
+Toolbox "sedumi:1.3:pcwin64" added to the Matlab path.
+Toolbox "cddmex:1.0.1:pcwin64" added to the Matlab path.
+Toolbox "yalmip:R20230609:all" added to the Matlab path.
+Toolbox "glpkmex:1.0:pcwin64" added to the Matlab path.
+MATLAB 25.2.0.2998904 (R2025b)
+which sinc -all:
+    {'C:\Program Files\MATLAB\R2025b\toolbox\signal\signal\sinc.m'         }
+    {'C:\Program Files\MATLAB\R2025b\toolbox\signal\signal\@tall\sinc.m'   }
+    {'C:\Program Files\MATLAB\R2025b\toolbox\symbolic\symbolic\@sym\sinc.m'}
+
+exist('syms','file') = 2, exist('sym','class') = 8
+subs(sym(0),[1;2;3]): size [3 1], class sym
+subs(sym(1),sx,[1;2;3]): size [3 1]
+subs(0.5 as sym,[1;2;3]) = [0.5 0.5 0.5]
+subs(double 0.5,[1;2;3]): size [3 1]
+subs(subs(sym(2),sx,col3),sy,row2): size [3 2]
+subs(subs(sx*sy,sx,col3),sy,row2) = [4 5;8 10;12 15]
+subs({sym(1)},[1;2;3]): class sym size [3 1]
+subs({sin(pi*sx)},[1;2;3]) = [0 0 0]
+matlabFunction(sinc(st)): @(st)sin(st.*pi)./(st.*pi)
+matlabFunction(diff(sinc(st))): @(st)cos(st.*pi)./st-(1.0./st.^2.*sin(st.*pi))./pi
+matlabFunction(1+0*st): @(st)1.0, f([0 1]) size [1 1]
+diff(function_handle, sym st): class sym, value 5*cos(5*st)*exp(-st) - sin(5*st)*exp(-st)
+diff(0.5,sx,1): class sym value 0
+diff(0.5,sx,0): class sym value 1/2
+if lim(1,1)==-1 -> 1 ; if lim(2,1)==-1 -> false
+isa(0.5,'sym') = 0
+convolution integral: symbolic -0.04182795973912939 (0.479 s), integral -0.04182795973912939 (0.0737 s), diff 0.00e+00
+complex lambda: symbolic -0.05670387768884456+0.007265477855983458i (0.321 s), integral -0.05670387768884455+0.007265477855983449i, diff 1.11e-17

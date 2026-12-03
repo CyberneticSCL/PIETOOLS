@@ -1,0 +1,18 @@
+workload	mode	status	seconds	frame	message
+DEMO1_stability_and_simulation	no products	FAIL	2.7	DEMO1_stability_and_simulation:105	Undefined function 'syms' for input arguments of type 'char'.
+DEMO2_volterra_operator_norm	no products	PASS	0.9		
+DEMO3_poincare_inequality	no products	PASS	0.8		
+DEMO4_stability_parameter_bisection	no products	PASS	3.0		
+DEMO5_Hinf_optimal_estimator	no products	FAIL	2.2	DEMO5_Hinf_optimal_estimator:178	Undefined function 'syms' for input arguments of type 'char'.
+DEMO6_Hinf_optimal_control	no products	FAIL	1.2	DEMO6_Hinf_optimal_control:171	Undefined function 'syms' for input arguments of type 'char'.
+DEMO7_observer_based_control	no products	FAIL	1.4	DEMO7_observer_based_control:160	Undefined function 'syms' for input arguments of type 'char'.
+DEMO8_H2norm	no products	PASS	0.7		
+DEMO9_L2_gain_analysis	no products	FAIL	1.3	DEMO9_L2_gain_analysis:112	Undefined function 'syms' for input arguments of type 'char'.
+DEMO10_PBC	no products	PASS	1.3		
+DEMO11_poincare_inequality_2D	no products	PASS	35.8		
+DEMO12_2DControl	no products	PASS	10.7		
+DEMO13_Hinf_OFcontrol	no products	FAIL	6.5	DEMO13_Hinf_OFcontrol:252	Undefined function 'syms' for input arguments of type 'char'.
+DEMO14_trace_inequality	no products	PASS	0.7		
+DEMO15_trace_inequality_2D	no products	PASS	5.2		
+PIESIM numeric ic and w	no products	FAIL	0.2	PIESIM_input_check:101	Undefined function 'syms' for input arguments of type 'char'.
+PIESIM numeric ic and w	full path	PASS	3.3		

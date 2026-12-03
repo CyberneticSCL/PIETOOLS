@@ -1,0 +1,258 @@
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\converters\legacy\2D] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar\utility_functions] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar\misc] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\settings_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness\sol] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\inhom] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\qform] 
+Toolbox "hysdel:2.0.6:pcwin64" added to the Matlab path.
+Toolbox "mptdoc:3.0.4:all" added to the Matlab path.
+Toolbox "fourier:1.0:pcwin64" added to the Matlab path.
+Toolbox "sedumi:1.3:pcwin64" added to the Matlab path.
+Toolbox "cddmex:1.0.1:pcwin64" added to the Matlab path.
+Toolbox "yalmip:R20230609:all" added to the Matlab path.
+Toolbox "glpkmex:1.0:pcwin64" added to the Matlab path.
+sd_setup_path: C:\Users\mpeet\AppData\Local\Temp\claude\363c499c6332a503\874c85cb-c18d-4876-bea3-39cdd053e21f\scratchpad\symdep\proto\PIETOOLS, 3 Symbolic Math Toolbox entries removed
+
+===== BEGIN d1_handle (proto, symbolic 0) 29-Nov-2026 03:11:07
+Warning: option  ploteig is not defined. Setting to a default value of no
+Solving PDE problem
+
+Encountered 2 state components: 
+ x(t),      of size 1, finite-dimensional;
+ x(t,s),    of size 2, differentiable up to order (1) in variables (s);
+
+Encountered 1 exogenous input: 
+ w(t),    of size 1;
+
+Encountered 1 regulated output: 
+ z(t),    of size 1;
+
+Encountered 2 boundary conditions: 
+ F(t) = 0, of size 1;
+ F(t) = 0, of size 1;
+
+The order of the state components x has not changed.
+
+The order of the exogenous inputs w has not changed.
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t)      <--          x(t)
+   xf(t,s)   <--  (/s)x(t,s)
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+Solution of ODE state 1 at a final time 0.300000 is   0.3706
+Value of regulated finite-dimensional output 1 at a final time 0.300000 is   1.0820
+===== END d1_handle: PASS 2.77 s  
+
+===== BEGIN d1_pair (proto, symbolic 0) 29-Nov-2026 03:11:10
+Warning: option  ploteig is not defined. Setting to a default value of no
+Solving PDE problem
+
+Encountered 2 state components: 
+ x(t),      of size 1, finite-dimensional;
+ x(t,s),    of size 2, differentiable up to order (1) in variables (s);
+
+Encountered 1 exogenous input: 
+ w(t),    of size 1;
+
+Encountered 1 regulated output: 
+ z(t),    of size 1;
+
+Encountered 2 boundary conditions: 
+ F(t) = 0, of size 1;
+ F(t) = 0, of size 1;
+
+The order of the state components x has not changed.
+
+The order of the exogenous inputs w has not changed.
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t)      <--          x(t)
+   xf(t,s)   <--  (/s)x(t,s)
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+Solution of ODE state 1 at a final time 0.300000 is   0.3706
+Value of regulated finite-dimensional output 1 at a final time 0.300000 is   1.0820
+===== END d1_pair: PASS 0.94 s  
+
+===== BEGIN d1_poly (proto, symbolic 0) 29-Nov-2026 03:11:11
+Warning: option  ploteig is not defined. Setting to a default value of no
+Solving PDE problem
+
+Encountered 2 state components: 
+ x(t),      of size 1, finite-dimensional;
+ x(t,s),    of size 2, differentiable up to order (1) in variables (s);
+
+Encountered 1 exogenous input: 
+ w(t),    of size 1;
+
+Encountered 1 regulated output: 
+ z(t),    of size 1;
+
+Encountered 2 boundary conditions: 
+ F(t) = 0, of size 1;
+ F(t) = 0, of size 1;
+
+The order of the state components x has not changed.
+
+The order of the exogenous inputs w has not changed.
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t)      <--          x(t)
+   xf(t,s)   <--  (/s)x(t,s)
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+Solution of ODE state 1 at a final time 0.300000 is   0.3706
+Value of regulated finite-dimensional output 1 at a final time 0.300000 is   0.9994
+===== END d1_poly: PASS 0.67 s  
+
+===== BEGIN d1_int2_handle (proto, symbolic 0) 29-Nov-2026 03:11:11
+Warning: option  ploteig is not defined. Setting to a default value of no
+Solving PDE problem
+
+Encountered 2 state components: 
+ x(t),      of size 1, finite-dimensional;
+ x(t,s),    of size 2, differentiable up to order (1) in variables (s);
+
+Encountered 1 exogenous input: 
+ w(t),    of size 1;
+
+Encountered 1 regulated output: 
+ z(t),    of size 1;
+
+Encountered 2 boundary conditions: 
+ F(t) = 0, of size 1;
+ F(t) = 0, of size 1;
+
+The order of the state components x has not changed.
+
+The order of the exogenous inputs w has not changed.
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t)      <--          x(t)
+   xf(t,s)   <--  (/s)x(t,s)
+Setup completed: integrating in time
+There are no eigenvalues with positive real part. Symbolic integration will produce bounded results.
+Solution of ODE state 1 at a final time 0.300000 is   0.3704
+Value of regulated finite-dimensional output 1 at a final time 0.300000 is   1.0816
+===== END d1_int2_handle: PASS 0.45 s  
+
+===== BEGIN bc_handle (proto, symbolic 0) 29-Nov-2026 03:11:12
+Warning: option  ploteig is not defined. Setting to a default value of no
+Solving PDE problem
+
+Encountered 1 state component: 
+ x(t,s),    of size 1, differentiable up to order (2) in variables (s);
+
+Encountered 1 exogenous input: 
+ w(t),    of size 1;
+
+Encountered 2 boundary conditions: 
+ F(t) = 0, of size 1;
+ F(t) = 0, of size 1;
+
+The order of the state components x has not changed.
+
+The order of the exogenous inputs w has not changed.
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s)    <--  (/s)ýx(t,s)
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+===== END bc_handle: PASS 0.64 s  
+
+===== BEGIN bc_pair (proto, symbolic 0) 29-Nov-2026 03:11:13
+Warning: option  ploteig is not defined. Setting to a default value of no
+Solving PDE problem
+
+Encountered 1 state component: 
+ x(t,s),    of size 1, differentiable up to order (2) in variables (s);
+
+Encountered 1 exogenous input: 
+ w(t),    of size 1;
+
+Encountered 2 boundary conditions: 
+ F(t) = 0, of size 1;
+ F(t) = 0, of size 1;
+
+The order of the state components x has not changed.
+
+The order of the exogenous inputs w has not changed.
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s)    <--  (/s)ýx(t,s)
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+===== END bc_pair: PASS 0.24 s  
+
+===== BEGIN d9_handle (proto, symbolic 0) 29-Nov-2026 03:11:13
+Warning: option  ploteig is not defined. Setting to a default value of no
+Solving PDE problem
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 1 exogenous input: 
+ w(t),    of size 1;
+
+Encountered 1 regulated output: 
+ z(t),    of size 1;
+
+Encountered 4 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+
+The order of the state components x has not changed.
+
+The order of the exogenous inputs w has not changed.
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s,s)   <--  (/s)ý(/s)ýx(t,s,s)
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+Value of regulated output 1 at a final time 0.200000 is   0.5201
+===== END d9_handle: PASS 1.75 s  
+
+===== BEGIN pie_handle (proto, symbolic 0) 29-Nov-2026 03:11:15
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s)    <--  (/s)ýx(t,s)
+
+ --- Conversion to PIE was successful --- 
+Warning: option  ploteig is not defined. Setting to a default value of no
+Solving PIE problem
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+===== END pie_handle: PASS 0.26 s  

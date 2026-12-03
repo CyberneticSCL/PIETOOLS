@@ -1,0 +1,161 @@
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\converters\legacy\2D] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar\utility_functions] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar\misc] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\settings_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness\sol] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\inhom] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\qform] 
+Toolbox "hysdel:2.0.6:pcwin64" added to the Matlab path.
+Toolbox "mptdoc:3.0.4:all" added to the Matlab path.
+Toolbox "fourier:1.0:pcwin64" added to the Matlab path.
+Toolbox "sedumi:1.3:pcwin64" added to the Matlab path.
+Toolbox "cddmex:1.0.1:pcwin64" added to the Matlab path.
+Toolbox "yalmip:R20230609:all" added to the Matlab path.
+Toolbox "glpkmex:1.0:pcwin64" added to the Matlab path.
+n   25: |Xl-Xs|/|Xl| 3.18e-15, residual lyap 3.77e-15 sylvester 3.23e-15, |Xs-Xs'|/|Xs| 3.98e-15
+n  100: |Xl-Xs|/|Xl| 5.59e-15, residual lyap 5.76e-15 sylvester 5.90e-15, |Xs-Xs'|/|Xs| 7.87e-15
+n  400: |Xl-Xs|/|Xl| 1.06e-14, residual lyap 1.11e-14 sylvester 1.13e-14, |Xs-Xs'|/|Xs| 1.50e-14
+singular case 1: lyap -> error Control:foundation:SingularLyap: The solution of this Lyapunov equation does not exist or is not unique.
+                 sylvester -> no warning; max|X| NaN
+singular case 2: lyap -> error Control:foundation:SingularLyap: The solution of this Lyapunov equation does not exist or is not unique.
+                 sylvester -> no warning; max|X| NaN
+singular case 3: lyap -> no warning; max|X| 0.25
+                 sylvester -> no warning; max|X| 0.25
+np  2 order 2: coefs equal 1, max|coef diff| 0.00e+00, max|value diff| 0.00e+00, max|d2 - central difference| 1.49e-10
+np  3 order 3: coefs equal 1, max|coef diff| 0.00e+00, max|value diff| 0.00e+00, max|d2 - central difference| 5.01e-10
+np  4 order 4: coefs equal 1, max|coef diff| 0.00e+00, max|value diff| 0.00e+00, max|d2 - central difference| 1.28e-09
+np 21 order 4: coefs equal 1, max|coef diff| 0.00e+00, max|value diff| 0.00e+00, max|d2 - central difference| 2.79e-04
+lyap: "C:\Program Files\MATLAB\R2025b\toolbox\control\control\lyap.m"
+fnder: "C:\Program Files\MATLAB\R2025b\toolbox\curvefit\splines\fnder.m"
+sylvester: "C:\Program Files\MATLAB\R2025b\toolbox\matlab\matfun\sylvester.m"
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s)    <--  (/s)x(t,s)
+
+ --- Conversion to PIE was successful --- 
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s)    <--  (/s)ýx(t,s)
+
+ --- Conversion to PIE was successful --- 
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t)      <--          x(t)
+   xf(t,s)   <--  (/s)x(t,s)
+
+ --- Conversion to PIE was successful --- 
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s)    <--  (/s)ýx(t,s)
+
+ --- Conversion to PIE was successful --- 
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s)    <--  (/s)ýx(t,s)
+
+ --- Conversion to PIE was successful --- 
+h2  demo8      ok 1  h2 0.101574900036675  note ""
+h2  heat       ok 1  h2 0.187468007290894  note ""
+h2  demo1      ok 1  h2 3.65148481309661  note ""
+h2  reaction   ok 1  h2 0.232030657483147  note ""
+h2  unstable   ok 1  h2 0.24795931446218  note ""
+Warning: option  intScheme is not defined. Setting to a default value of 1
+Warning: option  Norder is not defined. Setting to a default value of 2
+Warning: option  ploteig is not defined. Setting to a default value of no
+Warning: option  ifexact is not defined. Setting to a default value of 0
+Solving PDE problem
+
+Encountered 1 state component: 
+ x(t,s),    of size 1, differentiable up to order (2) in variables (s);
+
+Encountered 1 exogenous input: 
+ w(t),    of size 1;
+
+Encountered 2 boundary conditions: 
+ F(t) = 0, of size 1;
+ F(t) = 0, of size 1;
+
+The order of the state components x has not changed.
+
+The order of the exogenous inputs w has not changed.
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s)    <--  (/s)ýx(t,s)
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+sim w boundary  ok 1  
+Warning: option  intScheme is not defined. Setting to a default value of 1
+Warning: option  Norder is not defined. Setting to a default value of 2
+Warning: option  ploteig is not defined. Setting to a default value of no
+Warning: option  ifexact is not defined. Setting to a default value of 0
+Solving PDE problem
+
+Encountered 1 state component: 
+ x(t,s),    of size 1, differentiable up to order (2) in variables (s);
+
+Encountered 1 actuator input: 
+ u(t),    of size 1;
+
+Encountered 2 boundary conditions: 
+ F(t) = 0, of size 1;
+ F(t) = 0, of size 1;
+
+The order of the state components x has not changed.
+
+The order of the actuator inputs u has not changed.
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s)    <--  (/s)ýx(t,s)
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+sim u boundary  ok 1  
+Warning: option  intScheme is not defined. Setting to a default value of 1
+Warning: option  Norder is not defined. Setting to a default value of 2
+Warning: option  ploteig is not defined. Setting to a default value of no
+Warning: option  ifexact is not defined. Setting to a default value of 0
+Solving PDE problem
+
+Encountered 1 state component: 
+ x(t,s),    of size 1, differentiable up to order (2) in variables (s);
+
+Encountered 1 exogenous input: 
+ w(t),    of size 1;
+
+Encountered 2 boundary conditions: 
+ F(t) = 0, of size 1;
+ F(t) = 0, of size 1;
+
+The order of the state components x has not changed.
+
+The order of the exogenous inputs w has not changed.
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s)    <--  (/s)ýx(t,s)
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+sim w domain    ok 1  

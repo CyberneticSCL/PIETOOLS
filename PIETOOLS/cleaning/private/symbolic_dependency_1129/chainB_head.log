@@ -1,0 +1,1910 @@
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\converters\legacy\2D] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar\utility_functions] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar\misc] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\settings_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness\sol] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\inhom] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\qform] 
+Toolbox "hysdel:2.0.6:pcwin64" added to the Matlab path.
+Toolbox "mptdoc:3.0.4:all" added to the Matlab path.
+Toolbox "fourier:1.0:pcwin64" added to the Matlab path.
+Toolbox "sedumi:1.3:pcwin64" added to the Matlab path.
+Toolbox "cddmex:1.0.1:pcwin64" added to the Matlab path.
+Toolbox "yalmip:R20230609:all" added to the Matlab path.
+Toolbox "glpkmex:1.0:pcwin64" added to the Matlab path.
+sd_setup_path: C:\Users\mpeet\AppData\Local\Temp\claude\363c499c6332a503\874c85cb-c18d-4876-bea3-39cdd053e21f\scratchpad\symdep\head\PIETOOLS, full path
+
+===== BEGIN dde_sym (head, symbolic 1) 29-Nov-2026 03:02:43
+Warning: option  ploteig is not defined. Setting to a default value of no
+Solving DDE problem
+Adi undefined, defaulting to 0
+B1i undefined, defaulting to 0
+B1di undefined, defaulting to 0
+B2i undefined, defaulting to 0
+B2di undefined, defaulting to 0
+C1i undefined, defaulting to 0
+C1di undefined, defaulting to 0
+D11 undefined, defaulting to 0
+D11i undefined, defaulting to 0
+D11di undefined, defaulting to 0
+D12i undefined, defaulting to 0
+D12di undefined, defaulting to 0
+C2 undefined, defaulting to 0
+C2i undefined, defaulting to 0
+C2di undefined, defaulting to 0
+D21 undefined, defaulting to 0
+D21i undefined, defaulting to 0
+D21di undefined, defaulting to 0
+22 undefined, defaulting to 0
+D22i undefined, defaulting to 0
+D22di undefined, defaulting to 0
+Warning: Number of initial conditions is less than the number of states
+Defalting the rest to zero
+Setup completed: integrating in time
+Time integration scheme is numerically unstable for the given problem.
+This is likely because the underlying physical problem is unstable.
+Solution of ODE state 1 at a final time 1.000000 is  -7.4437
+Solution of ODE state 2 at a final time 1.000000 is  -7.8863
+Value of regulated finite-dimensional output 1 at a final time 1.000000 is  -7.4437
+Value of regulated finite-dimensional output 2 at a final time 1.000000 is  -7.8863
+Value of regulated finite-dimensional output 3 at a final time 1.000000 is   0.0000
+===== END dde_sym: PASS 2.25 s  
+
+===== BEGIN dde_handle (head, symbolic 1) 29-Nov-2026 03:02:45
+Warning: option  ploteig is not defined. Setting to a default value of no
+Solving DDE problem
+Adi undefined, defaulting to 0
+B1i undefined, defaulting to 0
+B1di undefined, defaulting to 0
+B2i undefined, defaulting to 0
+B2di undefined, defaulting to 0
+C1i undefined, defaulting to 0
+C1di undefined, defaulting to 0
+D11 undefined, defaulting to 0
+D11i undefined, defaulting to 0
+D11di undefined, defaulting to 0
+D12i undefined, defaulting to 0
+D12di undefined, defaulting to 0
+C2 undefined, defaulting to 0
+C2i undefined, defaulting to 0
+C2di undefined, defaulting to 0
+D21 undefined, defaulting to 0
+D21i undefined, defaulting to 0
+D21di undefined, defaulting to 0
+22 undefined, defaulting to 0
+D22i undefined, defaulting to 0
+D22di undefined, defaulting to 0
+Warning: uinput.w for the input 1 is neither 'double' nor 'sym'. Defaulting to zero.
+Warning: Number of initial conditions is less than the number of states
+Defalting the rest to zero
+Setup completed: integrating in time
+Time integration scheme is numerically unstable for the given problem.
+This is likely because the underlying physical problem is unstable.
+Solution of ODE state 1 at a final time 1.000000 is   2.3014
+Solution of ODE state 2 at a final time 1.000000 is   1.8591
+Value of regulated finite-dimensional output 1 at a final time 1.000000 is   2.3014
+Value of regulated finite-dimensional output 2 at a final time 1.000000 is   1.8591
+Value of regulated finite-dimensional output 3 at a final time 1.000000 is   0.0000
+===== END dde_handle: PASS 0.50 s  
+
+===== BEGIN dde_poly (head, symbolic 1) 29-Nov-2026 03:02:46
+Warning: option  ploteig is not defined. Setting to a default value of no
+Solving DDE problem
+Adi undefined, defaulting to 0
+B1i undefined, defaulting to 0
+B1di undefined, defaulting to 0
+B2i undefined, defaulting to 0
+B2di undefined, defaulting to 0
+C1i undefined, defaulting to 0
+C1di undefined, defaulting to 0
+D11 undefined, defaulting to 0
+D11i undefined, defaulting to 0
+D11di undefined, defaulting to 0
+D12i undefined, defaulting to 0
+D12di undefined, defaulting to 0
+C2 undefined, defaulting to 0
+C2i undefined, defaulting to 0
+C2di undefined, defaulting to 0
+D21 undefined, defaulting to 0
+D21i undefined, defaulting to 0
+D21di undefined, defaulting to 0
+22 undefined, defaulting to 0
+D22i undefined, defaulting to 0
+D22di undefined, defaulting to 0
+Warning: uinput.w for the input 1 is neither 'double' nor 'sym'. Defaulting to zero.
+Warning: Number of initial conditions is less than the number of states
+Defalting the rest to zero
+Setup completed: integrating in time
+Time integration scheme is numerically unstable for the given problem.
+This is likely because the underlying physical problem is unstable.
+Solution of ODE state 1 at a final time 1.000000 is   2.3014
+Solution of ODE state 2 at a final time 1.000000 is   1.8591
+Value of regulated finite-dimensional output 1 at a final time 1.000000 is   2.3014
+Value of regulated finite-dimensional output 2 at a final time 1.000000 is   1.8591
+Value of regulated finite-dimensional output 3 at a final time 1.000000 is   0.0000
+===== END dde_poly: PASS 0.36 s  
+sd_setup_path: C:\Users\mpeet\AppData\Local\Temp\claude\363c499c6332a503\874c85cb-c18d-4876-bea3-39cdd053e21f\scratchpad\symdep\head\PIETOOLS, full path
+Solving PDE problem in legacy batch format
+Warning: nb number is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputs is not defined. Defaulting to zero
+E0 not defined. Defaulting to zero
+A is undefined. Defaulting to zero
+Ea is undefined. Defaulting to zero
+Eb is undefined. Defaulting to zero
+Ec is undefined. Defaulting to zero
+B11 is undefined. Defaulting to zero
+B12 is undefined. Defaulting to zero
+E is undefined. Defaulting to zero
+B21 is undefined. Defaulting to zero
+B22 is undefined. Defaulting to zero
+Bx is undefined. Defaulting to zero
+Bu is undefined. Defaulting to zero
+C1 is undefined. Defaulting to zero
+C10 is undefined. Defaulting to zero
+Ca1 is undefined. Defaulting to zero
+Cb1 is undefined. Defaulting to zero
+Cc1 is undefined. Defaulting to zero
+D11 is undefined. Defaulting to zero
+D12 is undefined. Defaulting to zero
+C2 is undefined. Defaulting to zero
+C20 is undefined. Defaulting to zero
+Ca2 is undefined. Defaulting to zero
+Cb2 is undefined. Defaulting to zero
+Cc2 is undefined. Defaulting to zero
+D21 is undefined. Defaulting to zero
+D22 is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+There are no eigenvalues with positive real part. Symbolic integration will produce bounded results.
+int2 head ex 1: PASS 2.16 s 
+Solving PDE problem in legacy terms format
+Warning: number of control inputs is not defined. Defaulting to zero
+Warning: number of ODE state variables is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputsis not defined. Defaulting to zero
+Warning: Number of PDE 2 ODE interconnection signals is neither defined explicitly nor through parameters. Defaulting to zero
+A is undefined. Defaulting to zero
+Bxw is undefined. Defaulting to zero
+Bxu is undefined. Defaulting to zero
+Bxr is undefined. Defaulting to zero
+Cv is undefined. Defaulting to zero
+Dvu is undefined. Defaulting to zero
+Cz is undefined. Defaulting to zero
+Dzw is undefined. Defaulting to zero
+Dzu is undefined. Defaulting to zero
+Dzr is undefined. Defaulting to zero
+Cy is undefined. Defaulting to zero
+Dyw is undefined. Defaulting to zero
+Dyu is undefined. Defaulting to zero
+Dyr is undefined. Defaulting to zero
+Bpv is undefined. Defaulting to zero
+Bpb is undefined. Defaulting to zero
+Drv is undefined. Defaulting to zero
+Drb is undefined. Defaulting to zero
+PDE output structure Crp is undefined. Defaulting to zero
+PDE BC structure Ebp is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+There are no eigenvalues with positive real part. Symbolic integration will produce bounded results.
+int2 head ex 4: PASS 1.69 s 
+Solving PDE problem in legacy terms format
+Warning: number of control inputs is not defined. Defaulting to zero
+Warning: number of ODE state variables is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputsis not defined. Defaulting to zero
+Warning: Number of PDE 2 ODE interconnection signals is neither defined explicitly nor through parameters. Defaulting to zero
+A is undefined. Defaulting to zero
+Bxw is undefined. Defaulting to zero
+Bxu is undefined. Defaulting to zero
+Bxr is undefined. Defaulting to zero
+Cv is undefined. Defaulting to zero
+Dvu is undefined. Defaulting to zero
+Cz is undefined. Defaulting to zero
+Dzw is undefined. Defaulting to zero
+Dzu is undefined. Defaulting to zero
+Dzr is undefined. Defaulting to zero
+Cy is undefined. Defaulting to zero
+Dyw is undefined. Defaulting to zero
+Dyu is undefined. Defaulting to zero
+Dyr is undefined. Defaulting to zero
+Bpv is undefined. Defaulting to zero
+Bpb is undefined. Defaulting to zero
+Drv is undefined. Defaulting to zero
+Drb is undefined. Defaulting to zero
+PDE output structure Crp is undefined. Defaulting to zero
+PDE BC structure Ebp is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+There are no eigenvalues with positive real part. Symbolic integration will produce bounded results.
+int2 head ex 11: PASS 2.49 s 
+Solving PDE problem in legacy batch format
+Warning: number of ODE states is not defined. Defaulting to zero
+Warning: number of control inputs is not defined. Defaulting to zero
+Warning: nb number is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputs is not defined. Defaulting to zero
+E0 not defined. Defaulting to zero
+A is undefined. Defaulting to zero
+Ea is undefined. Defaulting to zero
+Eb is undefined. Defaulting to zero
+Ec is undefined. Defaulting to zero
+B11 is undefined. Defaulting to zero
+B12 is undefined. Defaulting to zero
+A0 has incorrect dimension. Defaulting to zero
+A1 has incorrect dimension. Defaulting to zero
+E is undefined. Defaulting to zero
+B21 is undefined. Defaulting to zero
+B22 is undefined. Defaulting to zero
+Bx is undefined. Defaulting to zero
+Bw is undefined. Defaulting to zero
+Bu is undefined. Defaulting to zero
+C1 is undefined. Defaulting to zero
+C10 is undefined. Defaulting to zero
+Ca1 is undefined. Defaulting to zero
+Cb1 is undefined. Defaulting to zero
+Cc1 is undefined. Defaulting to zero
+D11 is undefined. Defaulting to zero
+D12 is undefined. Defaulting to zero
+C2 is undefined. Defaulting to zero
+C20 is undefined. Defaulting to zero
+Ca2 is undefined. Defaulting to zero
+Cb2 is undefined. Defaulting to zero
+Cc2 is undefined. Defaulting to zero
+D21 is undefined. Defaulting to zero
+D22 is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+There is an eigenvalue with positive real part. Symbolic integration may produce unbounded results.
+int2 head ex 14: PASS 0.23 s 
+Solving PDE problem in legacy batch format
+Warning: number of ODE states is not defined. Defaulting to zero
+Warning: number of control inputs is not defined. Defaulting to zero
+Warning: nb number is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputs is not defined. Defaulting to zero
+E0 not defined. Defaulting to zero
+A is undefined. Defaulting to zero
+Ea is undefined. Defaulting to zero
+Eb is undefined. Defaulting to zero
+Ec is undefined. Defaulting to zero
+B11 is undefined. Defaulting to zero
+B12 is undefined. Defaulting to zero
+A2 has incorrect dimension. Defaulting to zero
+E is undefined. Defaulting to zero
+B21 is undefined. Defaulting to zero
+B22 is undefined. Defaulting to zero
+Bx is undefined. Defaulting to zero
+Bu is undefined. Defaulting to zero
+C1 is undefined. Defaulting to zero
+C10 is undefined. Defaulting to zero
+Ca1 is undefined. Defaulting to zero
+Cb1 is undefined. Defaulting to zero
+Cc1 is undefined. Defaulting to zero
+D11 is undefined. Defaulting to zero
+D12 is undefined. Defaulting to zero
+C2 is undefined. Defaulting to zero
+C20 is undefined. Defaulting to zero
+Ca2 is undefined. Defaulting to zero
+Cb2 is undefined. Defaulting to zero
+Cc2 is undefined. Defaulting to zero
+D21 is undefined. Defaulting to zero
+D22 is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+There are no eigenvalues with positive real part. Symbolic integration will produce bounded results.
+int2 head ex 22: PASS 5.94 s 
+Solving PDE problem in legacy terms format
+Warning: number of control inputs is not defined. Defaulting to zero
+Warning: number of ODE state variables is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputsis not defined. Defaulting to zero
+Warning: Number of PDE 2 ODE interconnection signals is neither defined explicitly nor through parameters. Defaulting to zero
+A is undefined. Defaulting to zero
+Bxw is undefined. Defaulting to zero
+Bxu is undefined. Defaulting to zero
+Bxr is undefined. Defaulting to zero
+Cv is undefined. Defaulting to zero
+Dvu is undefined. Defaulting to zero
+Cz is undefined. Defaulting to zero
+Dzw is undefined. Defaulting to zero
+Dzu is undefined. Defaulting to zero
+Dzr is undefined. Defaulting to zero
+Cy is undefined. Defaulting to zero
+Dyw is undefined. Defaulting to zero
+Dyu is undefined. Defaulting to zero
+Dyr is undefined. Defaulting to zero
+Bpv is undefined. Defaulting to zero
+Bpb is undefined. Defaulting to zero
+Drv is undefined. Defaulting to zero
+Drb is undefined. Defaulting to zero
+PDE output structure Crp is undefined. Defaulting to zero
+PDE BC structure Ebp is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+There is an eigenvalue with positive real part. Symbolic integration may produce unbounded results.
+int2 head ex 23: PASS 12.92 s 
+sd_setup_path: C:\Users\mpeet\AppData\Local\Temp\claude\363c499c6332a503\874c85cb-c18d-4876-bea3-39cdd053e21f\scratchpad\symdep\head\PIETOOLS, full path
+
+===== BEGIN DEMO1_stability_and_simulation (head)
+
+% =============================================
+% === Declare the system of interest
+
+% % Declare system as PDE
+% Declare independent variables
+pvar t s;   
+% Declare state, input, and output variables
+x = pde_var('state',1,[],[]);       phi = pde_var('state',2,s,[0,1]);
+w = pde_var('input',1);             r = pde_var('output',1);
+% Declare system parameters
+c=1;    b=.01;
+% declare dynamic equation
+eq_dyn = [diff(x,t,1)==-x
+          diff(phi,t,1)==[0 1; c 0]*diff(phi,s,1)+[0;s]*w+[0 0;0 -b]*phi];
+% declare output equation
+eq_out= r ==int([1 0]*phi,s,[0,1]);
+% declare the boundary conditions
+bc1 = [0 1]*subs(phi,s,0)==0;   
+bc2 = [1 0]*subs(phi,s,1)==x;
+% create the PDE system
+odepde = [eq_dyn;eq_out;bc1;bc2];
+% Convert to PIE representation
+pie = convert(odepde);
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t)      <--          x(t)
+   xf(t,s)   <--  (/s)x(t,s)
+
+ --- Conversion to PIE was successful --- 
+T = pie.T;      A = pie.A;
+
+
+% =============================================
+% === Simulate the system
+
+% % Declare initial values and disturbance
+syms st sx;
+uinput.ic = [0.5,0.5-sx,sin(pi*sx)];
+uinput.w = sin(5*st)*exp(-st); 
+
+% % Set options for discretization and simulation
+opts.plot = 'yes';  % plot the solution
+opts.N = 16;        % expand using 16 Chebyshev polynomials
+opts.tf = 9;        % simulate up to t = 9;
+opts.dt = 0.03;     % use time step of 3*10^-2  
+
+% % Simulate open-loop PDE and extract solution
+[solution,grids] = PIESIM(odepde, opts, uinput);
+Warning: option  intScheme is not defined. Setting to a default value of 1
+Warning: option  Norder is not defined. Setting to a default value of 2
+Warning: option  ploteig is not defined. Setting to a default value of no
+Warning: option  ifexact is not defined. Setting to a default value of 0
+Solving PDE problem
+
+Encountered 2 state components: 
+ x(t),      of size 1, finite-dimensional;
+ x(t,s),    of size 2, differentiable up to order (1) in variables (s);
+
+Encountered 1 exogenous input: 
+ w(t),    of size 1;
+
+Encountered 1 regulated output: 
+ z(t),    of size 1;
+
+Encountered 2 boundary conditions: 
+ F(t) = 0, of size 1;
+ F(t) = 0, of size 1;
+
+The order of the state components x has not changed.
+
+The order of the exogenous inputs w has not changed.
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t)      <--          x(t)
+   xf(t,s)   <--  (/s)x(t,s)
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+Solution of ODE state 1 at a final time 9.000000 is   0.0001
+Value of regulated finite-dimensional output 1 at a final time 9.000000 is   0.8903
+tval = solution.timedep.dtime;
+xval = solution.timedep.primary{1};
+phi1 = reshape(solution.timedep.primary{2}(:,1,:),opts.N+1,[]);
+phi2 = reshape(solution.timedep.primary{2}(:,2,:),opts.N+1,[]);
+zval = solution.timedep.regulated{1};
+wval = subs(uinput.w,st,tval);
+
+
+% =============================================
+% === Declare the LPI
+
+% % Initialize LPI program
+prog = lpiprogram(pie.vars,pie.dom);                                        % YP, DJ, MMP, 11/21/2026
+
+% % Declare decision variables:
+% %   P: R x L2^2 --> R x L2^2,    P>0
+[prog,P] = poslpivar(prog,T,2);         % P on the output spaces of T       % YP, DJ, MMP, 11/21/2026
+P = P + 1e-4*eye_opvar(P);              % enforce P>=1e-4                   % YP, DJ, MMP, 11/21/2026
+
+% % Set inequality constraints:
+% %   A'*P*T + T'*P*A <= 0
+Q = A'*P*T + T'*P*A;
+prog = lpi_ineq(prog,-Q);            % by default, allow Q>=0 outside domain % YP, DJ, MMP, 11/21/2026
+ - lpi_ineq: 10786 decision variables in the certificate (Gram blocks [81 65], sized from 1 operator(s) of poslpivar); 12811 in the program.
+
+% % Solve and retrieve the solution
+% solve_opts.solver = 'sedumi';   % uncomment to declare SDP solver         % DJ, 05/18/2025
+solve_opts.simplify = true;     % simplify SDP before solving
+prog = lpisolve(prog,solve_opts);
+Running simplification process:
+Old A size: 12811  375
+New A size: 12811  375
+Size: 12811    375
+ 
+
+MOSEK Version 11.0.30 (Build date: 2025-11-17 21:19:36)
+Copyright (c) MOSEK ApS, Denmark WWW: mosek.com
+Platform: Windows/64-X86
+
+Problem
+TBB Warning: The number of workers is currently limited to 7. The request for 23 workers is ignored. Further requests for more workers will be silently ignored until the limit changes.
+
+  Name                   :                 
+  Objective sense        : minimize        
+  Type                   : CONIC (conic optimization problem)
+  Constraints            : 375             
+  Affine conic cons.     : 0               
+  Disjunctive cons.      : 0               
+  Cones                  : 0               
+  Scalar variables       : 0               
+  Matrix variables       : 3 (scalarized: 6501)
+  Integer variables      : 0               
+
+Optimizer started.
+Presolve started.
+Linear dependency checker started.
+Linear dependency checker terminated.
+Eliminator started.
+Freed constraints in eliminator : 0
+Eliminator terminated.
+Eliminator - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - primal attempts        : 1                 successes              : 1               
+Lin. dep.  - dual attempts          : 0                 successes              : 0               
+Lin. dep.  - primal deps.           : 0                 dual deps.             : 0               
+Presolve terminated. Time: 0.00    
+Optimizer  - threads                : 24              
+Optimizer  - solved problem         : the primal      
+Optimizer  - Constraints            : 375             
+Optimizer  - Cones                  : 0               
+Optimizer  - Scalar variables       : 0                 conic                  : 0               
+Optimizer  - Semi-definite variables: 3                 scalarized             : 6501            
+Factor     - setup time             : 0.00            
+Factor     - dense det. time        : 0.00              GP order time          : 0.00            
+Factor     - nonzeros before factor : 7.03e+04          after factor           : 7.05e+04        
+Factor     - dense dim.             : 0                 flops                  : 1.01e+08        
+ITE PFEAS    DFEAS    GFEAS    PRSTATUS   POBJ              DOBJ              MU       TIME  
+0   2.7e+00  1.0e+00  1.0e+00  0.00e+00   0.000000000e+00   0.000000000e+00   1.0e+00  0.01  
+1   7.1e-01  2.6e-01  2.1e-01  4.93e-01   0.000000000e+00   2.602477914e-01   2.6e-01  0.02  
+2   1.9e-01  7.2e-02  4.2e-02  3.07e-01   0.000000000e+00   1.796865605e-01   7.2e-02  0.02  
+3   4.4e-02  1.6e-02  3.8e-03  7.84e-01   0.000000000e+00   1.788226014e-02   1.6e-02  0.03  
+4   1.7e-02  6.2e-03  7.1e-04  1.63e+00   0.000000000e+00   3.492668374e-03   6.2e-03  0.04  
+5   2.3e-03  8.5e-04  3.7e-05  1.32e+00   0.000000000e+00   7.931399224e-04   8.5e-04  0.05  
+6   5.8e-05  2.2e-05  1.4e-07  1.04e+00   0.000000000e+00   1.048385004e-05   2.2e-05  0.06  
+7   1.6e-09  5.9e-10  1.9e-14  1.00e+00   0.000000000e+00   2.731500033e-10   5.9e-10  0.07  
+Optimizer terminated. Time: 0.07    
+
+
+Interior-point solution summary
+  Problem status  : PRIMAL_AND_DUAL_FEASIBLE
+  Solution status : OPTIMAL
+  Primal.  obj: 0.0000000000e+00    nrm: 2e+01    Viol.  con: 2e-09    barvar: 0e+00  
+  Dual.    obj: 2.7315000325e-10    nrm: 2e-01    Viol.  con: 0e+00    barvar: 8e-10  
+Optimizer summary
+  Optimizer                 -                        time: 0.07    
+    Interior-point          - iterations : 7         time: 0.07    
+    Simplex                 - iterations : 0         time: 0.00    
+    Mixed integer           - relaxations: 0         time: 0.00    
+
+ 
+Residual norm: 7.1158e-09
+ 
+       cpusec: 0.0684
+         iter: 7
+    feasratio: 1.0015
+         dinf: 0
+         pinf: 0
+       numerr: 0
+       relres: 7.1158e-09
+          eta: 3.8804e-11
+
+
+% % Alternatively, uncomment to use pre-defined stability test
+% lpiscript(pie,'stability','light')                                    % YP, DJ, MMP, 11/21/2026
+
+
+echo off
+===== END DEMO1_stability_and_simulation: PASS 14.2 s, saved solution 
+
+===== BEGIN DEMO5_Hinf_optimal_estimator (head)
+
+% =============================================
+% === Declare the system of interest
+
+% % Declare system as PDE
+% Declare independent variables (time and space)
+pvar t s
+% Declare state, input, and output variables
+x = pde_var(1,s,[0,1]);   w = pde_var('in');     
+z = pde_var('out');       y = pde_var('sense');
+% Declare the sytem equations
+lam = 4;
+PDE = [diff(x,t) == diff(x,s,2) + lam*x + w;    % PDE
+       z == int(x,s,[0,1]) + w;                 % regulated output
+       y == subs(x,s,1);                        % observed output
+       subs(x,s,0) == 0;                        % first boundary condition
+       subs(diff(x,s),s,1) == 0];               % second boundary condition
+
+% Display the PDE
+display_PDE(PDE);
+
+  _t x(t,s) = ý_s x(t,s) + 4 * x(t,s) + w(t);
+
+  y(t) = x(t,1);
+
+  z(t) = [x(t,s)]ds + w(t);
+
+  0 = x(t,0);
+  0 = _s x(t,1);
+
+
+% % Convert PDE to PIE
+PIE = convert(PDE);
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s)    <--  (/s)ýx(t,s)
+
+ --- Conversion to PIE was successful --- 
+T = PIE.T;
+A = PIE.A;      C1 = PIE.C1;    C2 = PIE.C2;
+B1 = PIE.B1;    D11 = PIE.D11;  D21 = PIE.D21;
+
+
+% =============================================
+% === Declare the LPI
+
+% % Initialize LPI program
+prog = lpiprogram(PIE.vars,PIE.dom);                                        % YP, DJ, MMP, 11/21/2026
+
+% % Declare decision variables:
+% %   gam \in \R,     P:L2-->L2,    Z:\R-->L2
+% Scalar decision variable
+[prog,gam] = lpidecvar(prog,'gam');
+% Positive operator variable P>=0
+popts.sep = 0;                  % lower and upper kernels independent
+[prog,P] = poslpivar(prog,T,4,popts);   % P on the output spaces of T       % YP, DJ, MMP, 11/21/2026
+% Indefinite operator variable Z: \R-->L2
+[prog,Z] = lpivar(prog,C2',4);          % Z with the spaces of C2'          % YP, DJ, MMP, 11/21/2026
+
+% % Set inequality constraints:
+% %   Q <= 0
+Q = [-gam,              -D11',        -(P*B1+Z*D21)'*T;
+     -D11,              -gam,         C1;
+     -T'*(P*B1+Z*D21),  C1',          (P*A+Z*C2)'*T+T'*(P*A+Z*C2)];
+prog = lpi_ineq(prog,-Q);                                                   % YP, DJ, MMP, 11/21/2026
+ - lpi_ineq: 9320 decision variables in the certificate (Gram blocks [74 62], sized from 1 operator(s) of poslpivar); 12351 in the program.
+
+% % Set objective function:
+% %   min gam
+prog = lpisetobj(prog, gam);
+
+% % Solve and retrieve the solution
+prog_sol = lpisolve(prog);
+Size: 12351    232
+ 
+
+MOSEK Version 11.0.30 (Build date: 2025-11-17 21:19:36)
+Copyright (c) MOSEK ApS, Denmark WWW: mosek.com
+Platform: Windows/64-X86
+
+Problem
+  Name                   :                 
+  Objective sense        : minimize        
+  Type                   : CONIC (conic optimization problem)
+  Constraints            : 232             
+  Affine conic cons.     : 0               
+  Disjunctive cons.      : 0               
+  Cones                  : 0               
+  Scalar variables       : 6               
+  Matrix variables       : 3 (scalarized: 6268)
+  Integer variables      : 0               
+
+Optimizer started.
+Presolve started.
+Linear dependency checker started.
+Linear dependency checker terminated.
+Eliminator started.
+Freed constraints in eliminator : 0
+Eliminator terminated.
+Eliminator - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - primal attempts        : 1                 successes              : 1               
+Lin. dep.  - dual attempts          : 0                 successes              : 0               
+Lin. dep.  - primal deps.           : 0                 dual deps.             : 0               
+Presolve terminated. Time: 0.00    
+Optimizer  - threads                : 24              
+Optimizer  - solved problem         : the primal      
+Optimizer  - Constraints            : 232             
+Optimizer  - Cones                  : 1               
+Optimizer  - Scalar variables       : 7                 conic                  : 7               
+Optimizer  - Semi-definite variables: 3                 scalarized             : 6268            
+Factor     - setup time             : 0.00            
+Factor     - dense det. time        : 0.00              GP order time          : 0.00            
+Factor     - nonzeros before factor : 2.60e+04          after factor           : 2.60e+04        
+Factor     - dense dim.             : 0                 flops                  : 8.02e+07        
+Factor     - GP saved nzs           : 875               GP saved flops         : 2.29e+05        
+ITE PFEAS    DFEAS    GFEAS    PRSTATUS   POBJ              DOBJ              MU       TIME  
+0   3.7e+00  1.0e+00  1.0e+00  0.00e+00   0.000000000e+00   0.000000000e+00   1.0e+00  0.01  
+1   9.0e-01  2.5e-01  1.6e-01  4.06e-01   7.731948924e-01   8.605546865e-01   2.5e-01  0.02  
+2   2.4e-01  6.6e-02  1.7e-02  1.18e+00   8.284890776e-01   8.220384820e-01   6.6e-02  0.03  
+3   4.5e-02  1.2e-02  1.6e-03  1.01e+00   7.565922049e-01   7.596201980e-01   1.2e-02  0.04  
+4   1.2e-02  3.1e-03  2.6e-04  7.40e-01   7.235652507e-01   7.257832997e-01   3.1e-03  0.04  
+5   3.1e-03  8.4e-04  5.4e-05  3.45e-01   7.007857698e-01   7.031211161e-01   8.4e-04  0.05  
+6   8.9e-04  2.4e-04  1.0e-05  8.18e-01   6.900818644e-01   6.911887478e-01   2.4e-04  0.06  
+7   2.3e-04  6.3e-05  2.3e-06  2.84e-01   6.807413612e-01   6.817603419e-01   6.3e-05  0.07  
+8   6.6e-05  1.8e-05  4.3e-07  7.75e-01   6.763673065e-01   6.768401847e-01   1.8e-05  0.08  
+9   1.7e-05  4.6e-06  1.0e-07  2.22e-01   6.724260800e-01   6.728715505e-01   4.6e-06  0.09  
+10  4.6e-06  1.3e-06  1.8e-08  7.35e-01   6.706048052e-01   6.708018421e-01   1.3e-06  0.09  
+11  1.1e-06  3.0e-07  4.1e-09  2.14e-01   6.689875151e-01   6.691662270e-01   3.0e-07  0.10  
+12  3.0e-07  8.3e-08  7.7e-10  6.81e-01   6.682451134e-01   6.683296924e-01   8.3e-08  0.12  
+13  7.2e-08  2.0e-08  1.7e-10  1.93e-01   6.675996018e-01   6.676738133e-01   2.0e-08  0.12  
+14  2.0e-08  5.4e-09  3.2e-11  6.82e-01   6.673015782e-01   6.673362541e-01   5.4e-09  0.13  
+15  6.7e-09  1.8e-09  1.1e-11  1.97e-01   6.670869486e-01   6.671259120e-01   1.8e-09  0.15  
+16  2.1e-09  5.7e-10  2.2e-12  8.04e-01   6.669608826e-01   6.669757293e-01   5.7e-10  0.16  
+17  1.9e-09  5.2e-10  2.0e-12  2.93e-01   6.669543240e-01   6.669693171e-01   5.2e-10  0.18  
+18  1.9e-09  5.1e-10  2.0e-12  2.93e-01   6.669526327e-01   6.669676109e-01   5.1e-10  0.19  
+19  1.8e-09  4.9e-10  1.9e-12  2.71e-01   6.669490139e-01   6.669639682e-01   4.9e-10  0.20  
+20  1.7e-09  4.4e-10  1.7e-12  2.69e-01   6.669413799e-01   6.669562287e-01   4.4e-10  0.22  
+21  1.7e-09  4.4e-10  1.7e-12  2.69e-01   6.669413799e-01   6.669562287e-01   4.4e-10  0.25  
+22  1.7e-09  4.4e-10  1.7e-12  2.69e-01   6.669413799e-01   6.669562287e-01   4.4e-10  0.28  
+Optimizer terminated. Time: 0.31    
+
+
+Interior-point solution summary
+  Problem status  : PRIMAL_AND_DUAL_FEASIBLE
+  Solution status : OPTIMAL
+  Primal.  obj: 6.6694137992e-01    nrm: 7e+02    Viol.  con: 2e-06    var: 0e+00    barvar: 0e+00  
+  Dual.    obj: 6.6695622873e-01    nrm: 3e+08    Viol.  con: 0e+00    var: 7e-08    barvar: 7e-08  
+Optimizer summary
+  Optimizer                 -                        time: 0.31    
+    Interior-point          - iterations : 23        time: 0.31    
+    Simplex                 - iterations : 0         time: 0.00    
+    Mixed integer           - relaxations: 0         time: 0.00    
+
+ 
+Residual norm: 2.3539e-06
+ 
+       cpusec: 0.3074
+         iter: 23
+    feasratio: 0.2690
+         dinf: 0
+         pinf: 0
+       numerr: 0
+       relres: 2.3539e-06
+          eta: 2.3906e-10
+
+% Extract solved value of decision variables
+gam_val = double(lpigetsol(prog_sol,gam));                                  % YP, DJ, MMP, 11/21/2026
+Pval = lpigetsol(prog_sol,P);                                               % YP, DJ, MMP, 11/21/2026
+Zval = lpigetsol(prog_sol,Z);                                               % YP, DJ, MMP, 11/21/2026
+% Build optimal observer operator L
+opts.method='qp';                                                           % YP, DJ, MMP, 11/21/2026
+[Lval,~,~] = getObserver(Pval,Zval,opts);                                   % YP, DJ, MMP, 11/21/2026
+
+% % Construct the closed-loop PIE system
+% Declare Luenberger estimator with input y
+%   d/dt T*vhat(t,s) = (A+L*C2)*vhat(t,s) - Ly(t,s);
+%            zhat(t) = C1*vhat(t);
+% and take LFT with PIE
+PIE_est = pie_struct();                                                     % YP, DJ, MMP, 11/21/2026
+PIE_est.T = T;     PIE_est.A = A+Lval*C2;      PIE_est.Bw = -Lval;     PIE_est.Cz = C1; % YP, DJ, MMP, 11/21/2026
+PIE_est = initialize(PIE_est);                                              % YP, DJ, MMP, 11/21/2026
+PIE_CL = pielft(PIE,PIE_est);
+
+% % Alternatively, uncomment to use pre-defined functions
+% [prog, Lval, gam_val] = lpiscript(PIE,'hinf-observer','heavy');       % YP, DJ, MMP, 11/21/2026
+% PIE_CL = closedLoopPIE(PIE,Lval,'observer');
+
+
+% =============================================
+% === Simulate the system
+
+% % Declare initial values and disturbance
+syms st sx real
+uinput.ic = [-10*sx;        % actual initial PIE state value
+                 0];        % estimated initial PIE state value
+uinput.w = 2*sin(pi*st);
+
+% % Set options for discretization and simulation
+opts.plot = 'yes';  % plot solution
+opts.N = 8;         % expand using 8 Chebyshev polynomials
+opts.tf = 2;        % simulate up to t = 2
+opts.dt = 1e-3;     % use time step of 10^-3
+
+% % Simulate solution to the PIE with estimator.
+[solution,grid] = PIESIM(PIE_CL,opts,uinput);
+Warning: option  intScheme is not defined. Setting to a default value of 1
+Warning: option  Norder is not defined. Setting to a default value of 2
+Warning: option  ploteig is not defined. Setting to a default value of no
+Warning: option  ifexact is not defined. Setting to a default value of 0
+Solving PIE problem
+Setup completed: integrating in time
+Time integration scheme is numerically unstable for the given problem.
+This is likely because the underlying physical problem is unstable.
+Value of regulated finite-dimensional output 1 at a final time 2.000000 is  53.3541
+Value of regulated finite-dimensional output 2 at a final time 2.000000 is  53.3541
+% % Extract actual and estimated state and output at each time step.
+tval = solution.timedep.dtime;
+x_act = reshape(solution.timedep.primary{2}(:,1,:),opts.N+1,[]);
+x_est = reshape(solution.timedep.primary{2}(:,2,:),opts.N+1,[]);
+z_act = solution.timedep.regulated{1}(1,:);
+z_est = solution.timedep.regulated{1}(2,:);
+
+
+echo off
+===== END DEMO5_Hinf_optimal_estimator: PASS 4.7 s, saved solution 
+
+===== BEGIN DEMO6_Hinf_optimal_control (head)
+
+% =============================================
+% === Declare the system of interest
+
+% % Declare system as PDE
+% Declare independent variables (time and space)
+pvar t s
+% Declare state, input, and output variables
+x = pde_var('state',1,s,[0,1]);   
+z = pde_var('output',2);
+w = pde_var('input',1);          u = pde_var('control',1);
+% Declare the sytem equations
+lam = 5;
+PDE = [diff(x,t) == diff(x,s,2) + lam*x + s*w + s*u;
+       z == [int(x,s,[0,1])+w; u];
+       subs(x,s,0)==0;
+       subs(diff(x,s),s,1)==0];
+
+% Display the PDE
+display_PDE(PDE);
+
+  _t x(t,s) = ý_s x(t,s) + 5 * x(t,s) + C(s) * w(t) + C(s) * u(t);
+
+  z(t) = [C * x(t,s)]ds + C * w(t) + C * u(t);
+
+  0 = x(t,0);
+  0 = _s x(t,1);
+
+ Call "PDE.C{i,j}" to see the value of coefficients Cij as in the displayed equations.
+
+
+% % Convert PDE to PIE
+PIE = convert(PDE,'pie');
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s)    <--  (/s)ýx(t,s)
+
+ --- Conversion to PIE was successful --- 
+T = PIE.T;
+A = PIE.A;      C1 = PIE.C1;    B2 = PIE.B2;
+B1 = PIE.B1;    D11 = PIE.D11;  D12 = PIE.D12;
+
+
+% =============================================
+% === Declare the LPI
+
+% % Initialize LPI program
+prog = lpiprogram(PIE.vars,PIE.dom);                                        % YP, DJ, MMP, 11/21/2026
+
+% % Declare decision variables:
+% %   gam \in \R,     P:L2-->L2,    Z:\R-->L2
+% Scalar decision variable
+[prog,gam] = lpidecvar(prog,'gam');
+% Positive operator variable P>=0
+[prog,P] = poslpivar(prog,T',4);        % P on the input spaces of T        % YP, DJ, MMP, 11/21/2026
+% Enforce strict positivity P >= 1e-3
+P = P + 1e-3*eye_opvar(P);                                                  % YP, DJ, MMP, 11/21/2026
+% Indefinite operator variable Z: L2-->\R
+[prog,Z] = lpivar(prog,B2',2);          % Z with the spaces of B2'          % YP, DJ, MMP, 11/21/2026
+
+% % Set inequality constraints:
+% %   Q <= 0
+Q = [-gam*eye(2),       D11,    (C1*P+D12*Z)*(T');
+     D11',              -gam,   B1';
+     T*(C1*P+D12*Z)',   B1,     (A*P+B2*Z)*(T')+T*(A*P+B2*Z)'];
+prog = lpi_ineq(prog,-Q);                                                   % YP, DJ, MMP, 11/21/2026
+ - lpi_ineq: 9594 decision variables in the certificate (Gram blocks [75 63], sized from 1 operator(s) of poslpivar); 12623 in the program.
+
+% % Set objective function:
+% %   min gam
+prog = lpisetobj(prog, gam);
+
+% % Solve and retrieve the solution
+prog_sol = lpisolve(prog);
+Size: 12623    250
+ 
+
+MOSEK Version 11.0.30 (Build date: 2025-11-17 21:19:36)
+Copyright (c) MOSEK ApS, Denmark WWW: mosek.com
+Platform: Windows/64-X86
+
+Problem
+  Name                   :                 
+  Objective sense        : minimize        
+  Type                   : CONIC (conic optimization problem)
+  Constraints            : 250             
+  Affine conic cons.     : 0               
+  Disjunctive cons.      : 0               
+  Cones                  : 0               
+  Scalar variables       : 4               
+  Matrix variables       : 3 (scalarized: 6406)
+  Integer variables      : 0               
+
+Optimizer started.
+Presolve started.
+Linear dependency checker started.
+Linear dependency checker terminated.
+Eliminator started.
+Freed constraints in eliminator : 0
+Eliminator terminated.
+Eliminator - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - primal attempts        : 1                 successes              : 1               
+Lin. dep.  - dual attempts          : 0                 successes              : 0               
+Lin. dep.  - primal deps.           : 0                 dual deps.             : 0               
+Presolve terminated. Time: 0.00    
+Optimizer  - threads                : 24              
+Optimizer  - solved problem         : the primal      
+Optimizer  - Constraints            : 250             
+Optimizer  - Cones                  : 1               
+Optimizer  - Scalar variables       : 5                 conic                  : 5               
+Optimizer  - Semi-definite variables: 3                 scalarized             : 6406            
+Factor     - setup time             : 0.00            
+Factor     - dense det. time        : 0.00              GP order time          : 0.00            
+Factor     - nonzeros before factor : 2.97e+04          after factor           : 2.97e+04        
+Factor     - dense dim.             : 0                 flops                  : 8.41e+07        
+Factor     - GP saved nzs           : 1369              GP saved flops         : 4.31e+05        
+ITE PFEAS    DFEAS    GFEAS    PRSTATUS   POBJ              DOBJ              MU       TIME  
+0   3.7e+00  1.0e+00  1.0e+00  0.00e+00   0.000000000e+00   0.000000000e+00   1.0e+00  0.01  
+1   8.5e-01  2.3e-01  1.4e-01  4.06e-01   8.260881729e-01   8.848699551e-01   2.3e-01  0.02  
+2   2.0e-01  5.4e-02  1.4e-02  9.19e-01   1.016212395e+00   1.014854082e+00   5.4e-02  0.03  
+3   2.5e-02  6.8e-03  4.3e-04  1.21e+00   1.015148704e+00   1.011836254e+00   6.8e-03  0.04  
+4   4.3e-03  1.2e-03  2.8e-05  1.35e+00   1.003301819e+00   1.002856539e+00   1.2e-03  0.04  
+5   7.0e-04  1.9e-04  1.7e-06  1.19e+00   1.000994031e+00   1.000927632e+00   1.9e-04  0.05  
+6   1.2e-04  3.3e-05  1.2e-07  1.15e+00   1.000594636e+00   1.000583546e+00   3.3e-05  0.06  
+7   2.7e-05  7.3e-06  1.2e-08  1.11e+00   1.000526383e+00   1.000524109e+00   7.3e-06  0.07  
+8   3.5e-06  9.3e-07  5.6e-10  1.11e+00   1.000509705e+00   1.000509475e+00   9.3e-07  0.07  
+9   7.0e-07  1.9e-07  4.9e-11  1.10e+00   1.000507899e+00   1.000507852e+00   1.9e-07  0.08  
+10  1.0e-07  2.7e-08  2.7e-12  1.02e+00   1.000507502e+00   1.000507496e+00   2.7e-08  0.09  
+11  5.3e-08  1.5e-08  1.1e-12  9.47e-01   1.000507454e+00   1.000507450e+00   1.4e-08  0.10  
+Optimizer terminated. Time: 0.10    
+
+
+Interior-point solution summary
+  Problem status  : PRIMAL_AND_DUAL_FEASIBLE
+  Solution status : OPTIMAL
+  Primal.  obj: 1.0005074535e+00    nrm: 1e+00    Viol.  con: 3e-07    var: 0e+00    barvar: 0e+00  
+  Dual.    obj: 1.0005074502e+00    nrm: 9e+07    Viol.  con: 0e+00    var: 4e-09    barvar: 9e-09  
+Optimizer summary
+  Optimizer                 -                        time: 0.10    
+    Interior-point          - iterations : 11        time: 0.10    
+    Simplex                 - iterations : 0         time: 0.00    
+    Mixed integer           - relaxations: 0         time: 0.00    
+
+ 
+Residual norm: 3.3542e-07
+ 
+       cpusec: 0.1015
+         iter: 11
+    feasratio: 0.9473
+         dinf: 0
+         pinf: 0
+       numerr: 0
+       relres: 3.3542e-07
+          eta: 7.2799e-09
+
+% Extract solved value of decision variables
+gam_val = double(lpigetsol(prog_sol,gam));                                  % YP, DJ, MMP, 11/21/2026
+Pval = lpigetsol(prog_sol,P);                                               % YP, DJ, MMP, 11/21/2026
+Zval = lpigetsol(prog_sol,Z);                                               % YP, DJ, MMP, 11/21/2026
+% Build the optimal control operator K.
+[Kval,~,~] = getController(Pval,Zval);                                      % YP, DJ, MMP, 11/21/2026
+
+% % Construct the closed-loop PIE system
+%   d/dt T*v(t,s) = (A + B2*K)*v(t,s) + B1*w(t,s);
+%            z(t) = (C1 + D12*K)*v(t) + D11*w(t)
+PIE_CL = pie_struct();                                                      % YP, DJ, MMP, 11/21/2026
+PIE_CL.T = T;     PIE_CL.A = A+B2*Kval;     PIE_CL.Bw = B1;                 % YP, DJ, MMP, 11/21/2026
+PIE_CL.Cz = C1+D12*Kval;     PIE_CL.Dzw = D11;                              % YP, DJ, MMP, 11/21/2026
+PIE_CL = initialize(PIE_CL);                                                % YP, DJ, MMP, 11/21/2026
+
+% % Alternatively, uncomment to use pre-defined functions
+% [prog, Kval, gam_val] = lpiscript(PIE,'hinf-controller','heavy');     % YP, DJ, MMP, 11/21/2026
+% PIE_CL = closedLoopPIE(PIE,Kval);
+
+
+% =============================================
+% === Simulate the system
+
+% % Declare initial values and disturbance
+syms st sx real
+uinput.ic = sin(sx*pi/2);
+uinput.w = sin(pi*st)./(st+eps); 
+
+% % Set options for discretization and simulation
+opts.plot = 'yes';   % plot the solution
+opts.N = 16;        % expand using 16 Chebyshev polynomials
+opts.tf = 2;        % simulate up to t = 2
+opts.dt = 1e-2;     % use time step of 10^-2
+
+% % Perform the actual simulation
+% Simulate uncontrolled PIE and extract solution
+[solution_OL,grid] = PIESIM(PIE,opts,uinput);
+Warning: option  intScheme is not defined. Setting to a default value of 1
+Warning: option  Norder is not defined. Setting to a default value of 2
+Warning: option  ploteig is not defined. Setting to a default value of no
+Warning: option  ifexact is not defined. Setting to a default value of 0
+Solving PIE problem
+Signal type for control inputs is not defined. Defaulting to zero
+Setup completed: integrating in time
+Time integration scheme is numerically unstable for the given problem.
+This is likely because the underlying physical problem is unstable.
+Value of regulated finite-dimensional output 1 at a final time 2.000000 is  32.0844
+Value of regulated finite-dimensional output 2 at a final time 2.000000 is   0.0000
+tval = solution_OL.timedep.dtime;
+x_OL = reshape(solution_OL.timedep.primary{2}(:,1,:),opts.N+1,[]);
+z_OL = solution_OL.timedep.regulated{1}(1,:);
+% Simulate controlled PIE and extract solution
+[solution_CL,~] = PIESIM(PIE_CL,opts,uinput);
+Warning: option  intScheme is not defined. Setting to a default value of 1
+Warning: option  Norder is not defined. Setting to a default value of 2
+Warning: option  ploteig is not defined. Setting to a default value of no
+Warning: option  ifexact is not defined. Setting to a default value of 0
+Solving PIE problem
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+Value of regulated finite-dimensional output 1 at a final time 2.000000 is  -0.0000
+Value of regulated finite-dimensional output 2 at a final time 2.000000 is   0.0006
+x_CL = reshape(solution_CL.timedep.primary{2}(:,1,:),opts.N+1,[]);
+z_CL = solution_CL.timedep.regulated{1}(1,:);
+u_CL = solution_CL.timedep.regulated{1}(2,:);
+w = double(subs(uinput.w,st,tval));
+
+
+echo off
+===== END DEMO6_Hinf_optimal_control: PASS 3.1 s, saved solution_CL solution_OL 
+
+===== BEGIN DEMO7_observer_based_control (head)
+
+
+% =============================================
+% === Declare the system of interest
+
+% % Declare system as PDE
+% Declare independent variables (time and space)
+pvar t s
+% Declare state, input, and output variables
+x = pde_var('state',1,s,[0,1]);   
+w = pde_var('input',1);      u = pde_var('control',1);
+z = pde_var('output',2);     y = pde_var('sense',1);
+% Declare the sytem equations
+lam = 5;
+PDE = [diff(x,t) == diff(x,s,2) + lam*x + s*w + s*u;
+       z == [int(x,s,[0,1]); u];
+       y == subs(x,s,1);
+       subs(x,s,0)==0;
+       subs(diff(x,s),s,1)==0];
+
+% Display the PDE
+display_PDE(PDE);
+
+  _t x(t,s) = ý_s x(t,s) + 5 * x(t,s) + C(s) * w(t) + C(s) * u(t);
+
+  y(t) = x(t,1);
+
+  z(t) = [C * x(t,s)]ds + C * u(t);
+
+  0 = x(t,0);
+  0 = _s x(t,1);
+
+ Call "PDE.C{i,j}" to see the value of coefficients Cij as in the displayed equations.
+
+
+% % Convert PDE to PIE
+PIE = convert(PDE,'pie');
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s)    <--  (/s)ýx(t,s)
+
+ --- Conversion to PIE was successful --- 
+T = PIE.T;      
+A = PIE.A;      B1 = PIE.B1;    B2 = PIE.B2;
+C1 = PIE.C1;    D11 = PIE.D11;  D12 = PIE.D12;
+C2 = PIE.C2;    D21 = PIE.D21;  D22 = PIE.D22;
+
+
+% =============================================
+% === Declare the LPI
+
+% % Use the predefined Hinf control and estimator functions.
+% settings = lpisettings('heavy');                                          % YP, DJ, MMP, 11/21/2026 (was)
+settings = lpisettings('heavy');                                            % YP, DJ, MMP, 11/21/2026
+%   [prog_k, Kval, gam_co_val] = lpiscript(PIE,'hinf-controller',settings); % YP, DJ, MMP, 11/21/2026 (was)
+[prog_k, Kval, gam_co_val] = lpiscript(PIE,'hinf-controller',settings); % YP, DJ, MMP, 11/21/2026
+ - lpi_ineq: 1818 decision variables in the certificate (Gram blocks [33 27], sized from opts.like); 1945 in the program.
+Size: 1946   106
+ 
+
+MOSEK Version 11.0.30 (Build date: 2025-11-17 21:19:36)
+Copyright (c) MOSEK ApS, Denmark WWW: mosek.com
+Platform: Windows/64-X86
+
+Problem
+  Name                   :                 
+  Objective sense        : minimize        
+  Type                   : CONIC (conic optimization problem)
+  Constraints            : 106             
+  Affine conic cons.     : 0               
+  Disjunctive cons.      : 0               
+  Cones                  : 0               
+  Scalar variables       : 6               
+  Matrix variables       : 4 (scalarized: 1006)
+  Integer variables      : 0               
+
+Optimizer started.
+Presolve started.
+Linear dependency checker started.
+Linear dependency checker terminated.
+Eliminator started.
+Freed constraints in eliminator : 0
+Eliminator terminated.
+Eliminator - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - primal attempts        : 1                 successes              : 1               
+Lin. dep.  - dual attempts          : 0                 successes              : 0               
+Lin. dep.  - primal deps.           : 0                 dual deps.             : 0               
+Presolve terminated. Time: 0.00    
+Optimizer  - threads                : 24              
+Optimizer  - solved problem         : the primal      
+Optimizer  - Constraints            : 106             
+Optimizer  - Cones                  : 1               
+Optimizer  - Scalar variables       : 8                 conic                  : 7               
+Optimizer  - Semi-definite variables: 3                 scalarized             : 1005            
+Factor     - setup time             : 0.00            
+Factor     - dense det. time        : 0.00              GP order time          : 0.00            
+Factor     - nonzeros before factor : 5127              after factor           : 5586            
+Factor     - dense dim.             : 0                 flops                  : 2.37e+06        
+ITE PFEAS    DFEAS    GFEAS    PRSTATUS   POBJ              DOBJ              MU       TIME  
+0   2.0e+00  1.0e+00  1.0e+00  0.00e+00   0.000000000e+00   0.000000000e+00   1.0e+00  0.00  
+1   5.2e-01  2.5e-01  1.4e-01  7.83e-01   6.255558149e-01   6.583495324e-01   2.5e-01  0.00  
+2   1.6e-01  8.1e-02  3.2e-02  5.56e-01   9.428535737e-01   9.844561755e-01   8.1e-02  0.00  
+3   4.1e-02  2.0e-02  3.2e-03  9.97e-01   1.048983702e+00   1.048206423e+00   2.0e-02  0.01  
+4   1.2e-02  6.0e-03  5.7e-04  1.01e+00   1.018390441e+00   1.019222538e+00   6.0e-03  0.01  
+5   3.6e-03  1.8e-03  8.9e-05  1.05e+00   1.006157970e+00   1.006476632e+00   1.8e-03  0.01  
+6   7.6e-04  3.7e-04  8.1e-06  1.13e+00   1.002309980e+00   1.002327609e+00   3.7e-04  0.01  
+7   2.0e-04  9.7e-05  1.1e-06  1.05e+00   1.000684671e+00   1.000694762e+00   9.7e-05  0.01  
+8   3.2e-05  1.6e-05  6.4e-08  1.10e+00   1.000246603e+00   1.000246188e+00   1.6e-05  0.01  
+9   8.1e-06  4.0e-06  8.1e-09  1.07e+00   1.000157363e+00   1.000157266e+00   4.0e-06  0.01  
+10  1.9e-06  9.4e-07  8.9e-10  1.08e+00   1.000133838e+00   1.000133783e+00   9.4e-07  0.01  
+11  5.9e-07  2.9e-07  1.5e-10  1.05e+00   1.000128399e+00   1.000128381e+00   2.9e-07  0.02  
+12  1.1e-07  5.6e-08  1.1e-11  1.11e+00   1.000126605e+00   1.000126596e+00   5.6e-08  0.02  
+13  2.3e-08  1.1e-08  9.7e-13  1.06e+00   1.000126186e+00   1.000126185e+00   1.1e-08  0.02  
+Optimizer terminated. Time: 0.02    
+
+
+Interior-point solution summary
+  Problem status  : PRIMAL_AND_DUAL_FEASIBLE
+  Solution status : OPTIMAL
+  Primal.  obj: 1.0001261863e+00    nrm: 4e+00    Viol.  con: 3e-07    var: 0e+00    barvar: 0e+00  
+  Dual.    obj: 1.0001261849e+00    nrm: 2e+03    Viol.  con: 0e+00    var: 6e-09    barvar: 1e-08  
+Optimizer summary
+  Optimizer                 -                        time: 0.02    
+    Interior-point          - iterations : 13        time: 0.02    
+    Simplex                 - iterations : 0         time: 0.00    
+    Mixed integer           - relaxations: 0         time: 0.00    
+
+ 
+Residual norm: 3.0726e-07
+ 
+       cpusec: 0.0197
+         iter: 13
+    feasratio: 1.0641
+         dinf: 0
+         pinf: 0
+       numerr: 0
+       relres: 3.0726e-07
+          eta: 2.7068e-09
+
+  [Hinf_control] dw 0: optimal, residual 3.1e-07, eta 2.7e-09, objective 1.0001268, 1945 decision variables, 106 rows, build 0.3 s, solve 0.1 s
+  [Hinf_control] optimal: gamma 1.0001268 (certified: 1); gain class opvar
+%   [prog_l, Lval, gam_ob_val] = lpiscript(PIE,'hinf-observer',settings);   % YP, DJ, MMP, 11/21/2026 (was)
+[prog_l, Lval, gam_ob_val] = lpiscript(PIE,'hinf-observer',settings);       % YP, DJ, MMP, 11/21/2026
+ - lpi_ineq: 1818 decision variables in the certificate (Gram blocks [33 27], sized from opts.like); 1945 in the program.
+Size: 1946   105
+ 
+
+MOSEK Version 11.0.30 (Build date: 2025-11-17 21:19:36)
+Copyright (c) MOSEK ApS, Denmark WWW: mosek.com
+Platform: Windows/64-X86
+
+Problem
+  Name                   :                 
+  Objective sense        : minimize        
+  Type                   : CONIC (conic optimization problem)
+  Constraints            : 105             
+  Affine conic cons.     : 0               
+  Disjunctive cons.      : 0               
+  Cones                  : 0               
+  Scalar variables       : 6               
+  Matrix variables       : 4 (scalarized: 1006)
+  Integer variables      : 0               
+
+Optimizer started.
+Presolve started.
+Linear dependency checker started.
+Linear dependency checker terminated.
+Eliminator started.
+Freed constraints in eliminator : 0
+Eliminator terminated.
+Eliminator - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - primal attempts        : 1                 successes              : 1               
+Lin. dep.  - dual attempts          : 0                 successes              : 0               
+Lin. dep.  - primal deps.           : 0                 dual deps.             : 0               
+Presolve terminated. Time: 0.00    
+Optimizer  - threads                : 24              
+Optimizer  - solved problem         : the primal      
+Optimizer  - Constraints            : 105             
+Optimizer  - Cones                  : 1               
+Optimizer  - Scalar variables       : 8                 conic                  : 7               
+Optimizer  - Semi-definite variables: 3                 scalarized             : 1005            
+Factor     - setup time             : 0.00            
+Factor     - dense det. time        : 0.00              GP order time          : 0.00            
+Factor     - nonzeros before factor : 5067              after factor           : 5475            
+Factor     - dense dim.             : 0                 flops                  : 2.35e+06        
+ITE PFEAS    DFEAS    GFEAS    PRSTATUS   POBJ              DOBJ              MU       TIME  
+0   3.0e+00  1.0e+00  1.0e+00  0.00e+00   0.000000000e+00   0.000000000e+00   1.0e+00  0.00  
+1   7.8e-01  2.6e-01  9.7e-02  1.12e+00   4.225948595e-01   3.386553232e-01   2.6e-01  0.00  
+2   2.6e-01  8.6e-02  2.0e-02  1.23e+00   2.744878680e-01   2.587905647e-01   8.6e-02  0.00  
+3   8.0e-02  2.6e-02  4.4e-03  7.88e-01   2.127953840e-01   2.144483039e-01   2.6e-02  0.01  
+4   2.2e-02  7.4e-03  8.5e-04  6.23e-01   1.712173610e-01   1.751561538e-01   7.4e-03  0.01  
+5   7.9e-03  2.6e-03  2.6e-04  4.23e-01   1.181740365e-01   1.232753186e-01   2.6e-03  0.01  
+6   2.7e-03  8.9e-04  6.5e-05  6.04e-01   9.520794916e-02   9.839217207e-02   8.9e-04  0.01  
+7   1.0e-03  3.4e-04  2.4e-05  3.01e-01   6.282053453e-02   6.645598360e-02   3.4e-04  0.01  
+8   2.9e-04  9.5e-05  4.6e-06  5.70e-01   4.708679702e-02   4.893285991e-02   9.5e-05  0.01  
+9   9.5e-05  3.1e-05  1.4e-06  3.10e-01   3.048803013e-02   3.233578822e-02   3.1e-05  0.01  
+10  2.9e-05  9.6e-06  3.2e-07  5.57e-01   2.287626916e-02   2.385586758e-02   9.6e-06  0.01  
+11  1.1e-05  3.6e-06  1.2e-07  2.65e-01   1.510997475e-02   1.614496022e-02   3.6e-06  0.02  
+12  3.0e-06  9.7e-07  2.2e-08  5.78e-01   1.075322794e-02   1.122199234e-02   9.7e-07  0.02  
+13  9.7e-07  3.2e-07  6.6e-09  3.53e-01   6.868943580e-03   7.280039006e-03   3.2e-07  0.02  
+14  2.9e-07  9.7e-08  1.4e-09  5.43e-01   5.001499097e-03   5.218988643e-03   9.7e-08  0.02  
+15  1.2e-07  3.9e-08  5.9e-10  2.68e-01   3.396887965e-03   3.622073770e-03   3.9e-08  0.02  
+16  3.1e-08  1.0e-08  1.0e-10  5.56e-01   2.369302543e-03   2.472278464e-03   1.0e-08  0.02  
+17  1.1e-08  3.5e-09  3.3e-11  3.50e-01   1.525465687e-03   1.615421408e-03   3.5e-09  0.02  
+18  3.2e-09  1.1e-09  7.3e-12  5.10e-01   1.103631513e-03   1.152760775e-03   1.0e-09  0.03  
+19  2.2e-09  4.2e-10  3.0e-12  2.37e-01   7.491120103e-04   8.013738606e-04   4.1e-10  0.03  
+20  6.7e-10  2.4e-10  5.1e-13  5.36e-01   5.142780497e-04   5.379602926e-04   1.0e-10  0.03  
+21  2.1e-10  7.6e-11  1.5e-13  3.53e-01   3.271907446e-04   3.473028980e-04   3.3e-11  0.03  
+22  6.1e-11  2.4e-11  3.4e-14  5.11e-01   2.377049289e-04   2.488449451e-04   1.0e-11  0.03  
+23  6.1e-11  2.4e-11  3.4e-14  5.11e-01   2.377049289e-04   2.488449451e-04   1.0e-11  0.04  
+24  6.1e-11  2.4e-11  3.4e-14  5.11e-01   2.377049289e-04   2.488449451e-04   1.0e-11  0.05  
+Optimizer terminated. Time: 0.05    
+
+
+Interior-point solution summary
+  Problem status  : UNKNOWN
+  Solution status : UNKNOWN
+  Primal.  obj: 2.3770492890e-04    nrm: 5e+03    Viol.  con: 3e-07    var: 0e+00    barvar: 0e+00  
+  Dual.    obj: 2.4884494513e-04    nrm: 6e+05    Viol.  con: 0e+00    var: 1e-08    barvar: 2e-08  
+Optimizer summary
+  Optimizer                 -                        time: 0.05    
+    Interior-point          - iterations : 25        time: 0.05    
+    Simplex                 - iterations : 0         time: 0.00    
+    Mixed integer           - relaxations: 0         time: 0.00    
+
+ 
+Residual norm: 3.0995e-07
+ 
+       cpusec: 0.0538
+         iter: 25
+    feasratio: 0.5115
+         dinf: 0
+         pinf: 0
+       numerr: 2
+       relres: 3.0995e-07
+          eta: 9.4556e-12
+
+  [Hinf_estimator] dw 0: unknown, residual 3.1e-07, eta 9.5e-12, objective 0.00026576233, 1945 decision variables, 105 rows, build 0.3 s, solve 0.1 s
+ - lpi_ineq: 2610 decision variables in the certificate (Gram blocks [39 33], sized from opts.like); 2737 in the program.
+Size: 2738   119
+ 
+
+MOSEK Version 11.0.30 (Build date: 2025-11-17 21:19:36)
+Copyright (c) MOSEK ApS, Denmark WWW: mosek.com
+Platform: Windows/64-X86
+
+Problem
+  Name                   :                 
+  Objective sense        : minimize        
+  Type                   : CONIC (conic optimization problem)
+  Constraints            : 119             
+  Affine conic cons.     : 0               
+  Disjunctive cons.      : 0               
+  Cones                  : 0               
+  Scalar variables       : 6               
+  Matrix variables       : 4 (scalarized: 1408)
+  Integer variables      : 0               
+
+Optimizer started.
+Presolve started.
+Linear dependency checker started.
+Linear dependency checker terminated.
+Eliminator started.
+Freed constraints in eliminator : 0
+Eliminator terminated.
+Eliminator - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - primal attempts        : 1                 successes              : 1               
+Lin. dep.  - dual attempts          : 0                 successes              : 0               
+Lin. dep.  - primal deps.           : 0                 dual deps.             : 0               
+Presolve terminated. Time: 0.00    
+Optimizer  - threads                : 24              
+Optimizer  - solved problem         : the primal      
+Optimizer  - Constraints            : 119             
+Optimizer  - Cones                  : 1               
+Optimizer  - Scalar variables       : 8                 conic                  : 7               
+Optimizer  - Semi-definite variables: 3                 scalarized             : 1407            
+Factor     - setup time             : 0.00            
+Factor     - dense det. time        : 0.00              GP order time          : 0.00            
+Factor     - nonzeros before factor : 6581              after factor           : 7036            
+Factor     - dense dim.             : 0                 flops                  : 4.33e+06        
+ITE PFEAS    DFEAS    GFEAS    PRSTATUS   POBJ              DOBJ              MU       TIME  
+0   3.0e+00  1.0e+00  1.0e+00  0.00e+00   0.000000000e+00   0.000000000e+00   1.0e+00  0.00  
+1   7.9e-01  2.6e-01  9.8e-02  1.13e+00   4.195875729e-01   3.357524339e-01   2.6e-01  0.00  
+2   2.6e-01  8.7e-02  2.0e-02  1.23e+00   2.722396278e-01   2.563850167e-01   8.7e-02  0.01  
+3   7.8e-02  2.6e-02  4.2e-03  7.99e-01   2.077874230e-01   2.094929573e-01   2.6e-02  0.01  
+4   2.2e-02  7.3e-03  8.4e-04  6.24e-01   1.677937662e-01   1.716377335e-01   7.3e-03  0.01  
+5   8.2e-03  2.7e-03  2.7e-04  4.22e-01   1.172779009e-01   1.222898020e-01   2.7e-03  0.01  
+6   2.8e-03  9.2e-04  6.7e-05  6.06e-01   9.420656393e-02   9.733529391e-02   9.2e-04  0.01  
+7   1.1e-03  3.6e-04  2.5e-05  3.04e-01   6.328596574e-02   6.684607097e-02   3.6e-04  0.01  
+8   2.9e-04  9.7e-05  4.7e-06  5.44e-01   4.655381220e-02   4.841516164e-02   9.7e-05  0.01  
+9   1.0e-04  3.3e-05  1.5e-06  3.16e-01   3.078380906e-02   3.260389595e-02   3.3e-05  0.01  
+10  3.1e-05  1.0e-05  3.4e-07  5.37e-01   2.294425772e-02   2.393671053e-02   1.0e-05  0.02  
+11  1.2e-05  4.0e-06  1.4e-07  2.56e-01   1.535408396e-02   1.640717760e-02   4.0e-06  0.02  
+12  3.2e-06  1.1e-06  2.4e-08  5.71e-01   1.083562545e-02   1.130852454e-02   1.1e-06  0.02  
+13  1.1e-06  3.5e-07  7.3e-09  3.60e-01   6.988515255e-03   7.398012739e-03   3.5e-07  0.02  
+14  3.2e-07  1.1e-07  1.6e-09  5.32e-01   5.063624533e-03   5.283106967e-03   1.1e-07  0.02  
+15  1.3e-07  4.4e-08  6.6e-10  2.69e-01   3.461120618e-03   3.687260768e-03   4.4e-08  0.02  
+16  3.5e-08  1.1e-08  1.2e-10  5.50e-01   2.402768059e-03   2.506519818e-03   1.1e-08  0.03  
+17  1.2e-08  4.0e-09  3.8e-11  3.54e-01   1.558187561e-03   1.648611434e-03   3.9e-09  0.03  
+18  3.6e-09  1.2e-09  8.4e-12  5.09e-01   1.128030306e-03   1.177649280e-03   1.2e-09  0.03  
+19  2.1e-09  5.0e-10  3.5e-12  2.40e-01   7.681086787e-04   8.207987656e-04   4.8e-10  0.03  
+20  5.3e-10  1.2e-10  5.9e-13  5.31e-01   5.258280030e-04   5.498342520e-04   1.2e-10  0.03  
+21  1.7e-10  4.4e-10  1.7e-13  3.53e-01   3.354510393e-04   3.558528081e-04   3.8e-11  0.04  
+22  5.2e-11  1.4e-10  4.0e-14  5.10e-01   2.441386726e-04   2.554992363e-04   1.2e-11  0.04  
+23  2.6e-11  5.5e-11  1.7e-14  2.26e-01   1.668832771e-04   1.791150792e-04   4.9e-12  0.04  
+24  2.6e-11  5.5e-11  1.7e-14  2.26e-01   1.668832771e-04   1.791150792e-04   4.9e-12  0.05  
+25  2.6e-11  5.5e-11  1.7e-14  2.26e-01   1.668832771e-04   1.791150792e-04   4.9e-12  0.06  
+26  2.6e-11  5.5e-11  1.7e-14  9.99e-01   1.668695108e-04   1.790992043e-04   4.9e-12  0.06  
+27  2.6e-11  5.5e-11  1.7e-14  9.99e-01   1.668626285e-04   1.790912679e-04   4.9e-12  0.07  
+28  2.6e-11  5.5e-11  1.7e-14  9.99e-01   1.668609080e-04   1.790892839e-04   4.9e-12  0.07  
+Optimizer terminated. Time: 0.08    
+
+
+Interior-point solution summary
+  Problem status  : UNKNOWN
+  Solution status : UNKNOWN
+  Primal.  obj: 1.6686090802e-04    nrm: 7e+03    Viol.  con: 2e-07    var: 0e+00    barvar: 0e+00  
+  Dual.    obj: 1.7908928392e-04    nrm: 4e+04    Viol.  con: 0e+00    var: 8e-09    barvar: 9e-08  
+Optimizer summary
+  Optimizer                 -                        time: 0.08    
+    Interior-point          - iterations : 29        time: 0.08    
+    Simplex                 - iterations : 0         time: 0.00    
+    Mixed integer           - relaxations: 0         time: 0.00    
+
+ 
+Residual norm: 2.3814e-07
+ 
+       cpusec: 0.0814
+         iter: 29
+    feasratio: 0.9994
+         dinf: 0
+         pinf: 0
+       numerr: 2
+       relres: 2.3814e-07
+          eta: 3.9466e-12
+
+  [Hinf_estimator] dw 1: unknown, residual 2.4e-07, eta 3.9e-12, objective 0.00018655627, 2737 decision variables, 119 rows, build 0.2 s, solve 0.1 s
+  [Hinf_estimator] unknown: gamma 0.00018655627 (certified: 0); gain class opvar
+
+% % Construct the closed-loop PIE system
+% Declare Luenberger estimator with input y and output u
+%   d/dt T*vhat(t,s) = (A+L*C2)*vhat(t,s) - Ly(t,s);
+%            zhat(t) = C1*vhat(t);
+%               u(t) = K*vhat(t);
+% and take LFT with PIE
+% Lval = op2copvar_sop(Lval);     Kval = op2copvar_sop(Kval);     % the gains as containers % MMP, 11/26/2026 (was)
+% Lval and Kval are containers as lpiscript returns them                % MMP, 11/26/2026
+Sel = mat2opvar([1,0],struct('out',1,'in',2),struct('out',{{{}}},'in',{{{}}}),struct('vars',{C1.vars},'dom',C1.dom));        % first output % YP, DJ, MMP, 11/21/2026
+%   PIE_est = piess(T,A+Lval*C2,-Lval,{C1(1,:);Kval});                      % YP, DJ, MMP, 11/21/2026 (was)
+PIE_est = piess(T,A+Lval*C2,-Lval,{Sel*C1;Kval});                           % YP, DJ, MMP, 11/21/2026
+PIE_CL = pielft(PIE,PIE_est);
+
+
+% =============================================
+% === Simulate the system
+
+% % Declare initial values and disturbance
+syms st sx real
+uinput.ic = [-10*sx; 0];
+uinput.w = 10*exp(-st);
+
+% % Set options for discretization and simulation
+opts.plot = 'yes';   % plot the solution
+opts.N = 8;         % Expand using 8 Chebyshev polynomials
+opts.tf = 2;        % Simulate up to t = 2
+opts.dt = 1e-2;     % Use time step of 10^-2
+
+% % Perform the actual simulation
+% Simulate uncontrolled PIE and extract solution
+[solution_OL,grid] = PIESIM(PIE,opts,uinput);
+Warning: option  intScheme is not defined. Setting to a default value of 1
+Warning: option  Norder is not defined. Setting to a default value of 2
+Warning: option  ploteig is not defined. Setting to a default value of no
+Warning: option  ifexact is not defined. Setting to a default value of 0
+Solving PIE problem
+Signal type for control inputs is not defined. Defaulting to zero
+Warning: Number of initial conditions on PIE states is greater than the number of PIE states
+Extra initial conditions will be ignored
+Setup completed: integrating in time
+Time integration scheme is numerically unstable for the given problem.
+This is likely because the underlying physical problem is unstable.
+Value of regulated finite-dimensional output 1 at a final time 2.000000 is 563.3488
+Value of regulated finite-dimensional output 2 at a final time 2.000000 is   0.0000
+Value of observed finite-dimensional output 1 at a final time 2.000000 is 884.9172
+tval = solution_OL.timedep.dtime;
+x_OL = reshape(solution_OL.timedep.primary{2}(:,1,:),opts.N+1,[]);
+z_OL = solution_OL.timedep.regulated{1}(1,:);
+% Simulate controlled PIE and extract solution
+[solution_CL,~] = PIESIM(PIE_CL,opts,uinput);
+Warning: option  intScheme is not defined. Setting to a default value of 1
+Warning: option  Norder is not defined. Setting to a default value of 2
+Warning: option  ploteig is not defined. Setting to a default value of no
+Warning: option  ifexact is not defined. Setting to a default value of 0
+Solving PIE problem
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+Value of regulated finite-dimensional output 1 at a final time 2.000000 is   0.0000
+Value of regulated finite-dimensional output 2 at a final time 2.000000 is  -1.3536
+Value of regulated finite-dimensional output 3 at a final time 2.000000 is   0.0000
+x_CL = reshape(solution_CL.timedep.primary{2}(:,1,:),opts.N+1,[]);
+xhat_CL = reshape(solution_CL.timedep.primary{2}(:,2,:),opts.N+1,[]);
+z_CL = solution_CL.timedep.regulated{1}(1,:);
+zhat_CL = solution_CL.timedep.regulated{1}(3,:);
+u_CL = solution_CL.timedep.regulated{1}(2,:);
+w = double(subs(uinput.w,st,tval));
+
+
+echo off
+===== END DEMO7_observer_based_control: PASS 2.9 s, saved solution_CL solution_OL 
+
+===== BEGIN DEMO9_L2_gain_analysis (head)
+
+% =============================================
+% === Declare the system of interest
+
+% % Declare system as PDE
+% Declare independent variables (time and space)
+pvar s1 s2 t
+% Declare state, input, and output variables
+a = 0;      b = 1;
+c = 0;      d = 1;
+x = pde_var('state',[s1;s2],[a,b;c,d]);
+w = pde_var('in');
+z = pde_var('out');
+% Declare the sytem equations
+lam = 5;
+PDE = [diff(x,t) == diff(x,s1,2) +diff(x,s2,2) + lam*x + w;
+       z == int(x,[s1;s2],[a,b;c,d]);
+       subs(x,s1,a)==0;
+       subs(x,s1,b)==0;
+       subs(x,s2,c)==0;
+       subs(diff(x,s2),s2,d)==0];
+% Initialize and display the PDE
+PDE = initialize(PDE);
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 1 exogenous input: 
+ w(t),    of size 1;
+
+Encountered 1 regulated output: 
+ z(t),    of size 1;
+
+Encountered 4 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+display_PDE(PDE);
+
+  _t x(t,s,s) = ý_s x(t,s,s) + ý_s x(t,s,s) + 5 * x(t,s,s) + w(t);
+
+  z(t) = [x(t,s,s)]ds ds;
+
+  0 = x(t,0,s);
+  0 = x(t,1,s);
+  0 = x(t,s,0);
+  0 = _s x(t,s,1);
+
+
+% % Convert PDE to PIE
+PIE = convert(PDE);
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s,s)   <--  (/s)ý(/s)ýx(t,s,s)
+
+ --- Conversion to PIE was successful --- 
+T = PIE.T;
+A = PIE.A;     C = PIE.C1;
+B = PIE.B1;    D = PIE.D11;
+
+
+% =============================================
+% === Simulate the system
+
+% % Declare initial values and disturbance
+syms st sx sy real
+uinput.ic = 0;
+uinput.w = 20*sin(pi*st)*exp(-st/2);
+
+% % Set options for discretization and simulation
+opts.plot = 'yes';  % plot the final solution
+opts.N = 8;         % Expand using 8x8 Chebyshev polynomials
+opts.tf = 10;       % Simulate up to t = 10
+opts.dt = 1e-2;     % Use time step of 10^-2
+
+% % Perform the actual simulation
+[solution,grid] = PIESIM(PDE,opts,uinput);
+Warning: option  intScheme is not defined. Setting to a default value of 1
+Warning: option  Norder is not defined. Setting to a default value of 2
+Warning: option  ploteig is not defined. Setting to a default value of no
+Warning: option  ifexact is not defined. Setting to a default value of 0
+Solving PDE problem
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 1 exogenous input: 
+ w(t),    of size 1;
+
+Encountered 1 regulated output: 
+ z(t),    of size 1;
+
+Encountered 4 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+
+The order of the state components x has not changed.
+
+The order of the exogenous inputs w has not changed.
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s,s)   <--  (/s)ý(/s)ýx(t,s,s)
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+Value of regulated output 1 at a final time 10.000000 is  -0.0050
+tval = solution.timedep.dtime;
+x = reshape(solution.timedep.primary{4}(:,:,1,:),opts.N+1,opts.N+1,[]);
+z = solution.timedep.regulated{1}(1,:);
+w = double(subs(uinput.w,st,tval));
+
+
+% =============================================
+% === Declare the LPI
+
+% % Initialize LPI program
+prog = lpiprogram(PIE.vars,PIE.dom);                                        % YP, DJ, MMP, 11/21/2026
+
+% % Declare decision variables:
+% %   gam \in \R,     P:L2-->L2,    Z:\R-->L2
+% Scalar decision variable
+[prog,gam] = lpidecvar(prog,'gam');
+% Positive operator variable P>=0
+[prog,P] = poslpivar(prog,T,1);         % P on the output spaces of T       % YP, DJ, MMP, 11/21/2026
+
+% % Set inequality constraints:
+% %   Q <= 0
+Q = [-gam,        D',      (P*B)'*T;
+     D,           -gam,    C;
+     T'*(P*B),    C',     (P*A)'*T+T'*(P*A)];
+prog = lpi_ineq(prog,-Q);                                                   % YP, DJ, MMP, 11/21/2026
+ - lpi_ineq: 191540 decision variables in the certificate (Gram blocks [326 146 146 146 146], sized from 1 operator(s) of poslpivar); 201541 in the program.
+
+% % Set objective function:
+% %   min gam
+prog = lpisetobj(prog, gam);
+
+% % Solve and retrieve the solution
+prog_sol = lpisolve(prog);
+Size: 201541    4983
+ 
+
+MOSEK Version 11.0.30 (Build date: 2025-11-17 21:19:36)
+Copyright (c) MOSEK ApS, Denmark WWW: mosek.com
+Platform: Windows/64-X86
+
+Problem
+  Name                   :                 
+  Objective sense        : minimize        
+  Type                   : CONIC (conic optimization problem)
+  Constraints            : 4983            
+  Affine conic cons.     : 0               
+  Disjunctive cons.      : 0               
+  Cones                  : 0               
+  Scalar variables       : 1               
+  Matrix variables       : 6 (scalarized: 101275)
+  Integer variables      : 0               
+
+Optimizer started.
+Presolve started.
+Linear dependency checker started.
+Linear dependency checker terminated.
+Eliminator started.
+Freed constraints in eliminator : 0
+Eliminator terminated.
+Eliminator - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - primal attempts        : 1                 successes              : 1               
+Lin. dep.  - dual attempts          : 0                 successes              : 0               
+Lin. dep.  - primal deps.           : 0                 dual deps.             : 0               
+Presolve terminated. Time: 0.00    
+Optimizer  - threads                : 24              
+Optimizer  - solved problem         : the primal      
+Optimizer  - Constraints            : 4417            
+Optimizer  - Cones                  : 1               
+Optimizer  - Scalar variables       : 2                 conic                  : 2               
+Optimizer  - Semi-definite variables: 6                 scalarized             : 101275          
+Factor     - setup time             : 0.55            
+Factor     - dense det. time        : 0.00              GP order time          : 0.00            
+Factor     - nonzeros before factor : 8.71e+06          after factor           : 8.71e+06        
+Factor     - dense dim.             : 0                 flops                  : 4.99e+10        
+Factor     - GP saved nzs           : 1.04e+06          GP saved flops         : 6.91e+09        
+ITE PFEAS    DFEAS    GFEAS    PRSTATUS   POBJ              DOBJ              MU       TIME  
+0   7.0e+00  1.0e+00  1.0e+00  0.00e+00   0.000000000e+00   0.000000000e+00   1.0e+00  0.84  
+1   1.7e+00  2.4e-01  6.9e-02  2.22e+00   9.172207641e-02   7.119848828e-02   2.4e-01  2.18  
+2   3.0e-01  4.2e-02  6.1e-03  9.78e-01   1.357979806e-01   1.349887097e-01   4.2e-02  3.16  
+3   4.3e-02  6.2e-03  4.4e-04  6.01e-01   1.152456372e-01   1.159401133e-01   6.2e-03  4.17  
+4   3.1e-02  4.4e-03  2.6e-04  6.78e-01   1.177465421e-01   1.180701963e-01   4.4e-03  4.98  
+5   6.2e-03  8.9e-04  2.3e-05  6.62e-01   1.246243011e-01   1.245420168e-01   8.9e-04  6.10  
+6   1.2e-03  1.7e-04  2.2e-06  9.07e-01   1.222741649e-01   1.222704445e-01   1.7e-04  7.15  
+7   4.4e-04  6.3e-05  5.2e-07  8.18e-01   1.209334503e-01   1.209355218e-01   6.3e-05  8.46  
+8   8.3e-05  1.2e-05  4.2e-08  7.96e-01   1.194810631e-01   1.194804525e-01   1.2e-05  9.44  
+9   3.3e-05  4.8e-06  1.2e-08  8.94e-01   1.192146464e-01   1.192149842e-01   4.8e-06  10.19 
+10  2.1e-05  3.0e-06  6.0e-09  9.06e-01   1.190936044e-01   1.190939518e-01   3.0e-06  10.91 
+11  2.8e-06  4.0e-07  2.5e-10  9.41e-01   1.189214842e-01   1.189213825e-01   4.0e-07  11.87 
+12  5.0e-07  7.2e-08  2.3e-11  9.37e-01   1.188914043e-01   1.188914106e-01   6.9e-08  13.20 
+13  1.2e-07  1.8e-08  3.3e-12  7.69e-01   1.188805663e-01   1.188805762e-01   1.6e-08  14.00 
+14  6.0e-08  9.4e-09  1.4e-12  5.72e-01   1.188775008e-01   1.188775125e-01   7.8e-09  14.92 
+15  2.8e-08  5.1e-09  5.1e-13  6.34e-01   1.188751108e-01   1.188751202e-01   3.5e-09  15.76 
+16  2.7e-08  5.0e-09  5.0e-13  9.88e-01   1.188750524e-01   1.188750617e-01   3.5e-09  17.15 
+17  2.7e-08  5.0e-09  5.0e-13  9.87e-01   1.188750479e-01   1.188750572e-01   3.5e-09  18.08 
+18  2.7e-08  5.0e-09  5.0e-13  9.87e-01   1.188750457e-01   1.188750549e-01   3.5e-09  19.04 
+19  2.7e-08  5.0e-09  5.0e-13  9.87e-01   1.188750457e-01   1.188750549e-01   3.5e-09  20.18 
+20  2.7e-08  5.1e-09  5.0e-13  1.00e+00   1.188750455e-01   1.188750547e-01   3.5e-09  21.22 
+21  2.7e-08  5.1e-09  5.0e-13  1.00e+00   1.188750455e-01   1.188750547e-01   3.5e-09  22.33 
+Optimizer terminated. Time: 23.54   
+
+
+Interior-point solution summary
+  Problem status  : PRIMAL_AND_DUAL_FEASIBLE
+  Solution status : OPTIMAL
+  Primal.  obj: 1.1887504551e-01    nrm: 2e+01    Viol.  con: 2e-07    var: 0e+00    barvar: 0e+00  
+  Dual.    obj: 1.1887505472e-01    nrm: 4e+04    Viol.  con: 0e+00    var: 8e-09    barvar: 1e-08  
+Optimizer summary
+  Optimizer                 -                        time: 23.54   
+    Interior-point          - iterations : 22        time: 23.54   
+    Simplex                 - iterations : 0         time: 0.00    
+    Mixed integer           - relaxations: 0         time: 0.00    
+
+ 
+Residual norm: 6.7873e-07
+ 
+       cpusec: 23.5429
+         iter: 22
+    feasratio: 1.0000
+         dinf: 0
+         pinf: 0
+       numerr: 0
+       relres: 6.7873e-07
+          eta: 9.8275e-10
+
+% Extract solved value of decision variable
+gam_val = double(lpigetsol(prog_sol,gam));                                  % YP, DJ, MMP, 11/21/2026
+
+% % Alternatively, uncomment to use pre-defined executive
+% [prog, ~, gam_val] = lpiscript(PIE,'l2gain','stripped');              % YP, DJ, MMP, 11/21/2026
+
+
+echo off
+
+ If successful, 0.09397898 is an upper bound on the L2-gain from disturbance to output for the 2D reaction-diffusion equation.
+ The true value of the L2-gain for this system with lam=5 and on [0,1]^2 is known to be roughly 0.09397.
+===== END DEMO9_L2_gain_analysis: PASS 34.6 s, saved solution 
+
+===== BEGIN DEMO13_Hinf_OFcontrol (head)
+
+Encountered 1 state component: 
+ x(t,s),    of size 1, differentiable up to order (2) in variables (s);
+
+Encountered 1 actuator input: 
+ u(t),    of size 1;
+
+Encountered 2 exogenous inputs: 
+ w(t),    of size 1;
+ w(t),    of size 1;
+
+Encountered 1 observed output: 
+ y(t),    of size 1;
+
+Encountered 1 regulated output: 
+ z(t),    of size 2;
+
+Encountered 2 boundary conditions: 
+ F(t) = 0, of size 1;
+ F(t) = 0, of size 1;
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s)    <--  (/s)ýx(t,s)
+
+ --- Conversion to PIE was successful --- 
+ - lpi_ineq: 4985 decision variables in the certificate (Gram blocks [56 43], sized from opts.like); 5322 in the program.
+ - lpi_ineq: 4900 decision variables in the certificate (Gram blocks [56 42], sized from opts.like); 10222 in the program.
+Size: 10223    724
+ 
+
+MOSEK Version 11.0.30 (Build date: 2025-11-17 21:19:36)
+Copyright (c) MOSEK ApS, Denmark WWW: mosek.com
+Platform: Windows/64-X86
+
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #2 (nearly) zero elements are specified in sparse col '' (53) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #1 (nearly) zero elements are specified in sparse col '' (54) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #1 (nearly) zero elements are specified in sparse col '' (57) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #2 (nearly) zero elements are specified in sparse col '' (61) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #2 (nearly) zero elements are specified in sparse col '' (65) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #2 (nearly) zero elements are specified in sparse col '' (69) of matrix 'A'.
+Problem
+  Name                   :                 
+  Objective sense        : minimize        
+  Type                   : CONIC (conic optimization problem)
+  Constraints            : 724             
+  Affine conic cons.     : 0               
+  Disjunctive cons.      : 0               
+  Cones                  : 0               
+  Scalar variables       : 137             
+  Matrix variables       : 7 (scalarized: 5152)
+  Integer variables      : 0               
+
+Optimizer started.
+Presolve started.
+Linear dependency checker started.
+Linear dependency checker terminated.
+Eliminator started.
+Freed constraints in eliminator : 4
+Eliminator terminated.
+Eliminator - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - primal attempts        : 1                 successes              : 1               
+Lin. dep.  - dual attempts          : 0                 successes              : 0               
+Lin. dep.  - primal deps.           : 1                 dual deps.             : 0               
+Presolve terminated. Time: 0.00    
+Optimizer  - threads                : 24              
+Optimizer  - solved problem         : the primal      
+Optimizer  - Constraints            : 576             
+Optimizer  - Cones                  : 1               
+Optimizer  - Scalar variables       : 64                conic                  : 63              
+Optimizer  - Semi-definite variables: 6                 scalarized             : 5151            
+Factor     - setup time             : 0.01            
+Factor     - dense det. time        : 0.00              GP order time          : 0.00            
+Factor     - nonzeros before factor : 7.34e+04          after factor           : 7.38e+04        
+Factor     - dense dim.             : 0                 flops                  : 3.84e+07        
+ITE PFEAS    DFEAS    GFEAS    PRSTATUS   POBJ              DOBJ              MU       TIME  
+0   1.9e+00  1.0e+00  1.0e+00  0.00e+00   0.000000000e+00   0.000000000e+00   1.0e+00  0.01  
+1   5.2e-01  2.7e-01  6.6e-02  1.98e+00   1.472472440e-01   6.936874981e-02   2.7e-01  0.01  
+2   1.5e-01  7.6e-02  9.3e-03  1.74e+00   3.243793389e-02   1.911032225e-02   7.6e-02  0.02  
+3   3.5e-02  1.8e-02  1.2e-03  1.16e+00   2.681093465e-02   2.458044322e-02   1.8e-02  0.02  
+4   7.8e-03  4.1e-03  2.5e-04  3.34e-01   4.290577157e-02   4.379607016e-02   4.1e-03  0.03  
+5   1.9e-03  1.0e-03  5.3e-05  1.58e-01   6.190489237e-02   6.344037327e-02   1.0e-03  0.03  
+6   4.2e-04  2.2e-04  7.5e-06  3.47e-01   7.839478305e-02   7.916842539e-02   2.2e-04  0.03  
+7   1.6e-04  8.3e-05  4.2e-06  3.35e-03   1.078148416e-01   1.099583882e-01   8.3e-05  0.04  
+8   4.4e-05  2.3e-05  1.3e-06  -2.38e-01  1.972009039e-01   2.003963156e-01   2.3e-05  0.05  
+9   7.4e-06  3.8e-06  1.6e-07  -7.19e-02  3.828276124e-01   3.845797925e-01   3.8e-06  0.05  
+10  1.8e-06  9.3e-07  1.6e-08  8.85e-01   4.382321734e-01   4.385012205e-01   9.3e-07  0.05  
+11  4.6e-07  2.4e-07  2.1e-09  1.02e+00   4.537159093e-01   4.537862742e-01   2.4e-07  0.10  
+12  1.3e-07  6.9e-08  3.3e-10  1.00e+00   4.576413482e-01   4.576628600e-01   7.0e-08  0.10  
+13  3.3e-08  1.7e-08  4.0e-11  9.92e-01   4.588481745e-01   4.588534888e-01   1.7e-08  0.11  
+14  1.6e-08  1.0e-08  8.8e-12  1.00e+00   4.590877968e-01   4.590897459e-01   6.0e-09  0.12  
+15  1.6e-08  1.0e-08  8.8e-12  1.00e+00   4.590877968e-01   4.590897459e-01   6.0e-09  0.13  
+16  1.6e-08  1.0e-08  8.8e-12  1.00e+00   4.590877968e-01   4.590897459e-01   6.0e-09  0.15  
+Optimizer terminated. Time: 0.17    
+
+
+Interior-point solution summary
+  Problem status  : PRIMAL_AND_DUAL_FEASIBLE
+  Solution status : OPTIMAL
+  Primal.  obj: 4.5908779681e-01    nrm: 4e+01    Viol.  con: 2e-06    var: 0e+00    barvar: 0e+00  
+  Dual.    obj: 4.5908974592e-01    nrm: 1e+04    Viol.  con: 0e+00    var: 1e-07    barvar: 2e-07  
+Optimizer summary
+  Optimizer                 -                        time: 0.17    
+    Interior-point          - iterations : 17        time: 0.17    
+    Simplex                 - iterations : 0         time: 0.00    
+    Mixed integer           - relaxations: 0         time: 0.00    
+
+ 
+Residual norm: 2.47e-06
+ 
+       cpusec: 0.1668
+         iter: 17
+    feasratio: 0.9996
+         dinf: 0
+         pinf: 0
+       numerr: 0
+       relres: 2.4700e-06
+          eta: 6.4382e-09
+
+Hinf_OFcontrol_demo13: gam = 5.6205714 (certified: 1, dw = 2)
+ - lpi_ineq: 73540 decision variables in the certificate (Gram blocks [208 174], sized from opts.like); 89917 in the program.
+Size: 89918   4102
+ 
+
+MOSEK Version 11.0.30 (Build date: 2025-11-17 21:19:36)
+Copyright (c) MOSEK ApS, Denmark WWW: mosek.com
+Platform: Windows/64-X86
+
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #1 (nearly) zero elements are specified in sparse col '' (191) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #12 (nearly) zero elements are specified in sparse col '' (746) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #12 (nearly) zero elements are specified in sparse col '' (747) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #12 (nearly) zero elements are specified in sparse col '' (748) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #12 (nearly) zero elements are specified in sparse col '' (749) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #12 (nearly) zero elements are specified in sparse col '' (750) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #12 (nearly) zero elements are specified in sparse col '' (751) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #12 (nearly) zero elements are specified in sparse col '' (752) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #12 (nearly) zero elements are specified in sparse col '' (753) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #12 (nearly) zero elements are specified in sparse col '' (754) of matrix 'A'.
+Warning number 710 is disabled.
+Problem
+  Name                   :                 
+  Objective sense        : minimize        
+  Type                   : CONIC (conic optimization problem)
+  Constraints            : 4102            
+  Affine conic cons.     : 0               
+  Disjunctive cons.      : 0               
+  Cones                  : 0               
+  Scalar variables       : 1493            
+  Matrix variables       : 4 (scalarized: 44465)
+  Integer variables      : 0               
+
+Optimizer started.
+Presolve started.
+Linear dependency checker started.
+Linear dependency checker terminated.
+Eliminator started.
+Freed constraints in eliminator : 1
+Eliminator terminated.
+Eliminator - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - primal attempts        : 1                 successes              : 1               
+Lin. dep.  - dual attempts          : 0                 successes              : 0               
+Lin. dep.  - primal deps.           : 166               dual deps.             : 0               
+Presolve terminated. Time: 0.00    
+Optimizer  - threads                : 24              
+Optimizer  - solved problem         : the primal      
+Optimizer  - Constraints            : 2117            
+Optimizer  - Cones                  : 1               
+Optimizer  - Scalar variables       : 668               conic                  : 667             
+Optimizer  - Semi-definite variables: 3                 scalarized             : 44464           
+Factor     - setup time             : 0.23            
+Factor     - dense det. time        : 0.03              GP order time          : 0.06            
+Factor     - nonzeros before factor : 1.16e+06          after factor           : 1.50e+06        
+Factor     - dense dim.             : 2                 flops                  : 3.92e+09        
+ITE PFEAS    DFEAS    GFEAS    PRSTATUS   POBJ              DOBJ              MU       TIME  
+0   2.1e+00  1.0e+00  1.0e+00  0.00e+00   0.000000000e+00   0.000000000e+00   1.0e+00  0.26  
+1   5.0e-01  2.3e-01  6.2e-02  1.73e+00   2.023128982e-01   1.492557365e-01   2.3e-01  0.42  
+2   1.1e-01  5.1e-02  1.1e-02  1.01e+00   2.506959079e-01   2.579479113e-01   5.1e-02  0.51  
+3   2.6e-02  1.2e-02  2.6e-03  9.05e-02   4.628808547e-01   4.884983112e-01   1.2e-02  0.62  
+4   5.5e-03  2.6e-03  5.4e-04  -6.00e-02  8.372351436e-01   8.726754626e-01   2.6e-03  0.73  
+5   8.4e-04  3.9e-04  5.7e-05  7.61e-02   1.274624077e+00   1.293321484e+00   3.9e-04  0.83  
+6   1.5e-04  7.1e-05  2.8e-06  9.55e-01   1.360723789e+00   1.361908634e+00   7.1e-05  0.95  
+7   4.5e-05  2.1e-05  4.3e-07  1.19e+00   1.381994768e+00   1.382309797e+00   2.1e-05  1.12  
+8   6.4e-06  3.0e-06  2.0e-08  1.24e+00   1.386974330e+00   1.387009334e+00   3.0e-06  1.20  
+9   1.5e-06  6.2e-07  2.0e-09  1.04e+00   1.387412011e+00   1.387419509e+00   6.3e-07  1.39  
+10  7.6e-07  2.4e-07  4.7e-10  1.04e+00   1.387575949e+00   1.387578706e+00   2.4e-07  1.51  
+11  7.0e-07  2.0e-07  3.4e-10  1.04e+00   1.387600131e+00   1.387602347e+00   2.0e-07  1.62  
+12  6.0e-07  1.3e-07  1.8e-10  1.10e+00   1.387670870e+00   1.387672338e+00   1.4e-07  1.78  
+13  5.6e-07  1.1e-07  1.4e-10  1.03e+00   1.387674295e+00   1.387675561e+00   1.2e-07  1.86  
+14  5.3e-07  1.0e-07  1.3e-10  1.03e+00   1.387673666e+00   1.387674833e+00   1.2e-07  1.99  
+15  5.1e-07  9.2e-08  1.1e-10  1.08e+00   1.387681440e+00   1.387682488e+00   1.1e-07  2.14  
+16  5.1e-07  9.2e-08  1.1e-10  1.08e+00   1.387681440e+00   1.387682488e+00   1.1e-07  2.37  
+17  5.1e-07  9.2e-08  1.1e-10  1.08e+00   1.387681440e+00   1.387682488e+00   1.1e-07  2.53  
+Optimizer terminated. Time: 2.73    
+
+
+Interior-point solution summary
+  Problem status  : PRIMAL_AND_DUAL_FEASIBLE
+  Solution status : OPTIMAL
+  Primal.  obj: 1.3876814396e+00    nrm: 2e+02    Viol.  con: 2e-05    var: 0e+00    barvar: 0e+00  
+  Dual.    obj: 1.3876824882e+00    nrm: 5e+55    Viol.  con: 0e+00    var: 4e+34    barvar: 4e-07  
+Optimizer summary
+  Optimizer                 -                        time: 2.73    
+    Interior-point          - iterations : 18        time: 2.73    
+    Simplex                 - iterations : 0         time: 0.00    
+    Mixed integer           - relaxations: 0         time: 0.00    
+
+ 
+Residual norm: 5.0526e-05
+ 
+       cpusec: 2.7305
+         iter: 18
+    feasratio: 1.0825
+         dinf: 0
+         pinf: 0
+       numerr: 0
+       relres: 5.0526e-05
+          eta: 2.4773e-06
+
+  [Hinf_gain Q] dw 0: optimal, residual 5.1e-05, eta 2.5e-06, objective 5.6079104, 89917 decision variables, 4102 rows, build 1.3 s, solve 2.8 s
+  [Hinf_gain Q] optimal: gamma 5.6079104 (certified upper bound: 1); numerical lower bound 5.6123323 at omega 0; gap -7.88e-04; dual alignment 0.369
+The analysis LPI certifies no bound on the closed loop (status optimal, value 5.6079;
+numerical closed-loop gain 5.6123).
+Solving PIE problem
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+Warning: solution final time does not match user input final time
+Defaulting to solution final time
+Value of regulated finite-dimensional output 1 at a final time 1.998000 is  -0.0589
+Value of regulated finite-dimensional output 2 at a final time 1.998000 is   0.6357
+===== END DEMO13_Hinf_OFcontrol: PASS 7.5 s, saved solution_cl 

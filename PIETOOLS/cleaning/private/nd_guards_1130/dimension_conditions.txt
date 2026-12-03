@@ -1,0 +1,54 @@
+PIETOOLS/PIETOOLS_PDE.m:166:if PIE.dim<=1
+PIETOOLS/PIETOOLS_PDE.m:217:    if PIE.dim ~=2
+PIETOOLS/PIETOOLS_PDE.m:280:        if PIE.dim>1,   kinds = 1 + xdep(:,1) + 2*xdep(:,2);    end         % YP, MMP, DB, 11/21/2026
+PIETOOLS/PIETOOLS_PDE.m:281:        ick = mat2cell(uinput.ic,1,accumarray(kinds,xdims,[2+2*(PIE.dim>1),1])'); % YP, MMP, DB, 11/21/2026
+PIETOOLS/PIETOOLS_demos/lowrank_2d_stability/pielr_solve.m:177:    if dim==2, opts.settings = set2d_deg(4,[]); else, opts.settings = lpisettings_stock('light'); end % CC, 11/17/2026
+PIETOOLS/PIETOOLS_demos/lowrank_2d_stability/private/pielr_evaldp.m:33:if nd > 0
+PIETOOLS/converters/legacy/convert_PIETOOLS_PDE_terms_legacy.m:394:    if nv>0,    Q2T = K*ETinv*Ebv*[O.Cv O.Dvw O.Dvu];
+PIETOOLS/converters/operator_converters/pie2piesim.m:151:if nvars<=1
+PIETOOLS/converters/operator_converters/pie2piesim.m:191:        if nvars<=1
+PIETOOLS/converters/print_convert_summary.m:102:if nvars>1
+PIETOOLS/executives/PIETOOLS_H2_control.m:107:if nv>=2,           error('PIETOOLS_H2_control:dim2','H2 control of PIEs in two or more variables is not supported.');    end
+PIETOOLS/executives/PIETOOLS_H2_estimator.m:117:if nv>=2,           error('PIETOOLS_H2_estimator:dim2','H2 estimation of PIEs in two or more variables is not supported.'); end
+PIETOOLS/executives/PIETOOLS_H2_norm.m:192:if st.sop.witness && nv==1
+PIETOOLS/executives/PIETOOLS_H2_norm.m:299:        if nv==1
+PIETOOLS/executives/PIETOOLS_Hinf_control.m:110:if nv>=2,   error('PIETOOLS_Hinf_control:dim2','Optimal control of PIEs in two or more variables is currently not supported.');   end
+PIETOOLS/executives/PIETOOLS_Hinf_estimator.m:130:if nv>=2 && ~Tw0 && ~(PIE.B1==0)
+PIETOOLS/executives/PIETOOLS_Hinf_estimator.m:174:    if nv==1,   [Gc,~,iinv] = getObserver(Psol,Zsol);   L = Gc;
+PIETOOLS/executives/PIETOOLS_Hinf_estimator.m:175:    elseif nv==2
+PIETOOLS/executives/PIETOOLS_Hinf_gain.m:147:if nv>=2 && ~Tw0 && ~(PIE.B1==0)
+PIETOOLS/executives/PIETOOLS_Hinf_gain.m:234:if st.sop.witness && nv==1
+PIETOOLS/executives/PIETOOLS_stability.m:152:    if PIE.dim>=2                           % the 2-D defaults in N-D too
+PIETOOLS/executives/PIETOOLS_stability.m:190:dq = nv>=2 && any(strcmp(form,{'Qd','FQ'}));                                % MMP, 11/21/2026
+PIETOOLS/executives/PIETOOLS_stability.m:250:if st.sop.witness && nv==1
+PIETOOLS/executives/PIETOOLS_well_posedness.m:100:if PIE.dim>=2,  error('PIETOOLS_well_posedness:dim','Well-posedness analysis of PDEs in two or more variables is currently not supported.');   end
+PIETOOLS/executives/utility_functions/exec_pie.m:69:if ~(PIE.dim>=1)
+PIETOOLS/executives/utility_functions/exec_pie.m:71:          '(nv x 2) of the same length nv >= 1.']);
+PIETOOLS/executives/utility_functions/exec_tools.m:124:if nv==1
+PIETOOLS/executives/utility_functions/exec_tools.m:134:elseif nv==2 && isfield(st,'settings_2d')
+PIETOOLS/executives/utility_functions/exec_tools.m:146:elseif nv==2
+PIETOOLS/executives/utility_functions/exec_tools.m:177:if ~(nv==2 && isfield(st,'settings_2d'))
+PIETOOLS/executives/utility_functions/exec_tools.m:182:cdom = PIE.dom;     if nv>=2,   cdom = tl.dom;  end % the domain of a container
+PIETOOLS/executives/utility_functions/pie_witness.m:130:if PIE.dim~=1
+PIETOOLS/lpi_programming/lpiprogram.m:199:    if size(dom,1)==2 && all(size(vartab)==[1,2])
+PIETOOLS/lpi_programming/lpiprogram.m:202:    elseif size(dom,1)==1
+PIETOOLS/lpi_programming/misc/get_lift_degs.m:349:            if nv==1,   codes = [0 1];  offs = [0 1];
+PIETOOLS/lpi_programming/misc/get_lift_degs.m:357:            if nv==1,   codes = [0 1];  offs = [0 1];   % as 'auto', 'product'
+PIETOOLS/lpi_programming/misc/lift_opvar.m:432:elseif nd>0 && size(incl,2)==nd
+PIETOOLS/lpi_programming/misc/opquadvar.m:815:elseif nd>0 && size(incl,2)==nd
+PIETOOLS/lpi_programming/misc/poslpivar_direct.m:1023:        if nv==0,   T = sparse(1);
+PIETOOLS/lpi_programming/poslpivar.m:256:    sepd = logical(ps.sep(1)) | any(own(nd>=2,:),1);
+PIETOOLS/parser/@npie_struct/expand_tderivatives.m:474:    if nvars==1
+PIETOOLS/parser/@npie_struct/private/pie_space_canon.m:54:elseif nvars==0
+PIETOOLS/parser/@pde_struct/diff.m:136:    if nvars>1
+PIETOOLS/parser/@pde_struct/diff.m:236:if nvars>1 || any(dval>1)                                                   % DJ, 11/22/2026
+PIETOOLS/parser/@pde_struct/int.m:193:if nvars>1
+PIETOOLS/parser/@pde_struct/subsasgn.m:127:            if size(dom,1)==1
+PIETOOLS/parser/@pie_struct/expand_tderivatives.m:374:    if nvars==1
+PIETOOLS/parser/@pie_struct/private/pie_space_canon.m:54:elseif nvars==0
+PIETOOLS/parser/internal/display_PDE.m:135:    if nvars==1
+PIETOOLS/parser/pde_var.m:218:    elseif size(dom,1)==1
+PIETOOLS/parser/pde_var.m:231:    if ~strcmpi(type,'state') || nvars==0
+PIETOOLS/sopvar/misc/conventions/parse_opvar_spaces.m:221:if nv==0
+PIETOOLS/sopvar/misc/conventions/parse_opvar_spaces.m:230:if size(dom,1)==1 && nv~=1
+PIETOOLS/sopvar/misc/parse_diff_inputs.m:63:if size(vars,1)~=1

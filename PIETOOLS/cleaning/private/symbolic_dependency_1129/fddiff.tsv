@@ -1,0 +1,9 @@
+input	rel_err	max_exact
+sin(0.2pi) exp(-0.5pi^2 t)	1.5e-10	2.89
+sqrt(t+1)	4.29e-11	0.5
+0.5/sqrt(t+1)	5.87e-11	0.25
+t^5	7.92e-11	5
+exp(-t) sin(2 pi t)	2.23e-10	6.27
+sin(5t) exp(-t)	1.34e-10	4.99
+Gaussian pulse c=1, sigma 0.2	3.37e-09	0.000181
+sin(pi t)/(t+eps) (DEMO6)	4.4e-11	4.3

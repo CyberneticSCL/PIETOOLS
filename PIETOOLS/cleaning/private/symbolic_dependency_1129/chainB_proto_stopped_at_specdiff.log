@@ -1,0 +1,118 @@
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\converters\legacy\2D] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar\utility_functions] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar\misc] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\settings_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness\sol] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\inhom] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\qform] 
+Toolbox "hysdel:2.0.6:pcwin64" added to the Matlab path.
+Toolbox "mptdoc:3.0.4:all" added to the Matlab path.
+Toolbox "fourier:1.0:pcwin64" added to the Matlab path.
+Toolbox "sedumi:1.3:pcwin64" added to the Matlab path.
+Toolbox "cddmex:1.0.1:pcwin64" added to the Matlab path.
+Toolbox "yalmip:R20230609:all" added to the Matlab path.
+Toolbox "glpkmex:1.0:pcwin64" added to the Matlab path.
+sd_setup_path: C:\Users\mpeet\AppData\Local\Temp\claude\363c499c6332a503\874c85cb-c18d-4876-bea3-39cdd053e21f\scratchpad\symdep\proto\PIETOOLS, full path
+
+===== BEGIN dde_sym (proto, symbolic 1) 29-Nov-2026 03:04:28
+Warning: option  ploteig is not defined. Setting to a default value of no
+Solving DDE problem
+Adi undefined, defaulting to 0
+B1i undefined, defaulting to 0
+B1di undefined, defaulting to 0
+B2i undefined, defaulting to 0
+B2di undefined, defaulting to 0
+C1i undefined, defaulting to 0
+C1di undefined, defaulting to 0
+D11 undefined, defaulting to 0
+D11i undefined, defaulting to 0
+D11di undefined, defaulting to 0
+D12i undefined, defaulting to 0
+D12di undefined, defaulting to 0
+C2 undefined, defaulting to 0
+C2i undefined, defaulting to 0
+C2di undefined, defaulting to 0
+D21 undefined, defaulting to 0
+D21i undefined, defaulting to 0
+D21di undefined, defaulting to 0
+22 undefined, defaulting to 0
+D22i undefined, defaulting to 0
+D22di undefined, defaulting to 0
+Warning: Number of initial conditions is less than the number of states
+Defalting the rest to zero
+Setup completed: integrating in time
+Time integration scheme is numerically unstable for the given problem.
+This is likely because the underlying physical problem is unstable.
+Solution of ODE state 1 at a final time 1.000000 is  -7.4437
+Solution of ODE state 2 at a final time 1.000000 is  -7.8863
+Value of regulated finite-dimensional output 1 at a final time 1.000000 is  -7.4437
+Value of regulated finite-dimensional output 2 at a final time 1.000000 is  -7.8863
+Value of regulated finite-dimensional output 3 at a final time 1.000000 is   0.0000
+===== END dde_sym: PASS 2.05 s  
+sd_setup_path: C:\Users\mpeet\AppData\Local\Temp\claude\363c499c6332a503\874c85cb-c18d-4876-bea3-39cdd053e21f\scratchpad\symdep\proto\PIETOOLS, full path
+sin(pi x) on [0.2,0.9]           N  8 p 0: adaptive 1.12e-16, grid-N coefficients 7.81e-17 (max |f^(p)| 0.988)
+sin(pi x) on [0.2,0.9]           N  8 p 1: adaptive 1.96e-14, grid-N coefficients 8.21e-08 (max |f^(p)| 2.99)
+sin(pi x) on [0.2,0.9]           N  8 p 2: adaptive 1.2e-12, grid-N coefficients 2.76e-06 (max |f^(p)| 9.75)
+sin(pi x) on [0.2,0.9]           N  8 p 3: adaptive 4.4e-11, grid-N coefficients 3.51e-05 (max |f^(p)| 29.5)
+sin(pi x) on [0.2,0.9]           N  8 p 4: adaptive 1.08e-09, grid-N coefficients 0.000566 (max |f^(p)| 96.2)
+sin(pi x) on [0.2,0.9]           N 16 p 0: adaptive 2.22e-16, grid-N coefficients 1.56e-16 (max |f^(p)| 0.998)
+sin(pi x) on [0.2,0.9]           N 16 p 1: adaptive 1.96e-14, grid-N coefficients 1.55e-15 (max |f^(p)| 2.99)
+sin(pi x) on [0.2,0.9]           N 16 p 2: adaptive 1.19e-12, grid-N coefficients 1.33e-13 (max |f^(p)| 9.83)
+sin(pi x) on [0.2,0.9]           N 16 p 3: adaptive 4.4e-11, grid-N coefficients 7.54e-12 (max |f^(p)| 29.5)
+sin(pi x) on [0.2,0.9]           N 16 p 4: adaptive 1.07e-09, grid-N coefficients 4.05e-10 (max |f^(p)| 96.6)
+sin(5pi/4 x+pi/8) on [-1,1]      N  8 p 0: adaptive 2.34e-16, grid-N coefficients 1.41e-16 (max |f^(p)| 0.948)
+sin(5pi/4 x+pi/8) on [-1,1]      N  8 p 1: adaptive 4.48e-14, grid-N coefficients 0.011 (max |f^(p)| 3.93)
+sin(5pi/4 x+pi/8) on [-1,1]      N  8 p 2: adaptive 2.06e-12, grid-N coefficients 0.0686 (max |f^(p)| 15.4)
+sin(5pi/4 x+pi/8) on [-1,1]      N  8 p 3: adaptive 5.96e-11, grid-N coefficients 0.343 (max |f^(p)| 56.7)
+sin(5pi/4 x+pi/8) on [-1,1]      N  8 p 4: adaptive 1.14e-09, grid-N coefficients 1.39 (max |f^(p)| 220)
+sin(5pi/4 x+pi/8) on [-1,1]      N 16 p 0: adaptive 2.27e-16, grid-N coefficients 1.41e-16 (max |f^(p)| 0.976)
+sin(5pi/4 x+pi/8) on [-1,1]      N 16 p 1: adaptive 4.48e-14, grid-N coefficients 5.38e-09 (max |f^(p)| 3.93)
+sin(5pi/4 x+pi/8) on [-1,1]      N 16 p 2: adaptive 2.14e-12, grid-N coefficients 7.32e-08 (max |f^(p)| 14.9)
+sin(5pi/4 x+pi/8) on [-1,1]      N 16 p 3: adaptive 5.59e-11, grid-N coefficients 1.46e-06 (max |f^(p)| 60.5)
+sin(5pi/4 x+pi/8) on [-1,1]      N 16 p 4: adaptive 1.05e-09, grid-N coefficients 1.99e-05 (max |f^(p)| 238)
+-x^2 on [-1,1]                   N  8 p 0: adaptive 1.11e-16, grid-N coefficients 7.85e-17 (max |f^(p)| 1)
+-x^2 on [-1,1]                   N  8 p 1: adaptive 2.78e-17, grid-N coefficients 2.35e-16 (max |f^(p)| 2)
+-x^2 on [-1,1]                   N  8 p 2: adaptive 0, grid-N coefficients 3.58e-15 (max |f^(p)| 2)
+-x^2 on [-1,1]                   N  8 p 3: adaptive 0, grid-N coefficients 0 (max |f^(p)| 0)
+-x^2 on [-1,1]                   N  8 p 4: adaptive 0, grid-N coefficients 8.03e-13 (max |f^(p)| 0)
+-x^2 on [-1,1]                   N 16 p 0: adaptive 1.11e-16, grid-N coefficients 3.93e-17 (max |f^(p)| 1)
+-x^2 on [-1,1]                   N 16 p 1: adaptive 2.22e-16, grid-N coefficients 7.35e-16 (max |f^(p)| 2)
+-x^2 on [-1,1]                   N 16 p 2: adaptive 0, grid-N coefficients 2.63e-14 (max |f^(p)| 2)
+-x^2 on [-1,1]                   N 16 p 3: adaptive 0, grid-N coefficients 1.52e-12 (max |f^(p)| 0)
+-x^2 on [-1,1]                   N 16 p 4: adaptive 0, grid-N coefficients 6.23e-11 (max |f^(p)| 0)
+x^10 on [0,1]                    N  8 p 0: adaptive 0, grid-N coefficients 0 (max |f^(p)| 1)
+x^10 on [0,1]                    N  8 p 1: adaptive 8.63e-16, grid-N coefficients 0.000503 (max |f^(p)| 10)
+x^10 on [0,1]                    N  8 p 2: adaptive 8.68e-15, grid-N coefficients 0.00303 (max |f^(p)| 90)
+x^10 on [0,1]                    N  8 p 3: adaptive 4.48e-14, grid-N coefficients 0.0132 (max |f^(p)| 720)
+x^10 on [0,1]                    N  8 p 4: adaptive 1.66e-13, grid-N coefficients 0.0488 (max |f^(p)| 5.04e+03)
+x^10 on [0,1]                    N 16 p 0: adaptive 1.11e-16, grid-N coefficients 8.66e-17 (max |f^(p)| 1)
+x^10 on [0,1]                    N 16 p 1: adaptive 8.63e-16, grid-N coefficients 9.4e-16 (max |f^(p)| 10)
+x^10 on [0,1]                    N 16 p 2: adaptive 8.68e-15, grid-N coefficients 1.28e-14 (max |f^(p)| 90)
+x^10 on [0,1]                    N 16 p 3: adaptive 4.48e-14, grid-N coefficients 1.46e-13 (max |f^(p)| 720)
+x^10 on [0,1]                    N 16 p 4: adaptive 1.66e-13, grid-N coefficients 2.14e-12 (max |f^(p)| 5.04e+03)
+Gaussian sigma 0.2 on [-1,1]     N  8 p 0: adaptive 2.23e-16, grid-N coefficients 1.81e-16 (max |f^(p)| 1.99)
+Gaussian sigma 0.2 on [-1,1]     N  8 p 1: adaptive 4.89e-14, grid-N coefficients 0.375 (max |f^(p)| 5.98)
+Gaussian sigma 0.2 on [-1,1]     N  8 p 2: adaptive 5.96e-12, grid-N coefficients 1.93 (max |f^(p)| 49.9)
+Gaussian sigma 0.2 on [-1,1]     N  8 p 3: adaptive 2.36e-09, grid-N coefficients 15.9 (max |f^(p)| 71.5)
+Gaussian sigma 0.2 on [-1,1]     N  8 p 4: adaptive 1.8e-08, grid-N coefficients 5.41 (max |f^(p)| 3.74e+03)
+Gaussian sigma 0.2 on [-1,1]     N 16 p 0: adaptive 2.23e-16, grid-N coefficients 1.86e-16 (max |f^(p)| 1.99)
+Gaussian sigma 0.2 on [-1,1]     N 16 p 1: adaptive 6.26e-14, grid-N coefficients 0.0211 (max |f^(p)| 4.67)
+Gaussian sigma 0.2 on [-1,1]     N 16 p 2: adaptive 5.96e-12, grid-N coefficients 0.278 (max |f^(p)| 49.9)
+Gaussian sigma 0.2 on [-1,1]     N 16 p 3: adaptive 5.12e-10, grid-N coefficients 2.89 (max |f^(p)| 330)
+Gaussian sigma 0.2 on [-1,1]     N 16 p 4: adaptive 1.8e-08, grid-N coefficients 12.7 (max |f^(p)| 3.74e+03)
+J0(2.4048 x) on [0,1]            N  8 p 0: adaptive 1.11e-16, grid-N coefficients 9.52e-17 (max |f^(p)| 1)
+J0(2.4048 x) on [0,1]            N  8 p 1: adaptive 4.84e-14, grid-N coefficients 6.21e-07 (max |f^(p)| 1.39)
+{Error using sym/subs (line 156)
+Division by zero.
+
+Error in sd_specdiff (line 31)
+            ex = double(subs(diff(F{k,2},sx,p), sx, x));
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+} 
+ERROR: MATLAB error Exit Status: 0x00000001

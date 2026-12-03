@@ -1,0 +1,51 @@
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\converters\legacy\2D] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar\utility_functions] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar\misc] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\settings_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness\sol] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\inhom] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\qform] 
+Toolbox "hysdel:2.0.6:pcwin64" added to the Matlab path.
+Toolbox "mptdoc:3.0.4:all" added to the Matlab path.
+Toolbox "fourier:1.0:pcwin64" added to the Matlab path.
+Toolbox "sedumi:1.3:pcwin64" added to the Matlab path.
+Toolbox "cddmex:1.0.1:pcwin64" added to the Matlab path.
+Toolbox "yalmip:R20230609:all" added to the Matlab path.
+Toolbox "glpkmex:1.0:pcwin64" added to the Matlab path.
+MATLAB 25.2.0.2998904 (R2025b), 29-Nov-2026 01:50:16
+115 products installed
+1688 files, 14 groups
+
+(root)                6 files    7.2 s: MATLAB(1), Symbolic Math Toolbox(1)
+GUI                   4 files    0.5 s: MATLAB(1)
+PIESIM               60 files    2.6 s: MATLAB(1), Symbolic Math Toolbox(1), Curve Fitting Toolbox(1)
+PIESOS              239 files    7.5 s: MATLAB(1), Symbolic Math Toolbox(1)
+PIETOOLS_demos       65 files    3.3 s: MATLAB(1), Symbolic Math Toolbox(1)
+PIETOOLS_examples   114 files    3.6 s: MATLAB(1)
+SOSTOOLS400         218 files    4.8 s: MATLAB(1), Optimization Toolbox(1), Symbolic Math Toolbox(1), Statistics and Machine Learning Toolbox(1)
+converters           38 files    2.0 s: MATLAB(1)
+executives           50 files    1.7 s: MATLAB(1), Control System Toolbox(1), Optimization Toolbox(1)
+lpi_programming      33 files    1.7 s: MATLAB(1)
+parser               90 files    2.9 s: MATLAB(1)
+settings              9 files    0.3 s: MATLAB(1)
+sopvar              178 files    3.7 s: MATLAB(1)
+testing_codes       584 files   96.7 s: MATLAB(1), Symbolic Math Toolbox(1)
+
+groups done at 143.6 s
+mlintmex sample:
+M0 1 20 getVarList
+E0 93 3 getVarList
+U1 49 5 isa
+U1 50 5 error
+U1 54 11 get
+U1 63 42 end
+U1 66 4 strcmp
+
+
+43057 external calls scanned, 2807 distinct names; total 168.4 s

@@ -1,0 +1,65 @@
+PIETOOLS/PIETOOLS_demos/DEMO2_volterra_operator_norm.m:63:pvar s1 s1_dum                                                              % MMP, 11/05/2026
+PIETOOLS/PIETOOLS_demos/DEMO2_volterra_operator_norm.m:65:T = get_op(int(x(s1_dum),s1_dum,[a,s1]));
+PIETOOLS/PIETOOLS_demos/DEMO2_volterra_operator_norm.m:71:prob = lpiprogram([s1,s1_dum],[a,b]);                                       % MMP, 11/05/2026
+PIETOOLS/PIETOOLS_demos/snippets_from_manual/PIETOOLS_Code_Illustrations_Ch3_PI_Operators.m:118:pvar s1 s2 s1_dum s2_dum
+PIETOOLS/PIETOOLS_demos/snippets_from_manual/PIETOOLS_Code_Illustrations_Ch3_PI_Operators.m:119:K = [s1^2, s1*s2_dum; s1_dum*s2, s2^2];
+PIETOOLS/PIETOOLS_demos/snippets_from_manual/PIETOOLS_Code_Illustrations_Ch3_PI_Operators.m:121:D = get_op(int(K*v(s1_dum,s2_dum),[s1_dum;s2_dum],[0,s1; s2,2]))
+PIETOOLS/PIETOOLS_demos/snippets_from_manual/PIETOOLS_Code_Illustrations_Ch3_PI_Operators.m:129:pvar s1 s2 s1_dum s2_dum
+PIETOOLS/PIETOOLS_demos/snippets_from_manual/PIETOOLS_Code_Illustrations_Ch3_PI_Operators.m:130:N1 = s1^2 * s2^2;      N2 = s1*(s2-s2_dum);
+PIETOOLS/PIETOOLS_demos/snippets_from_manual/PIETOOLS_Code_Illustrations_Ch3_PI_Operators.m:131:N3 = (s1-s1_dum)*s2;   N4 = (s1-s1_dum)*(s2-s2_dum);
+PIETOOLS/PIETOOLS_demos/snippets_from_manual/PIETOOLS_Code_Illustrations_Ch3_PI_Operators.m:133:E = get_op(N1*v + int(N2*v(s1,s2_dum),s2_dum,[-1,s2]) ...
+PIETOOLS/PIETOOLS_demos/snippets_from_manual/PIETOOLS_Code_Illustrations_Ch3_PI_Operators.m:134:             + int(N3*v(s1_dum,s2),s1_dum,[s1,1]) ...
+PIETOOLS/PIETOOLS_demos/snippets_from_manual/PIETOOLS_Code_Illustrations_Ch3_PI_Operators.m:135:               + int(N4*v(s1_dum,s2_dum),[s1_dum;s2_dum],[s1,1; -1,s2]))
+PIETOOLS/PIETOOLS_demos/snippets_from_manual/PIETOOLS_Code_Illustrations_Ch8_Declaring_PDEs.m:110:pvar s1_dum
+PIETOOLS/PIETOOLS_demos/snippets_from_manual/PIETOOLS_Code_Illustrations_Ch8_Declaring_PDEs.m:111:trm_alt = int((s1-s1_dum)*subs(x2,s1,s1_dum),s1_dum,[0,s1])
+PIETOOLS/converters/convert_PIETOOLS_DDF.m:94: pvar s1 s1_dum                                                             % DJ, 12/07/2024
+PIETOOLS/converters/convert_PIETOOLS_DDF.m:124:    CI{i}=-DI*(DDF.Cv{i}+DDF.tau(i)*int(subs(DDF.Cvd{i},s1,s1_dum*DDF.tau(i)),s1_dum,-1,s1));
+PIETOOLS/converters/convert_PIETOOLS_DDF.m:162:Tba=subs(Tbas,s1,s1_dum);
+PIETOOLS/converters/convert_PIETOOLS_DDF.m:193:                       [nx nx; nxb nxb],s1,s1_dum,I1);                      % DJ, MMP, 11/21/2026
+PIETOOLS/converters/convert_PIETOOLS_DDF.m:195:                       [nx nx; nxb nxb],s1,s1_dum,I1);                      % DJ, MMP, 11/21/2026
+PIETOOLS/converters/convert_PIETOOLS_DDF.m:197:                       [nx nw; nxb 0],s1,s1_dum,I1);                        % DJ, MMP, 11/21/2026
+PIETOOLS/converters/convert_PIETOOLS_DDF.m:199:                       [nx nu; nxb 0],s1,s1_dum,I1);                        % DJ, MMP, 11/21/2026
+PIETOOLS/converters/convert_PIETOOLS_DDF.m:201:                       [nx nw; nxb 0],s1,s1_dum,I1);                        % DJ, MMP, 11/21/2026
+PIETOOLS/converters/convert_PIETOOLS_DDF.m:203:                       [nx nu; nxb 0],s1,s1_dum,I1);                        % DJ, MMP, 11/21/2026
+PIETOOLS/converters/convert_PIETOOLS_DDF.m:205:                       [nz nx; 0 nxb],s1,s1_dum,I1);                        % DJ, MMP, 11/21/2026
+PIETOOLS/converters/convert_PIETOOLS_DDF.m:207:                       [ny nx; 0 nxb],s1,s1_dum,I1);                        % DJ, MMP, 11/21/2026
+PIETOOLS/converters/convert_PIETOOLS_DDF.m:208:D11op = pi4_opvar(Db11,[],[],{[],[],[]},[nz nw; 0 0],s1,s1_dum,I1);         % DJ, MMP, 11/21/2026
+PIETOOLS/converters/convert_PIETOOLS_DDF.m:209:D12op = pi4_opvar(Db12,[],[],{[],[],[]},[nz nu; 0 0],s1,s1_dum,I1);         % DJ, MMP, 11/21/2026
+PIETOOLS/converters/convert_PIETOOLS_DDF.m:210:D21op = pi4_opvar(Db21,[],[],{[],[],[]},[ny nw; 0 0],s1,s1_dum,I1);         % DJ, MMP, 11/21/2026
+PIETOOLS/converters/convert_PIETOOLS_DDF.m:211:D22op = pi4_opvar(Db22,[],[],{[],[],[]},[ny nu; 0 0],s1,s1_dum,I1);         % DJ, MMP, 11/21/2026
+PIETOOLS/converters/legacy/convert_PIETOOLS_DDE2PIE_legacy.m:103:pvar s1 s1_dum                                                              % DJ, 12/07/2024
+PIETOOLS/converters/legacy/convert_PIETOOLS_DDE2PIE_legacy.m:166:                       [nx nx; nxb nxb],s1,s1_dum,I1);                      % MMP, 11/21/2026
+PIETOOLS/converters/legacy/convert_PIETOOLS_DDE2PIE_legacy.m:168:                       [nx nw; nxb 0],s1,s1_dum,I1);                        % MMP, 11/21/2026
+PIETOOLS/converters/legacy/convert_PIETOOLS_DDE2PIE_legacy.m:170:                       [nx nu; nxb 0],s1,s1_dum,I1);                        % MMP, 11/21/2026
+PIETOOLS/converters/legacy/convert_PIETOOLS_DDE2PIE_legacy.m:172:                       [nx nx; nxb nxb],s1,s1_dum,I1);                      % MMP, 11/21/2026
+PIETOOLS/converters/legacy/convert_PIETOOLS_DDE2PIE_legacy.m:174:                       [nz nx; 0 nxb],s1,s1_dum,I1);                        % MMP, 11/21/2026
+PIETOOLS/converters/legacy/convert_PIETOOLS_DDE2PIE_legacy.m:176:                       [ny nx; 0 nxb],s1,s1_dum,I1);                        % MMP, 11/21/2026
+PIETOOLS/converters/legacy/convert_PIETOOLS_DDE2PIE_legacy.m:178:                       [nx nw; nxb 0],s1,s1_dum,I1);                        % MMP, 11/21/2026
+PIETOOLS/converters/legacy/convert_PIETOOLS_DDE2PIE_legacy.m:180:                       [nx nu; nxb 0],s1,s1_dum,I1);                        % MMP, 11/21/2026
+PIETOOLS/converters/legacy/convert_PIETOOLS_DDE2PIE_legacy.m:181:D11op = pi4_opvar(Db11,[],[],{[],[],[]},[nz nw; 0 0],s1,s1_dum,I1);         % MMP, 11/21/2026
+PIETOOLS/converters/legacy/convert_PIETOOLS_DDE2PIE_legacy.m:182:D12op = pi4_opvar(Db12,[],[],{[],[],[]},[nz nu; 0 0],s1,s1_dum,I1);         % MMP, 11/21/2026
+PIETOOLS/converters/legacy/convert_PIETOOLS_DDE2PIE_legacy.m:183:D21op = pi4_opvar(Db21,[],[],{[],[],[]},[ny nw; 0 0],s1,s1_dum,I1);         % MMP, 11/21/2026
+PIETOOLS/converters/legacy/convert_PIETOOLS_DDE2PIE_legacy.m:184:D22op = pi4_opvar(Db22,[],[],{[],[],[]},[ny nu; 0 0],s1,s1_dum,I1);         % MMP, 11/21/2026
+PIETOOLS/converters/legacy/convert_PIETOOLS_PDE_batch.m:84:    pvar s1 s1_dum                                                          % DJ, 12/07/2024
+PIETOOLS/converters/legacy/convert_PIETOOLS_PDE_batch.m:86:    var2 = s1_dum;
+PIETOOLS/converters/legacy/convert_PIETOOLS_PDE_batch2terms_legacy.m:151:pvar s1 s1_dum;                                                             % DJ, 12/07/2024
+PIETOOLS/converters/legacy/convert_PIETOOLS_PDE_batch2terms_legacy.m:157:        PDE.(f{1}) = subs(subs(PDE.(f{1}),vb(1),s1),vb(2),s1_dum);
+PIETOOLS/converters/legacy/convert_PIETOOLS_PDE_batch2terms_legacy.m:161:PDE.vars = [s1,s1_dum];
+PIETOOLS/converters/legacy/convert_PIETOOLS_PDE_terms.m:69:vnew = [pvar('s1'),pvar('s1_dum')];                                         % MMP, 11/21/2026
+PIETOOLS/converters/legacy/convert_PIETOOLS_PDE_terms_legacy.m:101:s1_dum = polyvars(2);
+PIETOOLS/converters/legacy/convert_PIETOOLS_PDE_terms_legacy.m:225:            Qi = blkdiag(Qi,((s1-s1_dum)^(k-i)/factorial(k-i))*eye(n_pde(k+1)));
+PIETOOLS/converters/legacy/convert_PIETOOLS_PDE_terms_legacy.m:247:QT = Ebb*[zeros(size(Q));subs(subs(Q,s1,b),s1_dum,s1)] - Ebp*U2 - int(subs(subs(Ebp*U1*Q,s1,eta),s1_dum,s1),eta,s1,b);
+PIETOOLS/converters/legacy/convert_PIETOOLS_PDE_terms_legacy.m:359:    pi4 = @(P,Q1,Q2,R,dims) pi4_opvar(P,Q1,Q2,R,dims,s1,s1_dum,X);
+PIETOOLS/converters/legacy/convert_PIETOOLS_PDE_terms_legacy.m:363:    RT = -U1*T*ETinv*subs(QT,s1,s1_dum);                    % TDop.R.R2
+PIETOOLS/converters/legacy/convert_PIETOOLS_PDE_terms_legacy.m:369:        TBVop = pi4(Tab*ETinv*Ebv,-Tab*ETinv*QT+[zeros(size(Q,1),np);subs(subs(Q,s1,b),s1_dum,s1)],...
+PIETOOLS/converters/legacy/convert_PIETOOLS_PDE_terms_legacy.m:396:    RT = -K*ETinv*subs(QT,s1,s1_dum);                       % Thatop.R.R2
+PIETOOLS/converters/legacy/convert_PIETOOLS_PDE_terms_legacy.m:422:PIE_out.dom = X;   PIE_out.vars = [s1,s1_dum];                              % MMP, 11/21/2026
+PIETOOLS/converters/legacy/initialize_PIETOOLS_PDE_batch.m:603:        var1_name = 's1';
+PIETOOLS/converters/legacy/initialize_PIETOOLS_PDE_terms_legacy.m:357:pvar s1 s1_dum;                                                             % DJ, 12/07/2024;
+PIETOOLS/converters/legacy/initialize_PIETOOLS_PDE_terms_legacy.m:359:PDE.vars = [s1,s1_dum];
+PIETOOLS/converters/operator_converters/pie2piesim.m:87:    vars = [polynomial({'s1'}),polynomial({'s1_dum'})];
+PIETOOLS/converters/operator_converters/pie2piesim.m:285:if isempty(sv),     vname = 's1';   else,   vname = char(sv{1});    end
+PIETOOLS/converters/operator_converters/pie2piesim.m:339:elseif isscalar(allv) && (strcmp(allv{1},'s2') || strcmp(allv{1},'y'))
+PIETOOLS/converters/operator_converters/pie2piesim.m:405:sv = {'s1','s2'};
+PIETOOLS/sopvar/@dopvar/setfield_opvar2d.m:88:    opts.vars = {'s1','s2'};
+PIETOOLS/sopvar/@opvar/setfield_opvar2d.m:88:    opts.vars = {'s1','s2'};

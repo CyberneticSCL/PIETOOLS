@@ -1,0 +1,2469 @@
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\converters\legacy\2D] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar\utility_functions] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar\misc] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\settings_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness\sol] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\inhom] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\qform] 
+Toolbox "hysdel:2.0.6:pcwin64" added to the Matlab path.
+Toolbox "mptdoc:3.0.4:all" added to the Matlab path.
+Toolbox "fourier:1.0:pcwin64" added to the Matlab path.
+Toolbox "sedumi:1.3:pcwin64" added to the Matlab path.
+Toolbox "cddmex:1.0.1:pcwin64" added to the Matlab path.
+Toolbox "yalmip:R20230609:all" added to the Matlab path.
+Toolbox "glpkmex:1.0:pcwin64" added to the Matlab path.
+sd_setup_path: C:\Users\mpeet\AppData\Local\Temp\claude\363c499c6332a503\874c85cb-c18d-4876-bea3-39cdd053e21f\scratchpad\symdep\proto\PIETOOLS, 3 Symbolic Math Toolbox entries removed
+
+@@@ 1D_ex01 29-Nov-2026 03:10:16
+Solving PDE problem in legacy batch format
+Warning: nb number is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputs is not defined. Defaulting to zero
+E0 not defined. Defaulting to zero
+A is undefined. Defaulting to zero
+Ea is undefined. Defaulting to zero
+Eb is undefined. Defaulting to zero
+Ec is undefined. Defaulting to zero
+B11 is undefined. Defaulting to zero
+B12 is undefined. Defaulting to zero
+E is undefined. Defaulting to zero
+B21 is undefined. Defaulting to zero
+B22 is undefined. Defaulting to zero
+Bx is undefined. Defaulting to zero
+Bu is undefined. Defaulting to zero
+C1 is undefined. Defaulting to zero
+C10 is undefined. Defaulting to zero
+Ca1 is undefined. Defaulting to zero
+Cb1 is undefined. Defaulting to zero
+Cc1 is undefined. Defaulting to zero
+D11 is undefined. Defaulting to zero
+D12 is undefined. Defaulting to zero
+C2 is undefined. Defaulting to zero
+C20 is undefined. Defaulting to zero
+Ca2 is undefined. Defaulting to zero
+Cb2 is undefined. Defaulting to zero
+Cc2 is undefined. Defaulting to zero
+D21 is undefined. Defaulting to zero
+D22 is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 1D_ex01: PASS 1.29 s  
+
+@@@ 1D_ex02 29-Nov-2026 03:10:18
+Solving PDE problem in legacy terms format
+Warning: number of control inputs is not defined. Defaulting to zero
+Warning: number of ODE state variables is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputsis not defined. Defaulting to zero
+Warning: Number of PDE 2 ODE interconnection signals is neither defined explicitly nor through parameters. Defaulting to zero
+A is undefined. Defaulting to zero
+Bxw is undefined. Defaulting to zero
+Bxu is undefined. Defaulting to zero
+Bxr is undefined. Defaulting to zero
+Cv is undefined. Defaulting to zero
+Dvu is undefined. Defaulting to zero
+Cz is undefined. Defaulting to zero
+Dzw is undefined. Defaulting to zero
+Dzu is undefined. Defaulting to zero
+Dzr is undefined. Defaulting to zero
+Cy is undefined. Defaulting to zero
+Dyw is undefined. Defaulting to zero
+Dyu is undefined. Defaulting to zero
+Dyr is undefined. Defaulting to zero
+Bpv is undefined. Defaulting to zero
+Bpb is undefined. Defaulting to zero
+Drv is undefined. Defaulting to zero
+Drb is undefined. Defaulting to zero
+PDE output structure Crp is undefined. Defaulting to zero
+PDE BC structure Ebp is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 1D_ex02: PASS 0.74 s  
+
+@@@ 1D_ex03 29-Nov-2026 03:10:18
+Solving PDE problem in legacy terms format
+Warning: number of control inputs is not defined. Defaulting to zero
+Warning: number of ODE state variables is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputsis not defined. Defaulting to zero
+Warning: Number of PDE 2 ODE interconnection signals is neither defined explicitly nor through parameters. Defaulting to zero
+A is undefined. Defaulting to zero
+Bxw is undefined. Defaulting to zero
+Bxu is undefined. Defaulting to zero
+Bxr is undefined. Defaulting to zero
+Cv is undefined. Defaulting to zero
+Dvu is undefined. Defaulting to zero
+Cz is undefined. Defaulting to zero
+Dzw is undefined. Defaulting to zero
+Dzu is undefined. Defaulting to zero
+Dzr is undefined. Defaulting to zero
+Cy is undefined. Defaulting to zero
+Dyw is undefined. Defaulting to zero
+Dyu is undefined. Defaulting to zero
+Dyr is undefined. Defaulting to zero
+Bpv is undefined. Defaulting to zero
+Bpb is undefined. Defaulting to zero
+Drv is undefined. Defaulting to zero
+Drb is undefined. Defaulting to zero
+PDE output structure Crp is undefined. Defaulting to zero
+PDE BC structure Ebp is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 1D_ex03: PASS 0.32 s  
+
+@@@ 1D_ex04 29-Nov-2026 03:10:19
+Solving PDE problem in legacy terms format
+Warning: number of control inputs is not defined. Defaulting to zero
+Warning: number of ODE state variables is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputsis not defined. Defaulting to zero
+Warning: Number of PDE 2 ODE interconnection signals is neither defined explicitly nor through parameters. Defaulting to zero
+A is undefined. Defaulting to zero
+Bxw is undefined. Defaulting to zero
+Bxu is undefined. Defaulting to zero
+Bxr is undefined. Defaulting to zero
+Cv is undefined. Defaulting to zero
+Dvu is undefined. Defaulting to zero
+Cz is undefined. Defaulting to zero
+Dzw is undefined. Defaulting to zero
+Dzu is undefined. Defaulting to zero
+Dzr is undefined. Defaulting to zero
+Cy is undefined. Defaulting to zero
+Dyw is undefined. Defaulting to zero
+Dyu is undefined. Defaulting to zero
+Dyr is undefined. Defaulting to zero
+Bpv is undefined. Defaulting to zero
+Bpb is undefined. Defaulting to zero
+Drv is undefined. Defaulting to zero
+Drb is undefined. Defaulting to zero
+PDE output structure Crp is undefined. Defaulting to zero
+PDE BC structure Ebp is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 1D_ex04: PASS 0.20 s  
+
+@@@ 1D_ex05 29-Nov-2026 03:10:19
+Solving PDE problem in legacy batch format
+Warning: number of ODE states is not defined. Defaulting to zero
+Warning: number of control inputs is not defined. Defaulting to zero
+Warning: nb number is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputs is not defined. Defaulting to zero
+E0 not defined. Defaulting to zero
+A is undefined. Defaulting to zero
+Ea is undefined. Defaulting to zero
+Eb is undefined. Defaulting to zero
+Ec is undefined. Defaulting to zero
+B11 is undefined. Defaulting to zero
+B12 is undefined. Defaulting to zero
+E is undefined. Defaulting to zero
+B21 is undefined. Defaulting to zero
+B22 is undefined. Defaulting to zero
+Bx is undefined. Defaulting to zero
+Bu is undefined. Defaulting to zero
+C1 is undefined. Defaulting to zero
+C10 is undefined. Defaulting to zero
+Ca1 is undefined. Defaulting to zero
+Cb1 is undefined. Defaulting to zero
+Cc1 is undefined. Defaulting to zero
+D11 is undefined. Defaulting to zero
+D12 is undefined. Defaulting to zero
+C2 is undefined. Defaulting to zero
+C20 is undefined. Defaulting to zero
+Ca2 is undefined. Defaulting to zero
+Cb2 is undefined. Defaulting to zero
+Cc2 is undefined. Defaulting to zero
+D21 is undefined. Defaulting to zero
+D22 is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 1D_ex05: PASS 0.19 s  
+
+@@@ 1D_ex06 29-Nov-2026 03:10:19
+Solving PDE problem in legacy terms format
+Warning: number of control inputs is not defined. Defaulting to zero
+Warning: number of ODE state variables is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputsis not defined. Defaulting to zero
+Warning: Number of PDE 2 ODE interconnection signals is neither defined explicitly nor through parameters. Defaulting to zero
+A is undefined. Defaulting to zero
+Bxw is undefined. Defaulting to zero
+Bxu is undefined. Defaulting to zero
+Bxr is undefined. Defaulting to zero
+Cv is undefined. Defaulting to zero
+Dvu is undefined. Defaulting to zero
+Cz is undefined. Defaulting to zero
+Dzw is undefined. Defaulting to zero
+Dzu is undefined. Defaulting to zero
+Dzr is undefined. Defaulting to zero
+Cy is undefined. Defaulting to zero
+Dyw is undefined. Defaulting to zero
+Dyu is undefined. Defaulting to zero
+Dyr is undefined. Defaulting to zero
+Bpv is undefined. Defaulting to zero
+Bpb is undefined. Defaulting to zero
+Drv is undefined. Defaulting to zero
+Drb is undefined. Defaulting to zero
+PDE output structure Crp is undefined. Defaulting to zero
+PDE BC structure Ebp is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 1D_ex06: PASS 0.14 s  
+
+@@@ 1D_ex07 29-Nov-2026 03:10:19
+Solving PDE problem in legacy terms format
+Warning: number of control inputs is not defined. Defaulting to zero
+Warning: number of ODE state variables is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputsis not defined. Defaulting to zero
+Warning: Number of PDE 2 ODE interconnection signals is neither defined explicitly nor through parameters. Defaulting to zero
+A is undefined. Defaulting to zero
+Bxw is undefined. Defaulting to zero
+Bxu is undefined. Defaulting to zero
+Bxr is undefined. Defaulting to zero
+Cv is undefined. Defaulting to zero
+Dvu is undefined. Defaulting to zero
+Cz is undefined. Defaulting to zero
+Dzw is undefined. Defaulting to zero
+Dzu is undefined. Defaulting to zero
+Dzr is undefined. Defaulting to zero
+Cy is undefined. Defaulting to zero
+Dyw is undefined. Defaulting to zero
+Dyu is undefined. Defaulting to zero
+Dyr is undefined. Defaulting to zero
+Bpv is undefined. Defaulting to zero
+Bpb is undefined. Defaulting to zero
+Drv is undefined. Defaulting to zero
+Drb is undefined. Defaulting to zero
+PDE output structure Crp is undefined. Defaulting to zero
+PDE BC structure Ebp is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 1D_ex07: PASS 0.18 s  
+
+@@@ 1D_ex08 29-Nov-2026 03:10:19
+Solving PDE problem in legacy batch format
+Warning: number of ODE states is not defined. Defaulting to zero
+Warning: number of control inputs is not defined. Defaulting to zero
+Warning: nb number is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputs is not defined. Defaulting to zero
+E0 not defined. Defaulting to zero
+A is undefined. Defaulting to zero
+Ea is undefined. Defaulting to zero
+Eb is undefined. Defaulting to zero
+Ec is undefined. Defaulting to zero
+B11 is undefined. Defaulting to zero
+B12 is undefined. Defaulting to zero
+E is undefined. Defaulting to zero
+B21 is undefined. Defaulting to zero
+B22 is undefined. Defaulting to zero
+Bx is undefined. Defaulting to zero
+Bu is undefined. Defaulting to zero
+C1 is undefined. Defaulting to zero
+C10 is undefined. Defaulting to zero
+Ca1 is undefined. Defaulting to zero
+Cb1 is undefined. Defaulting to zero
+Cc1 is undefined. Defaulting to zero
+D11 is undefined. Defaulting to zero
+D12 is undefined. Defaulting to zero
+C2 is undefined. Defaulting to zero
+C20 is undefined. Defaulting to zero
+Ca2 is undefined. Defaulting to zero
+Cb2 is undefined. Defaulting to zero
+Cc2 is undefined. Defaulting to zero
+D21 is undefined. Defaulting to zero
+D22 is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 1D_ex08: PASS 0.08 s  
+
+@@@ 1D_ex09 29-Nov-2026 03:10:19
+Solving PDE problem in legacy terms format
+Warning: number of control inputs is not defined. Defaulting to zero
+Warning: number of ODE state variables is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputsis not defined. Defaulting to zero
+Warning: Number of PDE 2 ODE interconnection signals is neither defined explicitly nor through parameters. Defaulting to zero
+A is undefined. Defaulting to zero
+Bxw is undefined. Defaulting to zero
+Bxu is undefined. Defaulting to zero
+Bxr is undefined. Defaulting to zero
+Cv is undefined. Defaulting to zero
+Dvu is undefined. Defaulting to zero
+Cz is undefined. Defaulting to zero
+Dzw is undefined. Defaulting to zero
+Dzu is undefined. Defaulting to zero
+Dzr is undefined. Defaulting to zero
+Cy is undefined. Defaulting to zero
+Dyw is undefined. Defaulting to zero
+Dyu is undefined. Defaulting to zero
+Dyr is undefined. Defaulting to zero
+Bpv is undefined. Defaulting to zero
+Bpb is undefined. Defaulting to zero
+Drv is undefined. Defaulting to zero
+Drb is undefined. Defaulting to zero
+PDE output structure Crp is undefined. Defaulting to zero
+PDE BC structure Ebp is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 1D_ex09: PASS 0.11 s  
+
+@@@ 1D_ex10 29-Nov-2026 03:10:20
+Solving PDE problem in legacy terms format
+Warning: number of control inputs is not defined. Defaulting to zero
+Warning: number of ODE state variables is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputsis not defined. Defaulting to zero
+Warning: Number of PDE 2 ODE interconnection signals is neither defined explicitly nor through parameters. Defaulting to zero
+A is undefined. Defaulting to zero
+Bxw is undefined. Defaulting to zero
+Bxu is undefined. Defaulting to zero
+Bxr is undefined. Defaulting to zero
+Cv is undefined. Defaulting to zero
+Dvu is undefined. Defaulting to zero
+Cz is undefined. Defaulting to zero
+Dzw is undefined. Defaulting to zero
+Dzu is undefined. Defaulting to zero
+Dzr is undefined. Defaulting to zero
+Cy is undefined. Defaulting to zero
+Dyw is undefined. Defaulting to zero
+Dyu is undefined. Defaulting to zero
+Dyr is undefined. Defaulting to zero
+Bpv is undefined. Defaulting to zero
+Bpb is undefined. Defaulting to zero
+Drv is undefined. Defaulting to zero
+Drb is undefined. Defaulting to zero
+PDE output structure Crp is undefined. Defaulting to zero
+PDE BC structure Ebp is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 1D_ex10: PASS 0.18 s  
+
+@@@ 1D_ex11 29-Nov-2026 03:10:20
+Solving PDE problem in legacy terms format
+Warning: number of control inputs is not defined. Defaulting to zero
+Warning: number of ODE state variables is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputsis not defined. Defaulting to zero
+Warning: Number of PDE 2 ODE interconnection signals is neither defined explicitly nor through parameters. Defaulting to zero
+A is undefined. Defaulting to zero
+Bxw is undefined. Defaulting to zero
+Bxu is undefined. Defaulting to zero
+Bxr is undefined. Defaulting to zero
+Cv is undefined. Defaulting to zero
+Dvu is undefined. Defaulting to zero
+Cz is undefined. Defaulting to zero
+Dzw is undefined. Defaulting to zero
+Dzu is undefined. Defaulting to zero
+Dzr is undefined. Defaulting to zero
+Cy is undefined. Defaulting to zero
+Dyw is undefined. Defaulting to zero
+Dyu is undefined. Defaulting to zero
+Dyr is undefined. Defaulting to zero
+Bpv is undefined. Defaulting to zero
+Bpb is undefined. Defaulting to zero
+Drv is undefined. Defaulting to zero
+Drb is undefined. Defaulting to zero
+PDE output structure Crp is undefined. Defaulting to zero
+PDE BC structure Ebp is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 1D_ex11: PASS 0.14 s  
+
+@@@ 1D_ex12 29-Nov-2026 03:10:20
+Solving PDE problem in legacy terms format
+Warning: number of control inputs is not defined. Defaulting to zero
+Warning: number of ODE state variables is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputsis not defined. Defaulting to zero
+Warning: Number of PDE 2 ODE interconnection signals is neither defined explicitly nor through parameters. Defaulting to zero
+A is undefined. Defaulting to zero
+Bxw is undefined. Defaulting to zero
+Bxu is undefined. Defaulting to zero
+Bxr is undefined. Defaulting to zero
+Cv is undefined. Defaulting to zero
+Dvu is undefined. Defaulting to zero
+Cz is undefined. Defaulting to zero
+Dzw is undefined. Defaulting to zero
+Dzu is undefined. Defaulting to zero
+Dzr is undefined. Defaulting to zero
+Cy is undefined. Defaulting to zero
+Dyw is undefined. Defaulting to zero
+Dyu is undefined. Defaulting to zero
+Dyr is undefined. Defaulting to zero
+Bpv is undefined. Defaulting to zero
+Bpb is undefined. Defaulting to zero
+Drv is undefined. Defaulting to zero
+Drb is undefined. Defaulting to zero
+PDE output structure Crp is undefined. Defaulting to zero
+PDE BC structure Ebp is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 1D_ex12: PASS 0.10 s  
+
+@@@ 1D_ex13 29-Nov-2026 03:10:20
+Solving PDE problem in legacy terms format
+Warning: number of control inputs is not defined. Defaulting to zero
+Warning: number of ODE state variables is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputsis not defined. Defaulting to zero
+Warning: Number of PDE 2 ODE interconnection signals is neither defined explicitly nor through parameters. Defaulting to zero
+A is undefined. Defaulting to zero
+Bxw is undefined. Defaulting to zero
+Bxu is undefined. Defaulting to zero
+Bxr is undefined. Defaulting to zero
+Cv is undefined. Defaulting to zero
+Dvu is undefined. Defaulting to zero
+Cz is undefined. Defaulting to zero
+Dzw is undefined. Defaulting to zero
+Dzu is undefined. Defaulting to zero
+Dzr is undefined. Defaulting to zero
+Cy is undefined. Defaulting to zero
+Dyw is undefined. Defaulting to zero
+Dyu is undefined. Defaulting to zero
+Dyr is undefined. Defaulting to zero
+Bpv is undefined. Defaulting to zero
+Bpb is undefined. Defaulting to zero
+Drv is undefined. Defaulting to zero
+Drb is undefined. Defaulting to zero
+PDE output structure Crp is undefined. Defaulting to zero
+PDE BC structure Ebp is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 1D_ex13: PASS 0.10 s  
+
+@@@ 1D_ex14 29-Nov-2026 03:10:20
+Solving PDE problem in legacy batch format
+Warning: number of ODE states is not defined. Defaulting to zero
+Warning: number of control inputs is not defined. Defaulting to zero
+Warning: nb number is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputs is not defined. Defaulting to zero
+E0 not defined. Defaulting to zero
+A is undefined. Defaulting to zero
+Ea is undefined. Defaulting to zero
+Eb is undefined. Defaulting to zero
+Ec is undefined. Defaulting to zero
+B11 is undefined. Defaulting to zero
+B12 is undefined. Defaulting to zero
+A0 has incorrect dimension. Defaulting to zero
+A1 has incorrect dimension. Defaulting to zero
+E is undefined. Defaulting to zero
+B21 is undefined. Defaulting to zero
+B22 is undefined. Defaulting to zero
+Bx is undefined. Defaulting to zero
+Bw is undefined. Defaulting to zero
+Bu is undefined. Defaulting to zero
+C1 is undefined. Defaulting to zero
+C10 is undefined. Defaulting to zero
+Ca1 is undefined. Defaulting to zero
+Cb1 is undefined. Defaulting to zero
+Cc1 is undefined. Defaulting to zero
+D11 is undefined. Defaulting to zero
+D12 is undefined. Defaulting to zero
+C2 is undefined. Defaulting to zero
+C20 is undefined. Defaulting to zero
+Ca2 is undefined. Defaulting to zero
+Cb2 is undefined. Defaulting to zero
+Cc2 is undefined. Defaulting to zero
+D21 is undefined. Defaulting to zero
+D22 is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 1D_ex14: PASS 0.16 s  
+
+@@@ 1D_ex15 29-Nov-2026 03:10:20
+Solving PDE problem in legacy terms format
+Warning: number of control inputs is not defined. Defaulting to zero
+Warning: number of disturbances is not defined. Defaulting to zero
+Warning: number of ODE state variables is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputsis not defined. Defaulting to zero
+Warning: Number of ODE 2 PDE interconnection signals is neither defined explicitly nor through parameters. Defaulting to zero
+Warning: Number of PDE 2 ODE interconnection signals is neither defined explicitly nor through parameters. Defaulting to zero
+A is undefined. Defaulting to zero
+Bxw is undefined. Defaulting to zero
+Bxu is undefined. Defaulting to zero
+Bxr is undefined. Defaulting to zero
+Cv is undefined. Defaulting to zero
+Dvw is undefined. Defaulting to zero
+Dvu is undefined. Defaulting to zero
+Cz is undefined. Defaulting to zero
+Dzw is undefined. Defaulting to zero
+Dzu is undefined. Defaulting to zero
+Dzr is undefined. Defaulting to zero
+Cy is undefined. Defaulting to zero
+Dyw is undefined. Defaulting to zero
+Dyu is undefined. Defaulting to zero
+Dyr is undefined. Defaulting to zero
+Bpv is undefined. Defaulting to zero
+Bpb is undefined. Defaulting to zero
+Drv is undefined. Defaulting to zero
+Drb is undefined. Defaulting to zero
+PDE output structure Crp is undefined. Defaulting to zero
+Ebv is undefined. Defaulting to zero
+PDE BC structure Ebp is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 1D_ex15: PASS 0.20 s  
+
+@@@ 1D_ex16 29-Nov-2026 03:10:20
+Solving PDE problem in legacy terms format
+Warning: number of control inputs is not defined. Defaulting to zero
+Warning: number of disturbances is not defined. Defaulting to zero
+Warning: number of ODE state variables is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputsis not defined. Defaulting to zero
+Warning: Number of ODE 2 PDE interconnection signals is neither defined explicitly nor through parameters. Defaulting to zero
+Warning: Number of PDE 2 ODE interconnection signals is neither defined explicitly nor through parameters. Defaulting to zero
+A is undefined. Defaulting to zero
+Bxw is undefined. Defaulting to zero
+Bxu is undefined. Defaulting to zero
+Bxr is undefined. Defaulting to zero
+Cv is undefined. Defaulting to zero
+Dvw is undefined. Defaulting to zero
+Dvu is undefined. Defaulting to zero
+Cz is undefined. Defaulting to zero
+Dzw is undefined. Defaulting to zero
+Dzu is undefined. Defaulting to zero
+Dzr is undefined. Defaulting to zero
+Cy is undefined. Defaulting to zero
+Dyw is undefined. Defaulting to zero
+Dyu is undefined. Defaulting to zero
+Dyr is undefined. Defaulting to zero
+Bpv is undefined. Defaulting to zero
+Bpb is undefined. Defaulting to zero
+Drv is undefined. Defaulting to zero
+Drb is undefined. Defaulting to zero
+PDE output structure Crp is undefined. Defaulting to zero
+Ebv is undefined. Defaulting to zero
+PDE BC structure Ebp is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 1D_ex16: PASS 0.13 s  
+
+@@@ 1D_ex17 29-Nov-2026 03:10:21
+Solving PDE problem in legacy terms format
+Warning: number of control inputs is not defined. Defaulting to zero
+Warning: number of ODE state variables is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputsis not defined. Defaulting to zero
+Warning: Number of PDE 2 ODE interconnection signals is neither defined explicitly nor through parameters. Defaulting to zero
+A is undefined. Defaulting to zero
+Bxw is undefined. Defaulting to zero
+Bxu is undefined. Defaulting to zero
+Bxr is undefined. Defaulting to zero
+Cv is undefined. Defaulting to zero
+Dvu is undefined. Defaulting to zero
+Cz is undefined. Defaulting to zero
+Dzw is undefined. Defaulting to zero
+Dzu is undefined. Defaulting to zero
+Dzr is undefined. Defaulting to zero
+Cy is undefined. Defaulting to zero
+Dyw is undefined. Defaulting to zero
+Dyu is undefined. Defaulting to zero
+Dyr is undefined. Defaulting to zero
+Bpb is undefined. Defaulting to zero
+Drv is undefined. Defaulting to zero
+Drb is undefined. Defaulting to zero
+PDE output structure Crp is undefined. Defaulting to zero
+PDE BC structure Ebp is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 1D_ex17: PASS 0.17 s  
+
+@@@ 1D_ex18 29-Nov-2026 03:10:21
+Solving PDE problem in legacy terms format
+Warning: number of control inputs is not defined. Defaulting to zero
+Warning: number of ODE state variables is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputsis not defined. Defaulting to zero
+Warning: Number of PDE 2 ODE interconnection signals is neither defined explicitly nor through parameters. Defaulting to zero
+A is undefined. Defaulting to zero
+Bxw is undefined. Defaulting to zero
+Bxu is undefined. Defaulting to zero
+Bxr is undefined. Defaulting to zero
+Cv is undefined. Defaulting to zero
+Dvu is undefined. Defaulting to zero
+Cz is undefined. Defaulting to zero
+Dzw is undefined. Defaulting to zero
+Dzu is undefined. Defaulting to zero
+Dzr is undefined. Defaulting to zero
+Cy is undefined. Defaulting to zero
+Dyw is undefined. Defaulting to zero
+Dyu is undefined. Defaulting to zero
+Dyr is undefined. Defaulting to zero
+Bpb is undefined. Defaulting to zero
+Drv is undefined. Defaulting to zero
+Drb is undefined. Defaulting to zero
+PDE output structure Crp is undefined. Defaulting to zero
+PDE BC structure Ebp is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 1D_ex18: PASS 0.15 s  
+
+@@@ 1D_ex19 29-Nov-2026 03:10:21
+Solving PDE problem in legacy terms format
+Warning: number of control inputs is not defined. Defaulting to zero
+Warning: number of ODE state variables is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputsis not defined. Defaulting to zero
+Warning: Number of PDE 2 ODE interconnection signals is neither defined explicitly nor through parameters. Defaulting to zero
+A is undefined. Defaulting to zero
+Bxw is undefined. Defaulting to zero
+Bxu is undefined. Defaulting to zero
+Bxr is undefined. Defaulting to zero
+Cv is undefined. Defaulting to zero
+Dvu is undefined. Defaulting to zero
+Cz is undefined. Defaulting to zero
+Dzw is undefined. Defaulting to zero
+Dzu is undefined. Defaulting to zero
+Dzr is undefined. Defaulting to zero
+Cy is undefined. Defaulting to zero
+Dyw is undefined. Defaulting to zero
+Dyu is undefined. Defaulting to zero
+Dyr is undefined. Defaulting to zero
+Bpv is undefined. Defaulting to zero
+Bpb is undefined. Defaulting to zero
+Drv is undefined. Defaulting to zero
+Drb is undefined. Defaulting to zero
+PDE output structure Crp is undefined. Defaulting to zero
+PDE BC structure Ebp is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 1D_ex19: PASS 0.11 s  
+
+@@@ 1D_ex20 29-Nov-2026 03:10:21
+Solving PDE problem in legacy terms format
+Warning: number of control inputs is not defined. Defaulting to zero
+Warning: number of ODE state variables is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputsis not defined. Defaulting to zero
+Warning: Number of PDE 2 ODE interconnection signals is neither defined explicitly nor through parameters. Defaulting to zero
+A is undefined. Defaulting to zero
+Bxw is undefined. Defaulting to zero
+Bxu is undefined. Defaulting to zero
+Bxr is undefined. Defaulting to zero
+Cv is undefined. Defaulting to zero
+Dvu is undefined. Defaulting to zero
+Cz is undefined. Defaulting to zero
+Dzw is undefined. Defaulting to zero
+Dzu is undefined. Defaulting to zero
+Dzr is undefined. Defaulting to zero
+Cy is undefined. Defaulting to zero
+Dyw is undefined. Defaulting to zero
+Dyu is undefined. Defaulting to zero
+Dyr is undefined. Defaulting to zero
+Bpv is undefined. Defaulting to zero
+Bpb is undefined. Defaulting to zero
+Drv is undefined. Defaulting to zero
+Drb is undefined. Defaulting to zero
+PDE output structure Crp is undefined. Defaulting to zero
+PDE BC structure Ebp is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 1D_ex20: PASS 0.14 s  
+
+@@@ 1D_ex21 29-Nov-2026 03:10:21
+Solving PDE problem in legacy batch format
+Warning: number of ODE states is not defined. Defaulting to zero
+Warning: number of control inputs is not defined. Defaulting to zero
+Warning: nb number is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputs is not defined. Defaulting to zero
+E0 not defined. Defaulting to zero
+A is undefined. Defaulting to zero
+Ea is undefined. Defaulting to zero
+Eb is undefined. Defaulting to zero
+Ec is undefined. Defaulting to zero
+B11 is undefined. Defaulting to zero
+B12 is undefined. Defaulting to zero
+A2 has incorrect dimension. Defaulting to zero
+E is undefined. Defaulting to zero
+B21 is undefined. Defaulting to zero
+B22 is undefined. Defaulting to zero
+Bx is undefined. Defaulting to zero
+Bu is undefined. Defaulting to zero
+C1 is undefined. Defaulting to zero
+C10 is undefined. Defaulting to zero
+Ca1 is undefined. Defaulting to zero
+Cb1 is undefined. Defaulting to zero
+Cc1 is undefined. Defaulting to zero
+D11 is undefined. Defaulting to zero
+D12 is undefined. Defaulting to zero
+C2 is undefined. Defaulting to zero
+C20 is undefined. Defaulting to zero
+Ca2 is undefined. Defaulting to zero
+Cb2 is undefined. Defaulting to zero
+Cc2 is undefined. Defaulting to zero
+D21 is undefined. Defaulting to zero
+D22 is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 1D_ex21: PASS 0.18 s  
+
+@@@ 1D_ex22 29-Nov-2026 03:10:21
+Solving PDE problem in legacy batch format
+Warning: number of ODE states is not defined. Defaulting to zero
+Warning: number of control inputs is not defined. Defaulting to zero
+Warning: nb number is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputs is not defined. Defaulting to zero
+E0 not defined. Defaulting to zero
+A is undefined. Defaulting to zero
+Ea is undefined. Defaulting to zero
+Eb is undefined. Defaulting to zero
+Ec is undefined. Defaulting to zero
+B11 is undefined. Defaulting to zero
+B12 is undefined. Defaulting to zero
+A2 has incorrect dimension. Defaulting to zero
+E is undefined. Defaulting to zero
+B21 is undefined. Defaulting to zero
+B22 is undefined. Defaulting to zero
+Bx is undefined. Defaulting to zero
+Bu is undefined. Defaulting to zero
+C1 is undefined. Defaulting to zero
+C10 is undefined. Defaulting to zero
+Ca1 is undefined. Defaulting to zero
+Cb1 is undefined. Defaulting to zero
+Cc1 is undefined. Defaulting to zero
+D11 is undefined. Defaulting to zero
+D12 is undefined. Defaulting to zero
+C2 is undefined. Defaulting to zero
+C20 is undefined. Defaulting to zero
+Ca2 is undefined. Defaulting to zero
+Cb2 is undefined. Defaulting to zero
+Cc2 is undefined. Defaulting to zero
+D21 is undefined. Defaulting to zero
+D22 is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 1D_ex22: PASS 0.05 s  
+
+@@@ 1D_ex23 29-Nov-2026 03:10:21
+Solving PDE problem in legacy terms format
+Warning: number of control inputs is not defined. Defaulting to zero
+Warning: number of ODE state variables is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputsis not defined. Defaulting to zero
+Warning: Number of PDE 2 ODE interconnection signals is neither defined explicitly nor through parameters. Defaulting to zero
+A is undefined. Defaulting to zero
+Bxw is undefined. Defaulting to zero
+Bxu is undefined. Defaulting to zero
+Bxr is undefined. Defaulting to zero
+Cv is undefined. Defaulting to zero
+Dvu is undefined. Defaulting to zero
+Cz is undefined. Defaulting to zero
+Dzw is undefined. Defaulting to zero
+Dzu is undefined. Defaulting to zero
+Dzr is undefined. Defaulting to zero
+Cy is undefined. Defaulting to zero
+Dyw is undefined. Defaulting to zero
+Dyu is undefined. Defaulting to zero
+Dyr is undefined. Defaulting to zero
+Bpv is undefined. Defaulting to zero
+Bpb is undefined. Defaulting to zero
+Drv is undefined. Defaulting to zero
+Drb is undefined. Defaulting to zero
+PDE output structure Crp is undefined. Defaulting to zero
+PDE BC structure Ebp is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 1D_ex23: PASS 0.10 s  
+
+@@@ 1D_ex24 29-Nov-2026 03:10:22
+Solving PDE problem in legacy terms format
+Warning: number of control inputs is not defined. Defaulting to zero
+Warning: number of ODE state variables is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputsis not defined. Defaulting to zero
+Warning: Number of PDE 2 ODE interconnection signals is neither defined explicitly nor through parameters. Defaulting to zero
+A is undefined. Defaulting to zero
+Bxw is undefined. Defaulting to zero
+Bxu is undefined. Defaulting to zero
+Bxr is undefined. Defaulting to zero
+Cv is undefined. Defaulting to zero
+Dvu is undefined. Defaulting to zero
+Cz is undefined. Defaulting to zero
+Dzw is undefined. Defaulting to zero
+Dzu is undefined. Defaulting to zero
+Dzr is undefined. Defaulting to zero
+Cy is undefined. Defaulting to zero
+Dyw is undefined. Defaulting to zero
+Dyu is undefined. Defaulting to zero
+Dyr is undefined. Defaulting to zero
+Bpv is undefined. Defaulting to zero
+Bpb is undefined. Defaulting to zero
+Drv is undefined. Defaulting to zero
+Drb is undefined. Defaulting to zero
+PDE output structure Crp is undefined. Defaulting to zero
+PDE BC structure Ebp is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 1D_ex24: PASS 0.09 s  
+
+@@@ 1D_ex25 29-Nov-2026 03:10:22
+Solving PDE problem in legacy terms format
+Warning: number of control inputs is not defined. Defaulting to zero
+Warning: number of ODE state variables is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputsis not defined. Defaulting to zero
+Warning: Number of PDE 2 ODE interconnection signals is neither defined explicitly nor through parameters. Defaulting to zero
+A is undefined. Defaulting to zero
+Bxw is undefined. Defaulting to zero
+Bxu is undefined. Defaulting to zero
+Bxr is undefined. Defaulting to zero
+Cv is undefined. Defaulting to zero
+Dvu is undefined. Defaulting to zero
+Cz is undefined. Defaulting to zero
+Dzw is undefined. Defaulting to zero
+Dzu is undefined. Defaulting to zero
+Dzr is undefined. Defaulting to zero
+Cy is undefined. Defaulting to zero
+Dyw is undefined. Defaulting to zero
+Dyu is undefined. Defaulting to zero
+Dyr is undefined. Defaulting to zero
+Bpv is undefined. Defaulting to zero
+Bpb is undefined. Defaulting to zero
+Drv is undefined. Defaulting to zero
+Drb is undefined. Defaulting to zero
+PDE output structure Crp is undefined. Defaulting to zero
+PDE BC structure Ebp is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 1D_ex25: PASS 0.09 s  
+
+@@@ 1D_ex26 29-Nov-2026 03:10:22
+Solving PDE problem in legacy terms format
+Warning: number of control inputs is not defined. Defaulting to zero
+Warning: number of ODE state variables is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputsis not defined. Defaulting to zero
+Warning: Number of PDE 2 ODE interconnection signals is neither defined explicitly nor through parameters. Defaulting to zero
+A is undefined. Defaulting to zero
+Bxw is undefined. Defaulting to zero
+Bxu is undefined. Defaulting to zero
+Bxr is undefined. Defaulting to zero
+Cv is undefined. Defaulting to zero
+Dvu is undefined. Defaulting to zero
+Cz is undefined. Defaulting to zero
+Dzw is undefined. Defaulting to zero
+Dzu is undefined. Defaulting to zero
+Dzr is undefined. Defaulting to zero
+Cy is undefined. Defaulting to zero
+Dyw is undefined. Defaulting to zero
+Dyu is undefined. Defaulting to zero
+Dyr is undefined. Defaulting to zero
+Bpv is undefined. Defaulting to zero
+Bpb is undefined. Defaulting to zero
+Drv is undefined. Defaulting to zero
+Drb is undefined. Defaulting to zero
+PDE output structure Crp is undefined. Defaulting to zero
+PDE BC structure Ebp is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 1D_ex26: PASS 0.17 s  
+
+@@@ 1D_ex27 29-Nov-2026 03:10:22
+Solving PDE problem in legacy batch format
+Warning: number of ODE states is not defined. Defaulting to zero
+Warning: number of control inputs is not defined. Defaulting to zero
+Warning: nb number is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputs is not defined. Defaulting to zero
+E0 not defined. Defaulting to zero
+A is undefined. Defaulting to zero
+Ea is undefined. Defaulting to zero
+Eb is undefined. Defaulting to zero
+Ec is undefined. Defaulting to zero
+B11 is undefined. Defaulting to zero
+B12 is undefined. Defaulting to zero
+A0 has incorrect dimension. Defaulting to zero
+A2 has incorrect dimension. Defaulting to zero
+E is undefined. Defaulting to zero
+B21 is undefined. Defaulting to zero
+B22 is undefined. Defaulting to zero
+Bx is undefined. Defaulting to zero
+Bu is undefined. Defaulting to zero
+C1 is undefined. Defaulting to zero
+C10 is undefined. Defaulting to zero
+Ca1 is undefined. Defaulting to zero
+Cb1 is undefined. Defaulting to zero
+Cc1 is undefined. Defaulting to zero
+D11 is undefined. Defaulting to zero
+D12 is undefined. Defaulting to zero
+C2 is undefined. Defaulting to zero
+C20 is undefined. Defaulting to zero
+Ca2 is undefined. Defaulting to zero
+Cb2 is undefined. Defaulting to zero
+Cc2 is undefined. Defaulting to zero
+D21 is undefined. Defaulting to zero
+D22 is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 1D_ex27: PASS 0.11 s  
+
+@@@ 1D_ex28 29-Nov-2026 03:10:22
+Solving PDE problem in legacy batch format
+Warning: number of ODE states is not defined. Defaulting to zero
+Warning: number of control inputs is not defined. Defaulting to zero
+Warning: nb number is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputs is not defined. Defaulting to zero
+E0 not defined. Defaulting to zero
+A is undefined. Defaulting to zero
+Ea is undefined. Defaulting to zero
+Eb is undefined. Defaulting to zero
+Ec is undefined. Defaulting to zero
+B11 is undefined. Defaulting to zero
+B12 is undefined. Defaulting to zero
+A0 has incorrect dimension. Defaulting to zero
+A2 has incorrect dimension. Defaulting to zero
+E is undefined. Defaulting to zero
+B21 is undefined. Defaulting to zero
+B22 is undefined. Defaulting to zero
+Bx is undefined. Defaulting to zero
+Bu is undefined. Defaulting to zero
+C1 is undefined. Defaulting to zero
+C10 is undefined. Defaulting to zero
+Ca1 is undefined. Defaulting to zero
+Cb1 is undefined. Defaulting to zero
+Cc1 is undefined. Defaulting to zero
+D11 is undefined. Defaulting to zero
+D12 is undefined. Defaulting to zero
+C2 is undefined. Defaulting to zero
+C20 is undefined. Defaulting to zero
+Ca2 is undefined. Defaulting to zero
+Cb2 is undefined. Defaulting to zero
+Cc2 is undefined. Defaulting to zero
+D21 is undefined. Defaulting to zero
+D22 is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 1D_ex28: PASS 0.08 s  
+
+@@@ 1D_ex29 29-Nov-2026 03:10:22
+Solving PDE problem in legacy terms format
+Warning: number of control inputs is not defined. Defaulting to zero
+Warning: number of ODE state variables is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputsis not defined. Defaulting to zero
+Warning: Number of PDE 2 ODE interconnection signals is neither defined explicitly nor through parameters. Defaulting to zero
+A is undefined. Defaulting to zero
+Bxw is undefined. Defaulting to zero
+Bxu is undefined. Defaulting to zero
+Bxr is undefined. Defaulting to zero
+Cv is undefined. Defaulting to zero
+Dvu is undefined. Defaulting to zero
+Cz is undefined. Defaulting to zero
+Dzw is undefined. Defaulting to zero
+Dzu is undefined. Defaulting to zero
+Dzr is undefined. Defaulting to zero
+Cy is undefined. Defaulting to zero
+Dyw is undefined. Defaulting to zero
+Dyu is undefined. Defaulting to zero
+Dyr is undefined. Defaulting to zero
+Bpv is undefined. Defaulting to zero
+Bpb is undefined. Defaulting to zero
+Drv is undefined. Defaulting to zero
+Drb is undefined. Defaulting to zero
+PDE output structure Crp is undefined. Defaulting to zero
+PDE BC structure Ebp is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 1D_ex29: PASS 0.10 s  
+
+@@@ 1D_ex30 29-Nov-2026 03:10:22
+Solving PDE problem in legacy terms format
+Warning: number of control inputs is not defined. Defaulting to zero
+Warning: number of ODE state variables is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputsis not defined. Defaulting to zero
+Warning: Number of PDE 2 ODE interconnection signals is neither defined explicitly nor through parameters. Defaulting to zero
+A is undefined. Defaulting to zero
+Bxw is undefined. Defaulting to zero
+Bxu is undefined. Defaulting to zero
+Bxr is undefined. Defaulting to zero
+Cv is undefined. Defaulting to zero
+Dvu is undefined. Defaulting to zero
+Cz is undefined. Defaulting to zero
+Dzw is undefined. Defaulting to zero
+Dzu is undefined. Defaulting to zero
+Dzr is undefined. Defaulting to zero
+Cy is undefined. Defaulting to zero
+Dyw is undefined. Defaulting to zero
+Dyu is undefined. Defaulting to zero
+Dyr is undefined. Defaulting to zero
+Bpv is undefined. Defaulting to zero
+Bpb is undefined. Defaulting to zero
+Drv is undefined. Defaulting to zero
+Drb is undefined. Defaulting to zero
+PDE output structure Crp is undefined. Defaulting to zero
+PDE BC structure Ebp is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 1D_ex30: PASS 0.15 s  
+
+@@@ 1D_ex31 29-Nov-2026 03:10:22
+Solving PDE problem in legacy batch format
+Warning: nb number is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputs is not defined. Defaulting to zero
+E0 not defined. Defaulting to zero
+A is undefined. Defaulting to zero
+Ea is undefined. Defaulting to zero
+Eb is undefined. Defaulting to zero
+Ec is undefined. Defaulting to zero
+B11 is undefined. Defaulting to zero
+B12 is undefined. Defaulting to zero
+E is undefined. Defaulting to zero
+B22 is undefined. Defaulting to zero
+Bx is undefined. Defaulting to zero
+Bu is undefined. Defaulting to zero
+C1 is undefined. Defaulting to zero
+C10 is undefined. Defaulting to zero
+Ca1 is undefined. Defaulting to zero
+Cb1 is undefined. Defaulting to zero
+Cc1 is undefined. Defaulting to zero
+D11 is undefined. Defaulting to zero
+D12 is undefined. Defaulting to zero
+C2 is undefined. Defaulting to zero
+C20 is undefined. Defaulting to zero
+Ca2 is undefined. Defaulting to zero
+Cb2 is undefined. Defaulting to zero
+Cc2 is undefined. Defaulting to zero
+D21 is undefined. Defaulting to zero
+D22 is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 1D_ex31: PASS 0.13 s  
+
+@@@ 1D_ex32 29-Nov-2026 03:10:23
+Solving PDE problem in legacy batch format
+Warning: nb number is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputs is not defined. Defaulting to zero
+E0 not defined. Defaulting to zero
+A is undefined. Defaulting to zero
+Ea is undefined. Defaulting to zero
+Eb is undefined. Defaulting to zero
+Ec is undefined. Defaulting to zero
+B11 is undefined. Defaulting to zero
+B12 is undefined. Defaulting to zero
+A0 has incorrect dimension. Defaulting to zero
+A1 has incorrect dimension. Defaulting to zero
+E is undefined. Defaulting to zero
+B22 is undefined. Defaulting to zero
+Bx is undefined. Defaulting to zero
+Bu is undefined. Defaulting to zero
+C1 is undefined. Defaulting to zero
+C10 is undefined. Defaulting to zero
+Ca1 is undefined. Defaulting to zero
+Cb1 is undefined. Defaulting to zero
+Cc1 is undefined. Defaulting to zero
+D11 is undefined. Defaulting to zero
+D12 is undefined. Defaulting to zero
+C2 is undefined. Defaulting to zero
+C20 is undefined. Defaulting to zero
+Ca2 is undefined. Defaulting to zero
+Cb2 is undefined. Defaulting to zero
+Cc2 is undefined. Defaulting to zero
+D21 is undefined. Defaulting to zero
+D22 is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+Solution of ODE state 1 at a final time 0.100000 is   1.0000
+Solution of ODE state 2 at a final time 0.100000 is   2.0000
+@@@ 1D_ex32: PASS 0.21 s  
+
+@@@ 1D_ex33 29-Nov-2026 03:10:23
+Solving PDE problem in legacy batch format
+Warning: number of disturbances is not defined. Defaulting to zero
+Warning: number of control inputs is not defined. Defaulting to zero
+Warning: nb number is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputs is not defined. Defaulting to zero
+E0 not defined. Defaulting to zero
+Ea is undefined. Defaulting to zero
+Eb is undefined. Defaulting to zero
+Ec is undefined. Defaulting to zero
+B11 is undefined. Defaulting to zero
+B12 is undefined. Defaulting to zero
+B21 is undefined. Defaulting to zero
+B22 is undefined. Defaulting to zero
+Bw is undefined. Defaulting to zero
+Bu is undefined. Defaulting to zero
+C1 is undefined. Defaulting to zero
+C10 is undefined. Defaulting to zero
+Ca1 is undefined. Defaulting to zero
+Cb1 is undefined. Defaulting to zero
+Cc1 is undefined. Defaulting to zero
+D11 is undefined. Defaulting to zero
+D12 is undefined. Defaulting to zero
+C2 is undefined. Defaulting to zero
+C20 is undefined. Defaulting to zero
+Ca2 is undefined. Defaulting to zero
+Cb2 is undefined. Defaulting to zero
+Cc2 is undefined. Defaulting to zero
+D21 is undefined. Defaulting to zero
+D22 is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+Time integration scheme is numerically unstable for the given problem.
+This is likely because the underlying physical problem is unstable.
+Solution of ODE state 1 at a final time 0.100000 is   2.2103
+@@@ 1D_ex33: PASS 0.16 s  
+
+@@@ 1D_ex34 29-Nov-2026 03:10:23
+Solving PDE problem in legacy batch format
+Warning: number of disturbances is not defined. Defaulting to zero
+Warning: number of control inputs is not defined. Defaulting to zero
+Warning: nb number is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputs is not defined. Defaulting to zero
+Ec is undefined. Defaulting to zero
+B11 is undefined. Defaulting to zero
+B12 is undefined. Defaulting to zero
+A2 has incorrect dimension. Defaulting to zero
+B21 is undefined. Defaulting to zero
+B22 is undefined. Defaulting to zero
+Bw is undefined. Defaulting to zero
+Bu is undefined. Defaulting to zero
+C1 is undefined. Defaulting to zero
+C10 is undefined. Defaulting to zero
+Ca1 is undefined. Defaulting to zero
+Cb1 is undefined. Defaulting to zero
+Cc1 is undefined. Defaulting to zero
+D11 is undefined. Defaulting to zero
+D12 is undefined. Defaulting to zero
+C2 is undefined. Defaulting to zero
+C20 is undefined. Defaulting to zero
+Ca2 is undefined. Defaulting to zero
+Cb2 is undefined. Defaulting to zero
+Cc2 is undefined. Defaulting to zero
+D21 is undefined. Defaulting to zero
+D22 is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+Solution of ODE state 1 at a final time 0.100000 is   0.9000
+@@@ 1D_ex34: PASS 0.07 s  
+
+@@@ 1D_ex35 29-Nov-2026 03:10:23
+Solving PDE problem in legacy batch format
+Warning: number of disturbances is not defined. Defaulting to zero
+Warning: number of control inputs is not defined. Defaulting to zero
+Warning: nb number is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputs is not defined. Defaulting to zero
+E0 not defined. Defaulting to zero
+Ea is undefined. Defaulting to zero
+Eb is undefined. Defaulting to zero
+Ec is undefined. Defaulting to zero
+B11 is undefined. Defaulting to zero
+B12 is undefined. Defaulting to zero
+A0 is undefined. Defaulting to zero
+A1 is undefined. Defaulting to zero
+E is undefined. Defaulting to zero
+B21 is undefined. Defaulting to zero
+B22 is undefined. Defaulting to zero
+Bw is undefined. Defaulting to zero
+Bu is undefined. Defaulting to zero
+C1 is undefined. Defaulting to zero
+C10 is undefined. Defaulting to zero
+Ca1 is undefined. Defaulting to zero
+Cb1 is undefined. Defaulting to zero
+Cc1 is undefined. Defaulting to zero
+D11 is undefined. Defaulting to zero
+D12 is undefined. Defaulting to zero
+C2 is undefined. Defaulting to zero
+C20 is undefined. Defaulting to zero
+Ca2 is undefined. Defaulting to zero
+Cb2 is undefined. Defaulting to zero
+Cc2 is undefined. Defaulting to zero
+D21 is undefined. Defaulting to zero
+D22 is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+Solution of ODE state 1 at a final time 0.100000 is   0.7408
+@@@ 1D_ex35: PASS 0.08 s  
+
+@@@ 1D_ex36 29-Nov-2026 03:10:23
+Solving PDE problem in legacy batch format
+Warning: number of disturbances is not defined. Defaulting to zero
+Warning: number of control inputs is not defined. Defaulting to zero
+Warning: number of observed outputs is not defined. Defaulting to zero
+Ea is undefined. Defaulting to zero
+Eb is undefined. Defaulting to zero
+Ec is undefined. Defaulting to zero
+B11 is undefined. Defaulting to zero
+B12 is undefined. Defaulting to zero
+A1 is undefined. Defaulting to zero
+B21 is undefined. Defaulting to zero
+B22 is undefined. Defaulting to zero
+Bw is undefined. Defaulting to zero
+Bu is undefined. Defaulting to zero
+C1 is undefined. Defaulting to zero
+C10 is undefined. Defaulting to zero
+Cb1 is undefined. Defaulting to zero
+Cc1 is undefined. Defaulting to zero
+D11 is undefined. Defaulting to zero
+D12 is undefined. Defaulting to zero
+C2 is undefined. Defaulting to zero
+C20 is undefined. Defaulting to zero
+Ca2 has incorrect dimension. Defaulting to zero
+Cb2 is undefined. Defaulting to zero
+Cc2 is undefined. Defaulting to zero
+D21 is undefined. Defaulting to zero
+D22 is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+Time integration scheme is numerically unstable for the given problem.
+This is likely because the underlying physical problem is unstable.
+Solution of ODE state 1 at a final time 0.100000 is   1.2036
+Solution of ODE state 2 at a final time 0.100000 is   0.9996
+Solution of ODE state 3 at a final time 0.100000 is   0.8711
+Solution of ODE state 4 at a final time 0.100000 is   0.1342
+Value of regulated finite-dimensional output 1 at a final time 0.100000 is  -0.1856
+Value of regulated finite-dimensional output 2 at a final time 0.100000 is  -0.5219
+@@@ 1D_ex36: PASS 0.19 s  
+
+@@@ 1D_ex37 29-Nov-2026 03:10:23
+Solving PDE problem in legacy batch format
+Warning: number of observed outputs is not defined. Defaulting to zero
+Ea is undefined. Defaulting to zero
+Eb is undefined. Defaulting to zero
+Ec is undefined. Defaulting to zero
+B11 is undefined. Defaulting to zero
+B12 is undefined. Defaulting to zero
+A1 is undefined. Defaulting to zero
+E is undefined. Defaulting to zero
+B21 is undefined. Defaulting to zero
+B22 has incorrect dimension. Defaulting to zero
+Bw is undefined. Defaulting to zero
+Bu is undefined. Defaulting to zero
+C1 is undefined. Defaulting to zero
+C10 is undefined. Defaulting to zero
+Ca1 is undefined. Defaulting to zero
+Cb1 is undefined. Defaulting to zero
+Cc1 is undefined. Defaulting to zero
+D11 is undefined. Defaulting to zero
+D12 is undefined. Defaulting to zero
+C2 is undefined. Defaulting to zero
+C20 is undefined. Defaulting to zero
+Ca2 is undefined. Defaulting to zero
+Cb2 is undefined. Defaulting to zero
+Cc2 is undefined. Defaulting to zero
+D21 is undefined. Defaulting to zero
+D22 is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+Time integration scheme is numerically unstable for the given problem.
+This is likely because the underlying physical problem is unstable.
+Solution of ODE state 1 at a final time 0.100000 is   1.9811
+Solution of ODE state 2 at a final time 0.100000 is   1.6006
+Solution of ODE state 3 at a final time 0.100000 is   1.2215
+Solution of ODE state 4 at a final time 0.100000 is   0.4425
+Solution of ODE state 5 at a final time 0.100000 is  -0.1369
+@@@ 1D_ex37: PASS 0.11 s  
+
+@@@ 1D_ex38 29-Nov-2026 03:10:23
+Solving PDE problem in legacy batch format
+Warning: number of observed outputs is not defined. Defaulting to zero
+Ea is undefined. Defaulting to zero
+Eb is undefined. Defaulting to zero
+Ec is undefined. Defaulting to zero
+B11 is undefined. Defaulting to zero
+B12 is undefined. Defaulting to zero
+A1 is undefined. Defaulting to zero
+E is undefined. Defaulting to zero
+B21 is undefined. Defaulting to zero
+B22 has incorrect dimension. Defaulting to zero
+Bw is undefined. Defaulting to zero
+Bu is undefined. Defaulting to zero
+C1 is undefined. Defaulting to zero
+C10 is undefined. Defaulting to zero
+Ca1 is undefined. Defaulting to zero
+Cb1 is undefined. Defaulting to zero
+Cc1 is undefined. Defaulting to zero
+D11 is undefined. Defaulting to zero
+D12 is undefined. Defaulting to zero
+C2 is undefined. Defaulting to zero
+C20 is undefined. Defaulting to zero
+Ca2 is undefined. Defaulting to zero
+Cb2 is undefined. Defaulting to zero
+Cc2 is undefined. Defaulting to zero
+D21 is undefined. Defaulting to zero
+D22 is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+Solution of ODE state 1 at a final time 0.100000 is  -0.7797
+Solution of ODE state 2 at a final time 0.100000 is   0.1184
+Solution of ODE state 3 at a final time 0.100000 is  -1.3549
+Solution of ODE state 4 at a final time 0.100000 is  -0.5221
+Solution of ODE state 5 at a final time 0.100000 is  -0.7314
+@@@ 1D_ex38: PASS 0.09 s  
+
+@@@ 1D_ex39 29-Nov-2026 03:10:24
+Solving PDE problem
+
+Encountered 1 state component: 
+ x(t,s1),    of size 1, differentiable up to order (2) in variables (s1);
+
+Encountered 2 boundary conditions: 
+ F(t) = 0, of size 1;
+ F(t) = 0, of size 1;
+
+The order of the state components x has not changed.
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s)    <--  (/s)ýx(t,s)
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 1D_ex39: PASS 0.72 s  
+
+@@@ 1D_ex40 29-Nov-2026 03:10:24
+Solving PDE problem
+
+Encountered 1 state component: 
+ x(t,s1),    of size 1, differentiable up to order (2) in variables (s1);
+
+Encountered 2 boundary conditions: 
+ F(t) = 0, of size 1;
+ F(t) = 0, of size 1;
+
+The order of the state components x has not changed.
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s)    <--  (/s)ýx(t,s)
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 1D_ex40: PASS 0.34 s  
+
+@@@ 1D_ex41 29-Nov-2026 03:10:25
+Solving PDE problem
+
+Encountered 1 state component: 
+ x(t,s1),    of size 1, differentiable up to order (2) in variables (s1);
+
+Encountered 2 exogenous inputs: 
+ w(t,s1),    of size 1;
+ w(t),       of size 1;
+
+Encountered 2 boundary conditions: 
+ F(t) = 0, of size 1;
+ F(t) = 0, of size 1;
+
+The order of the state components x has not changed.
+
+The exogenous inputs have been re-indexed as:
+   w(t)       -->   w(t)
+   w(t,s1)    -->   w(t,s1)
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s)    <--  (/s)ýx(t,s)
+
+The exogenous inputs have been reindexed as:
+   wf(t)      <--  w(t)
+   wf(t,s)   <--  w(t,s)
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 1D_ex41: PASS 0.99 s  
+
+@@@ 2D_ex01 29-Nov-2026 03:10:26
+Solving PDE problem
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 4 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+
+The order of the state components x has not changed.
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s,s)   <--  (/s)ý(/s)ýx(t,s,s)
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 2D_ex01: PASS 1.24 s  
+
+@@@ 2D_ex02 29-Nov-2026 03:10:27
+Solving PDE problem
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 4 exogenous inputs: 
+ w(t,s2),       of size 1;
+ w(t,s1),       of size 1;
+ w(t,s2),       of size 1;
+ w(t,s1),       of size 1;
+
+Encountered 4 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+
+The order of the state components x has not changed.
+
+The exogenous inputs have been re-indexed as:
+   w(t,s1)   -->   w(t,s1)
+   w(t,s1)   -->   w(t,s1)
+   w(t,s2)   -->   w(t,s2)
+   w(t,s2)   -->   w(t,s2)
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s,s)   <--  (/s)ý(/s)ýx(t,s,s)
+
+The following exogenous inputs have been introduced:
+   wf(t)     <--                  w(t,-0.9)
+   wf(t)     <--          (/s)w(t,-0.9)
+   wf(t)     <--                  w(t,-0.9)
+   wf(t)     <--          (/s)w(t,-0.9)
+   wf(t,s)  <--          (/s)ýw(t,s)
+   wf(t,s)  <--          (/s)ýw(t,s)
+   wf(t,s)  <--          (/s)ýw(t,s)
+   wf(t,s)  <--          (/s)ýw(t,s)
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 2D_ex02: PASS 1.84 s  
+
+@@@ 2D_ex03 29-Nov-2026 03:10:29
+Solving PDE problem
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 2 exogenous inputs: 
+ w(t),    of size 1;
+ w(t),    of size 1;
+
+Encountered 4 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+
+The order of the state components x has not changed.
+
+The order of the exogenous inputs w has not changed.
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s,s)   <--  (/s)ý(/s)ýx(t,s,s)
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 2D_ex03: PASS 0.80 s  
+
+@@@ 2D_ex04 29-Nov-2026 03:10:30
+Solving PDE problem
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 4 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+
+The order of the state components x has not changed.
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s,s)   <--  (/s)ý(/s)ýx(t,s,s)
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 2D_ex04: PASS 0.45 s  
+
+@@@ 2D_ex05 29-Nov-2026 03:10:30
+Solving PDE problem
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 5 exogenous inputs: 
+ w(t,s1),       of size 1;
+ w(t,s2),       of size 1;
+ w(t,s1),       of size 1;
+ w(t,s2),       of size 1;
+ w(t,s1,s2),    of size 1;
+
+Encountered 4 boundary conditions: 
+ F(t,s1) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+
+The order of the state components x has not changed.
+
+The exogenous inputs have been re-indexed as:
+   w(t,s1)       -->   w(t,s1)
+   w(t,s1)       -->   w(t,s1)
+   w(t,s2)       -->   w(t,s2)
+   w(t,s2)       -->   w(t,s2)
+   w(t,s1,s2)    -->   w(t,s1,s2)
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s,s)   <--  (/s)ý(/s)ýx(t,s,s)
+
+The following exogenous inputs have been introduced:
+   wf(t)        <--                  w(t,0.1)
+   wf(t)        <--          (/s)w(t,0.1)
+   wf(t)        <--                  w(t,0.1)
+   wf(t)        <--          (/s)w(t,0.1)
+   wf(t,s)     <--          (/s)ýw(t,s)
+   wf(t,s)     <--          (/s)ýw(t,s)
+   wf(t,s)     <--          (/s)ýw(t,s)
+   wf(t,s)     <--          (/s)ýw(t,s)
+   wf(t,s,s)  <--                  w(t,s,s)
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 2D_ex05: PASS 1.10 s  
+
+@@@ 2D_ex06 29-Nov-2026 03:10:31
+Solving PDE problem
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 1 exogenous input: 
+ w(t),    of size 1;
+
+Encountered 4 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+
+The order of the state components x has not changed.
+
+The order of the exogenous inputs w has not changed.
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s,s)   <--  (/s)ý(/s)ýx(t,s,s)
+Setup completed: integrating in time
+Time integration scheme is numerically unstable for the given problem.
+This is likely because the underlying physical problem is unstable.
+@@@ 2D_ex06: PASS 1.17 s  
+
+@@@ 2D_ex07 29-Nov-2026 03:10:32
+Solving PDE problem
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,1) in variables (s1,s2);
+
+Encountered 1 exogenous input: 
+ w(t),    of size 1;
+
+Encountered 3 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+
+The order of the state components x has not changed.
+
+The order of the exogenous inputs w has not changed.
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s,s)   <--  (/s)ý(/s)x(t,s,s)
+Setup completed: integrating in time
+Time integration scheme is numerically unstable for the given problem.
+Try increasing time step to 0.49303990
+or decreasing an order of the scheme (opts.Norder).
+@@@ 2D_ex07: PASS 0.44 s  
+
+@@@ 2D_ex08 29-Nov-2026 03:10:33
+Solving PDE problem
+
+Encountered 4 state components: 
+ x(t),          of size 1, finite-dimensional;
+ x(t,s1),       of size 1, differentiable up to order (2) in variables (s1);
+ x(t,s2),       of size 1, differentiable up to order (2) in variables (s2);
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 8 boundary conditions: 
+ F(t) = 0,      of size 1;
+ F(t) = 0,      of size 1;
+ F(t) = 0,      of size 1;
+ F(t) = 0,      of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+
+The order of the state components x has not changed.
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t)        <--                  x(t)
+   xf(t,s)     <--          (/s)ýx(t,s)
+   xf(t,s)     <--          (/s)ýx(t,s)
+   xf(t,s,s)  <--  (/s)ý(/s)ýx(t,s,s)
+Setup completed: integrating in time
+Time integration scheme is numerically unstable for the given problem.
+Try increasing time step to 0.00706483
+or decreasing an order of the scheme (opts.Norder).
+Solution of an ODE state 1 at a final time 0.100000 is   3.0000
+@@@ 2D_ex08: PASS 2.94 s  
+
+@@@ 2D_ex09 29-Nov-2026 03:10:36
+Solving PDE problem
+
+Encountered 2 state components: 
+ x(t,s2),       of size 1, differentiable up to order (2) in variables (s2);
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 6 boundary conditions: 
+ F(t) = 0,      of size 1;
+ F(t) = 0,      of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+
+The order of the state components x has not changed.
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s)     <--          (/s)ýx(t,s)
+   xf(t,s,s)  <--  (/s)ý(/s)ýx(t,s,s)
+Setup completed: integrating in time
+Time integration scheme is numerically unstable for the given problem.
+Try increasing time step to 0.09481595
+or decreasing an order of the scheme (opts.Norder).
+@@@ 2D_ex09: PASS 1.05 s  
+
+@@@ 2D_ex10 29-Nov-2026 03:10:37
+Solving PDE problem
+
+Encountered 4 state components: 
+ x(t),          of size 1, finite-dimensional;
+ x(t,s1),       of size 1, differentiable up to order (2) in variables (s1);
+ x(t,s2),       of size 1, differentiable up to order (2) in variables (s2);
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 8 boundary conditions: 
+ F(t) = 0,      of size 1;
+ F(t) = 0,      of size 1;
+ F(t) = 0,      of size 1;
+ F(t) = 0,      of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+
+The order of the state components x has not changed.
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t)        <--                  x(t)
+   xf(t,s)     <--          (/s)ýx(t,s)
+   xf(t,s)     <--          (/s)ýx(t,s)
+   xf(t,s,s)  <--  (/s)ý(/s)ýx(t,s,s)
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+Solution of an ODE state 1 at a final time 0.100000 is   9.0484
+@@@ 2D_ex10: PASS 1.48 s  
+
+@@@ 2D_ex11 29-Nov-2026 03:10:38
+Solving PDE problem
+
+Encountered 4 state components: 
+ x(t,s1),       of size 1, differentiable up to order (2) in variables (s1);
+ x(t,s2),       of size 1, differentiable up to order (2) in variables (s2);
+ x(t,s2),       of size 1, differentiable up to order (2) in variables (s2);
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 4 exogenous inputs: 
+ w(t),          of size 1;
+ w(t),          of size 1;
+ w(t,s1),       of size 1;
+ w(t,s1,s2),    of size 1;
+
+Encountered 10 boundary conditions: 
+ F(t) = 0,       of size 1;
+ F(t) = 0,       of size 1;
+ F(t) = 0,       of size 1;
+ F(t) = 0,       of size 1;
+ F(t) = 0,       of size 1;
+ F(t) = 0,       of size 1;
+ F(t,s1) = 0,    of size 1;
+ F(t,s1) = 0,    of size 1;
+ F(t,s2) = 0,    of size 1;
+ F(t,s2) = 0,   of size 1;
+
+The order of the state components x has not changed.
+
+The order of the exogenous inputs w has not changed.
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s)     <--          (/s)ýx(t,s)
+   xf(t,s)     <--          (/s)ýx(t,s)
+   xf(t,s)     <--          (/s)ýx(t,s)
+   xf(t,s,s)  <--  (/s)ý(/s)ýx(t,s,s)
+Setup completed: integrating in time
+Time integration scheme is numerically unstable for the given problem.
+This is likely because the underlying physical problem is unstable.
+@@@ 2D_ex11: PASS 2.73 s  
+
+@@@ 2D_ex12 29-Nov-2026 03:10:41
+Solving PDE problem
+
+Encountered 2 state components: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 8 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+
+The order of the state components x has not changed.
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s,s)  <--  (/s)ý(/s)ýx(t,s,s)
+   xf(t,s,s)  <--  (/s)ý(/s)ýx(t,s,s)
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 2D_ex12: PASS 1.32 s  
+
+@@@ 2D_ex13 29-Nov-2026 03:10:42
+Solving PDE problem
+[Warning: The 2nd state variable in component "x{1}" appears not to contribute to the term "x{1}.term{2}(1)", but will still be differentiated up to degrees "x{1}.term{2}(1).D". If
+this state variable does not need to be differentiable up to the same order as the other variables in state component component "x{1}", then please add it as a separate component
+to the PDE structure.] 
+[> In pde_struct/initialize>check_terms (line 1902)
+In pde_struct/initialize (line 599)
+In PIESIM_input_check (line 131)
+In PIESIM (line 190)
+In sd_run_lib (line 22)] 
+[Warning: The 2nd state variable in component "x{1}" appears not to contribute to the term "x{1}.term{3}(1)", but will still be differentiated up to degrees "x{1}.term{3}(1).D". If
+this state variable does not need to be differentiable up to the same order as the other variables in state component component "x{1}", then please add it as a separate component
+to the PDE structure.] 
+[> In pde_struct/initialize>check_terms (line 1902)
+In pde_struct/initialize (line 599)
+In PIESIM_input_check (line 131)
+In PIESIM (line 190)
+In sd_run_lib (line 22)] 
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 2, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 4 boundary conditions: 
+ F(t,s2) = 0,   of size 2;
+ F(t,s2) = 0,   of size 2;
+ F(t,s1) = 0,   of size 2;
+ F(t,s1) = 0,   of size 2;
+
+The order of the state components x has not changed.
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s,s)   <--  (/s)ý(/s)ýx(t,s,s)
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 2D_ex13: PASS 0.78 s  
+
+@@@ 2D_ex14 29-Nov-2026 03:10:43
+Solving PDE problem
+[Warning: The 2nd state variable in component "x{1}" appears not to contribute to the term "x{1}.term{2}(1)", but will still be differentiated up to degrees "x{1}.term{2}(1).D". If
+this state variable does not need to be differentiable up to the same order as the other variables in state component component "x{1}", then please add it as a separate component
+to the PDE structure.] 
+[> In pde_struct/initialize>check_terms (line 1902)
+In pde_struct/initialize (line 599)
+In PIESIM_input_check (line 131)
+In PIESIM (line 190)
+In sd_run_lib (line 22)] 
+[Warning: The 2nd state variable in component "x{1}" appears not to contribute to the term "x{1}.term{3}(1)", but will still be differentiated up to degrees "x{1}.term{3}(1).D". If
+this state variable does not need to be differentiable up to the same order as the other variables in state component component "x{1}", then please add it as a separate component
+to the PDE structure.] 
+[> In pde_struct/initialize>check_terms (line 1902)
+In pde_struct/initialize (line 599)
+In PIESIM_input_check (line 131)
+In PIESIM (line 190)
+In sd_run_lib (line 22)] 
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 2, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 1 exogenous input: 
+ w(t,s1,s2),    of size 1;
+
+Encountered 4 boundary conditions: 
+ F(t,s2) = 0,   of size 2;
+ F(t,s2) = 0,   of size 2;
+ F(t,s1) = 0,   of size 2;
+ F(t,s1) = 0,   of size 2;
+
+The order of the state components x has not changed.
+
+The order of the exogenous inputs w has not changed.
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s,s)   <--  (/s)ý(/s)ýx(t,s,s)
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 2D_ex14: PASS 1.25 s  
+
+@@@ 2D_ex15 29-Nov-2026 03:10:44
+Solving PDE problem
+
+Encountered 2 state components: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 1 exogenous input: 
+ w(t,s1,s2),    of size 1;
+
+Encountered 8 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+
+The order of the state components x has not changed.
+
+The order of the exogenous inputs w has not changed.
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s,s)  <--  (/s)ý(/s)ýx(t,s,s)
+   xf(t,s,s)  <--  (/s)ý(/s)ýx(t,s,s)
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 2D_ex15: PASS 0.85 s  
+
+@@@ 2D_ex16 29-Nov-2026 03:10:45
+Solving PDE problem
+[Warning: The 2nd state variable in component "x{1}" appears not to contribute to the term "x{1}.term{2}(1)", but will still be differentiated up to degrees "x{1}.term{2}(1).D". If
+this state variable does not need to be differentiable up to the same order as the other variables in state component component "x{1}", then please add it as a separate component
+to the PDE structure.] 
+[> In pde_struct/initialize>check_terms (line 1902)
+In pde_struct/initialize (line 599)
+In PIESIM_input_check (line 131)
+In PIESIM (line 190)
+In sd_run_lib (line 22)] 
+[Warning: The 2nd state variable in component "x{2}" appears not to contribute to the term "x{2}.term{2}(1)", but will still be differentiated up to degrees "x{2}.term{2}(1).D". If
+this state variable does not need to be differentiable up to the same order as the other variables in state component component "x{2}", then please add it as a separate component
+to the PDE structure.] 
+[> In pde_struct/initialize>check_terms (line 1902)
+In pde_struct/initialize (line 599)
+In PIESIM_input_check (line 131)
+In PIESIM (line 190)
+In sd_run_lib (line 22)] 
+[Warning: The 2nd state variable in component "x{3}" appears not to contribute to the term "x{3}.term{2}(1)", but will still be differentiated up to degrees "x{3}.term{2}(1).D". If
+this state variable does not need to be differentiable up to the same order as the other variables in state component component "x{3}", then please add it as a separate component
+to the PDE structure.] 
+[> In pde_struct/initialize>check_terms (line 1902)
+In pde_struct/initialize (line 599)
+In PIESIM_input_check (line 131)
+In PIESIM (line 190)
+In sd_run_lib (line 22)] 
+[Warning: The 2nd state variable in component "x{3}" appears not to contribute to the term "x{3}.term{3}(1)", but will still be differentiated up to degrees "x{3}.term{3}(1).D". If
+this state variable does not need to be differentiable up to the same order as the other variables in state component component "x{3}", then please add it as a separate component
+to the PDE structure.] 
+[> In pde_struct/initialize>check_terms (line 1902)
+In pde_struct/initialize (line 599)
+In PIESIM_input_check (line 131)
+In PIESIM (line 190)
+In sd_run_lib (line 22)] 
+
+Encountered 3 state components: 
+ x(t,s1),       of size 2, differentiable up to order (2) in variables (s1);
+ x(t,s2),       of size 2, differentiable up to order (2) in variables (s2);
+ x(t,s1,s2),    of size 2, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 1 exogenous input: 
+ w(t),    of size 2;
+
+Encountered 8 boundary conditions: 
+ F(t) = 0,      of size 2;
+ F(t) = 0,      of size 2;
+ F(t) = 0,      of size 2;
+ F(t) = 0,      of size 2;
+ F(t,s1) = 0,   of size 2;
+ F(t,s1) = 0,   of size 2;
+ F(t,s2) = 0,   of size 2;
+ F(t,s2) = 0,   of size 2;
+
+The order of the state components x has not changed.
+
+The order of the exogenous inputs w has not changed.
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s)     <--          (/s)ýx(t,s)
+   xf(t,s)     <--          (/s)ýx(t,s)
+   xf(t,s,s)  <--  (/s)ý(/s)ýx(t,s,s)
+Setup completed: integrating in time
+Time integration scheme is numerically unstable for the given problem.
+Try increasing time step to 0.06751632
+or decreasing an order of the scheme (opts.Norder).
+@@@ 2D_ex16: PASS 2.64 s  
+
+@@@ 2D_ex17 29-Nov-2026 03:10:48
+Solving PDE problem
+[Warning: The 2nd state variable in component "x{1}" appears not to contribute to the term "x{1}.term{2}(1)", but will still be differentiated up to degrees "x{1}.term{2}(1).D". If
+this state variable does not need to be differentiable up to the same order as the other variables in state component component "x{1}", then please add it as a separate component
+to the PDE structure.] 
+[> In pde_struct/initialize>check_terms (line 1902)
+In pde_struct/initialize (line 599)
+In PIESIM_input_check (line 131)
+In PIESIM (line 190)
+In sd_run_lib (line 22)] 
+[Warning: The 2nd state variable in component "x{2}" appears not to contribute to the term "x{2}.term{2}(1)", but will still be differentiated up to degrees "x{2}.term{2}(1).D". If
+this state variable does not need to be differentiable up to the same order as the other variables in state component component "x{2}", then please add it as a separate component
+to the PDE structure.] 
+[> In pde_struct/initialize>check_terms (line 1902)
+In pde_struct/initialize (line 599)
+In PIESIM_input_check (line 131)
+In PIESIM (line 190)
+In sd_run_lib (line 22)] 
+[Warning: The 2nd state variable in component "x{2}" appears not to contribute to the term "x{2}.term{3}(1)", but will still be differentiated up to degrees "x{2}.term{3}(1).D". If
+this state variable does not need to be differentiable up to the same order as the other variables in state component component "x{2}", then please add it as a separate component
+to the PDE structure.] 
+[> In pde_struct/initialize>check_terms (line 1902)
+In pde_struct/initialize (line 599)
+In PIESIM_input_check (line 131)
+In PIESIM (line 190)
+In sd_run_lib (line 22)] 
+
+Encountered 2 state components: 
+ x(t,s2),       of size 2, differentiable up to order (2) in variables (s2);
+ x(t,s1,s2),    of size 2, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 6 boundary conditions: 
+ F(t) = 0,      of size 2;
+ F(t) = 0,      of size 2;
+ F(t,s1) = 0,   of size 2;
+ F(t,s1) = 0,   of size 2;
+ F(t,s2) = 0,   of size 2;
+ F(t,s2) = 0,   of size 2;
+
+The order of the state components x has not changed.
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s)     <--          (/s)ýx(t,s)
+   xf(t,s,s)  <--  (/s)ý(/s)ýx(t,s,s)
+Setup completed: integrating in time
+Time integration scheme is numerically unstable for the given problem.
+Try increasing time step to 0.19472416
+or decreasing an order of the scheme (opts.Norder).
+@@@ 2D_ex17: PASS 1.40 s  
+
+@@@ 2D_ex18 29-Nov-2026 03:10:49
+Solving PDE problem
+[Warning: The 2nd state variable in component "x{2}" appears not to contribute to the term "x{2}.term{2}(1)", but will still be differentiated up to degrees "x{2}.term{2}(1).D". If
+this state variable does not need to be differentiable up to the same order as the other variables in state component component "x{2}", then please add it as a separate component
+to the PDE structure.] 
+[> In pde_struct/initialize>check_terms (line 1902)
+In pde_struct/initialize (line 599)
+In PIESIM_input_check (line 131)
+In PIESIM (line 190)
+In sd_run_lib (line 22)] 
+[Warning: The 2nd state variable in component "x{3}" appears not to contribute to the term "x{3}.term{2}(1)", but will still be differentiated up to degrees "x{3}.term{2}(1).D". If
+this state variable does not need to be differentiable up to the same order as the other variables in state component component "x{3}", then please add it as a separate component
+to the PDE structure.] 
+[> In pde_struct/initialize>check_terms (line 1902)
+In pde_struct/initialize (line 599)
+In PIESIM_input_check (line 131)
+In PIESIM (line 190)
+In sd_run_lib (line 22)] 
+[Warning: The 2nd state variable in component "x{4}" appears not to contribute to the term "x{4}.term{2}(1)", but will still be differentiated up to degrees "x{4}.term{2}(1).D". If
+this state variable does not need to be differentiable up to the same order as the other variables in state component component "x{4}", then please add it as a separate component
+to the PDE structure.] 
+[> In pde_struct/initialize>check_terms (line 1902)
+In pde_struct/initialize (line 599)
+In PIESIM_input_check (line 131)
+In PIESIM (line 190)
+In sd_run_lib (line 22)] 
+[Warning: The 2nd state variable in component "x{4}" appears not to contribute to the term "x{4}.term{3}(1)", but will still be differentiated up to degrees "x{4}.term{3}(1).D". If
+this state variable does not need to be differentiable up to the same order as the other variables in state component component "x{4}", then please add it as a separate component
+to the PDE structure.] 
+[> In pde_struct/initialize>check_terms (line 1902)
+In pde_struct/initialize (line 599)
+In PIESIM_input_check (line 131)
+In PIESIM (line 190)
+In sd_run_lib (line 22)] 
+
+Encountered 4 state components: 
+ x(t),          of size 2, finite-dimensional;
+ x(t,s1),       of size 2, differentiable up to order (2) in variables (s1);
+ x(t,s2),       of size 2, differentiable up to order (2) in variables (s2);
+ x(t,s1,s2),    of size 2, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 8 boundary conditions: 
+ F(t) = 0,      of size 2;
+ F(t) = 0,      of size 2;
+ F(t) = 0,      of size 2;
+ F(t) = 0,      of size 2;
+ F(t,s1) = 0,   of size 2;
+ F(t,s1) = 0,   of size 2;
+ F(t,s2) = 0,   of size 2;
+ F(t,s2) = 0,   of size 2;
+
+The order of the state components x has not changed.
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t)        <--                  x(t)
+   xf(t,s)     <--          (/s)ýx(t,s)
+   xf(t,s)     <--          (/s)ýx(t,s)
+   xf(t,s,s)  <--  (/s)ý(/s)ýx(t,s,s)
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+Solution of an ODE state 1 at a final time 0.100000 is   9.9875
+Solution of an ODE state 2 at a final time 0.100000 is  -0.2499
+@@@ 2D_ex18: PASS 2.00 s  
+
+@@@ 2D_ex19 29-Nov-2026 03:10:51
+Solving PDE problem
+
+Encountered 3 state components: 
+ x(t,s1,s2),    of size 1, differentiable up to order (1,1) in variables (s1,s2);
+ x(t,s1),       of size 1, differentiable up to order (1) in variables (s1);
+ x(t,s2),       of size 1, differentiable up to order (1) in variables (s2);
+
+Encountered 2 exogenous inputs: 
+ w(t),    of size 1;
+ w(t),    of size 1;
+
+Encountered 4 boundary conditions: 
+ F(t,s1) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t) = 0,      of size 1;
+ F(t) = 0,      of size 1;
+
+The state components have been re-indexed as:
+   x(t,s1)       -->   x(t,s1)
+   x(t,s2)       -->   x(t,s2)
+   x(t,s1,s2)    -->   x(t,s1,s2)
+Initial conditions have been reordered to correspond to new ordering
+
+The order of the exogenous inputs w has not changed.
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s)     <--          (/s)x(t,s)
+   xf(t,s)     <--          (/s)x(t,s)
+   xf(t,s,s)  <--  (/s)(/s)x(t,s,s)
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 2D_ex19: PASS 1.37 s  
+
+@@@ 2D_ex20 29-Nov-2026 03:10:53
+Solving PDE problem
+
+Encountered 5 state components: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+ x(t,s1),       of size 1, differentiable up to order (2) in variables (s1);
+ x(t,s2),       of size 1, differentiable up to order (2) in variables (s2);
+ x(t,s1),       of size 1, differentiable up to order (2) in variables (s1);
+ x(t,s2),       of size 1, differentiable up to order (2) in variables (s2);
+
+Encountered 12 boundary conditions: 
+ F(t,s1) = 0,    of size 1;
+ F(t,s2) = 0,    of size 1;
+ F(t,s1) = 0,    of size 1;
+ F(t,s2) = 0,    of size 1;
+ F(t) = 0,       of size 1;
+ F(t) = 0,       of size 1;
+ F(t) = 0,       of size 1;
+ F(t) = 0,       of size 1;
+ F(t) = 0,       of size 1;
+ F(t) = 0,      of size 1;
+ F(t) = 0,      of size 1;
+ F(t) = 0,      of size 1;
+
+The state components have been re-indexed as:
+   x(t,s1)       -->   x(t,s1)
+   x(t,s1)       -->   x(t,s1)
+   x(t,s2)       -->   x(t,s2)
+   x(t,s2)       -->   x(t,s2)
+   x(t,s1,s2)    -->   x(t,s1,s2)
+Initial conditions have been reordered to correspond to new ordering
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s)     <--          (/s)ýx(t,s)
+   xf(t,s)     <--          (/s)ýx(t,s)
+   xf(t,s)     <--          (/s)ýx(t,s)
+   xf(t,s)     <--          (/s)ýx(t,s)
+   xf(t,s,s)  <--  (/s)ý(/s)ýx(t,s,s)
+Setup completed: integrating in time
+Time integration scheme is numerically unstable for the given problem.
+This is likely because the underlying physical problem is unstable.
+@@@ 2D_ex20: PASS 3.02 s  
+
+@@@ 2D_ex21 29-Nov-2026 03:10:56
+Solving PDE problem
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 1 exogenous input: 
+ w(t,s2),       of size 1;
+
+Encountered 4 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+
+The order of the state components x has not changed.
+
+The order of the exogenous inputs w has not changed.
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s,s)   <--  (/s)ý(/s)ýx(t,s,s)
+
+The following exogenous inputs have been introduced:
+   wf(t,s)   <--          (/s)ýw(t,s)
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 2D_ex21: PASS 0.73 s  
+
+@@@ 2D_ex22 29-Nov-2026 03:10:56
+Solving PDE problem
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 1 exogenous input: 
+ w(t,s2),       of size 1;
+
+Encountered 4 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+
+The order of the state components x has not changed.
+
+The order of the exogenous inputs w has not changed.
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s,s)   <--  (/s)ý(/s)ýx(t,s,s)
+
+The following exogenous inputs have been introduced:
+   wf(t,s)   <--          (/s)ýw(t,s)
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 2D_ex22: PASS 0.50 s  
+
+@@@ 2D_ex23 29-Nov-2026 03:10:57
+Solving PDE problem
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 4 exogenous inputs: 
+ w(t,s2),       of size 1;
+ w(t,s2),       of size 1;
+ w(t,s1),       of size 1;
+ w(t,s1),       of size 1;
+
+Encountered 4 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+
+The order of the state components x has not changed.
+
+The exogenous inputs have been re-indexed as:
+   w(t,s1)   -->   w(t,s1)
+   w(t,s1)   -->   w(t,s1)
+   w(t,s2)   -->   w(t,s2)
+   w(t,s2)   -->   w(t,s2)
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s,s)   <--  (/s)ý(/s)ýx(t,s,s)
+
+The following exogenous inputs have been introduced:
+   wf(t)     <--                  w(t,0)
+   wf(t)     <--          (/s)w(t,0)
+   wf(t)     <--                  w(t,0)
+   wf(t)     <--          (/s)w(t,0)
+   wf(t,s)  <--          (/s)ýw(t,s)
+   wf(t,s)  <--          (/s)ýw(t,s)
+   wf(t,s)  <--          (/s)ýw(t,s)
+   wf(t,s)  <--          (/s)ýw(t,s)
+Setup completed: integrating in time
+Time integration scheme is numerically unstable for the given problem.
+Try increasing time step to 0.27756556
+or decreasing an order of the scheme (opts.Norder).
+@@@ 2D_ex23: PASS 1.23 s  
+
+@@@ 2D_ex24 29-Nov-2026 03:10:58
+Solving PDE problem
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 5 exogenous inputs: 
+ w(t,s2),       of size 1;
+ w(t,s2),       of size 1;
+ w(t,s1),       of size 1;
+ w(t,s1),       of size 1;
+ w(t,s1,s2),    of size 1;
+
+Encountered 4 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+
+The order of the state components x has not changed.
+
+The exogenous inputs have been re-indexed as:
+   w(t,s1)       -->   w(t,s1)
+   w(t,s1)       -->   w(t,s1)
+   w(t,s2)       -->   w(t,s2)
+   w(t,s2)       -->   w(t,s2)
+   w(t,s1,s2)    -->   w(t,s1,s2)
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s,s)   <--  (/s)ý(/s)ýx(t,s,s)
+
+The following exogenous inputs have been introduced:
+   wf(t)        <--                  w(t,-1)
+   wf(t)        <--          (/s)w(t,-1)
+   wf(t)        <--                  w(t,-1)
+   wf(t)        <--          (/s)w(t,-1)
+   wf(t,s)     <--          (/s)ýw(t,s)
+   wf(t,s)     <--          (/s)ýw(t,s)
+   wf(t,s)     <--          (/s)ýw(t,s)
+   wf(t,s)     <--          (/s)ýw(t,s)
+   wf(t,s,s)  <--                  w(t,s,s)
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 2D_ex24: PASS 1.07 s  
+
+@@@ 2D_ex25 29-Nov-2026 03:10:59
+Solving PDE problem
+
+Encountered 2 state components: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 2 exogenous inputs: 
+ w(t,s2),       of size 1;
+ w(t,s2),       of size 1;
+
+Encountered 8 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+
+The order of the state components x has not changed.
+
+The order of the exogenous inputs w has not changed.
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s,s)  <--  (/s)ý(/s)ýx(t,s,s)
+   xf(t,s,s)  <--  (/s)ý(/s)ýx(t,s,s)
+
+The following exogenous inputs have been introduced:
+   wf(t,s)  <--          (/s)ýw(t,s)
+   wf(t,s)  <--          (/s)ýw(t,s)
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+@@@ 2D_ex25: PASS 1.13 s  

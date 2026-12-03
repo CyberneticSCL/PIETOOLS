@@ -1,0 +1,28 @@
+a	b	comparison	final_rel	timedep_rel	identical
+d1_double_proto_sym1	d1_double_head_sym1	numeric inputs: prototype vs HEAD	0	0	true
+d1_sym_proto_sym1	d1_sym_head_sym1	sym inputs: prototype vs HEAD	0	0	true
+d1_poly_sym_proto_sym1	d1_poly_sym_head_sym1	sym polynomial inputs: prototype vs HEAD	0	0	true
+d1_samples_proto_sym1	d1_samples_head_sym1	sampled input: prototype vs HEAD	0	0	true
+d1_dist_sin_proto_sym1	d1_dist_sin_head_sym1	opts.dist sin: handles vs sym default	0	0	true
+d1_dist_sinc_proto_sym1	d1_dist_sinc_head_sym1	opts.dist sinc: handles vs sym default	0	0	true
+bc_sym_proto_sym1	bc_sym_head_sym1	boundary input, sym: prototype vs HEAD	0	0	true
+d9_sym_proto_sym1	d9_sym_head_sym1	2D, sym: prototype vs HEAD	0	0	true
+pie_sym_proto_sym1	pie_sym_head_sym1	PIE input, sym: prototype vs HEAD	0	0	true
+d1_int2_sym_proto_sym1	d1_int2_sym_head_sym1	intScheme 2: quadrature vs symbolic int	5.36e-17	5.36e-17	false
+d1_handle_proto_sym0	d1_sym_head_sym1	handles (no toolbox) vs sym (HEAD)	6.57e-16	8.76e-16	false
+d1_pair_proto_sym0	d1_sym_head_sym1	{w,dw/dt} handles (no toolbox) vs sym (HEAD)	6.57e-16	8.76e-16	false
+d1_handle_proto_sym0	d1_pair_proto_sym0	derivative by differences vs exact	0	0	true
+d1_poly_proto_sym0	d1_poly_sym_head_sym1	polynomial objects (no toolbox) vs sym (HEAD)	5.09e-16	7.54e-16	false
+d1_int2_handle_proto_sym0	d1_int2_sym_head_sym1	intScheme 2, handles+quadrature vs sym+int	3.22e-16	3.22e-16	false
+bc_handle_proto_sym0	bc_sym_head_sym1	boundary input, handles (no toolbox) vs sym	1.81e-11	2.87e-11	false
+bc_pair_proto_sym0	bc_sym_head_sym1	boundary input, {w,dw/dt} (no toolbox) vs sym	1.45e-15	3.59e-15	false
+d9_handle_proto_sym0	d9_sym_head_sym1	2D, handle w (no toolbox) vs sym (HEAD)	2.25e-13	1.84e-12	false
+pie_handle_proto_sym0	pie_sym_head_sym1	PIE input, handles (no toolbox) vs sym	1.81e-11	2.87e-11	false
+dde_handle_proto_sym0	dde_sym_head_sym1	DDE, handle w (no toolbox) vs sym (HEAD)	0	0	true
+dde_poly_proto_sym0	dde_sym_head_sym1	DDE, polynomial w (no toolbox) vs sym (HEAD)	0	0	true
+dde_sym_proto_sym1	dde_sym_head_sym1	DDE, sym: prototype vs HEAD	0	0	true
+d1_double_proto_sym0	d1_double_proto_sym1	toolbox off vs on, numeric	0	0	true
+d1_handle_proto_sym0	d1_handle_proto_sym1	toolbox off vs on, handles	0	0	true
+d9_handle_proto_sym0	d9_handle_proto_sym1	toolbox off vs on, 2D handle	0	0	true
+d9_handle_head_sym1	d9_sym_head_sym1	HEAD: handle w (replaced by 0) vs sym w	1	1	false
+pie_handle_head_sym1	pie_sym_head_sym1	HEAD: handle w (replaced by 0) vs sym w	1	1	false

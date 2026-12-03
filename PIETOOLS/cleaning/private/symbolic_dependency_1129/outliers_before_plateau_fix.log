@@ -1,0 +1,54 @@
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\converters\legacy\2D] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar\utility_functions] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar\misc] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\settings_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness\sol] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\inhom] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\qform] 
+Toolbox "hysdel:2.0.6:pcwin64" added to the Matlab path.
+Toolbox "mptdoc:3.0.4:all" added to the Matlab path.
+Toolbox "fourier:1.0:pcwin64" added to the Matlab path.
+Toolbox "sedumi:1.3:pcwin64" added to the Matlab path.
+Toolbox "cddmex:1.0.1:pcwin64" added to the Matlab path.
+Toolbox "yalmip:R20230609:all" added to the Matlab path.
+Toolbox "glpkmex:1.0:pcwin64" added to the Matlab path.
+sd_setup_path: C:\Users\mpeet\AppData\Local\Temp\claude\363c499c6332a503\874c85cb-c18d-4876-bea3-39cdd053e21f\scratchpad\symdep\proto\PIETOOLS, full path
+
+1D_ex14: max|x| HEAD 77.2205, sym-free 77.278, max|diff| 0.13
+  state 1: error vs exact: HEAD 0.205, sym-free 0.159 (max|exact| 77.4)
+  state 2: error vs exact: HEAD 0.103, sym-free 0.17 (max|exact| 25.6)
+  ic 2 on the grid: |sym (exact arithmetic) - handle (floating point)| max 1.06e-10, max|ic| 60.5
+
+1D_ex15: max|x| HEAD 777.855, sym-free 777.855, max|diff| 2.16e-09
+  state 1: error vs exact: HEAD 3.13, sym-free 3.13 (max|exact| 775)
+  state 2: error vs exact: HEAD 0.205, sym-free 0.205 (max|exact| 77.4)
+  ic 1 on the grid: |sym (exact arithmetic) - handle (floating point)| max 3.46e-09, max|ic| 1.83e+03
+
+1D_ex16: max|x| HEAD 77.2201, sym-free 9.31965e+07, max|diff| 9.32e+07
+  state 1: error vs exact: HEAD 0.0031, sym-free 9.32e+07 (max|exact| 0.848)
+  state 2: error vs exact: HEAD 0.205, sym-free 3.03e+07 (max|exact| 77.4)
+  ic 1 on the grid: |sym (exact arithmetic) - handle (floating point)| max 3.92e-12, max|ic| 2
+
+1D_ex08: max|x| HEAD 0.451555, sym-free 0.451555, max|diff| 4.6e-10
+  state 1: error vs exact: HEAD 7.33e-05, sym-free 7.33e-05 (max|exact| 0.452)
+  ic 1 on the grid: |sym (exact arithmetic) - handle (floating point)| max 2.22e-16, max|ic| 0.976
+
+1D_ex27: max|x| HEAD 23.8588, sym-free 23.8588, max|diff| 1.95e-08
+  state 1: error vs exact: HEAD 0.408, sym-free 0.408 (max|exact| 24.2)
+  state 2: error vs exact: HEAD 0.116, sym-free 0.116 (max|exact| 6.05)
+  ic 1 on the grid: |sym (exact arithmetic) - handle (floating point)| max 5.33e-15, max|ic| 24.2
+  ic 2 on the grid: |sym (exact arithmetic) - handle (floating point)| max 8.88e-16, max|ic| 6.05
+
+2D_ex08: max|x| HEAD 2.02637e+41, sym-free 2.91931e+41, max|diff| 9.16e+40
+
+2D_ex16: max|x| HEAD 30.9906, sym-free 30.9906, max|diff| 1.63e-05
+
+2D_ex22: max|x| HEAD 0.17131, sym-free 0.17131, max|diff| 1.07e-07
+
+2D_ex21: max|x| HEAD 0.0853928, sym-free 0.0853928, max|diff| 1.4e-09

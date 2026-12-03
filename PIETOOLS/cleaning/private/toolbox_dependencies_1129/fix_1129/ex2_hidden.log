@@ -1,0 +1,56 @@
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\converters\legacy\2D] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar\utility_functions] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar\misc] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\settings_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness\sol] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\inhom] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\qform] 
+Toolbox "hysdel:2.0.6:pcwin64" added to the Matlab path.
+Toolbox "mptdoc:3.0.4:all" added to the Matlab path.
+Toolbox "fourier:1.0:pcwin64" added to the Matlab path.
+Toolbox "sedumi:1.3:pcwin64" added to the Matlab path.
+Toolbox "cddmex:1.0.1:pcwin64" added to the Matlab path.
+Toolbox "yalmip:R20230609:all" added to the Matlab path.
+Toolbox "glpkmex:1.0:pcwin64" added to the Matlab path.
+1688 path entries hidden
+PIESIM_initial_setup: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\PIESIM\PIESIM_routines\PIESIM_Setup\PIESIM_initial_setup.m
+pie_witness: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives\utility_functions\pie_witness.m
+lyap: ""  fnder: ""
+Solving PDE problem in legacy terms format
+Warning: number of control inputs is not defined. Defaulting to zero
+Warning: number of ODE state variables is not defined. Defaulting to zero
+Warning: number of regulated outputs is not defined. Defaulting to zero
+Warning: number of observed outputsis not defined. Defaulting to zero
+Warning: Number of PDE 2 ODE interconnection signals is neither defined explicitly nor through parameters. Defaulting to zero
+A is undefined. Defaulting to zero
+Bxw is undefined. Defaulting to zero
+Bxu is undefined. Defaulting to zero
+Bxr is undefined. Defaulting to zero
+Cv is undefined. Defaulting to zero
+Dvu is undefined. Defaulting to zero
+Cz is undefined. Defaulting to zero
+Dzw is undefined. Defaulting to zero
+Dzu is undefined. Defaulting to zero
+Dzr is undefined. Defaulting to zero
+Cy is undefined. Defaulting to zero
+Dyw is undefined. Defaulting to zero
+Dyu is undefined. Defaulting to zero
+Dyr is undefined. Defaulting to zero
+Bpv is undefined. Defaulting to zero
+Bpb is undefined. Defaulting to zero
+Drv is undefined. Defaulting to zero
+Drb is undefined. Defaulting to zero
+PDE output structure Crp is undefined. Defaulting to zero
+PDE BC structure Ebp is undefined. Defaulting to zero
+
+ --- Converting ODE-PDE to PIE --- 
+Setup completed: integrating in time
+Time integration scheme is numerically stable for the given problem.
+Any observed instabilities must be physical.
+ex2 [hidden]: 2.2 s

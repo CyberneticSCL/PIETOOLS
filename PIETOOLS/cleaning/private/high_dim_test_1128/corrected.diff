@@ -1,0 +1,11 @@
+--- committed/test_high_dim_pde.m
++++ corrected/test_high_dim_pde.m
+@@ -293,7 +293,7 @@
+ % Y = APPLY_COP(P,V,M) applies the 'copvar' P to the cell V of 'polynomial'
+ % blocks, each block by its kernels: y{i} = sum_j P.C{i,j} v{j}. An absent
+ % operator gives M scalar zeros.
+-if isempty(P) || ~isa(P,'copvar') || isempty(P.C)
++if isempty(P) || ~isa(P,'opvar') || isempty(P.C)
+     if nargin<3, M = 0; end
+     y = repmat({polynomial(0)},M,1);
+     return

@@ -1,0 +1,1149 @@
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\converters\legacy\2D] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar\utility_functions] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar\misc] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\settings_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness\sol] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\inhom] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\qform] 
+Toolbox "hysdel:2.0.6:pcwin64" added to the Matlab path.
+Toolbox "mptdoc:3.0.4:all" added to the Matlab path.
+Toolbox "fourier:1.0:pcwin64" added to the Matlab path.
+Toolbox "sedumi:1.3:pcwin64" added to the Matlab path.
+Toolbox "cddmex:1.0.1:pcwin64" added to the Matlab path.
+Toolbox "yalmip:R20230609:all" added to the Matlab path.
+Toolbox "glpkmex:1.0:pcwin64" added to the Matlab path.
+sd_setup_path: C:\Users\mpeet\AppData\Local\Temp\claude\363c499c6332a503\874c85cb-c18d-4876-bea3-39cdd053e21f\scratchpad\symdep\proto\PIETOOLS, full path
+1D ex 01: ok 
+1D ex 02: ok 
+1D ex 03: ok 
+1D ex 04: ok 
+1D ex 05: ok B21_nonpol
+1D ex 06: ok Bpw_nonpol
+1D ex 07: ok 
+1D ex 08: ok 
+1D ex 09: ok Bpw_nonpol
+1D ex 10: ok 
+1D ex 11: ok Bpw_nonpol
+1D ex 12: ok Bpw_nonpol
+1D ex 13: ok Bpw_nonpol
+1D ex 14: ok 
+1D ex 15: ok 
+1D ex 16: ok 
+1D ex 17: ok 
+1D ex 18: ok 
+1D ex 19: ok Bpw_nonpol
+1D ex 20: ok Bpw_nonpol
+1D ex 21: ok 
+1D ex 22: ok 
+1D ex 23: ok 
+1D ex 24: ok 
+1D ex 25: ok 
+1D ex 26: ok 
+1D ex 27: ok 
+1D ex 28: ok 
+1D ex 29: ok 
+1D ex 30: ok 
+1D ex 31: ok B21_nonpol
+1D ex 32: ok 
+1D ex 33: ok 
+1D ex 34: ok 
+1D ex 35: ok 
+1D ex 36: ok 
+1D ex 37: ok 
+1D ex 38: ok 
+
+Encountered 1 state component: 
+ x(t,s1),    of size 1, differentiable up to order (2) in variables (s1);
+
+Encountered 2 boundary conditions: 
+ F(t) = 0, of size 1;
+ F(t) = 0, of size 1;
+
+Encountered 1 state component: 
+ x(t,s1),    of size 1, differentiable up to order (2) in variables (s1);
+
+Encountered 2 boundary conditions: 
+ F(t) = 0, of size 1;
+ F(t) = 0, of size 1;
+1D ex 39: ok 
+
+Encountered 1 state component: 
+ x(t,s1),    of size 1, differentiable up to order (2) in variables (s1);
+
+Encountered 2 boundary conditions: 
+ F(t) = 0, of size 1;
+ F(t) = 0, of size 1;
+
+Encountered 1 state component: 
+ x(t,s1),    of size 1, differentiable up to order (2) in variables (s1);
+
+Encountered 2 boundary conditions: 
+ F(t) = 0, of size 1;
+ F(t) = 0, of size 1;
+1D ex 40: ok 
+
+Encountered 1 state component: 
+ x(t,s1),    of size 1, differentiable up to order (2) in variables (s1);
+
+Encountered 2 exogenous inputs: 
+ w(t,s1),    of size 1;
+ w(t),       of size 1;
+
+Encountered 2 boundary conditions: 
+ F(t) = 0, of size 1;
+ F(t) = 0, of size 1;
+
+Encountered 1 state component: 
+ x(t,s1),    of size 1, differentiable up to order (2) in variables (s1);
+
+Encountered 2 exogenous inputs: 
+ w(t,s1),    of size 1;
+ w(t),       of size 1;
+
+Encountered 2 boundary conditions: 
+ F(t) = 0, of size 1;
+ F(t) = 0, of size 1;
+1D ex 41: ok wspace
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 4 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 4 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+2D ex 01: ok 
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 4 exogenous inputs: 
+ w(t,s2),       of size 1;
+ w(t,s1),       of size 1;
+ w(t,s2),       of size 1;
+ w(t,s1),       of size 1;
+
+Encountered 4 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 4 exogenous inputs: 
+ w(t,s2),       of size 1;
+ w(t,s1),       of size 1;
+ w(t,s2),       of size 1;
+ w(t,s1),       of size 1;
+
+Encountered 4 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+2D ex 02: ok wspace wspace wspace wspace
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 2 exogenous inputs: 
+ w(t),    of size 1;
+ w(t),    of size 1;
+
+Encountered 4 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 2 exogenous inputs: 
+ w(t),    of size 1;
+ w(t),    of size 1;
+
+Encountered 4 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+2D ex 03: ok 
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 4 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 4 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+2D ex 04: ok 
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 5 exogenous inputs: 
+ w(t,s1),       of size 1;
+ w(t,s2),       of size 1;
+ w(t,s1),       of size 1;
+ w(t,s2),       of size 1;
+ w(t,s1,s2),    of size 1;
+
+Encountered 4 boundary conditions: 
+ F(t,s1) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 5 exogenous inputs: 
+ w(t,s1),       of size 1;
+ w(t,s2),       of size 1;
+ w(t,s1),       of size 1;
+ w(t,s2),       of size 1;
+ w(t,s1,s2),    of size 1;
+
+Encountered 4 boundary conditions: 
+ F(t,s1) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+2D ex 05: ok wspace wspace wspace wspace wspace
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 1 exogenous input: 
+ w(t),    of size 1;
+
+Encountered 4 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 1 exogenous input: 
+ w(t),    of size 1;
+
+Encountered 4 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+2D ex 06: ok 
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,1) in variables (s1,s2);
+
+Encountered 1 exogenous input: 
+ w(t),    of size 1;
+
+Encountered 3 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,1) in variables (s1,s2);
+
+Encountered 1 exogenous input: 
+ w(t),    of size 1;
+
+Encountered 3 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+2D ex 07: ok 
+
+Encountered 4 state components: 
+ x(t),          of size 1, finite-dimensional;
+ x(t,s1),       of size 1, differentiable up to order (2) in variables (s1);
+ x(t,s2),       of size 1, differentiable up to order (2) in variables (s2);
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 8 boundary conditions: 
+ F(t) = 0,      of size 1;
+ F(t) = 0,      of size 1;
+ F(t) = 0,      of size 1;
+ F(t) = 0,      of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+
+Encountered 4 state components: 
+ x(t),          of size 1, finite-dimensional;
+ x(t,s1),       of size 1, differentiable up to order (2) in variables (s1);
+ x(t,s2),       of size 1, differentiable up to order (2) in variables (s2);
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 8 boundary conditions: 
+ F(t) = 0,      of size 1;
+ F(t) = 0,      of size 1;
+ F(t) = 0,      of size 1;
+ F(t) = 0,      of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+2D ex 08: ok 
+
+Encountered 2 state components: 
+ x(t,s2),       of size 1, differentiable up to order (2) in variables (s2);
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 6 boundary conditions: 
+ F(t) = 0,      of size 1;
+ F(t) = 0,      of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+
+Encountered 2 state components: 
+ x(t,s2),       of size 1, differentiable up to order (2) in variables (s2);
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 6 boundary conditions: 
+ F(t) = 0,      of size 1;
+ F(t) = 0,      of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+2D ex 09: ok 
+
+Encountered 4 state components: 
+ x(t),          of size 1, finite-dimensional;
+ x(t,s1),       of size 1, differentiable up to order (2) in variables (s1);
+ x(t,s2),       of size 1, differentiable up to order (2) in variables (s2);
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 8 boundary conditions: 
+ F(t) = 0,      of size 1;
+ F(t) = 0,      of size 1;
+ F(t) = 0,      of size 1;
+ F(t) = 0,      of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+
+Encountered 4 state components: 
+ x(t),          of size 1, finite-dimensional;
+ x(t,s1),       of size 1, differentiable up to order (2) in variables (s1);
+ x(t,s2),       of size 1, differentiable up to order (2) in variables (s2);
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 8 boundary conditions: 
+ F(t) = 0,      of size 1;
+ F(t) = 0,      of size 1;
+ F(t) = 0,      of size 1;
+ F(t) = 0,      of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+2D ex 10: ok 
+
+Encountered 4 state components: 
+ x(t,s1),       of size 1, differentiable up to order (2) in variables (s1);
+ x(t,s2),       of size 1, differentiable up to order (2) in variables (s2);
+ x(t,s2),       of size 1, differentiable up to order (2) in variables (s2);
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 4 exogenous inputs: 
+ w(t),          of size 1;
+ w(t),          of size 1;
+ w(t,s1),       of size 1;
+ w(t,s1,s2),    of size 1;
+
+Encountered 10 boundary conditions: 
+ F(t) = 0,       of size 1;
+ F(t) = 0,       of size 1;
+ F(t) = 0,       of size 1;
+ F(t) = 0,       of size 1;
+ F(t) = 0,       of size 1;
+ F(t) = 0,       of size 1;
+ F(t,s1) = 0,    of size 1;
+ F(t,s1) = 0,    of size 1;
+ F(t,s2) = 0,    of size 1;
+ F(t,s2) = 0,   of size 1;
+
+Encountered 4 state components: 
+ x(t,s1),       of size 1, differentiable up to order (2) in variables (s1);
+ x(t,s2),       of size 1, differentiable up to order (2) in variables (s2);
+ x(t,s2),       of size 1, differentiable up to order (2) in variables (s2);
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 4 exogenous inputs: 
+ w(t),          of size 1;
+ w(t),          of size 1;
+ w(t,s1),       of size 1;
+ w(t,s1,s2),    of size 1;
+
+Encountered 10 boundary conditions: 
+ F(t) = 0,       of size 1;
+ F(t) = 0,       of size 1;
+ F(t) = 0,       of size 1;
+ F(t) = 0,       of size 1;
+ F(t) = 0,       of size 1;
+ F(t) = 0,       of size 1;
+ F(t,s1) = 0,    of size 1;
+ F(t,s1) = 0,    of size 1;
+ F(t,s2) = 0,    of size 1;
+ F(t,s2) = 0,   of size 1;
+2D ex 11: ok wspace wspace
+
+Encountered 2 state components: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 8 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+
+Encountered 2 state components: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 8 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+2D ex 12: ok 
+[Warning: The 2nd state variable in component "x{1}" appears not to contribute to the term "x{1}.term{2}(1)", but will still be differentiated up to degrees "x{1}.term{2}(1).D". If
+this state variable does not need to be differentiable up to the same order as the other variables in state component component "x{1}", then please add it as a separate component
+to the PDE structure.] 
+[> In pde_struct/initialize>check_terms (line 1902)
+In pde_struct/initialize (line 599)
+In sd_convert>state_types (line 58)
+In sd_convert (line 27)] 
+[Warning: The 2nd state variable in component "x{1}" appears not to contribute to the term "x{1}.term{3}(1)", but will still be differentiated up to degrees "x{1}.term{3}(1).D". If
+this state variable does not need to be differentiable up to the same order as the other variables in state component component "x{1}", then please add it as a separate component
+to the PDE structure.] 
+[> In pde_struct/initialize>check_terms (line 1902)
+In pde_struct/initialize (line 599)
+In sd_convert>state_types (line 58)
+In sd_convert (line 27)] 
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 2, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 4 boundary conditions: 
+ F(t,s2) = 0,   of size 2;
+ F(t,s2) = 0,   of size 2;
+ F(t,s1) = 0,   of size 2;
+ F(t,s1) = 0,   of size 2;
+2D ex 13: ok 
+[Warning: The 2nd state variable in component "x{1}" appears not to contribute to the term "x{1}.term{2}(1)", but will still be differentiated up to degrees "x{1}.term{2}(1).D". If
+this state variable does not need to be differentiable up to the same order as the other variables in state component component "x{1}", then please add it as a separate component
+to the PDE structure.] 
+[> In pde_struct/initialize>check_terms (line 1902)
+In pde_struct/initialize (line 599)
+In sd_convert>state_types (line 58)
+In sd_convert (line 27)] 
+[Warning: The 2nd state variable in component "x{1}" appears not to contribute to the term "x{1}.term{3}(1)", but will still be differentiated up to degrees "x{1}.term{3}(1).D". If
+this state variable does not need to be differentiable up to the same order as the other variables in state component component "x{1}", then please add it as a separate component
+to the PDE structure.] 
+[> In pde_struct/initialize>check_terms (line 1902)
+In pde_struct/initialize (line 599)
+In sd_convert>state_types (line 58)
+In sd_convert (line 27)] 
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 2, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 1 exogenous input: 
+ w(t,s1,s2),    of size 1;
+
+Encountered 4 boundary conditions: 
+ F(t,s2) = 0,   of size 2;
+ F(t,s2) = 0,   of size 2;
+ F(t,s1) = 0,   of size 2;
+ F(t,s1) = 0,   of size 2;
+2D ex 14: ok wspace
+
+Encountered 2 state components: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 1 exogenous input: 
+ w(t,s1,s2),    of size 1;
+
+Encountered 8 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+
+Encountered 2 state components: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 1 exogenous input: 
+ w(t,s1,s2),    of size 1;
+
+Encountered 8 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+2D ex 15: ok wspace
+[Warning: The 2nd state variable in component "x{1}" appears not to contribute to the term "x{1}.term{2}(1)", but will still be differentiated up to degrees "x{1}.term{2}(1).D". If
+this state variable does not need to be differentiable up to the same order as the other variables in state component component "x{1}", then please add it as a separate component
+to the PDE structure.] 
+[> In pde_struct/initialize>check_terms (line 1902)
+In pde_struct/initialize (line 599)
+In sd_convert>state_types (line 58)
+In sd_convert (line 27)] 
+[Warning: The 2nd state variable in component "x{2}" appears not to contribute to the term "x{2}.term{2}(1)", but will still be differentiated up to degrees "x{2}.term{2}(1).D". If
+this state variable does not need to be differentiable up to the same order as the other variables in state component component "x{2}", then please add it as a separate component
+to the PDE structure.] 
+[> In pde_struct/initialize>check_terms (line 1902)
+In pde_struct/initialize (line 599)
+In sd_convert>state_types (line 58)
+In sd_convert (line 27)] 
+[Warning: The 2nd state variable in component "x{3}" appears not to contribute to the term "x{3}.term{2}(1)", but will still be differentiated up to degrees "x{3}.term{2}(1).D". If
+this state variable does not need to be differentiable up to the same order as the other variables in state component component "x{3}", then please add it as a separate component
+to the PDE structure.] 
+[> In pde_struct/initialize>check_terms (line 1902)
+In pde_struct/initialize (line 599)
+In sd_convert>state_types (line 58)
+In sd_convert (line 27)] 
+[Warning: The 2nd state variable in component "x{3}" appears not to contribute to the term "x{3}.term{3}(1)", but will still be differentiated up to degrees "x{3}.term{3}(1).D". If
+this state variable does not need to be differentiable up to the same order as the other variables in state component component "x{3}", then please add it as a separate component
+to the PDE structure.] 
+[> In pde_struct/initialize>check_terms (line 1902)
+In pde_struct/initialize (line 599)
+In sd_convert>state_types (line 58)
+In sd_convert (line 27)] 
+
+Encountered 3 state components: 
+ x(t,s1),       of size 2, differentiable up to order (2) in variables (s1);
+ x(t,s2),       of size 2, differentiable up to order (2) in variables (s2);
+ x(t,s1,s2),    of size 2, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 1 exogenous input: 
+ w(t),    of size 2;
+
+Encountered 8 boundary conditions: 
+ F(t) = 0,      of size 2;
+ F(t) = 0,      of size 2;
+ F(t) = 0,      of size 2;
+ F(t) = 0,      of size 2;
+ F(t,s1) = 0,   of size 2;
+ F(t,s1) = 0,   of size 2;
+ F(t,s2) = 0,   of size 2;
+ F(t,s2) = 0,   of size 2;
+2D ex 16: ok 
+[Warning: The 2nd state variable in component "x{1}" appears not to contribute to the term "x{1}.term{2}(1)", but will still be differentiated up to degrees "x{1}.term{2}(1).D". If
+this state variable does not need to be differentiable up to the same order as the other variables in state component component "x{1}", then please add it as a separate component
+to the PDE structure.] 
+[> In pde_struct/initialize>check_terms (line 1902)
+In pde_struct/initialize (line 599)
+In examples_pde_library_PIESIM_2D (line 1170)
+In sd_convert (line 24)] 
+[Warning: The 2nd state variable in component "x{2}" appears not to contribute to the term "x{2}.term{2}(1)", but will still be differentiated up to degrees "x{2}.term{2}(1).D". If
+this state variable does not need to be differentiable up to the same order as the other variables in state component component "x{2}", then please add it as a separate component
+to the PDE structure.] 
+[> In pde_struct/initialize>check_terms (line 1902)
+In pde_struct/initialize (line 599)
+In examples_pde_library_PIESIM_2D (line 1170)
+In sd_convert (line 24)] 
+[Warning: The 2nd state variable in component "x{2}" appears not to contribute to the term "x{2}.term{3}(1)", but will still be differentiated up to degrees "x{2}.term{3}(1).D". If
+this state variable does not need to be differentiable up to the same order as the other variables in state component component "x{2}", then please add it as a separate component
+to the PDE structure.] 
+[> In pde_struct/initialize>check_terms (line 1902)
+In pde_struct/initialize (line 599)
+In examples_pde_library_PIESIM_2D (line 1170)
+In sd_convert (line 24)] 
+
+Encountered 2 state components: 
+ x(t,s2),       of size 2, differentiable up to order (2) in variables (s2);
+ x(t,s1,s2),    of size 2, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 6 boundary conditions: 
+ F(t) = 0,      of size 2;
+ F(t) = 0,      of size 2;
+ F(t,s1) = 0,   of size 2;
+ F(t,s1) = 0,   of size 2;
+ F(t,s2) = 0,   of size 2;
+ F(t,s2) = 0,   of size 2;
+[Warning: The 2nd state variable in component "x{1}" appears not to contribute to the term "x{1}.term{2}(1)", but will still be differentiated up to degrees "x{1}.term{2}(1).D". If
+this state variable does not need to be differentiable up to the same order as the other variables in state component component "x{1}", then please add it as a separate component
+to the PDE structure.] 
+[> In pde_struct/initialize>check_terms (line 1902)
+In pde_struct/initialize (line 599)
+In sd_convert>state_types (line 58)
+In sd_convert (line 27)] 
+[Warning: The 2nd state variable in component "x{2}" appears not to contribute to the term "x{2}.term{2}(1)", but will still be differentiated up to degrees "x{2}.term{2}(1).D". If
+this state variable does not need to be differentiable up to the same order as the other variables in state component component "x{2}", then please add it as a separate component
+to the PDE structure.] 
+[> In pde_struct/initialize>check_terms (line 1902)
+In pde_struct/initialize (line 599)
+In sd_convert>state_types (line 58)
+In sd_convert (line 27)] 
+[Warning: The 2nd state variable in component "x{2}" appears not to contribute to the term "x{2}.term{3}(1)", but will still be differentiated up to degrees "x{2}.term{3}(1).D". If
+this state variable does not need to be differentiable up to the same order as the other variables in state component component "x{2}", then please add it as a separate component
+to the PDE structure.] 
+[> In pde_struct/initialize>check_terms (line 1902)
+In pde_struct/initialize (line 599)
+In sd_convert>state_types (line 58)
+In sd_convert (line 27)] 
+
+Encountered 2 state components: 
+ x(t,s2),       of size 2, differentiable up to order (2) in variables (s2);
+ x(t,s1,s2),    of size 2, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 6 boundary conditions: 
+ F(t) = 0,      of size 2;
+ F(t) = 0,      of size 2;
+ F(t,s1) = 0,   of size 2;
+ F(t,s1) = 0,   of size 2;
+ F(t,s2) = 0,   of size 2;
+ F(t,s2) = 0,   of size 2;
+2D ex 17: ok 
+[Warning: The 2nd state variable in component "x{2}" appears not to contribute to the term "x{2}.term{2}(1)", but will still be differentiated up to degrees "x{2}.term{2}(1).D". If
+this state variable does not need to be differentiable up to the same order as the other variables in state component component "x{2}", then please add it as a separate component
+to the PDE structure.] 
+[> In pde_struct/initialize>check_terms (line 1902)
+In pde_struct/initialize (line 599)
+In examples_pde_library_PIESIM_2D (line 1249)
+In sd_convert (line 24)] 
+[Warning: The 2nd state variable in component "x{3}" appears not to contribute to the term "x{3}.term{2}(1)", but will still be differentiated up to degrees "x{3}.term{2}(1).D". If
+this state variable does not need to be differentiable up to the same order as the other variables in state component component "x{3}", then please add it as a separate component
+to the PDE structure.] 
+[> In pde_struct/initialize>check_terms (line 1902)
+In pde_struct/initialize (line 599)
+In examples_pde_library_PIESIM_2D (line 1249)
+In sd_convert (line 24)] 
+[Warning: The 2nd state variable in component "x{4}" appears not to contribute to the term "x{4}.term{2}(1)", but will still be differentiated up to degrees "x{4}.term{2}(1).D". If
+this state variable does not need to be differentiable up to the same order as the other variables in state component component "x{4}", then please add it as a separate component
+to the PDE structure.] 
+[> In pde_struct/initialize>check_terms (line 1902)
+In pde_struct/initialize (line 599)
+In examples_pde_library_PIESIM_2D (line 1249)
+In sd_convert (line 24)] 
+[Warning: The 2nd state variable in component "x{4}" appears not to contribute to the term "x{4}.term{3}(1)", but will still be differentiated up to degrees "x{4}.term{3}(1).D". If
+this state variable does not need to be differentiable up to the same order as the other variables in state component component "x{4}", then please add it as a separate component
+to the PDE structure.] 
+[> In pde_struct/initialize>check_terms (line 1902)
+In pde_struct/initialize (line 599)
+In examples_pde_library_PIESIM_2D (line 1249)
+In sd_convert (line 24)] 
+
+Encountered 4 state components: 
+ x(t),          of size 2, finite-dimensional;
+ x(t,s1),       of size 2, differentiable up to order (2) in variables (s1);
+ x(t,s2),       of size 2, differentiable up to order (2) in variables (s2);
+ x(t,s1,s2),    of size 2, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 8 boundary conditions: 
+ F(t) = 0,      of size 2;
+ F(t) = 0,      of size 2;
+ F(t) = 0,      of size 2;
+ F(t) = 0,      of size 2;
+ F(t,s1) = 0,   of size 2;
+ F(t,s1) = 0,   of size 2;
+ F(t,s2) = 0,   of size 2;
+ F(t,s2) = 0,   of size 2;
+[Warning: The 2nd state variable in component "x{2}" appears not to contribute to the term "x{2}.term{2}(1)", but will still be differentiated up to degrees "x{2}.term{2}(1).D". If
+this state variable does not need to be differentiable up to the same order as the other variables in state component component "x{2}", then please add it as a separate component
+to the PDE structure.] 
+[> In pde_struct/initialize>check_terms (line 1902)
+In pde_struct/initialize (line 599)
+In sd_convert>state_types (line 58)
+In sd_convert (line 27)] 
+[Warning: The 2nd state variable in component "x{3}" appears not to contribute to the term "x{3}.term{2}(1)", but will still be differentiated up to degrees "x{3}.term{2}(1).D". If
+this state variable does not need to be differentiable up to the same order as the other variables in state component component "x{3}", then please add it as a separate component
+to the PDE structure.] 
+[> In pde_struct/initialize>check_terms (line 1902)
+In pde_struct/initialize (line 599)
+In sd_convert>state_types (line 58)
+In sd_convert (line 27)] 
+[Warning: The 2nd state variable in component "x{4}" appears not to contribute to the term "x{4}.term{2}(1)", but will still be differentiated up to degrees "x{4}.term{2}(1).D". If
+this state variable does not need to be differentiable up to the same order as the other variables in state component component "x{4}", then please add it as a separate component
+to the PDE structure.] 
+[> In pde_struct/initialize>check_terms (line 1902)
+In pde_struct/initialize (line 599)
+In sd_convert>state_types (line 58)
+In sd_convert (line 27)] 
+[Warning: The 2nd state variable in component "x{4}" appears not to contribute to the term "x{4}.term{3}(1)", but will still be differentiated up to degrees "x{4}.term{3}(1).D". If
+this state variable does not need to be differentiable up to the same order as the other variables in state component component "x{4}", then please add it as a separate component
+to the PDE structure.] 
+[> In pde_struct/initialize>check_terms (line 1902)
+In pde_struct/initialize (line 599)
+In sd_convert>state_types (line 58)
+In sd_convert (line 27)] 
+
+Encountered 4 state components: 
+ x(t),          of size 2, finite-dimensional;
+ x(t,s1),       of size 2, differentiable up to order (2) in variables (s1);
+ x(t,s2),       of size 2, differentiable up to order (2) in variables (s2);
+ x(t,s1,s2),    of size 2, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 8 boundary conditions: 
+ F(t) = 0,      of size 2;
+ F(t) = 0,      of size 2;
+ F(t) = 0,      of size 2;
+ F(t) = 0,      of size 2;
+ F(t,s1) = 0,   of size 2;
+ F(t,s1) = 0,   of size 2;
+ F(t,s2) = 0,   of size 2;
+ F(t,s2) = 0,   of size 2;
+2D ex 18: ok 
+
+Encountered 3 state components: 
+ x(t,s1,s2),    of size 1, differentiable up to order (1,1) in variables (s1,s2);
+ x(t,s1),       of size 1, differentiable up to order (1) in variables (s1);
+ x(t,s2),       of size 1, differentiable up to order (1) in variables (s2);
+
+Encountered 2 exogenous inputs: 
+ w(t),    of size 1;
+ w(t),    of size 1;
+
+Encountered 4 boundary conditions: 
+ F(t,s1) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t) = 0,      of size 1;
+ F(t) = 0,      of size 1;
+
+Encountered 3 state components: 
+ x(t,s1,s2),    of size 1, differentiable up to order (1,1) in variables (s1,s2);
+ x(t,s1),       of size 1, differentiable up to order (1) in variables (s1);
+ x(t,s2),       of size 1, differentiable up to order (1) in variables (s2);
+
+Encountered 2 exogenous inputs: 
+ w(t),    of size 1;
+ w(t),    of size 1;
+
+Encountered 4 boundary conditions: 
+ F(t,s1) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t) = 0,      of size 1;
+ F(t) = 0,      of size 1;
+2D ex 19: ok 
+
+Encountered 5 state components: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+ x(t,s1),       of size 1, differentiable up to order (2) in variables (s1);
+ x(t,s2),       of size 1, differentiable up to order (2) in variables (s2);
+ x(t,s1),       of size 1, differentiable up to order (2) in variables (s1);
+ x(t,s2),       of size 1, differentiable up to order (2) in variables (s2);
+
+Encountered 12 boundary conditions: 
+ F(t,s1) = 0,    of size 1;
+ F(t,s2) = 0,    of size 1;
+ F(t,s1) = 0,    of size 1;
+ F(t,s2) = 0,    of size 1;
+ F(t) = 0,       of size 1;
+ F(t) = 0,       of size 1;
+ F(t) = 0,       of size 1;
+ F(t) = 0,       of size 1;
+ F(t) = 0,       of size 1;
+ F(t) = 0,      of size 1;
+ F(t) = 0,      of size 1;
+ F(t) = 0,      of size 1;
+
+Encountered 5 state components: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+ x(t,s1),       of size 1, differentiable up to order (2) in variables (s1);
+ x(t,s2),       of size 1, differentiable up to order (2) in variables (s2);
+ x(t,s1),       of size 1, differentiable up to order (2) in variables (s1);
+ x(t,s2),       of size 1, differentiable up to order (2) in variables (s2);
+
+Encountered 12 boundary conditions: 
+ F(t,s1) = 0,    of size 1;
+ F(t,s2) = 0,    of size 1;
+ F(t,s1) = 0,    of size 1;
+ F(t,s2) = 0,    of size 1;
+ F(t) = 0,       of size 1;
+ F(t) = 0,       of size 1;
+ F(t) = 0,       of size 1;
+ F(t) = 0,       of size 1;
+ F(t) = 0,       of size 1;
+ F(t) = 0,      of size 1;
+ F(t) = 0,      of size 1;
+ F(t) = 0,      of size 1;
+2D ex 20: ok 
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 1 exogenous input: 
+ w(t,s2),       of size 1;
+
+Encountered 4 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 1 exogenous input: 
+ w(t,s2),       of size 1;
+
+Encountered 4 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+2D ex 21: ok wspace
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 1 exogenous input: 
+ w(t,s2),       of size 1;
+
+Encountered 4 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 1 exogenous input: 
+ w(t,s2),       of size 1;
+
+Encountered 4 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+2D ex 22: ok wspace
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 4 exogenous inputs: 
+ w(t,s2),       of size 1;
+ w(t,s2),       of size 1;
+ w(t,s1),       of size 1;
+ w(t,s1),       of size 1;
+
+Encountered 4 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 4 exogenous inputs: 
+ w(t,s2),       of size 1;
+ w(t,s2),       of size 1;
+ w(t,s1),       of size 1;
+ w(t,s1),       of size 1;
+
+Encountered 4 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+2D ex 23: ok wspace wspace wspace wspace
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 5 exogenous inputs: 
+ w(t,s2),       of size 1;
+ w(t,s2),       of size 1;
+ w(t,s1),       of size 1;
+ w(t,s1),       of size 1;
+ w(t,s1,s2),    of size 1;
+
+Encountered 4 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 5 exogenous inputs: 
+ w(t,s2),       of size 1;
+ w(t,s2),       of size 1;
+ w(t,s1),       of size 1;
+ w(t,s1),       of size 1;
+ w(t,s1,s2),    of size 1;
+
+Encountered 4 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+2D ex 24: ok wspace wspace wspace wspace wspace
+
+Encountered 2 state components: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 2 exogenous inputs: 
+ w(t,s2),       of size 1;
+ w(t,s2),       of size 1;
+
+Encountered 8 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+
+Encountered 2 state components: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 2 exogenous inputs: 
+ w(t,s2),       of size 1;
+ w(t,s2),       of size 1;
+
+Encountered 8 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+2D ex 25: ok wspace wspace
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (1,1) in variables (s1,s2);
+
+Encountered 2 exogenous inputs: 
+ w(t,s2),       of size 1;
+ w(t,s1),       of size 1;
+
+Encountered 2 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (1,1) in variables (s1,s2);
+
+Encountered 2 exogenous inputs: 
+ w(t,s2),       of size 1;
+ w(t,s1),       of size 1;
+
+Encountered 2 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+2D ex 26: skipped non-separable spatial input sym left
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (1,1) in variables (s1,s2);
+
+Encountered 2 exogenous inputs: 
+ w(t,s2),       of size 1;
+ w(t,s1),       of size 1;
+
+Encountered 2 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (1,1) in variables (s1,s2);
+
+Encountered 2 exogenous inputs: 
+ w(t,s2),       of size 1;
+ w(t,s1),       of size 1;
+
+Encountered 2 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+2D ex 27: skipped non-separable spatial input sym left
+
+Encountered 2 state components: 
+ x(t,s1,s2),    of size 1, differentiable up to order (1,1) in variables (s1,s2);
+ x(t,s1,s2),    of size 1, differentiable up to order (1,1) in variables (s1,s2);
+
+Encountered 4 exogenous inputs: 
+ w(t,s2),       of size 1;
+ w(t,s2),       of size 1;
+ w(t,s1),       of size 1;
+ w(t,s1),       of size 1;
+
+Encountered 1 observed output: 
+ y(t,s1,s2),    of size 1;
+
+Encountered 4 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+
+Encountered 2 state components: 
+ x(t,s1,s2),    of size 1, differentiable up to order (1,1) in variables (s1,s2);
+ x(t,s1,s2),    of size 1, differentiable up to order (1,1) in variables (s1,s2);
+
+Encountered 4 exogenous inputs: 
+ w(t,s2),       of size 1;
+ w(t,s2),       of size 1;
+ w(t,s1),       of size 1;
+ w(t,s1),       of size 1;
+
+Encountered 1 observed output: 
+ y(t,s1,s2),    of size 1;
+
+Encountered 4 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+2D ex 28: skipped non-separable spatial input sym left
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (1,1) in variables (s1,s2);
+
+Encountered 2 exogenous inputs: 
+ w(t,s2),       of size 1;
+ w(t,s1),       of size 1;
+
+Encountered 2 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (1,1) in variables (s1,s2);
+
+Encountered 2 exogenous inputs: 
+ w(t,s2),       of size 1;
+ w(t,s1),       of size 1;
+
+Encountered 2 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+2D ex 29: skipped non-separable spatial input sym left
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (1,1) in variables (s1,s2);
+
+Encountered 2 exogenous inputs: 
+ w(t,s2),       of size 1;
+ w(t,s1),       of size 1;
+
+Encountered 2 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (1,1) in variables (s1,s2);
+
+Encountered 2 exogenous inputs: 
+ w(t,s2),       of size 1;
+ w(t,s1),       of size 1;
+
+Encountered 2 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+2D ex 30: skipped non-separable spatial input sym left
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (1,1) in variables (s1,s2);
+
+Encountered 2 exogenous inputs: 
+ w(t,s2),       of size 1;
+ w(t,s1),       of size 1;
+
+Encountered 2 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (1,1) in variables (s1,s2);
+
+Encountered 2 exogenous inputs: 
+ w(t,s2),       of size 1;
+ w(t,s1),       of size 1;
+
+Encountered 2 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+2D ex 31: skipped non-separable spatial input sym left
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (1,1) in variables (s1,s2);
+
+Encountered 2 exogenous inputs: 
+ w(t,s2),       of size 1;
+ w(t,s1),       of size 1;
+
+Encountered 2 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (1,1) in variables (s1,s2);
+
+Encountered 2 exogenous inputs: 
+ w(t,s2),       of size 1;
+ w(t,s1),       of size 1;
+
+Encountered 2 boundary conditions: 
+ F(t,s2) = 0,   of size 1;
+ F(t,s1) = 0,   of size 1;
+2D ex 32: skipped non-separable spatial input sym left

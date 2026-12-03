@@ -1,0 +1,19 @@
+PIETOOLS/PIETOOLS_demos/cuadmm/cuadmm_settings.m:239:    'linear_psatz', false, ...      % 2-D only; see cuadmm_linear_psatz
+PIETOOLS/converters/legacy/initialize_PIETOOLS_PDE_batch.m:577:        error("At most two variables can be declared for 1D PDEs (spatial variable and dummy variable).")
+PIETOOLS/converters/operator_converters/pie2piesim.m:82:    error("PIESIM simulates PIEs in at most 2 spatial variables.")
+PIETOOLS/sopvar/@dopvar/setfield_opvar1d.m:98:            error('dopvar:badValue','The 1-D field layout has one spatial variable: ''%s'' must have one row.',fname)
+PIETOOLS/sopvar/@dopvar/setfield_opvar2d.m:142:            error('dopvar:varOrder',['var1 must hold at most two variables, in alphabetical order '...
+PIETOOLS/sopvar/@dopvar/subsasgn.m:116:            'it needs at most one spatial variable, and R blocks before L2 blocks (see is_opvar1d).'],fname)
+PIETOOLS/sopvar/@dopvar/subsasgn.m:119:            'it needs at most two spatial variables, and blocks ordered R, L2[x], L2[y], L2[x,y] (see is_opvar2d).'],fname)
+PIETOOLS/sopvar/@dopvar/subsasgn.m:122:            'it needs at most two spatial variables, and blocks ordered R, L2[x], L2[y], L2[x,y] (see is_opvar2d).'],fname)
+PIETOOLS/sopvar/@dopvar/subsref.m:105:            'it needs at most one spatial variable, and R blocks before L2 blocks (see is_opvar1d).'],fname)
+PIETOOLS/sopvar/@dopvar/subsref.m:108:            'it needs at most two spatial variables, and blocks ordered R, L2[x], L2[y], L2[x,y] (see is_opvar2d).'],fname)
+PIETOOLS/sopvar/@dopvar/subsref.m:111:            'it needs at most two spatial variables, and blocks ordered R, L2[x], L2[y], L2[x,y] (see is_opvar2d).'],fname)
+PIETOOLS/sopvar/@opvar/setfield_opvar1d.m:98:            error('opvar:badValue','The 1-D field layout has one spatial variable: ''%s'' must have one row.',fname)
+PIETOOLS/sopvar/@opvar/setfield_opvar2d.m:142:            error('opvar:varOrder',['var1 must hold at most two variables, in alphabetical order '...
+PIETOOLS/sopvar/@opvar/subsasgn.m:114:            'it needs at most one spatial variable, and R blocks before L2 blocks (see is_opvar1d).'],fname)
+PIETOOLS/sopvar/@opvar/subsasgn.m:117:            'it needs at most two spatial variables, and blocks ordered R, L2[x], L2[y], L2[x,y] (see is_opvar2d).'],fname)
+PIETOOLS/sopvar/@opvar/subsasgn.m:120:            'it needs at most two spatial variables, and blocks ordered R, L2[x], L2[y], L2[x,y] (see is_opvar2d).'],fname)
+PIETOOLS/sopvar/@opvar/subsref.m:105:            'it needs at most one spatial variable, and R blocks before L2 blocks (see is_opvar1d).'],fname)
+PIETOOLS/sopvar/@opvar/subsref.m:108:            'it needs at most two spatial variables, and blocks ordered R, L2[x], L2[y], L2[x,y] (see is_opvar2d).'],fname)
+PIETOOLS/sopvar/@opvar/subsref.m:111:            'it needs at most two spatial variables, and blocks ordered R, L2[x], L2[y], L2[x,y] (see is_opvar2d).'],fname)

@@ -1,0 +1,13 @@
+tree	example	status	seconds	message
+head	1	PASS	2.16	
+head	4	PASS	1.69	
+head	11	PASS	2.49	
+head	14	PASS	0.23	
+head	22	PASS	5.94	
+head	23	PASS	12.92	
+proto	1	PASS	1.44	
+proto	4	PASS	0.83	
+proto	11	PASS	0.45	
+proto	14	PASS	0.21	
+proto	22	PASS	0.26	
+proto	23	PASS	0.21	
