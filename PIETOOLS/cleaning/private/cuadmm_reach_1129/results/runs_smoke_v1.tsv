@@ -1,0 +1,3 @@
+tag	id	ex	args	solver	tier	t_start	dim	n	lamfrac	m	Kf	nblk	Nmax	Ks	nnzAt	t_pie	t_exec	status	passes	gam	gam_exact	relres	eta	numerr	iter	t_setup	t_solve	cu_pinf	cu_dinf	cu_gap	converged	cpusec	err	t_end
+smoke_hs2d_N1_mosek	hs2d_N1_f10	PIETOOLS_stability	P	mosek	light	1.79593e+09	2	1	0.5	2990	0	6	324	[25 324 144 144 144 144]	700425	1.8936	8.85343	optimal	2	NaN	NaN	1.76217e-07	1.10897e-09	0	13	NaN	NaN	NaN	NaN	NaN	NaN	5.44458		1.79593e+09
+smoke_hs2d_N1_cuadmm	hs2d_N1_f10	PIETOOLS_stability	P	cuadmm	light	1.79593e+09	2	1	0.5	1434	0	6	144	[25 144 36 36 36 36]	118131	0.64413	158.759	residual	1	NaN	NaN	0.000188012	4.05785e-05	1	20000	0.14291	157.435	9.4e-05	0.000106	0.000546	0	157.435		1.79593e+09

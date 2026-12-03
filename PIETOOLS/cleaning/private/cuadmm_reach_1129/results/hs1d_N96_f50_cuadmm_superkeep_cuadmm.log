@@ -1,0 +1,212 @@
+Loaded problem from /mnt/c/Users/mpeet/AppData/Local/Temp/cr_hs1d_N96_f50_cuadmm_superkeep/
+              vector length: 1291584
+      number of constraints: 405600
+           number of blocks: 3
+  number of non-zeros in At: 38624010
+  number of non-zeros in  b: 1526
+  number of non-zeros in  C: 0
+CHOL aat 7.2 s, nnz(AAt) 2.04419e+08
+CHOL mode superkeep: analyze 36.1 s, factorize 76.7 s, nnz(L) 1.05879e+09, flops 5.28631e+12, is_super 1, status 0
+
+Analysis of the blk vector:
+        1 matrices of size  576 (medium)
+        1 matrices of size  960 (medium)
+        1 matrices of size 1152 (large)
+
+ ||C|| = 1, ||b|| = 2
+
+Problem parameters:
+              solver max iter: 100000
+       KKT stopping tolerance: 1e-06
+       sigma update threshold: 500
+         sigma update stage 1: 50
+         sigma update stage 2: 100
+                  switch admm: 0
+         switch proj max iter: 0
+              switch proj tol: 0.01
+                     sigscale: 2
+                initial sigma: 100
+    initial projection method: EIG_FP64
+      final projection method: EIG_FP64
+                   use LOBPCG: true
+              LOBPCG max iter: 20
+             LOBPCG tolerance: 1e-05
+             LOBPCG warmstart: true
+                 LOBPCG ratio: 0.03
+            LOBPCG relaxation: 1.2
+        LOBPCG rank threshold: 1e-05
+           small matrix limit: 32
+          medium matrix limit: 1000
+
+ ------------------------------------------------------------------------------
+                                   cuADMM
+ ------------------------------------------------------------------------------
+  it. | p infeas d infeas | primal obj.   dual obj. rel. gap |  time |   sigma 
+ ------------------------------------------------------------------------------
+ --------------- Starting with projection method EIG_FP64 ---------------------
+    0 | 5.00e-01 0.00e+00 |  0.0000e+00  0.0000e+00 0.00e+00 | 127.2 | 1.0e+02 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +442  -363
+   50 | 2.22e-02 1.97e-03 |  0.0000e+00  3.5906e-03 3.58e-03 | 212.2 | 3.1e+00 
+  100 | 1.33e-02 2.51e-02 |  0.0000e+00  5.0619e-02 4.82e-02 | 306.9 | 9.8e-02 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +701  -451
+  150 | 1.26e-02 2.06e-02 |  0.0000e+00  2.1262e-02 2.08e-02 | 396.6 | 2.0e-01 
+  200 | 7.07e-03 6.94e-03 |  0.0000e+00  1.2414e-02 1.23e-02 | 486.9 | 3.9e-01 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +699  -453
+  300 | 7.76e-04 2.11e-03 |  0.0000e+00  1.0827e-03 1.08e-03 | 649.6 | 3.9e-01 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +638  -512
+  400 | 7.66e-04 5.02e-04 |  0.0000e+00  7.4514e-04 7.45e-04 | 783.8 | 1.6e+00 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +730  -389
+  500 | 1.23e-04 2.76e-04 |  0.0000e+00  3.6072e-04 3.61e-04 | 901.1 | 1.6e+00 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +677  -397
+  600 | 2.03e-04 1.58e-04 |  0.0000e+00  2.3942e-04 2.39e-04 | 1020.9 | 1.6e+00 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +645  -384
+  700 | 1.12e-04 1.12e-04 |  0.0000e+00  1.5703e-04 1.57e-04 | 1157.2 | 3.1e+00 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +581  -384
+  800 | 7.25e-05 8.76e-05 |  0.0000e+00  1.0345e-04 1.03e-04 | 1274.2 | 7.8e-01 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +550  -384
+  900 | 7.04e-05 5.83e-05 |  0.0000e+00  8.2080e-05 8.21e-05 | 1402.1 | 3.1e+00 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +536  -384
+ 1000 | 3.36e-05 4.82e-05 |  0.0000e+00  6.1636e-05 6.16e-05 | 1553.9 | 1.6e+00 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +519  -384
+ 1100 | 1.14e-04 3.69e-05 |  0.0000e+00  5.1237e-05 5.12e-05 | 1681.2 | 6.2e+00 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +509  -384
+ 1200 | 3.57e-05 2.94e-05 |  0.0000e+00  3.3998e-05 3.40e-05 | 1797.0 | 1.6e+00 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +489  -384
+ 1300 | 1.84e-05 2.44e-05 |  0.0000e+00  2.9089e-05 2.91e-05 | 1911.6 | 1.6e+00 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +486  -384
+ 1400 | 5.09e-05 1.94e-05 |  0.0000e+00  2.5940e-05 2.59e-05 | 2023.0 | 6.2e+00 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +477  -384
+ 1500 | 1.84e-05 1.60e-05 |  0.0000e+00  1.9962e-05 2.00e-05 | 2131.6 | 1.6e+00 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +465  -384
+ 1600 | 9.63e-06 1.39e-05 |  0.0000e+00  1.7266e-05 1.73e-05 | 2239.8 | 1.6e+00 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +464  -384
+ 1700 | 2.91e-05 1.16e-05 |  0.0000e+00  1.5290e-05 1.53e-05 | 2351.6 | 6.2e+00 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +457  -384
+ 1800 | 1.01e-05 9.72e-06 |  0.0000e+00  1.1947e-05 1.19e-05 | 2466.5 | 1.6e+00 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +447  -384
+ 1900 | 4.68e-06 8.46e-06 |  0.0000e+00  1.0490e-05 1.05e-05 | 2590.4 | 1.6e+00 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +445  -384
+ 2000 | 1.58e-05 7.22e-06 |  0.0000e+00  9.5296e-06 9.53e-06 | 2709.1 | 6.2e+00 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +440  -384
+ 2100 | 5.05e-06 6.15e-06 |  0.0000e+00  7.7408e-06 7.74e-06 | 2826.8 | 1.6e+00 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +431  -384
+ 2200 | 2.72e-06 5.24e-06 |  0.0000e+00  6.6264e-06 6.63e-06 | 2960.5 | 1.6e+00 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +428  -384
+ 2300 | 9.11e-06 4.47e-06 |  0.0000e+00  6.0090e-06 6.01e-06 | 3088.2 | 6.2e+00 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +423  -384
+ 2400 | 3.15e-06 3.86e-06 |  0.0000e+00  4.9651e-06 4.97e-06 | 3206.4 | 1.6e+00 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +412  -384
+ 2500 | 1.99e-06 3.32e-06 |  0.0000e+00  4.4736e-06 4.47e-06 | 3343.2 | 3.1e+00 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +412  -384
+ 2600 | 3.04e-06 2.83e-06 |  0.0000e+00  4.0025e-06 4.00e-06 | 3456.8 | 3.1e+00 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +407  -384
+ 2700 | 2.43e-06 2.44e-06 |  0.0000e+00  3.4461e-06 3.45e-06 | 3583.8 | 3.1e+00 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +403  -384
+ 2800 | 2.43e-06 2.11e-06 |  0.0000e+00  3.0531e-06 3.05e-06 | 3695.6 | 3.1e+00 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +399  -384
+ 2900 | 1.17e-06 2.00e-06 |  0.0000e+00  2.5281e-06 2.53e-06 | 3801.4 | 7.8e-01 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +397  -384
+ 3000 | 1.26e-06 1.75e-06 |  0.0000e+00  2.5454e-06 2.55e-06 | 3908.3 | 3.1e+00 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +397  -384
+ 3100 | 1.63e-06 1.54e-06 |  0.0000e+00  2.3333e-06 2.33e-06 | 4013.4 | 3.1e+00 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +395  -384
+ 3200 | 1.45e-06 1.38e-06 |  0.0000e+00  2.0958e-06 2.10e-06 | 4120.8 | 3.1e+00 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +394  -384
+ 3300 | 1.35e-06 1.27e-06 |  0.0000e+00  1.9381e-06 1.94e-06 | 4234.4 | 3.1e+00 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +393  -384
+ 3400 | 1.28e-06 1.16e-06 |  0.0000e+00  1.7824e-06 1.78e-06 | 4356.5 | 3.1e+00 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +392  -384
+ 3500 | 1.12e-06 1.07e-06 |  0.0000e+00  1.6543e-06 1.65e-06 | 4475.4 | 3.1e+00 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +390  -384
+ 3600 | 1.05e-06 1.00e-06 |  0.0000e+00  1.5640e-06 1.56e-06 | 4602.9 | 3.1e+00 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +389  -384
+ 3700 | 9.55e-07 9.41e-07 |  0.0000e+00  1.4667e-06 1.47e-06 | 4733.7 | 1.6e+00 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +386  -384
+ 3800 | 8.81e-07 9.03e-07 |  0.0000e+00  1.4266e-06 1.43e-06 | 4881.5 | 1.6e+00 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +385  -384
+ 3900 | 8.76e-07 8.61e-07 |  0.0000e+00  1.3602e-06 1.36e-06 | 5021.6 | 1.6e+00 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +384  -384
+ 4000 | 8.28e-07 8.35e-07 |  0.0000e+00  1.3266e-06 1.33e-06 | 5165.6 | 1.6e+00 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +384  -384
+ 4100 | 8.26e-07 7.96e-07 |  0.0000e+00  1.2575e-06 1.26e-06 | 5298.4 | 1.6e+00 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +384  -384
+ 4200 | 7.72e-07 8.84e-07 |  0.0000e+00  1.2083e-06 1.21e-06 | 5455.6 | 3.9e-01 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +384  -384
+ 4300 | 7.44e-07 7.98e-07 |  0.0000e+00  1.2403e-06 1.24e-06 | 5596.2 | 1.6e+00 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +384  -384
+ 4400 | 7.52e-07 7.35e-07 |  0.0000e+00  1.1418e-06 1.14e-06 | 5738.8 | 1.6e+00 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +384  -384
+ 4500 | 6.91e-07 7.01e-07 |  0.0000e+00  1.1132e-06 1.11e-06 | 5897.2 | 1.6e+00 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +384  -384
+ 4600 | 6.76e-07 6.90e-07 |  0.0000e+00  1.0920e-06 1.09e-06 | 6042.0 | 1.6e+00 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +384  -384
+ 4700 | 6.78e-07 6.55e-07 |  0.0000e+00  1.0328e-06 1.03e-06 | 6179.2 | 1.6e+00 
+ ------------------ Number of low rank matrices =   0 /   1 ------------------
+ Ranks (matrix 0):   +384  -384
+ 4731 | 6.64e-07 6.57e-07 |  0.0000e+00  9.9948e-07 9.99e-07 | 6222.6 | 7.8e-01 
+ ------------------------------------------------------------------------------
+
+Solver ended: converged.
+
+ primal infeasibility = 6.6e-07 
+ dual   infeasibility = 6.6e-07 
+ relative gap         = 1.0e-06
+ PSD violation X      = 4.6e-15 
+ PSD violation S      = 3.1e-17
+
+ primal objective =  0.00000000e+00 
+ dual   objective =  9.99477659e-07
+
+ time per iteration = 1.3150s 
+ total time         = 6222.6s
+ -------------------------------------------------------------------------------
+
+CUADMM_TIMING init 127.162 solve 6095.55 total 6222.71 tol 1e-06 switch_admm 0 sig 100 sigscale 2 sig_thresh 500
+CUADMM_MEM base_MiB 1575.5 after_load_MiB 0 after_init_MiB 3026 after_solve_MiB 3028 vec_len 1291584 con_num 405600 At_nnz 38624010 mat_num 3 eig_streams 15

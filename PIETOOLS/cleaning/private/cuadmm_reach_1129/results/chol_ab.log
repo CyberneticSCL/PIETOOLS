@@ -1,0 +1,10 @@
+AB start dump_hs3d_N1_P_stripped superkeep maxit 300 07:51:03
+AB end dump_hs3d_N1_P_stripped superkeep exit 0 07:52:18 | CHOL mode superkeep: analyze 2.4 s, factorize 5.6 s, nnz(L) 1.18062e+08, flops 8.2921e+11, is_super 1, status 0 |  time per iteration = 0.2060s 
+AB start dump_hs3d_N1_P_stripped simplicial maxit 300 07:52:18
+AB end dump_hs3d_N1_P_stripped simplicial exit 0 07:58:07 | CHOL mode simplicial: analyze 2.3 s, factorize 290.6 s, nnz(L) 1.18062e+08, flops 8.2921e+11, is_super 0, status 0 |  time per iteration = 1.1159s 
+AB start dump_lib3d_coupled_P_stripped superkeep maxit 300 07:58:07
+AB end dump_lib3d_coupled_P_stripped superkeep exit 0 08:03:08 | CHOL mode superkeep: analyze 18.5 s, factorize 31.5 s, nnz(L) 7.3766e+08, flops 8.77967e+12, is_super 1, status 0 |  time per iteration = 0.8264s 
+AB start dump_lib3d_coupled_P_stripped super maxit 300 08:03:08
+AB end dump_lib3d_coupled_P_stripped super exit 0 08:08:17 | CHOL mode super: analyze 18.0 s, factorize 32.8 s, nnz(L) 7.3766e+08, flops 8.77967e+12, is_super 0, status 0 |  time per iteration = 0.8461s 
+AB start dump_hs2d_N8_P_light_dw1 superkeep maxit 20 10:13:01
+AB end dump_hs2d_N8_P_light_dw1 superkeep exit 0 10:17:44 | CHOL mode superkeep: analyze 50.8 s, factorize 103.2 s, nnz(L) 1.10675e+09, flops 1.17677e+13, is_super 1, status 0 |  time per iteration = 10.7618s 

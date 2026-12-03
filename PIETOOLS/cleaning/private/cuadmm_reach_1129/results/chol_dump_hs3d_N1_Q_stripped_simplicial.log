@@ -1,0 +1,79 @@
+Loaded problem from /mnt/c/Users/mpeet/AppData/Local/Temp/cr_dump_hs3d_N1_Q_stripped/
+              vector length: 12470100
+      number of constraints: 120749
+           number of blocks: 15
+  number of non-zeros in At: 186091580
+  number of non-zeros in  b: 605
+  number of non-zeros in  C: 0
+CUDA API failed at /home/mpeet/cuADMM_chol/include/cuadmm/memory.h:270 with error: out of memory (2)
+ ** On entry to cusparseCsr2cscEx2() parameter number 15 (d_buffer) had an illegal value: NULL pointer
+
+cuSPARSE error invalid value (3) at /home/mpeet/cuADMM_chol/include/cuadmm/cusparse.h:39
+CHOL aat 0.0 s, nnz(AAt) 0
+CHOL mode simplicial: analyze 0.0 s, factorize 0.0 s, nnz(L) 120749, flops 120749, is_super 0, status 0
+
+Analysis of the blk vector:
+        1 u. block of size 1000
+        7 matrices of size 1000 (medium)
+        7 matrices of size 1600 (large)
+
+ ||C|| = 1, ||b|| = 2
+
+Problem parameters:
+              solver max iter: 20
+       KKT stopping tolerance: 1e-06
+       sigma update threshold: 500
+         sigma update stage 1: 50
+         sigma update stage 2: 100
+                  switch admm: 0
+         switch proj max iter: 0
+              switch proj tol: 0.01
+                     sigscale: 2
+                initial sigma: 100
+    initial projection method: EIG_FP64
+      final projection method: EIG_FP64
+                   use LOBPCG: true
+              LOBPCG max iter: 20
+             LOBPCG tolerance: 1e-05
+             LOBPCG warmstart: true
+                 LOBPCG ratio: 0.03
+            LOBPCG relaxation: 1.2
+        LOBPCG rank threshold: 1e-05
+           small matrix limit: 32
+          medium matrix limit: 1000
+
+ ------------------------------------------------------------------------------
+                                   cuADMM
+ ------------------------------------------------------------------------------
+  it. | p infeas d infeas | primal obj.   dual obj. rel. gap |  time |   sigma 
+ ------------------------------------------------------------------------------
+ --------------- Starting with projection method EIG_FP64 ---------------------
+    0 | 5.00e-01 0.00e+00 |  0.0000e+00  0.0000e+00 0.00e+00 |  78.1 | 1.0e+02 
+ ------------------ Number of low rank matrices =   0 /   7 ------------------
+ Ranks (matrix 0):   +0  -0
+ Ranks (matrix 1):   +0  -0
+ Ranks (matrix 2):   +0  -0
+ Ranks (matrix 3):   +0  -0
+ Ranks (matrix 4):   +0  -0
+ Ranks (matrix 5):   +0  -0
+ Ranks (matrix 6):   +0  -0
+   20 | 5.00e-01 0.00e+00 |  0.0000e+00  1.1962e+11 1.00e+00 | 192.6 | 2.5e+01 
+ ------------------------------------------------------------------------------
+
+Solver ended: maximum iteration reached
+
+ primal infeasibility = 5.0e-01 
+ dual   infeasibility = 0.0e+00 
+ relative gap         = 1.0e+00
+ PSD violation X      = -0.0e+00 
+ PSD violation S      = -0.0e+00
+
+ primal objective =  0.00000000e+00 
+ dual   objective =  1.19621403e+11
+
+ time per iteration = 9.1707s 
+ total time         = 192.6s
+ -------------------------------------------------------------------------------
+
+CUADMM_TIMING init 77.6032 solve 115.867 total 193.47 tol 1e-06 switch_admm 0 sig 100 sigscale 2 sig_thresh 500
+CUADMM_MEM base_MiB 1575.5 after_load_MiB 0 after_init_MiB 22988 after_solve_MiB 20241.1 vec_len 12470100 con_num 120749 At_nnz 186091580 mat_num 15 eig_streams 15

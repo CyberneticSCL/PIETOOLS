@@ -1,0 +1,26 @@
+Instance: q2d_N2
+Termination Reason: TIME_LIMIT
+Runtime (sec): 2.455676e+02
+Rescaling Time (sec): 1.586290e-01
+Iterations Count: 22
+Inner Iterations Count: 174004
+Primal Objective Value: 0.000000e+00
+Dual Objective Value: 8.295288e-07
+Absolute Primal Residual: 9.397711e-04
+Relative Primal Residual: 1.044190e-04
+Absolute Dual Residual: 1.000000e+30
+Relative Dual Residual: 1.000000e+30
+Absolute Objective Gap: 8.295288e-07
+Relative Objective Gap: 8.295281e-07
+Rows (Constraints): 13117
+Active Variables: 288800
+Constraint Matrix NNZ: 1682092
+Burer-Monteiro Rank: 380
+LP Variables: 800
+Free Variables: 0
+PSD Cones: 10
+Cone Size Distribution:
+  - 1 cone(s) of size 288 x 288
+  - 4 cone(s) of size 72 x 72
+  - 1 cone(s) of size 384 x 384
+  - 4 cone(s) of size 96 x 96

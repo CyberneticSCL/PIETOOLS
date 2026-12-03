@@ -1,0 +1,73 @@
+Loaded problem from /mnt/c/Users/mpeet/AppData/Local/Temp/cr_dump_hs2d_N8_P_light_dw1/
+              vector length: 6037140
+      number of constraints: 204321
+           number of blocks: 6
+  number of non-zeros in At: 55096100
+  number of non-zeros in  b: 1276
+  number of non-zeros in  C: 0
+CHOL aat 19.9 s, nnz(AAt) 4.28938e+08
+CHOL mode superkeep: analyze 50.8 s, factorize 103.2 s, nnz(L) 1.10675e+09, flops 1.17677e+13, is_super 1, status 0
+
+Analysis of the blk vector:
+        1 matrices of size  200 (medium)
+        4 matrices of size 1152 (large)
+        1 matrices of size 2592 (large)
+
+ ||C|| = 1, ||b|| = 2
+
+Problem parameters:
+              solver max iter: 20
+       KKT stopping tolerance: 1e-06
+       sigma update threshold: 500
+         sigma update stage 1: 50
+         sigma update stage 2: 100
+                  switch admm: 0
+         switch proj max iter: 0
+              switch proj tol: 0.01
+                     sigscale: 2
+                initial sigma: 100
+    initial projection method: EIG_FP64
+      final projection method: EIG_FP64
+                   use LOBPCG: true
+              LOBPCG max iter: 20
+             LOBPCG tolerance: 1e-05
+             LOBPCG warmstart: true
+                 LOBPCG ratio: 0.03
+            LOBPCG relaxation: 1.2
+        LOBPCG rank threshold: 1e-05
+           small matrix limit: 32
+          medium matrix limit: 1000
+
+ ------------------------------------------------------------------------------
+                                   cuADMM
+ ------------------------------------------------------------------------------
+  it. | p infeas d infeas | primal obj.   dual obj. rel. gap |  time |   sigma 
+ ------------------------------------------------------------------------------
+ --------------- Starting with projection method EIG_FP64 ---------------------
+    0 | 5.00e-01 0.00e+00 |  0.0000e+00  0.0000e+00 0.00e+00 | 192.0 | 1.0e+02 
+ ------------------ Number of low rank matrices =   0 /   5 ------------------
+ Ranks (matrix 0):   +37  -78
+ Ranks (matrix 1):   +100  -121
+ Ranks (matrix 2):   +37  -78
+ Ranks (matrix 3):   +100  -121
+ Ranks (matrix 4):   +115  -171
+   20 | 7.53e-03 9.60e-05 |  0.0000e+00  3.9856e-06 3.99e-06 | 226.0 | 2.5e+01 
+ ------------------------------------------------------------------------------
+
+Solver ended: maximum iteration reached
+
+ primal infeasibility = 7.5e-03 
+ dual   infeasibility = 9.6e-05 
+ relative gap         = 4.0e-06
+ PSD violation X      = 1.6e-06 
+ PSD violation S      = 9.3e-20
+
+ primal objective =  0.00000000e+00 
+ dual   objective =  3.98562443e-06
+
+ time per iteration = 10.7618s 
+ total time         = 226.0s
+ -------------------------------------------------------------------------------
+
+CUADMM_TIMING init 191.959 solve 34.9827 total 226.942 tol 1e-06 switch_admm 0 sig 100 sigscale 2 sig_thresh 500
+CUADMM_MEM base_MiB 1575.5 after_load_MiB 0 after_init_MiB 4712 after_solve_MiB 4714 vec_len 6037140 con_num 204321 At_nnz 55096100 mat_num 6 eig_streams 15

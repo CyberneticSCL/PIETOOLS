@@ -1,0 +1,51 @@
+cuBLAS Error at /home/mpeet/solvers/CARDAL/internal/solver_core_op.cuh:907: CUBLAS_STATUS_MAPPING_ERROR
+================================================================================
+                                 CARDAL v0.1.1
+     A Low-Rank ALM Solver for Large-Scale SDPs with Multi-GPU Acceleration
+
+                     Hongpei Li (ishongpeili@gmail.com)
+================================================================================
+
+                           -- Runtime Environment --
+  Execution mode    : Single GPU
+
+                                  -- Input --
+  Source            : File  /home/mpeet/h2h/q2d_N2.dat-s
+
+                                -- Parameters --
+  Tol (primal)      : 1.0e-06
+  Tol (dual)        : 1.0e-06
+  Tol (gap)         : 1.0e-06
+  Outer iter cap    : 20000000
+  Inner iter cap    : 30000
+  Penalty factor    : 3.3
+  Max penalty rho   : 5.00e+05
+  Time limit (sec)  : 240.0
+  LBFGS history m   : 5
+  Initial rank      : Auto (2*log m)
+  Max rank          : Auto (ceil((sqrt(8m+1)-1)/2))
+  Augmentation      : random
+  Initial rho       : Auto (2/sqrt N)
+
+                          -- SDP Problem Statistics --
+  Constraints (m)   : 13117
+  Active variables  : 288800
+  LP variables      : 800
+  Free variables    : 0
+  PSD cones         : 10
+  Constraint NNZ    : 1682092
+  Cone size distrib.:
+    - 1 cone(s) of size 288 x 288
+    - 4 cone(s) of size 72 x 72
+    - 1 cone(s) of size 384 x 384
+    - 4 cone(s) of size 96 x 96
+
+                               -- Optimization --
+------------------------------------------------------------------------------------------------
+          runtime          |     objective     |    relative residuals   |       detail       
+ iter  inner  step   time  |   pobj      dobj  |   pres    dres     gap  |  rank   rho   iter/s
+------------------------------------------------------------------------------------------------
+    1      3     3 3.1e-02 | +0.0e+00 +2.1e-03 | 1.9e+00  ------ 2.1e-03 |  190 1.4e-01 9.6e+01
+    2      6     3 4.0e-02 | +0.0e+00 +8.1e-03 | 1.5e+00  ------ 8.0e-03 |  190 1.4e-01 1.5e+02
+    3      9     3 4.7e-02 | +0.0e+00 +1.3e-02 | 1.2e+00  ------ 1.3e-02 |  190 1.4e-01 1.9e+02
+    4   9800  9791 1.4e+01 | +0.0e+00 -2.0e-07 | 1.0e+01  ------ 2.0e-07 |  190 4.7e-01 7.1e+02

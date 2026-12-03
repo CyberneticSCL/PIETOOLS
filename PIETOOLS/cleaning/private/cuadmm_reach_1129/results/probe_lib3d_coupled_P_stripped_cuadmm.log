@@ -1,0 +1,73 @@
+Loaded problem from /mnt/c/Users/mpeet/AppData/Local/Temp/cr_probe_lib3d_coupled_P_stripped/
+              vector length: 3673610
+      number of constraints: 105717
+           number of blocks: 8
+  number of non-zeros in At: 71509727
+  number of non-zeros in  b: 2226
+  number of non-zeros in  C: 0
+
+Analysis of the blk vector:
+        1 matrices of size    4 (small)
+        7 matrices of size 1024 (large)
+
+ ||C|| = 1, ||b|| = 2
+
+Problem parameters:
+              solver max iter: 20
+       KKT stopping tolerance: 1e-06
+       sigma update threshold: 500
+         sigma update stage 1: 50
+         sigma update stage 2: 100
+                  switch admm: 0
+         switch proj max iter: 0
+              switch proj tol: 0.01
+                     sigscale: 2
+                initial sigma: 100
+    initial projection method: EIG_FP64
+      final projection method: EIG_FP64
+                   use LOBPCG: true
+              LOBPCG max iter: 20
+             LOBPCG tolerance: 1e-05
+             LOBPCG warmstart: true
+                 LOBPCG ratio: 0.03
+            LOBPCG relaxation: 1.2
+        LOBPCG rank threshold: 1e-05
+           small matrix limit: 32
+          medium matrix limit: 1000
+
+ ------------------------------------------------------------------------------
+                                   cuADMM
+ ------------------------------------------------------------------------------
+  it. | p infeas d infeas | primal obj.   dual obj. rel. gap |  time |   sigma 
+ ------------------------------------------------------------------------------
+ --------------- Starting with projection method EIG_FP64 ---------------------
+    0 | 5.00e-01 0.00e+00 |  0.0000e+00  0.0000e+00 0.00e+00 | 3130.5 | 1.0e+02 
+CUDA API failed at /home/mpeet/cuADMM/psd_projection/src/utils.cu:245 with error: invalid configuration argument (9)
+ ------------------ Number of low rank matrices =   3 /   7 ------------------
+ Ranks (matrix 0):   +58  -118
+ Ranks (matrix 1):   +28  -86
+ Ranks (matrix 2):   +54  -108
+ Ranks (matrix 3):   +28  -86
+ Ranks (matrix 4):   +54  -108
+ Ranks (matrix 5):   +28  -86
+ Ranks (matrix 6):   +54  -108
+   20 | 1.78e-02 3.50e-04 |  0.0000e+00  7.5398e-07 7.54e-07 | 3145.2 | 2.5e+01 
+ ------------------------------------------------------------------------------
+
+Solver ended: maximum iteration reached
+
+ primal infeasibility = 1.8e-02 
+ dual   infeasibility = 3.5e-04 
+ relative gap         = 7.5e-07
+ PSD violation X      = 1.3e-03 
+ PSD violation S      = 4.4e-20
+
+ primal objective =  0.00000000e+00 
+ dual   objective =  7.53976393e-07
+
+ time per iteration = 149.7725s 
+ total time         = 3145.2s
+ -------------------------------------------------------------------------------
+
+CUADMM_TIMING init 3130.48 solve 15.0881 total 3145.57 tol 1e-06 switch_admm 0 sig 100 sigscale 2 sig_thresh 500
+CUADMM_MEM base_MiB 1575.5 after_load_MiB 0 after_init_MiB 5084 after_solve_MiB 5086 vec_len 3673610 con_num 105717 At_nnz 71509727 mat_num 8 eig_streams 15

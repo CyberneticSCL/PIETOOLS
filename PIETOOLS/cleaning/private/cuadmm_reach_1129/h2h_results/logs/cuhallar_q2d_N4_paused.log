@@ -1,0 +1,9 @@
+
+[2612] signal 15: Terminated
+in expression starting at none:1
+unknown function (ip: 0x74e2880ac800) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x74e2880a030b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x74e2880a06e6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/builder-amdci5-3/julialang/julia-release-1-dot-12/src/scheduler.c:523

@@ -1,0 +1,81 @@
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\converters\legacy\2D] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar\utility_functions] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar\misc] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\settings_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness\sol] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\inhom] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\qform] 
+Toolbox "hysdel:2.0.6:pcwin64" added to the Matlab path.
+Toolbox "mptdoc:3.0.4:all" added to the Matlab path.
+Toolbox "fourier:1.0:pcwin64" added to the Matlab path.
+Toolbox "sedumi:1.3:pcwin64" added to the Matlab path.
+Toolbox "cddmex:1.0.1:pcwin64" added to the Matlab path.
+Toolbox "yalmip:R20230609:all" added to the Matlab path.
+Toolbox "glpkmex:1.0:pcwin64" added to the Matlab path.
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath (line 96)
+In pietools_path_update (line 43)
+In run (line 112)
+In cuadmm_path (line 72)
+In cr_batch (line 8)] 
+CRBATCH dump3d: 4 runs
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s,s,s)  <--  (/s)ý(/s)ý(/s)ýx(t,s,s,s)
+
+ --- Conversion to PIE was successful --- 
+ - lpi_ineq: 1835008 decision variables in the certificate (Gram blocks [512 512 512 512 512 512 512], sized from opts.like); 1835012 in the program.
+Size: 1835012    26429
+ 
+CR dump_hs3d_N1_P_stripped | hs3d_N1_f10 PIETOOLS_stability cuadmm | m NaN Ks  nnz NaN | t_exec NaN s | status  gam NaN relres NaN eta NaN it NaN | cuADMM returned no solution (failed, or stopped by the timeout); end of C:\Users\mpeet\AppData\Local\Temp\cr_dump_hs3d_N1_P_stripped\cuadmm.log:  If ~/cuADMM/build/cuadmm_exe is missing, cuadmm_install.sh in C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\SOSTOOLS400\internal\processing builds it.
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s,s,s)  <--  (/s)ý(/s)ý(/s)ýx(t,s,s,s)
+   xf(t,s,s,s)  <--  (/s)ý(/s)ý(/s)ýx(t,s,s,s)
+
+ --- Conversion to PIE was successful --- 
+ - lpi_ineq: 7340032 decision variables in the certificate (Gram blocks [1024 1024 1024 1024 1024 1024 1024], sized from opts.like); 7340048 in the program.
+Size: 7340048   105717
+ 
+CR dump_lib3d_coupled_P_stripped | lib3d_coupled PIETOOLS_stability cuadmm | m NaN Ks  nnz NaN | t_exec NaN s | status  gam NaN relres NaN eta NaN it NaN | cuADMM returned no solution (failed, or stopped by the timeout); end of C:\Users\mpeet\AppData\Local\Temp\cr_dump_lib3d_coupled_P_stripped\cuadmm.log:  If ~/cuADMM/build/cuadmm_exe is missing, cuadmm_install.sh in C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\SOSTOOLS400\internal\processing builds it.
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s,s,s)  <--  (/s)ý(/s)ý(/s)ýx(t,s,s,s)
+
+ --- Conversion to PIE was successful --- 
+ - lpi_ineq: 7000000 decision variables in the certificate (Gram blocks [1000 1000 1000 1000 1000 1000 1000], sized from opts.like); 7004225 in the program.
+Size: 7004225   108272
+ 
+CR dump_hs3d_N1_P_light | hs3d_N1_f10 PIETOOLS_stability cuadmm | m NaN Ks  nnz NaN | t_exec NaN s | status  gam NaN relres NaN eta NaN it NaN | cuADMM returned no solution (failed, or stopped by the timeout); end of C:\Users\mpeet\AppData\Local\Temp\cr_dump_hs3d_N1_P_light\cuadmm.log:  If ~/cuADMM/build/cuadmm_exe is missing, cuadmm_install.sh in C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\SOSTOOLS400\internal\processing builds it.
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s,s,s)  <--  (/s)ý(/s)ý(/s)ýx(t,s,s,s)
+
+ --- Conversion to PIE was successful --- 
+ - lpi_ineq: 16515072 decision variables in the certificate (Gram blocks [1536 1536 1536 1536 1536 1536 1536], sized from opts.like); 16515108 in the program.
+Size: 16515108    239373
+ 
+CR dump_hs3d_N3_P_stripped | hs3d_N3_f10 PIETOOLS_stability cuadmm | m NaN Ks  nnz NaN | t_exec NaN s | status  gam NaN relres NaN eta NaN it NaN | cuADMM returned no solution (failed, or stopped by the timeout); end of C:\Users\mpeet\AppData\Local\Temp\cr_dump_hs3d_N3_P_stripped\cuadmm.log:  If ~/cuADMM/build/cuadmm_exe is missing, cuadmm_install.sh in C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\SOSTOOLS400\internal\processing builds it.
+CRDONE dump3d
+{Index in position 1 exceeds array bounds. Index must not exceed 1.
+
+Error in cr_fill (line 28)
+        I{end+1} = C(1,:)';  J{end+1} = C(2,:)';  %#ok<AGROW>
+                                        ^^^^^^^
+} 
+ERROR: MATLAB error Exit Status: 0x00000001

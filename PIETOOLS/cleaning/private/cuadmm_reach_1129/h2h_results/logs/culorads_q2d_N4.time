@@ -1,0 +1,23 @@
+	Command being timed: "timeout 720 ./bin/cuLoRADS --filePath /home/mpeet/h2h/q2d_N4.dat-s --timeSecLimit 600 --phase1Tol 1e-6 --phase2Tol 1e-6 --optSense 1 --reoptLevel 0 --outputPath /home/mpeet/h2h/culorads_q2d_N4.out"
+	User time (seconds): 601.02
+	System time (seconds): 93.86
+	Percent of CPU this job got: 113%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 10:13.96
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2876296
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1512
+	Minor (reclaiming a frame) page faults: 1427090
+	Voluntary context switches: 1819940
+	Involuntary context switches: 1217
+	Swaps: 0
+	File system inputs: 4280454
+	File system outputs: 1432
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

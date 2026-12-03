@@ -1,0 +1,67 @@
+Loaded problem from /mnt/c/Users/mpeet/AppData/Local/Temp/cr_probe_hs1d_N64_f50_super/
+              vector length: 574336
+      number of constraints: 180288
+           number of blocks: 3
+  number of non-zeros in At: 17052599
+  number of non-zeros in  b: 1014
+  number of non-zeros in  C: 0
+CHOL aat 3.1 s, nnz(AAt) 8.96884e+07
+CHOL mode super: analyze 13.6 s, factorize 50.6 s, nnz(L) 3.89171e+08, flops 1.41483e+12, is_super 0, status 0
+
+Analysis of the blk vector:
+        1 matrices of size  384 (medium)
+        1 matrices of size  640 (medium)
+        1 matrices of size  768 (medium)
+
+ ||C|| = 1, ||b|| = 2
+
+Problem parameters:
+              solver max iter: 20
+       KKT stopping tolerance: 1e-06
+       sigma update threshold: 500
+         sigma update stage 1: 50
+         sigma update stage 2: 100
+                  switch admm: 0
+         switch proj max iter: 0
+              switch proj tol: 0.01
+                     sigscale: 2
+                initial sigma: 100
+    initial projection method: EIG_FP64
+      final projection method: EIG_FP64
+                   use LOBPCG: true
+              LOBPCG max iter: 20
+             LOBPCG tolerance: 1e-05
+             LOBPCG warmstart: true
+                 LOBPCG ratio: 0.03
+            LOBPCG relaxation: 1.2
+        LOBPCG rank threshold: 1e-05
+           small matrix limit: 32
+          medium matrix limit: 1000
+
+ ------------------------------------------------------------------------------
+                                   cuADMM
+ ------------------------------------------------------------------------------
+  it. | p infeas d infeas | primal obj.   dual obj. rel. gap |  time |   sigma 
+ ------------------------------------------------------------------------------
+ --------------- Starting with projection method EIG_FP64 ---------------------
+    0 | 5.00e-01 0.00e+00 |  0.0000e+00  0.0000e+00 0.00e+00 |  70.3 | 1.0e+02 
+   20 | 5.76e-02 9.72e-04 |  0.0000e+00  1.5157e-03 1.51e-03 |  78.3 | 2.5e+01 
+ ------------------------------------------------------------------------------
+
+Solver ended: maximum iteration reached
+
+ primal infeasibility = 5.8e-02 
+ dual   infeasibility = 9.7e-04 
+ relative gap         = 1.5e-03
+ PSD violation X      = -0.0e+00 
+ PSD violation S      = -0.0e+00
+
+ primal objective =  0.00000000e+00 
+ dual   objective =  1.51574931e-03
+
+ time per iteration = 3.7290s 
+ total time         = 78.3s
+ -------------------------------------------------------------------------------
+
+CUADMM_TIMING init 70.2787 solve 8.03278 total 78.3115 tol 1e-06 switch_admm 0 sig 100 sigscale 2 sig_thresh 500
+CUADMM_MEM base_MiB 1575.5 after_load_MiB 0 after_init_MiB 1814 after_solve_MiB 1816 vec_len 574336 con_num 180288 At_nnz 17052599 mat_num 3 eig_streams 15

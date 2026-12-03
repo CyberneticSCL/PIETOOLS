@@ -1,0 +1,112 @@
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\converters\legacy\2D] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar\utility_functions] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar\misc] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\settings_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness\sol] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\inhom] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\qform] 
+Toolbox "hysdel:2.0.6:pcwin64" added to the Matlab path.
+Toolbox "mptdoc:3.0.4:all" added to the Matlab path.
+Toolbox "fourier:1.0:pcwin64" added to the Matlab path.
+Toolbox "sedumi:1.3:pcwin64" added to the Matlab path.
+Toolbox "cddmex:1.0.1:pcwin64" added to the Matlab path.
+Toolbox "yalmip:R20230609:all" added to the Matlab path.
+Toolbox "glpkmex:1.0:pcwin64" added to the Matlab path.
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath (line 96)
+In pietools_path_update (line 43)
+In run (line 112)
+In cuadmm_path (line 72)
+In cr_batch (line 8)] 
+CRBATCH probe3d_N1: 3 runs
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s,s,s)  <--  (/s)ý(/s)ý(/s)ýx(t,s,s,s)
+
+ --- Conversion to PIE was successful --- 
+ - lpi_ineq: 7000000 decision variables in the certificate (Gram blocks [1000 1000 1000 1000 1000 1000 1000], sized from the operator); 7001000 in the program.
+ - lpi_ineq: 17920000 decision variables in the certificate (Gram blocks [1600 1600 1600 1600 1600 1600 1600], sized from the operator); 24921000 in the program.
+Size: 24921000    120749
+ 
+ 
+Residual norm: 1
+ 
+         iter: 20
+       cpusec: 9.8804
+       timing: [1.4357 9.8804]
+         pinf: 0
+         dinf: 0
+       numerr: 1
+    feasratio: NaN
+       cuadmm: [11 struct]
+       relres: 1
+          eta: 1
+
+  [stability Q] dw 0: residual, residual 1.0e+00, eta 1.0e+00, objective NaN, 24921000 decision variables, 120749 rows, build 218.1 s, solve 273.5 s
+  [stability Q] residual: certificate at epneg 0: 0; numerical spectrum max Re NaN
+CR probe_hs3d_N1_Q_light | hs3d_N1_f10 PIETOOLS_stability cuadmm | m 120749 Ks [1000 1000 1000 1000 1000 1000 1000 1600 1600 1600 1600 1600 1600 1600] nnz 1.86092e+08 | t_exec 493.8 s | status residual gam NaN relres 1.00e+00 eta 1.00e+00 it 20 | 
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s,s,s)  <--  (/s)ý(/s)ý(/s)ýx(t,s,s,s)
+
+ --- Conversion to PIE was successful --- 
+ - lpi_ineq: 7000000 decision variables in the certificate (Gram blocks [1000 1000 1000 1000 1000 1000 1000], sized from the operator); 7001000 in the program.
+ - lpi_ineq: 17920000 decision variables in the certificate (Gram blocks [1600 1600 1600 1600 1600 1600 1600], sized from the operator); 24921000 in the program.
+Size: 24921000    120749
+ 
+ 
+Residual norm: 1
+ 
+         iter: 20
+       cpusec: 9.8684
+       timing: [1.2662 9.8684]
+         pinf: 0
+         dinf: 0
+       numerr: 1
+    feasratio: NaN
+       cuadmm: [11 struct]
+       relres: 1
+          eta: 1
+
+  [stability Q] dw 0: residual, residual 1.0e+00, eta 1.0e+00, objective NaN, 24921000 decision variables, 120749 rows, build 57.8 s, solve 273.1 s
+  [stability Q] residual: certificate at epneg 0: 0; numerical spectrum max Re NaN
+CR probe_hs3d_N1_Q_stripped | hs3d_N1_f10 PIETOOLS_stability cuadmm | m 120749 Ks [1000 1000 1000 1000 1000 1000 1000 1600 1600 1600 1600 1600 1600 1600] nnz 1.86092e+08 | t_exec 333.0 s | status residual gam NaN relres 1.00e+00 eta 1.00e+00 it 20 | 
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s,s,s)  <--  (/s)ý(/s)ý(/s)ýx(t,s,s,s)
+
+ --- Conversion to PIE was successful --- 
+ - lpi_ineq: 1835008 decision variables in the certificate (Gram blocks [512 512 512 512 512 512 512], sized from opts.like); 1835012 in the program.
+Size: 1835012    26429
+ 
+ 
+Residual norm: 0.023981
+ 
+         iter: 20
+       cpusec: 2.9917
+       timing: [292.0050 2.9917]
+         pinf: 0
+         dinf: 0
+       numerr: 1
+    feasratio: NaN
+       cuadmm: [11 struct]
+       relres: 0.0240
+          eta: 0.0076
+
+  [stability P] dw 0: residual, residual 2.4e-02, eta 7.6e-03, objective NaN, 1835012 decision variables, 26429 rows, build 16.2 s, solve 320.9 s
+  [stability P] residual: certificate at epneg 0: 0; numerical spectrum max Re NaN
+CR probe_hs3d_N1_P_stripped | hs3d_N1_f10 PIETOOLS_stability cuadmm | m 26429 Ks [2 512 512 512 512 512 512 512] nnz 1.77912e+07 | t_exec 337.3 s | status residual gam NaN relres 2.40e-02 eta 7.62e-03 it 20 | 
+CRDONE probe3d_N1

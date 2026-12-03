@@ -1,0 +1,23 @@
+	Command being timed: "timeout 300 stdbuf -oL -eL /home/mpeet/solvers/CARDAL/build_rel/cardal -f /home/mpeet/h2h/q2d_N2.dat-s -e 1e-6 -T 240 -O /home/mpeet/h2h/cardal_q2d_N2.out"
+	User time (seconds): 186.41
+	System time (seconds): 59.95
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:07.65
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 469944
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 108
+	Minor (reclaiming a frame) page faults: 122393
+	Voluntary context switches: 8279
+	Involuntary context switches: 2941
+	Swaps: 0
+	File system inputs: 62046
+	File system outputs: 2840
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

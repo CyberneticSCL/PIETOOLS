@@ -1,0 +1,10 @@
+H2H RESUME START 14:00:04
+H2H cuhallar q2d_N4 exit 0 wall 629.2 s GPU base 3434 MiB peak 15424 MiB (+11990) host peak RSS 3008 MiB
+H2H culorads q2d_N4 exit 0 wall 614.0 s GPU base 3456 MiB peak 10549 MiB (+7093) host peak RSS 2808 MiB
+H2H cardal q2d_N4 exit 124 wall 660.1 s GPU base 3456 MiB peak 4151 MiB (+695) host peak RSS 670 MiB
+H2H cardal q2d_N2 exit 0 wall 247.7 s GPU base 3440 MiB peak 3931 MiB (+491) host peak RSS 458 MiB
+H2H culorads q2d_N2 exit 0 wall 248.3 s GPU base 3440 MiB peak 5573 MiB (+2133) host peak RSS 2430 MiB
+H2H cuhallar q2d_N2 exit 0 wall 252.3 s GPU base 3440 MiB peak 12630 MiB (+9190) host peak RSS 2538 MiB
+H2H cuadmm q2d_N2 exit 0 wall 7.5 s GPU base 3446 MiB peak 4729 MiB (+1283) host peak RSS 548 MiB
+H2H cuadmm q2d_N4 exit 0 wall 46.3 s GPU base 3446 MiB peak 4958 MiB (+1512) host peak RSS 1177 MiB
+H2H RESUME DONE 14:45:18

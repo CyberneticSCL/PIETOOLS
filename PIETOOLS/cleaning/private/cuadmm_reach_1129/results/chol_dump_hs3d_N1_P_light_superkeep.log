@@ -1,0 +1,7 @@
+Loaded problem from /mnt/c/Users/mpeet/AppData/Local/Temp/cr_dump_hs3d_N1_P_light/
+              vector length: 3505645
+      number of constraints: 108272
+           number of blocks: 8
+  number of non-zeros in At: 89300829
+  number of non-zeros in  b: 927
+  number of non-zeros in  C: 0

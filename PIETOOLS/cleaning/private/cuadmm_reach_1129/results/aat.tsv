@@ -1,0 +1,4 @@
+tag	m	entries_used	rowmax	bound	nnzAAt	t
+dump_lib3d_coupled_P_stripped	105717	3673610	2212	1.96447e+09	NaN	165.5
+dump_hs3d_N1_P_light	108272	3505645	14103	1.87545e+11	NaN	208.2
+dump_hs3d_N3_P_stripped	239373	8262933	7625	4.7142e+09	NaN	375.5

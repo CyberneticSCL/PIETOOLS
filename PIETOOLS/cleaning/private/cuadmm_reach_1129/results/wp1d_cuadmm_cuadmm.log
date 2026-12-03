@@ -1,0 +1,73 @@
+Loaded problem from /mnt/c/Users/mpeet/AppData/Local/Temp/cr_wp1d_cuadmm/
+              vector length: 342
+      number of constraints: 91
+           number of blocks: 6
+  number of non-zeros in At: 2079
+  number of non-zeros in  b: 13
+  number of non-zeros in  C: 0
+
+Analysis of the blk vector:
+        1 matrices of size    6 (small)
+        1 matrices of size    7 (small)
+        2 matrices of size   10 (small)
+        1 matrices of size   12 (small)
+        1 matrices of size   14 (small)
+
+ ||C|| = 1, ||b|| = 2
+
+Problem parameters:
+              solver max iter: 30000
+       KKT stopping tolerance: 1e-06
+       sigma update threshold: 500
+         sigma update stage 1: 50
+         sigma update stage 2: 100
+                  switch admm: 0
+         switch proj max iter: 0
+              switch proj tol: 0.01
+                     sigscale: 2
+                initial sigma: 100
+    initial projection method: EIG_FP64
+      final projection method: EIG_FP64
+                   use LOBPCG: true
+              LOBPCG max iter: 20
+             LOBPCG tolerance: 1e-05
+             LOBPCG warmstart: true
+                 LOBPCG ratio: 0.03
+            LOBPCG relaxation: 1.2
+        LOBPCG rank threshold: 1e-05
+           small matrix limit: 32
+          medium matrix limit: 1000
+
+ ------------------------------------------------------------------------------
+                                   cuADMM
+ ------------------------------------------------------------------------------
+  it. | p infeas d infeas | primal obj.   dual obj. rel. gap |  time |   sigma 
+ ------------------------------------------------------------------------------
+ --------------- Starting with projection method EIG_FP64 ---------------------
+    0 | 5.00e-01 0.00e+00 |  0.0000e+00  0.0000e+00 0.00e+00 |   0.1 | 1.0e+02 
+   50 | 1.15e-04 6.90e-05 |  0.0000e+00  9.5748e-08 9.57e-08 |   0.2 | 3.1e+00 
+  100 | 3.19e-05 4.34e-05 |  0.0000e+00  2.7795e-07 2.78e-07 |   0.2 | 1.6e+00 
+  150 | 1.37e-05 1.72e-05 |  0.0000e+00  1.5352e-07 1.54e-07 |   0.3 | 7.8e-01 
+  200 | 8.78e-06 6.67e-06 |  0.0000e+00  8.3059e-08 8.31e-08 |   0.3 | 3.1e+00 
+  300 | 2.03e-06 5.04e-06 |  0.0000e+00  6.1073e-08 6.11e-08 |   0.4 | 7.8e-01 
+  400 | 1.21e-06 1.98e-06 |  0.0000e+00  2.7508e-08 2.75e-08 |   0.5 | 3.1e+00 
+  495 | 8.46e-07 9.98e-07 |  0.0000e+00  1.3674e-08 1.37e-08 |   0.6 | 3.1e+00 
+ ------------------------------------------------------------------------------
+
+Solver ended: converged.
+
+ primal infeasibility = 8.5e-07 
+ dual   infeasibility = 1.0e-06 
+ relative gap         = 1.4e-08
+ PSD violation X      = -0.0e+00 
+ PSD violation S      = -0.0e+00
+
+ primal objective =  0.00000000e+00 
+ dual   objective =  1.36735647e-08
+
+ time per iteration = 0.0013s 
+ total time         = 0.6s
+ -------------------------------------------------------------------------------
+
+CUADMM_TIMING init 0.0635891 solve 0.570996 total 0.634586 tol 1e-06 switch_admm 0 sig 100 sigscale 2 sig_thresh 500
+CUADMM_MEM base_MiB 1575.5 after_load_MiB 0 after_init_MiB 804 after_solve_MiB 804 vec_len 342 con_num 91 At_nnz 2079 mat_num 6 eig_streams 15

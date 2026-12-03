@@ -1,0 +1,11 @@
+Loaded problem from /mnt/c/Users/mpeet/AppData/Local/Temp/cr_dump_hs1d_N128_f50/
+              vector length: 2295552
+      number of constraints: 721024
+           number of blocks: 3
+  number of non-zeros in At: 68877090
+  number of non-zeros in  b: 2038
+  number of non-zeros in  C: 0
+CHOL aat 13.3 s, nnz(AAt) 3.65754e+08
+CHOLMOD error: argument missing. file: ./CHOLMOD/Cholesky/cholmod_factorize.c line: 116
+CHOL mode superkeep: analyze 69.5 s, factorize 0.0 s, nnz(L) 2.0984e+09, flops 1.29749e+13, is_super -1, status -4
+Factorization fails!

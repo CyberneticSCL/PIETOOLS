@@ -1,0 +1,236 @@
+
+[2277] signal 15: Terminated
+in expression starting at none:1
+unknown function (ip: 0x7ea4c86ac800) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7ea4c86a030b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7ea4c86a06e6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/scheduler.c:523
+poptask at ./task.jl:1216
+wait at ./task.jl:1228
+#wait#398 at ./condition.jl:141
+wait at ./condition.jl:136 [inlined]
+take! at /home/zhenwei/PDCS_fork/.julia-depot/packages/CUDACore/NlVPI/lib/cudadrv/synchronization.jl:53
+synchronization_worker at /home/zhenwei/PDCS_fork/.julia-depot/packages/CUDACore/NlVPI/lib/cudadrv/synchronization.jl:119
+julia_synchronization_worker_256993_gfthunk at /home/mpeet/solvers/cuLoRADS/cuLoRADS_v1.0.0_beta/lib/julia/sys.so (unknown line)
+jlcapi_synchronization_worker_17603 at /home/mpeet/solvers/cuLoRADS/cuLoRADS_v1.0.0_beta/lib/julia/sys.so (unknown line)
+unknown function (ip: 0x7ea4c86a3df9) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7ea4c87375cb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7ea4c86ac800) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7ea4c86a030b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7ea4c86a06e6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/scheduler.c:523
+poptask at ./task.jl:1216
+wait at ./task.jl:1228
+task_done_hook at ./task.jl:868
+jfptr_task_done_hook_197135 at /home/mpeet/solvers/cuLoRADS/cuLoRADS_v1.0.0_beta/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+jl_finish_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:341
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1263
+unknown function (ip: (nil)) at (unknown file)
+pthread_mutex_lock at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+unknown function (ip: 0x7ea3f1a476c5) at /usr/lib/wsl/drivers/nvdd.inf_amd64_5c270b0db658646c/libcuda.so.1.1
+unknown function (ip: 0x7ea3f1aed96e) at /usr/lib/wsl/drivers/nvdd.inf_amd64_5c270b0db658646c/libcuda.so.1.1
+cuStreamQuery at /usr/lib/wsl/drivers/nvdd.inf_amd64_5c270b0db658646c/libcuda.so.1.1 (unknown line)
+unchecked_cuStreamQuery at /home/zhenwei/PDCS_fork/.julia-depot/packages/CUDACore/NlVPI/lib/cudadrv/libcuda.jl:5264 [inlined]
+isdone at /home/zhenwei/PDCS_fork/.julia-depot/packages/CUDACore/NlVPI/lib/cudadrv/stream.jl:127 [inlined]
+spinning_synchronization at /home/zhenwei/PDCS_fork/.julia-depot/packages/CUDACore/NlVPI/lib/cudadrv/synchronization.jl:79
+#synchronize#593 at /home/zhenwei/PDCS_fork/.julia-depot/packages/CUDACore/NlVPI/lib/cudadrv/synchronization.jl:203
+synchronize at /home/zhenwei/PDCS_fork/.julia-depot/packages/CUDACore/NlVPI/lib/cudadrv/synchronization.jl:201 [inlined]
+#unsafe_copyto!#536 at /home/zhenwei/PDCS_fork/.julia-depot/packages/CUDACore/NlVPI/lib/cudadrv/memory.jl:427 [inlined]
+unsafe_copyto! at /home/zhenwei/PDCS_fork/.julia-depot/packages/CUDACore/NlVPI/lib/cudadrv/memory.jl:421
+getindex at /home/zhenwei/PDCS_fork/.julia-depot/packages/CUDACore/NlVPI/src/refpointer.jl:84 [inlined]
+dot at /home/zhenwei/PDCS_fork/.julia-depot/packages/cuBLAS/Y1218/src/wrappers.jl:187
+dot at /home/zhenwei/PDCS_fork/.julia-depot/packages/cuBLAS/Y1218/src/linalg.jl:29
+jfptr_dot_118037 at /home/mpeet/solvers/cuLoRADS/cuLoRADS_v1.0.0_beta/lib/julia/sys.so (unknown line)
+macro expansion at /home/zhenwei/cuLoRADS_release_clean_bundle/build_beta_thin/source/src/cu_alm.jl:256 [inlined]
+macro expansion at /home/zhenwei/PDCS_fork/.julia-depot/packages/CUDACore/NlVPI/src/utilities.jl:35 [inlined]
+lbfgs_find_step_size! at /home/zhenwei/cuLoRADS_release_clean_bundle/build_beta_thin/source/src/cu_alm.jl:255
+cu_alm_reopt! at /home/zhenwei/cuLoRADS_release_clean_bundle/build_beta_thin/source/src/cu_alm.jl:707
+macro expansion at /home/zhenwei/cuLoRADS_release_clean_bundle/build_beta_thin/source/src/cu_solver.jl:253 [inlined]
+macro expansion at ./timing.jl:461 [inlined]
+reopt! at /home/zhenwei/cuLoRADS_release_clean_bundle/build_beta_thin/source/src/cu_solver.jl:252
+reopt! at /home/zhenwei/cuLoRADS_release_clean_bundle/build_beta_thin/source/src/cu_solver.jl:222
+jfptr_reoptNOT._214310 at /home/mpeet/solvers/cuLoRADS/cuLoRADS_v1.0.0_beta/lib/julia/sys.so (unknown line)
+gpu_optimize at /home/zhenwei/cuLoRADS_release_clean_bundle/build_beta_thin/source/src/cu_solver.jl:379
+solve at /home/zhenwei/cuLoRADS_release_clean_bundle/build_beta_thin/source/src/cu_solver.jl:218
+main at /home/zhenwei/cuLoRADS_release_clean_bundle/build_beta_thin/source/src/cu_solver.jl:206
+julia_main at /home/zhenwei/cuLoRADS_release_clean_bundle/build_beta_thin/source/src/cuLoRADS.jl:51
+jfptr_julia_main_132573 at /home/mpeet/solvers/cuLoRADS/cuLoRADS_v1.0.0_beta/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+do_call at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/interpreter.c:123
+eval_value at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/interpreter.c:243
+eval_stmt_value at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/interpreter.c:194 [inlined]
+eval_body at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/interpreter.c:707
+jl_interpret_toplevel_thunk at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/interpreter.c:898
+jl_toplevel_eval_flex at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/toplevel.c:1035
+jl_toplevel_eval_flex at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/toplevel.c:975
+ijl_toplevel_eval at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/toplevel.c:1047
+ijl_toplevel_eval_in at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/toplevel.c:1092
+ijl_eval_string at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/jlapi.c:162
+checked_eval_string at ./bin/cuLoRADS (unknown line)
+main at ./bin/cuLoRADS (unknown line)
+unknown function (ip: 0x7ea4c862a600) at /usr/lib/x86_64-linux-gnu/libc.so.6
+__libc_start_main at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+_start at ./bin/cuLoRADS (unknown line)
+unknown function (ip: (nil)) at (unknown file)
+Allocations: 1469067144 (Pool: 1469066815; Big: 329); GC: 174
+
+╔════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║                                                                                                            ║
+║                            L                           RRRRRR           A          DDDDDD         SSSSSS   ║
+║                            L                           R     R         A A         D     D       S         ║
+║   CCCCC       U    U       L              OOOO         R     R        A   A        D     D       S         ║
+║  C            U    U       L             O    O        RRRRRR        AAAAAAA       D     D        SSSSSS   ║
+║  C            U    U       L             O    O        R    R        A     A       D     D              S  ║
+║  C            U    U       L             O    O        R     R       A     A       D     D              S  ║
+║   CCCCC        UUUU        LLLLLLL        OOOO         R     R       A     A       DDDDDD         SSSSSS   ║
+║                                                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+@ Solver Parameters
+    ┌──────────────────┬───────────────┐
+  ↳ │ Parameter        │ Value         │
+    ├──────────────────┼───────────────┤
+    │ initRho          │ 0.00e+00      │
+    │ rhoMax           │ 5.00e+03      │
+    │ maxALMIter       │ 200           │
+    │ maxADMMIter      │ 10000         │
+    │ timesLogRank     │ 2.00          │
+    │ ALMRhoFactor     │ 2.00          │
+    │ ADMMRhoFreq      │ 5             │
+    │ ADMMRhoFactor    │ 1.20          │
+    │ phase1Tol        │ 1.00e-06      │
+    │ phase2Tol        │ 1.00e-06      │
+    │ timeSecLimit     │ 600.00        │
+    │ heuristicFactor  │ 1.00          │
+    │ lbfgsListLength  │ 2             │
+    │ reoptLevel       │ 4             │
+    │ dyrankLevel      │ 2             │
+    │ enhancementMode  │ true          │
+    │ accLevel         │ 1             │
+    └──────────────────┴───────────────┘
+
+➔ Reading Problem File ✅ (4.83 seconds) 
+
+@ Problem Information
+  ↳ sdp block dims: [576, 144, 144, 144, 144, 768, 192, 192, 192, 192]
+  ↳ lp dim: 3200
+  ↳ number of constraints: 52454
+
+@ Storage Format (S --- Sparse or D --- Dense)
+  ↳ objective matrices: [S, S, S, S, S, S, S, S, S, S]
+  ↳ vectorized objective matrix: S
+
+➔ Transfering Date To GPU ✅ (0.44 seconds) 
+
+➔ Initializing GPU Solver ✅ (0.01 seconds) 
+
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                             Start Phase I: ALM                                             │
+├────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Initial Ranks: [13, 10, 10, 10, 10, 14, 11, 11, 11, 11]                                                    │
+├──────┬─────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬──────────┬──────────┤
+│ Iter │ In Iter │ P Obj       │ D Obj       │ P Infea 1   │ P Infea Inf │ PD Gap      │ Rho      │ Time     │
+├──────┼─────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼──────────┼──────────┤
+│ 1    │ 58      │ 0.0000e+00  │ 1.0547e-02  │ 1.8968e+00  │ 1.9482e+01  │ 1.0436e-02  │ 3.86e-02 │ 0.27     │
+│ 2    │ 148     │ 0.0000e+00  │ 1.6185e-02  │ 5.1346e-01  │ 5.2738e+00  │ 1.5927e-02  │ 7.72e-02 │ 0.57     │
+│ 3    │ 326     │ 0.0000e+00  │ 1.8985e-02  │ 1.8249e-01  │ 1.8743e+00  │ 1.8631e-02  │ 1.54e-01 │ 0.95     │
+│ 4    │ 734     │ 0.0000e+00  │ 1.9469e-02  │ 8.1253e-02  │ 8.3455e-01  │ 1.9098e-02  │ 3.09e-01 │ 1.81     │
+│ 5    │ 1557    │ 0.0000e+00  │ 8.9860e-03  │ 4.1393e-02  │ 4.2515e-01  │ 8.9059e-03  │ 6.17e-01 │ 3.61     │
+│ 6    │ 2590    │ 0.0000e+00  │ 7.5341e-03  │ 1.4132e-02  │ 1.4515e-01  │ 7.4778e-03  │ 1.23e+00 │ 5.91     │
+│ 7    │ 3390    │ 0.0000e+00  │ 6.6290e-03  │ 9.1713e-03  │ 9.4199e-02  │ 6.5853e-03  │ 2.47e+00 │ 7.66     │
+│ 8    │ 4190    │ 0.0000e+00  │ 7.5687e-03  │ 5.5989e-03  │ 5.7507e-02  │ 7.5118e-03  │ 4.94e+00 │ 9.57     │
+│ 9    │ 4990    │ 0.0000e+00  │ 9.4390e-03  │ 4.4166e-03  │ 4.5363e-02  │ 9.3507e-03  │ 9.88e+00 │ 11.21    │
+│ 10   │ 5790    │ 0.0000e+00  │ 1.4805e-02  │ 3.8163e-03  │ 3.9198e-02  │ 1.4589e-02  │ 1.98e+01 │ 12.99    │
+│ 11   │ 6590    │ 0.0000e+00  │ 2.4686e-02  │ 3.4702e-03  │ 3.5643e-02  │ 2.4091e-02  │ 3.95e+01 │ 14.65    │
+│ 12   │ 7390    │ 0.0000e+00  │ 4.1900e-02  │ 3.2436e-03  │ 3.3315e-02  │ 4.0215e-02  │ 7.90e+01 │ 16.33    │
+│ 13   │ 8190    │ 0.0000e+00  │ 7.6115e-02  │ 3.0809e-03  │ 3.1645e-02  │ 7.0731e-02  │ 1.58e+02 │ 18.06    │
+│ 14   │ 8990    │ 0.0000e+00  │ 1.4008e-01  │ 2.9545e-03  │ 3.0346e-02  │ 1.2287e-01  │ 3.16e+02 │ 20.02    │
+ALMSubIterCap -> 1600
+│ 15   │ 10590   │ 0.0000e+00  │ 1.1770e-01  │ 4.3246e-03  │ 4.4418e-02  │ 1.0531e-01  │ 9.28e+01 │ 23.63    │
+│ 16   │ 12190   │ 0.0000e+00  │ 1.2633e-01  │ 2.3708e-03  │ 2.4351e-02  │ 1.1216e-01  │ 1.86e+02 │ 27.28    │
+│ 17   │ 13790   │ 0.0000e+00  │ 1.7612e-01  │ 1.8791e-03  │ 1.9300e-02  │ 1.4975e-01  │ 3.71e+02 │ 30.58    │
+│ 18   │ 15390   │ 0.0000e+00  │ 2.7458e-01  │ 1.6694e-03  │ 1.7147e-02  │ 2.1543e-01  │ 7.42e+02 │ 33.84    │
+│ 19   │ 16990   │ 0.0000e+00  │ 4.6114e-01  │ 1.5562e-03  │ 1.5984e-02  │ 3.1560e-01  │ 1.48e+03 │ 37.44    │
+│ 20   │ 18590   │ 0.0000e+00  │ 8.0234e-01  │ 1.4745e-03  │ 1.5145e-02  │ 4.4517e-01  │ 2.97e+03 │ 40.68    │
+ALMSubSubIterCap -> 1600
+│ 21   │ 20190   │ 0.0000e+00  │ 1.1261e+00  │ 1.4186e-03  │ 1.4571e-02  │ 5.2965e-01  │ 5.94e+03 │ 43.95    │
+│ 22   │ 21790   │ 0.0000e+00  │ 1.8038e+00  │ 1.3860e-03  │ 1.4236e-02  │ 6.4334e-01  │ 1.19e+04 │ 47.54    │
+│ 23   │ 23390   │ 0.0000e+00  │ 2.9854e+00  │ 1.3629e-03  │ 1.3998e-02  │ 7.4908e-01  │ 2.38e+04 │ 50.87    │
+│ 24   │ 24990   │ 0.0000e+00  │ 5.6725e+00  │ 1.3433e-03  │ 1.3797e-02  │ 8.5013e-01  │ 4.75e+04 │ 54.13    │
+ALMSubIterCap -> 3200
+│ 25   │ 28190   │ 0.0000e+00  │ 3.1587e+00  │ 1.4916e-02  │ 1.5320e-01  │ 7.5954e-01  │ 2.62e+03 │ 61.06    │
+│ 26   │ 31390   │ 0.0000e+00  │ 2.0266e+00  │ 3.1617e-03  │ 3.2474e-02  │ 6.6959e-01  │ 5.25e+03 │ 67.51    │
+│ 27   │ 34590   │ 0.0000e+00  │ 1.6136e+00  │ 1.5776e-03  │ 1.6204e-02  │ 6.1739e-01  │ 1.05e+04 │ 74.39    │
+│ 28   │ 37790   │ 0.0000e+00  │ 2.0715e+00  │ 1.0481e-03  │ 1.0765e-02  │ 6.7442e-01  │ 2.10e+04 │ 80.96    │
+│ 29   │ 40990   │ 0.0000e+00  │ 2.9339e+00  │ 8.2849e-04  │ 8.5094e-03  │ 7.4580e-01  │ 4.20e+04 │ 88.38    │
+│ 30   │ 44190   │ 0.0000e+00  │ 4.7154e+00  │ 7.1618e-04  │ 7.3559e-03  │ 8.2504e-01  │ 8.40e+04 │ 95.73    │
+│ 31   │ 47390   │ 0.0000e+00  │ 8.2129e+00  │ 6.5297e-04  │ 6.7067e-03  │ 8.9146e-01  │ 1.19e+05 │ 102.92   │
+│ 32   │ 50590   │ 0.0000e+00  │ 1.3124e+01  │ 6.1190e-04  │ 6.2849e-03  │ 9.2920e-01  │ 1.68e+05 │ 110.18   │
+ALMSubSubIterCap -> 3200
+│ 33   │ 53790   │ 0.0000e+00  │ 1.5446e+01  │ 5.8034e-04  │ 5.9607e-03  │ 9.3920e-01  │ 2.37e+05 │ 117.09   │
+│ 34   │ 56990   │ 0.0000e+00  │ 1.8956e+01  │ 5.5675e-04  │ 5.7184e-03  │ 9.4989e-01  │ 3.36e+05 │ 124.98   │
+ALMSubIterCap -> 6400
+│ 35   │ 63390   │ 0.0000e+00  │ 1.0455e+01  │ 2.6988e-02  │ 2.7719e-01  │ 9.1270e-01  │ 6.83e+03 │ 140.12   │
+│ 36   │ 69790   │ 0.0000e+00  │ 3.3443e+00  │ 7.7408e-03  │ 7.9507e-02  │ 7.6981e-01  │ 9.66e+03 │ 153.73   │
+│ 37   │ 76190   │ 0.0000e+00  │ 2.5407e+00  │ 3.5250e-03  │ 3.6205e-02  │ 7.1757e-01  │ 1.37e+04 │ 167.68   │
+│ 38   │ 82590   │ 0.0000e+00  │ 2.4702e+00  │ 2.0054e-03  │ 2.0598e-02  │ 7.1183e-01  │ 1.93e+04 │ 181.47   │
+│ 39   │ 88990   │ 0.0000e+00  │ 2.0064e+00  │ 1.2969e-03  │ 1.3320e-02  │ 6.6738e-01  │ 2.73e+04 │ 195.45   │
+│ 40   │ 95390   │ 0.0000e+00  │ 2.3880e+00  │ 9.1439e-04  │ 9.3918e-03  │ 7.0484e-01  │ 3.86e+04 │ 208.68   │
+│ 41   │ 101790  │ 0.0000e+00  │ 2.3564e+00  │ 6.8788e-04  │ 7.0653e-03  │ 7.0206e-01  │ 5.47e+04 │ 222.59   │
+│ 42   │ 108190  │ 0.0000e+00  │ 2.4279e+00  │ 5.4586e-04  │ 5.6065e-03  │ 7.0828e-01  │ 7.73e+04 │ 236.80   │
+│ 43   │ 114590  │ 0.0000e+00  │ 2.7737e+00  │ 4.5062e-04  │ 4.6283e-03  │ 7.3501e-01  │ 1.09e+05 │ 250.36   │
+ALMSubSubIterCap -> 5120
+│ 44   │ 124830  │ 0.0000e+00  │ 2.5582e+00  │ 3.8020e-04  │ 3.9050e-03  │ 7.1896e-01  │ 1.55e+05 │ 272.93   │
+ALMSubIterCap -> 12800
+│ 45   │ 140190  │ 0.0000e+00  │ 2.4440e+00  │ 2.0963e-02  │ 2.1532e-01  │ 7.0964e-01  │ 4.07e+03 │ 307.18   │
+│ 46   │ 155550  │ 0.0000e+00  │ 9.2598e-01  │ 6.9855e-03  │ 7.1748e-02  │ 4.8078e-01  │ 5.76e+03 │ 340.49   │
+│ 47   │ 170910  │ 0.0000e+00  │ 5.8271e-01  │ 3.2179e-03  │ 3.3051e-02  │ 3.6817e-01  │ 8.15e+03 │ 375.90   │
+│ 48   │ 186270  │ 0.0000e+00  │ 4.4551e-01  │ 1.7901e-03  │ 1.8386e-02  │ 3.0820e-01  │ 1.15e+04 │ 412.43   │
+│ 49   │ 201630  │ 0.0000e+00  │ 3.1646e-01  │ 9.5152e-04  │ 9.7731e-03  │ 2.4039e-01  │ 1.63e+04 │ 448.76   │
+│ 50   │ 216990  │ 0.0000e+00  │ 2.6098e-01  │ 6.1562e-04  │ 6.3231e-03  │ 2.0696e-01  │ 2.30e+04 │ 484.49   │
+ALMSubSubIterCap -> 5120
+│ 51   │ 232350  │ 0.0000e+00  │ 4.2313e-01  │ 4.0357e-04  │ 4.1451e-03  │ 2.9732e-01  │ 3.26e+04 │ 520.00   │
+│ 52   │ 247710  │ 0.0000e+00  │ 2.5773e-01  │ 3.0611e-04  │ 3.1440e-03  │ 2.0492e-01  │ 4.61e+04 │ 554.93   │
+│ 53   │ 263070  │ 0.0000e+00  │ 5.1666e-01  │ 2.3112e-04  │ 2.3739e-03  │ 3.4066e-01  │ 6.52e+04 │ 589.59   │
+├──────┴─────────┴─────────────┴─────────────┴─────────────┴─────────────┴─────────────┴──────────┴──────────┤
+│ Time Limit ⌛                                                                                              │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                          Switch To Phase II: ADMM                                          │
+├──────┬─────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬──────────┬──────────┤
+│ Iter │ CG Iter │ P Obj       │ D Obj       │ P Infea 1   │ P Infea Inf │ PD Gap      │ Rho      │ Time     │
+├──────┼─────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼──────────┼──────────┤
+0.3406560797496516
+├──────┴─────────┴─────────────┴─────────────┴─────────────┴─────────────┴─────────────┴──────────┴──────────┤
+│ Time Limit ⌛                                                                                              │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+➔ Initial Solving Finished ✅ (600.10 seconds)
+
+➔ Evaluating Dual Infeasibility ✅ (0.93 seconds) 
+
+@ Solution Information
+    ┌────────────────────────────────┬───────────────┐
+  ↳ │ Name                           │ Value         │
+    ├────────────────────────────────┼───────────────┤
+    │ primal objective value         │ 0.000000e+00  │
+    │ dual objective value           │ 3.854935e-01  │
+    │ primal infeasibility (DIMACS)  │ 2.137183e-04  │
+    │ dual infeasibility (DIMACS)    │ N/A           │
+    │ primal dual gap (DIMACS)       │ 2.782355e-01  │
+    └────────────────────────────────┴───────────────┘
+
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                        Re-optimization Phase I: ALM                                        │
+├────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Initial Ranks: [13, 10, 10, 10, 10, 14, 11, 11, 11, 11]                                                    │
+├──────┬─────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬──────────┬──────────┤
+│ Iter │ In Iter │ P Obj       │ D Obj       │ P Infea 1   │ P Infea Inf │ PD Gap      │ Rho      │ Time     │
+├──────┼─────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼──────────┼──────────┤
+│ 54   │ 283190  │ 0.0000e+00  │ 2.5037e-01  │ 5.8371e-03  │ 5.9954e-02  │ 2.0024e-01  │ 1.30e+05 │ 38.17    │
+│ 55   │ 298550  │ 0.0000e+00  │ 1.3031e-01  │ 1.1358e-03  │ 1.1666e-02  │ 1.1529e-01  │ 1.84e+05 │ 85.44    │

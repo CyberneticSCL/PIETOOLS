@@ -1,0 +1,15 @@
+tag	m	kmax	r	nnzL	flops	t
+dump_hs3d_N1_P_stripped	26429	Inf	0	1.21184e+08	9.54955e+11	8.2
+dump_hs3d_N1_P_stripped	26429	3000	0	1.21184e+08	9.54955e+11	8.7
+dump_hs3d_N1_P_stripped	26429	1000	0	1.21184e+08	9.54955e+11	8.7
+dump_hs3d_N1_P_stripped	26429	300	3	1.20519e+08	9.43713e+11	8.6
+dump_hs3d_N1_P_stripped	26429	100	3	1.20519e+08	9.43713e+11	8.9
+dump_lib3d_coupled_P_stripped	105717	Inf	0	7.48981e+08	9.99029e+12	86.6
+dump_lib3d_coupled_P_stripped	105717	3000	0	7.48981e+08	9.99029e+12	86.1
+dump_lib3d_coupled_P_stripped	105717	1000	6	7.07102e+08	9.43542e+12	80.5
+dump_lib3d_coupled_P_stripped	105717	300	10	7.00224e+08	9.35819e+12	81.9
+dump_lib3d_coupled_P_stripped	105717	100	10	7.00224e+08	9.35819e+12	86.0
+dump_hs3d_N1_P_light	108272	Inf	0	5.28802e+09	3.49265e+14	74.7
+dump_hs3d_N1_P_light	108272	3000	2126	5.92278e+08	9.09443e+12	96.5
+dump_hs3d_N1_P_light	108272	1000	2145	5.33382e+08	8.16725e+12	101.0
+dump_hs3d_N1_P_light	108272	300	2145	5.33382e+08	8.16725e+12	103.2

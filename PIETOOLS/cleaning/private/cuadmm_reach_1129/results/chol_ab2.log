@@ -1,0 +1,10 @@
+/mnt/c/Users/mpeet/OneDrive/Documents/GitHub/PIETOOLS/PIETOOLS/cleaning/private/cuadmm_reach_1129/chol_ab.sh: line 10: 146487 Segmentation fault         LD_LIBRARY_PATH=/usr/lib/wsl/lib CUADMM_CHOL=$mode timeout "$tmo" "$HOME/cuADMM_chol/build/cuadmm_exe" "$T/cr_$dump/" 1e-6 "$maxit" 15 1 > "$log" 2>&1
+erkeep maxit 20 timeout 900 12:14:35
+AB end dump_hs3d_N1_P_light superkeep exit 139 12:19:21 |  | 
+AB start dump_hs1d_N96_f50 superkeep maxit 20 timeout 1500 12:19:21
+AB end dump_hs1d_N96_f50 superkeep exit 0 12:22:20 | CHOL mode superkeep: analyze 34.8 s, factorize 61.6 s, nnz(L) 1.05879e+09, flops 5.28631e+12, is_super 1, status 0 |  time per iteration = 6.3686s 
+AB start dump_hs1d_N128_f50 superkeep maxit 5 timeout 900 14:13:45
+/mnt/c/Users/mpeet/OneDrive/Documents/GitHub/PIETOOLS/PIETOOLS/cleaning/private/cuadmm_reach_1129/chol_ab.sh: line 10: 193275 Segmentation fault         LD_LIBRARY_PATH=/usr/lib/wsl/lib CUADMM_CHOL=$mode timeout "$tmo" "$HOME/cuADMM_chol/build/cuadmm_exe" "$T/cr_$dump/" 1e-6 "$maxit" 15 1 > "$log" 2>&1
+AB end dump_hs1d_N128_f50 superkeep exit 139 14:16:09 |  | 
+AB start dump_hs1d_N128_f50 superkeep maxit 5 timeout 900 14:16:36
+AB end dump_hs1d_N128_f50 superkeep exit 1 14:18:59 | CHOL mode superkeep: analyze 69.5 s, factorize 0.0 s, nnz(L) 2.0984e+09, flops 1.29749e+13, is_super -1, status -4 | 

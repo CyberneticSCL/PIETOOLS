@@ -1,0 +1,15 @@
+
+BoundsError: attempt to access 1-element Vector{Int64} at index [2]cuHallar 1.0 - GPU Accelerated Hybrid Augmented Low-Rank Lagrangian Solver for Large-Scale SDPs.
+Authors: Jacob M. Aguirre, Diego Cifuentes, Vincent Guigues, Renato D.C Monteiro, Victor Hugo Nascimento, Arnesh Sujanani. 
+Package Development: Jacob M. Aguirre, Victor Hugo Nascimento. 
+Downloadable at https://github.com/OPTHALLaR/cuHALLaR
+
+---------- Basic Settings ------------------
+input_path = /home/mpeet/h2h/q2d_N2.dat-s
+primal_output_path = /home/mpeet/h2h/cuhallar_q2d_N2.out.primal.txt
+dual_output_path = /home/mpeet/h2h/cuhallar_q2d_N2.out.dual.txt
+eps_pfeas = 1.0e-6
+eps_gap = 1.0e-6
+time_limit = 240.0
+trace_bound = 29.7741
+Reading model file: /home/mpeet/h2h/q2d_N2.dat-s

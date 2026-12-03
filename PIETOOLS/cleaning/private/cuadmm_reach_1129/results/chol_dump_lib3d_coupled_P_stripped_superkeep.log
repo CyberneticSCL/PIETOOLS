@@ -1,0 +1,95 @@
+Loaded problem from /mnt/c/Users/mpeet/AppData/Local/Temp/cr_dump_lib3d_coupled_P_stripped/
+              vector length: 3673610
+      number of constraints: 105717
+           number of blocks: 8
+  number of non-zeros in At: 71509727
+  number of non-zeros in  b: 2226
+  number of non-zeros in  C: 0
+CHOL aat 9.0 s, nnz(AAt) 1.15578e+08
+CHOL mode superkeep: analyze 18.5 s, factorize 31.5 s, nnz(L) 7.3766e+08, flops 8.77967e+12, is_super 1, status 0
+
+Analysis of the blk vector:
+        1 matrices of size    4 (small)
+        7 matrices of size 1024 (large)
+
+ ||C|| = 1, ||b|| = 2
+
+Problem parameters:
+              solver max iter: 300
+       KKT stopping tolerance: 1e-06
+       sigma update threshold: 500
+         sigma update stage 1: 50
+         sigma update stage 2: 100
+                  switch admm: 0
+         switch proj max iter: 0
+              switch proj tol: 0.01
+                     sigscale: 2
+                initial sigma: 100
+    initial projection method: EIG_FP64
+      final projection method: EIG_FP64
+                   use LOBPCG: true
+              LOBPCG max iter: 20
+             LOBPCG tolerance: 1e-05
+             LOBPCG warmstart: true
+                 LOBPCG ratio: 0.03
+            LOBPCG relaxation: 1.2
+        LOBPCG rank threshold: 1e-05
+           small matrix limit: 32
+          medium matrix limit: 1000
+
+ ------------------------------------------------------------------------------
+                                   cuADMM
+ ------------------------------------------------------------------------------
+  it. | p infeas d infeas | primal obj.   dual obj. rel. gap |  time |   sigma 
+ ------------------------------------------------------------------------------
+ --------------- Starting with projection method EIG_FP64 ---------------------
+    0 | 5.00e-01 0.00e+00 |  0.0000e+00  0.0000e+00 0.00e+00 |  63.9 | 1.0e+02 
+CUDA API failed at /home/mpeet/cuADMM_chol/psd_projection/src/utils.cu:245 with error: invalid configuration argument (9)
+ ------------------ Number of low rank matrices =   3 /   7 ------------------
+ Ranks (matrix 0):   +58  -118
+ Ranks (matrix 1):   +28  -86
+ Ranks (matrix 2):   +54  -108
+ Ranks (matrix 3):   +28  -86
+ Ranks (matrix 4):   +54  -108
+ Ranks (matrix 5):   +28  -86
+ Ranks (matrix 6):   +54  -108
+   50 | 1.03e-02 1.67e-03 |  0.0000e+00  2.9490e-06 2.95e-06 |  96.4 | 3.1e+00 
+  100 | 9.21e-03 1.28e-02 |  0.0000e+00  2.9925e-05 2.99e-05 | 128.5 | 3.9e-01 
+ ------------------ Number of low rank matrices =   4 /   7 ------------------
+ Ranks (matrix 0):   +29  -811
+ Ranks (matrix 1):   +212  -463
+ Ranks (matrix 2):   +25  -771
+ Ranks (matrix 3):   +213  -463
+ Ranks (matrix 4):   +25  -772
+ Ranks (matrix 5):   +212  -461
+ Ranks (matrix 6):   +24  -772
+  150 | 1.28e-02 1.49e-02 |  0.0000e+00  8.8292e-06 8.83e-06 | 158.6 | 2.0e-01 
+  200 | 9.44e-03 6.66e-03 |  0.0000e+00  4.2874e-06 4.29e-06 | 189.2 | 3.9e-01 
+ ------------------ Number of low rank matrices =   3 /   7 ------------------
+ Ranks (matrix 0):   +134  -825
+ Ranks (matrix 1):   +7  -891
+ Ranks (matrix 2):   +92  -851
+ Ranks (matrix 3):   +7  -891
+ Ranks (matrix 4):   +91  -850
+ Ranks (matrix 5):   +8  -890
+ Ranks (matrix 6):   +91  -849
+  300 | 8.34e-03 9.01e-03 |  0.0000e+00  1.1518e-05 1.15e-05 | 248.8 | 3.9e-01 
+ ------------------------------------------------------------------------------
+
+Solver ended: maximum iteration reached
+
+ primal infeasibility = 8.3e-03 
+ dual   infeasibility = 9.0e-03 
+ relative gap         = 1.2e-05
+ PSD violation X      = 8.6e-04 
+ PSD violation S      = 5.2e-18
+
+ primal objective =  0.00000000e+00 
+ dual   objective =  1.15181483e-05
+
+ time per iteration = 0.8264s 
+ total time         = 248.8s
+ -------------------------------------------------------------------------------
+
+CUADMM_TIMING init 63.8315 solve 185.24 total 249.072 tol 1e-06 switch_admm 0 sig 100 sigscale 2 sig_thresh 500
+CUADMM_MEM base_MiB 1575.5 after_load_MiB 0 after_init_MiB 5084 after_solve_MiB 5086 vec_len 3673610 con_num 105717 At_nnz 71509727 mat_num 8 eig_streams 15

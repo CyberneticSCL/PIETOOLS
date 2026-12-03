@@ -1,0 +1,83 @@
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\converters\legacy\2D] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar\utility_functions] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar\misc] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\settings_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness\sol] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\inhom] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\qform] 
+Toolbox "hysdel:2.0.6:pcwin64" added to the Matlab path.
+Toolbox "mptdoc:3.0.4:all" added to the Matlab path.
+Toolbox "fourier:1.0:pcwin64" added to the Matlab path.
+Toolbox "sedumi:1.3:pcwin64" added to the Matlab path.
+Toolbox "cddmex:1.0.1:pcwin64" added to the Matlab path.
+Toolbox "yalmip:R20230609:all" added to the Matlab path.
+Toolbox "glpkmex:1.0:pcwin64" added to the Matlab path.
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath (line 96)
+In pietools_path_update (line 43)
+In run (line 112)
+In cuadmm_path (line 72)
+In cr_batch (line 8)] 
+CRBATCH gpu_queue_1: 2 runs
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s,s)   <--  (/s)ý(/s)ýx(t,s,s)
+
+ --- Conversion to PIE was successful --- 
+ - lpi_ineq: 200360 decision variables in the certificate (Gram blocks [334 149 149 149 149], sized from opts.like); 200986 in the program.
+Size: 200987    3983
+ 
+ 
+Residual norm: 0.0022689
+ 
+         iter: 200000
+       cpusec: 2.3181e+03
+       timing: [0.3234 2.3181e+03]
+         pinf: 0
+         dinf: 0
+       numerr: 1
+    feasratio: NaN
+       cuadmm: [11 struct]
+       relres: 0.0023
+          eta: 1.1747e-06
+
+  [Hinf_gain P] dw 0: residual, residual 2.3e-03, eta 1.2e-06, objective 2.2500093, 200986 decision variables, 3983 rows, build 2.3 s, solve 2320.2 s
+  [Hinf_gain P] residual: gamma 2.2500093 (certified upper bound: 0); numerical lower bound NaN at omega NaN; gap NaN; dual alignment NaN
+CR hinf2d_P_cuadmm_200k | io2d PIETOOLS_Hinf_gain cuadmm | m 3983 Ks [25 334 149 149 149 149 1] nnz 716080 | t_exec 2322.6 s | status residual gam 2.25001 relres 2.27e-03 eta 1.17e-06 it 200000 | 
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s,s)   <--  (/s)ý(/s)ýx(t,s,s)
+
+ --- Conversion to PIE was successful --- 
+ - lpi_ineq: 3006720 decision variables in the certificate (Gram blocks [1296 576 576 576 576], sized from opts.like); 3016720 in the program.
+Size: 3016720    49755
+ 
+ 
+Residual norm: 1.9998e-06
+ 
+         iter: 48369
+       cpusec: 1.1759e+04
+       timing: [23.6821 1.1759e+04]
+         pinf: 0
+         dinf: 0
+       numerr: 0
+    feasratio: NaN
+       cuadmm: [11 struct]
+       relres: 1.9998e-06
+          eta: 8.3445e-07
+
+  [stability P] dw 0: residual, residual 2.0e-06, eta 8.3e-07, objective NaN, 3016720 decision variables, 49755 rows, build 8.9 s, solve 11807.0 s
+  [stability P] residual: certificate at epneg 0: 0; numerical spectrum max Re NaN
+CR hs2d_N4_f10_cuadmm_dw1_super_long | hs2d_N4_f10 PIETOOLS_stability cuadmm | m 49755 Ks [100 1296 576 576 576 576] nnz 1.33273e+07 | t_exec 11816.5 s | status residual gam NaN relres 2.00e-06 eta 8.34e-07 it 48369 | 
+CRDONE gpu_queue_1

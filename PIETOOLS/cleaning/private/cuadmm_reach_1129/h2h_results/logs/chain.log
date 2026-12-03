@@ -1,0 +1,7 @@
+H2H CHAIN START 02:47:33
+H2H cardal q2d_N2 exit 1 wall 15.3 s GPU base 3950 MiB peak 4440 MiB (+490)
+H2H culorads q2d_N2 exit 0 wall 2.3 s GPU base 3921 MiB peak 3965 MiB (+44)
+H2H cuhallar q2d_N2 exit 1 wall 7.3 s GPU base 3965 MiB peak 4396 MiB (+431)
+H2H cuadmm q2d_N4 exit 0 wall 652.5 s GPU base 3916 MiB peak 5943 MiB (+2027)
+H2H cardal q2d_N4 exit 124 wall 660.1 s GPU base 3784 MiB peak 4600 MiB (+816)
+H2H culorads q2d_N4 exit 124 wall 720.5 s GPU base 3769 MiB peak 11035 MiB (+7266) host peak RSS 2856 MiB
