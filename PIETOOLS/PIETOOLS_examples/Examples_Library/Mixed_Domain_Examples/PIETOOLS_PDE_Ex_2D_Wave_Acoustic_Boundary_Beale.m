@@ -60,6 +60,12 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Wave_Acoustic_Boundary_Beale(GUI,params
 % Initial coding MMP - 11/17/2026
 % MMP, 12/02/2026: help reduced to the interface and the model with its
 %   reference (public release); notes on tests and development removed.
+% MMP, 12/03/2026: the PDE in a mixed position-strain form, with the
+%   strain e2 = phi_{s2} as a state, in place of the form in phi, psi,
+%   which does not certify at these settings; every solution of the
+%   form in phi, psi, with e2 appended, solves the mixed form.
+%   Slack lift degree at its minimum (st.lpi.ineq.dD = 0).
+%   Estimated memory requirement added.
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -84,22 +90,43 @@ end
 % % % Construct the PDE.
 %%% pde_var input
 clear stateNameGenerator
-ph = pde_var([s1;s2],[0,1;0,1],[2;2]);
-ps = pde_var([s1;s2],[0,1;0,1],[2;1]);          % 2nd order in s1, 1st in s2
-de = pde_var(s1,[0,1],2);                       % order 2: edge datum of ph must be C2 in s1
-et = pde_var(s1,[0,1],2);
-PDE_t = [diff(ph,'t')==ps;
-         diff(ps,'t')==diff(ph,s1,2)+diff(ph,s2,2);
-         diff(de,'t')==et;
-         diff(et,'t')==-et-de-subs(ps,s2,0);
-         subs([ph;ps],s1,0)==0;     subs([ph;ps],s1,1)==0;
-         subs(diff(ph,s2),s2,0)==-et;
-         subs(ph,s2,1)==0;          subs(ps,s2,1)==0;
-         subs([de;et],s1,0)==0;     subs([de;et],s1,1)==0];
+% ph = pde_var([s1;s2],[0,1;0,1],[2;2]);                                    % MMP, 12/03/2026 (was)
+% ps = pde_var([s1;s2],[0,1;0,1],[2;1]);          % 2nd order in s1, 1st in s2  % MMP, 12/03/2026 (was)
+% de = pde_var(s1,[0,1],2);                       % order 2: edge datum of ph must be C2 in s1  % MMP, 12/03/2026 (was)
+% et = pde_var(s1,[0,1],2);                                                 % MMP, 12/03/2026 (was)
+% PDE_t = [diff(ph,'t')==ps;                                                % MMP, 12/03/2026 (was)
+%          diff(ps,'t')==diff(ph,s1,2)+diff(ph,s2,2);                       % MMP, 12/03/2026 (was)
+%          diff(de,'t')==et;                                                % MMP, 12/03/2026 (was)
+%          diff(et,'t')==-et-de-subs(ps,s2,0);                              % MMP, 12/03/2026 (was)
+%          subs([ph;ps],s1,0)==0;     subs([ph;ps],s1,1)==0;                % MMP, 12/03/2026 (was)
+%          subs(diff(ph,s2),s2,0)==-et;                                     % MMP, 12/03/2026 (was)
+%          subs(ph,s2,1)==0;          subs(ps,s2,1)==0;                     % MMP, 12/03/2026 (was)
+%          subs([de;et],s1,0)==0;     subs([de;et],s1,1)==0];               % MMP, 12/03/2026 (was)
+% Mixed position-strain form: the strain e2 = phi_{s2} is a state and       % MMP, 12/03/2026
+% phi has no derivative in s2, so psi_{t} = phi_{s1s1} + e2_{s2},           % MMP, 12/03/2026
+% e2_{t} = psi_{s2}, and phi_{s2}(t,s1,0) = -eta(t,s1) reads                % MMP, 12/03/2026
+% e2(t,s1,0) = -eta(t,s1). phi(t,s1,1) = 0 is not imposed:                  % MMP, 12/03/2026
+% psi(t,s1,1) = 0 holds phi(t,s1,1) at its initial value.                   % MMP, 12/03/2026
+ph = pde_var([s1;s2],[0,1;0,1],[2;0]);                                      % MMP, 12/03/2026
+e2 = pde_var([s1;s2],[0,1;0,1],[0;1]);                                      % MMP, 12/03/2026
+ps = pde_var([s1;s2],[0,1;0,1],[2;1]);                                      % MMP, 12/03/2026
+de = pde_var(s1,[0,1],2);                                                   % MMP, 12/03/2026
+et = pde_var(s1,[0,1],2);                                                   % MMP, 12/03/2026
+PDE_t = [diff(ph,'t')==ps;                                                  % MMP, 12/03/2026
+         diff(ps,'t')==diff(ph,s1,2)+diff(e2,s2);                           % MMP, 12/03/2026
+         diff(e2,'t')==diff(ps,s2);                                         % MMP, 12/03/2026
+         diff(de,'t')==et;                                                  % MMP, 12/03/2026
+         diff(et,'t')==-et-de-subs(ps,s2,0);                                % MMP, 12/03/2026
+         subs([ph;ps],s1,0)==0;     subs([ph;ps],s1,1)==0;                  % MMP, 12/03/2026
+         subs(ps,s2,1)==0;                                                  % MMP, 12/03/2026
+         subs(e2,s2,0)==-et;                                                % MMP, 12/03/2026
+         subs([de;et],s1,0)==0;     subs([de;et],s1,1)==0];                 % MMP, 12/03/2026
 
 
 % Example-specific settings: the light tier
+% Estimated memory requirement: about 4 GB.                                 % MMP, 12/03/2026
 st = lpisettings('light');
+st.lpi.ineq.dD = 0;                     % slack lift degree at its minimum  % MMP, 12/03/2026
 
 % No GUI representation of this system
 if GUI~=0

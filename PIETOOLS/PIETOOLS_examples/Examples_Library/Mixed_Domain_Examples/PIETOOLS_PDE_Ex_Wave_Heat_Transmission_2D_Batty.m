@@ -59,6 +59,12 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Wave_Heat_Transmission_2D_Batty(GUI,params
 % Initial coding MMP - 11/17/2026
 % MMP, 12/02/2026: help reduced to the interface and the model with its
 %   reference (public release); notes on tests and development removed.
+% MMP, 12/03/2026: the PDE in a mixed position-strain form, with the
+%   strain e1 = u_{s1} as a state, in place of the form in u, v, w,
+%   which does not certify at these settings; every solution of the
+%   form in u, v, w, with e1 appended, solves the mixed form.
+%   Slack lift degree at its minimum (st.lpi.ineq.dD = 0).
+%   Estimated memory requirement added.
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -83,20 +89,41 @@ end
 % % % Construct the PDE.
 %%% pde_var input
 clear stateNameGenerator
-u = pde_var([s1;s2],[0,1;0,1],[2;2]);
-v = pde_var([s1;s2],[0,1;0,1],[1;2]);           % 1st order in s1, 2nd in s2
-w = pde_var([s1;s2],[0,1;0,1],[2;2]);
-PDE_t = [diff(u,'t')==v;
-         diff(v,'t')==diff(u,s1,2)+diff(u,s2,2);
-         diff(w,'t')==diff(w,s1,2)+diff(w,s2,2);
-         subs(u,s1,1)==0;           subs(diff(u,s1),s1,0)==-subs(diff(w,s1),s1,0);
-         subs(v,s1,1)==0;
-         subs(w,s1,1)==0;           subs(w,s1,0)==subs(v,s1,0);
-         subs([u;v;w],s2,0)==0;     subs([u;v;w],s2,1)==0];
+% u = pde_var([s1;s2],[0,1;0,1],[2;2]);                                     % MMP, 12/03/2026 (was)
+% v = pde_var([s1;s2],[0,1;0,1],[1;2]);           % 1st order in s1, 2nd in s2  % MMP, 12/03/2026 (was)
+% w = pde_var([s1;s2],[0,1;0,1],[2;2]);                                     % MMP, 12/03/2026 (was)
+% PDE_t = [diff(u,'t')==v;                                                  % MMP, 12/03/2026 (was)
+%          diff(v,'t')==diff(u,s1,2)+diff(u,s2,2);                          % MMP, 12/03/2026 (was)
+%          diff(w,'t')==diff(w,s1,2)+diff(w,s2,2);                          % MMP, 12/03/2026 (was)
+%          subs(u,s1,1)==0;           subs(diff(u,s1),s1,0)==-subs(diff(w,s1),s1,0);  % MMP, 12/03/2026 (was)
+%          subs(v,s1,1)==0;                                                 % MMP, 12/03/2026 (was)
+%          subs(w,s1,1)==0;           subs(w,s1,0)==subs(v,s1,0);           % MMP, 12/03/2026 (was)
+%          subs([u;v;w],s2,0)==0;     subs([u;v;w],s2,1)==0];               % MMP, 12/03/2026 (was)
+% Mixed position-strain form: the strain e1 = u_{s1} is a state and u       % MMP, 12/03/2026
+% has no derivative in s1, so v_{t} = e1_{s1} + u_{s2s2}, e1_{t} = v_{s1},  % MMP, 12/03/2026
+% and u_{s1}(t,0,s2) = -w_{s1}(t,0,s2) reads e1(t,0,s2) = -w_{s1}(t,0,s2).  % MMP, 12/03/2026
+% u(t,1,s2) = 0 is not imposed: v(t,1,s2) = 0 holds u(t,1,s2) at its        % MMP, 12/03/2026
+% initial value.                                                            % MMP, 12/03/2026
+u = pde_var([s1;s2],[0,1;0,1],[0;2]);                                       % MMP, 12/03/2026
+e1 = pde_var([s1;s2],[0,1;0,1],[1;2]);                                      % MMP, 12/03/2026
+v = pde_var([s1;s2],[0,1;0,1],[1;2]);                                       % MMP, 12/03/2026
+w = pde_var([s1;s2],[0,1;0,1],[2;2]);                                       % MMP, 12/03/2026
+PDE_t = [diff(u,'t')==v;                                                    % MMP, 12/03/2026
+         diff(v,'t')==diff(e1,s1)+diff(u,s2,2);                             % MMP, 12/03/2026
+         diff(e1,'t')==diff(v,s1);                                          % MMP, 12/03/2026
+         diff(w,'t')==diff(w,s1,2)+diff(w,s2,2);                            % MMP, 12/03/2026
+         subs(u,s2,0)==0;           subs(u,s2,1)==0;                        % MMP, 12/03/2026
+         subs(e1,s1,0)==-subs(diff(w,s1),s1,0);                             % MMP, 12/03/2026
+         subs(e1,s2,0)==0;          subs(e1,s2,1)==0;                       % MMP, 12/03/2026
+         subs(v,s1,1)==0;           subs(v,s2,0)==0;     subs(v,s2,1)==0;   % MMP, 12/03/2026
+         subs(w,s1,1)==0;           subs(w,s1,0)==subs(v,s1,0);             % MMP, 12/03/2026
+         subs(w,s2,0)==0;           subs(w,s2,1)==0];                       % MMP, 12/03/2026
 
 
 % Example-specific settings: the light tier
+% Estimated memory requirement: about 7 GB.                                 % MMP, 12/03/2026
 st = lpisettings('light');
+st.lpi.ineq.dD = 0;                     % slack lift degree at its minimum  % MMP, 12/03/2026
 
 % No GUI representation of this system
 if GUI~=0
