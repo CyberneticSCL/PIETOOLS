@@ -25,7 +25,7 @@ Q free on the spaces of T, T'Q = Q'T >= eppos2 T'T, A'Q + Q'A + 2 epneg T'Q <= 0
 | LF_use_ineq false: R = poslpivar_2d(LF_pos_deg), T'Q = R | lpi_ineq(T'Q - eppos2 T'T) |
 | use_lpi_ineq false: -D = poslpivar_2d(diff_deg), equality | lpi_ineq(-D) |
 | LF_use_psatz 0, diff_opts.psatz 0 | lpi.ineq.psatz{2} = 'none' (the tier has 'faces1') |
-| LF_pos_deg, diff_deg: explicit degree tables of the 16 monomial families | no counterpart: the new Gram basis is read from the support of the operator, lift D = Dmin + dD |
+| LF_pos_deg, diff_deg: explicit degree tables of the 16 monomial families | no counterpart in the settings of PIETOOLS_stability, whose Gram basis is read from the support of the operator, lift D = Dmin + dD; the toolbox carries the tables exactly (12/03 below) |
 | eppos 1e-4 on the four spaces; epneg 0 | st.eppos = 1e-4 (eppos2 1e-4); st.epneg = 0 |
 | sos_opts: mosek, simplify | the same |
 | one solve | sop.max_raise_Q = 0 |
@@ -112,3 +112,82 @@ storage.
 | 2955883 | tr_dD0_faces1_al2_ep3.6328 | unknown (divergent), eta 9.3e-4, residual 1.1, PRSTATUS -0.61 | 21,534,784; 116,981 | 22,667 s | 88.5 GiB |
 
 No translation of the settings of D. Jagt certifies the plate, at the rate of the paper or (Q degree 1) at rate 0.
+
+## 12/03: the settings of D. Jagt, exactly, on the 2025 line and with the toolbox
+
+Request (maintainer, 12/03 00:55): "run the provided settings file on the 2025 release to verify the script is
+working. Also, you can reconstruct the LPI from the script manually, using those exact settings if you don't use
+the executive. PIETOOLS is a TOOLBOX, and the executives are just one way of using the toolbox." Then: "it might
+be in a later update to master branch". Drivers and diaries in exact_1203/ (run from a scratch layout
+platedj/{master,ndopvar,dj,tools,shadow,diag,logs}; master and ndopvar are `git archive origin/master PIETOOLS`
+and `git archive HEAD PIETOOLS`, dj the three files of original/).
+
+**The script as sent does not run.** Its executive calls `lpivar_2d_new` (line 139), which is in neither v5.0 nor
+origin/master (998a68cc, after a fetch); `git log --all -S` finds the name only in be7afdc6, the copy in original/.
+It is in none of Downloads, OneDrive, ASU Dropbox, Documents, Desktop. On an export of master the script stops
+there (`MATLAB:UndefinedFunction`, 7 s; logs/asis_diary.log). After the solve the script would also stop: line
+139 of the script reads `prog_sol`, which nothing assigns (the executive returns `prog`).
+
+**Master carries the released form (inferred).** origin/master `executives/2D/PIETOOLS_PIE2PDEstability_2D.m`
+(DJ, 04/05/2026) is this executive with `lpivar_2d_new` -> `lpivar_2d` and `lpi_ineq_2d_alt` -> `lpi_ineq_2d`, and
+renamed settings fields (`eq_deg`, `use_sosineq`; R from `LF_deg`, not `LF_pos_deg`), so it cannot read this settings
+file. Master `lpivar_2d` (DJ, 04/09/2026) added `options.exclude` as the 4x4 cell this settings file passes; v5.0
+`lpivar_2d` has no such option. Below, `lpivar_2d` of master stands for `lpivar_2d_new`.
+
+**Line 157 of the settings file is a no-op**, `d2{3,3} = d2{3,3}`, after lines 153-156 set {2,2}, {2,3}, {3,2} to the
+table max([0,2,3,4],[0,2,3,4]'). As written, the upper-upper basis keeps degree 6 in each of the four variables.
+Monomials per component (build_monoms and reduce_joint_degs of master poslpivar_2d, tools/pdj_count.m):
+
+| Table | oo | ao, bo, oa, ob | aa, ab, ba | bb | Gram, 2 components |
+|---|---|---|---|---|---|
+| LF_pos_deg as written | 49 | 301 each | 44 each | 1849 | 6468 |
+| LF_pos_deg, line 157 as d2{2,2} | 49 | 301 each | 44 each | 44 | 2858 |
+| diff_deg | 33 | 13 each | 54 each | 54 | 602 |
+
+The executive prunes both slack operators with `get_eq_opts_2D` on the operator they match. T is purely integral,
+so R keeps only the four double-integral blocks (exclude 8-12); N loses only the multiplier block (exclude 8).
+
+**The LPI built by hand** – the executive line by line (tools/pdj_run.m, master), and with the toolbox of ndopvar
+HEAD b4924d60 (tools/pdn_run.m): `lpivar(prog,T,3)` (LF_deg caps each variable at 3 and its joint caps are the
+sums, so the monomials are those of lpivar_2d); `poslpivar_settings_2d` role 'slack' with eq_deg = LF_pos_deg for
+R and = diff_deg for N, which carries the cap tables exactly and prunes as get_eq_opts_2D does; `lpi_eq`
+(T'Q - R; N + D symmetric); Q -> Q + 1e-4 T; MOSEK, simplify. Every program stopped before the solver
+(shadow/Sedumi2Mosek.m), alp 0.3 and epneg 0 (the script) unless noted:
+
+| Program | Path | Q, R, N variables | Total | Rows before / after simplify | PSD blocks | Build, peak | Result |
+|---|---|---|---|---|---|---|---|
+| line 157 as d2{2,2} | master | 5184, 123904, 287296 | 416,384 | 81,762 / 41,059 | [352 536] | 27-44 s, 3.8 GB | primal infeasible in sospsimplify |
+| line 157 as d2{2,2} | toolbox | 5184, 123904, 287296 | 416,384 | 58,391 / 36,473 | [352 536] | 11 s, 1.4 GB | primal infeasible in sospsimplify |
+| the same, alp 0.2, epneg 3.6328 | toolbox | as above | 416,384 | 60,783 / 37,965 | [352 536] | 11 s | primal infeasible in sospsimplify |
+| as written | master | 5184, 15697444, 287296 | 15,989,924 | 261,746 / 256,954 | [3962 536] | 322 s, 11.4 GB | passes; K.f 4294, nnz 66.0M |
+| as written | toolbox | 5184, 15697444, 287296 | 15,989,924 | 208,601 / 205,261 | [3962 536] | 59 s, 8.2 GB | passes; K.f 4438, nnz 54.8M |
+
+Both paths give the same variables and cones; after simplify the corrected program keeps 412,010 variables on
+both. The row counts differ by the redundant rows each lpi_eq writes; the toolbox keeps coefficients below 1e-12
+that clean_opvar drops on master (nnz(b) 9348 against 2740).
+
+**Why the corrected program is infeasible** (diag/sospsimplify.m, a copy of the SOSTOOLS routine that reports the
+rows it rejects; logs/man_fix157_diag_diary.log). sospsimplify deletes the Gram rows and columns the equalities
+force to zero, then finds 419 rows that read 0 = b_i, |b_i| from 3.9e-12 to 6.9e-7 against max|b| 1.5e-6: 211 in
+cell {2,2} and 208 in cell {3,2} of N + D, none in T'Q - R. Their monomials have total degree 11 to 20 (largest
+|b_i| at exponents [1 2 4 4], [2 1 4 4]); each Gram monomial of N has total degree at most 4. b comes only from the
+shift Q -> Q + eppos T, so b is eppos times the coefficients of A'T + T'A + 2 epneg T'T, and in exact arithmetic
+the same rows fail for every eppos > 0 at a given epneg (measured: epneg 0 and 3.6328). The deduction is exact (a
+zero diagonal entry of a psd block zeroes its row and column), so no solver can certify this program.
+
+**As written, the program passes that test and is too large for this workstation.** 181,786 of its 205,261 rows
+touch the 3962 block, 7,734 the 536 block, none both (toolbox program). An interior-point Schur complement couples
+every two rows of one block: a dense block of order 181,786, about 132 GB as a Cholesky factor and 2e15 flops per
+factorization, before MOSEK presolve. Not solved.
+
+**01:30, maintainer: "The provided script ran on a 128GB machine".** So MOSEK must reduce the rows of the 3962 block
+well below the dense estimate above, or the factor is sparser than assumed. The as-written program is therefore
+run, on Sol: master, alp 0.3, epneg 0, MOSEK, simplify (label man_fastconv; exact_1203/tools/pdj_run.m, Sol layout
+/scratch/mpeet/pietools/platedj). The conversion to MOSEK uses the Sedumi2Mosek of ndopvar HEAD: the master
+routine extracts each constraint row of the m x n matrix in a cellfun loop, O(m n) (m 257k, n 16M: days); the
+two give isequal prob on 12 random SDPs (exact_1203/s2mtest/). Job 3070206: public, 64 cores, 384 GB, 72 h cap.
+
+**01:40, maintainer: "I'll ask Declan for the code and we can wait on that."** Job 3070206 cancelled before it
+started. Paused until lpivar_2d_new arrives; the Sol layout /scratch/mpeet/pietools/platedj stays (resubmit:
+`sbatch --export=ALL,PDJ_LABEL=man_fastconv run_pdj.slurm` in its sol/ folder, after adding the file to dj/ and
+pointing pdj_run at it).

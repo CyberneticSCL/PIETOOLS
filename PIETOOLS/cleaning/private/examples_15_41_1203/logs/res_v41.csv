@@ -1,0 +1,4 @@
+id,file,executive,status,eta,gate,value,ndv,m,seconds,source,note
+v1,lc41_v1,stability,unknown,2.27e-12,refused,NaN,1604,73,4.7,st,""
+v2,lc41_v2,stability,optimal,1.95e-10,certified,NaN,2496,199,1.8,st,""
+v3,lc41_v3,stability,optimal,1.96e-10,certified,NaN,2496,199,1.1,st,""

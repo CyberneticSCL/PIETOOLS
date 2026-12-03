@@ -1,0 +1,67 @@
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath (line 96)
+In pietools_path_update (line 43)
+In run (line 112)
+In pdn_path (line 14)
+In pdn_run (line 23)] 
+## lpivar                                               ndopvar\PIETOOLS\lpi_programming\lpivar.m
+## poslpivar                                            ndopvar\PIETOOLS\lpi_programming\poslpivar.m
+## lpi_eq                                               ndopvar\PIETOOLS\lpi_programming\lpi_eq.m
+## poslpivar_settings_2d                                ndopvar\PIETOOLS\executives\utility_functions\poslpivar_settings_2d.m
+## settings_2d                                          ndopvar\PIETOOLS\executives\utility_functions\settings_2d.m
+## settings2possopvar                                   ndopvar\PIETOOLS\executives\utility_functions\settings2possopvar.m
+## lpiprogram                                           ndopvar\PIETOOLS\lpi_programming\lpiprogram.m
+## lpisolve                                             ndopvar\PIETOOLS\lpi_programming\lpisolve.m
+## sossolve                                             ndopvar\PIETOOLS\SOSTOOLS400\sossolve.m
+## sospsimplify                                         ndopvar\PIETOOLS\SOSTOOLS400\sospsimplify.m
+## pde_var                                              ndopvar\PIETOOLS\parser\pde_var.m
+## opvar                                                ndopvar\PIETOOLS\sopvar\@opvar\opvar.m
+## dopvar                                               ndopvar\PIETOOLS\sopvar\@dopvar\dopvar.m
+## Sedumi2Mosek                                         shadow\Sedumi2Mosek.m
+## isdouble                                             ndopvar\PIETOOLS\SOSTOOLS400\multipoly\isdouble.m
+## settings_PIETOOLS_stripped_2D_PIE2PDE_PlateEq_Top    dj\settings_PIETOOLS_stripped_2D_PIE2PDE_PlateEq_Top.m
+## mosekopt C:\Program Files\Mosek\11.0\toolbox\r2019b\mosekopt.mexw64
+--- pdn_run man_stop_fix157 (2026-12-03 01:20:59), MATLAB 25.2.0.2998904 (R2025b)
+
+Encountered 2 state components: 
+ x₁(t,s1,s2),    of size 1, differentiable up to order (4,4) in variables (s1,s2);
+ x₂(t,s1,s2),    of size 1, differentiable up to order (4,4) in variables (s1,s2);
+
+Encountered 16 boundary conditions: 
+ F₁(t,s2) = 0,    of size 1;
+ F₂(t,s2) = 0,    of size 1;
+ F₃(t,s2) = 0,    of size 1;
+ F₄(t,s2) = 0,    of size 1;
+ F₅(t,s2) = 0,    of size 1;
+ F₆(t,s2) = 0,    of size 1;
+ F₇(t,s2) = 0,    of size 1;
+ F₈(t,s2) = 0,    of size 1;
+ F₉(t,s1) = 0,    of size 1;
+ F₁₀(t,s1) = 0,   of size 1;
+ F₁₁(t,s1) = 0,   of size 1;
+ F₁₂(t,s1) = 0,   of size 1;
+ F₁₃(t,s1) = 0,   of size 1;
+ F₁₄(t,s1) = 0,   of size 1;
+ F₁₅(t,s1) = 0,   of size 1;
+ F₁₆(t,s1) = 0,   of size 1;
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf₁(t,s₁,s₂)  <--  (∂/∂s₁)⁴ (∂/∂s₂)⁴  x₁(t,s₁,s₂)
+   xf₂(t,s₁,s₂)  <--  (∂/∂s₁)⁴ (∂/∂s₂)⁴  x₂(t,s₁,s₂)
+
+ --- Conversion to PIE was successful --- 
+STEP convert: 2.4 s, alp 0.3, epneg 0
+fix157: LF_pos_deg.d2{3,3} = d2{2,2}
+STEP Q, R: 2.5 s; Q 5184 dvars, R 123904 dvars
+STEP D: 0.8 s
+STEP N: 3.6 s; N 287296 dvars; program 416384 dvars; build 10.6 s
+Running simplification process:
+Old A size: 416384  58391
+New A size: 412010  36473
+
+ Warning: Primal program infeasible, no solution produced.
+
+RESULT n_man_stop_fix157: feasratio -1.0000 pinf 1 dinf 1 numerr 0 iter 0 cpusec 0.0; solve 0.6 s, total 11.2 s

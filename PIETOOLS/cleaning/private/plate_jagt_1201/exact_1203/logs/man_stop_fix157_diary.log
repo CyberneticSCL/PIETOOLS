@@ -1,0 +1,64 @@
+## lpivar_2d                                            master\PIETOOLS\lpi_programming\2D\lpivar_2d.m
+## poslpivar_2d                                         master\PIETOOLS\lpi_programming\2D\poslpivar_2d.m
+## lpi_eq_2d                                            master\PIETOOLS\lpi_programming\2D\lpi_eq_2d.m
+## get_eq_opts_2D                                       master\PIETOOLS\executives\utility_functions\get_eq_opts_2D.m
+## lpiprogram                                           master\PIETOOLS\lpi_programming\lpiprogram.m
+## lpisolve                                             master\PIETOOLS\lpi_programming\lpisolve.m
+## sossolve                                             master\PIETOOLS\SOSTOOLS400\sossolve.m
+## pde_var                                              master\PIETOOLS\converters\pde_var.m
+## opvar2d                                              master\PIETOOLS\opvar\2D\@opvar2d\opvar2d.m
+## dopvar2d                                             master\PIETOOLS\opvar\2D\@dopvar2d\dopvar2d.m
+## dpvar                                                master\PIETOOLS\SOSTOOLS400\dpvar\@dpvar\dpvar.m
+## Sedumi2Mosek                                         shadow\Sedumi2Mosek.m
+## settings_PIETOOLS_stripped_2D_PIE2PDE_PlateEq_Top    dj\settings_PIETOOLS_stripped_2D_PIE2PDE_PlateEq_Top.m
+## PIETOOLS_PIE2PDE_stability_2D_Top                    dj\PIETOOLS_PIE2PDE_stability_2D_Top.m
+## PlateEq_PIE2PDE                                      dj\PlateEq_PIE2PDE.m
+## mosekopt C:\Program Files\Mosek\11.0\toolbox\r2019b\mosekopt.mexw64
+--- pdj_run man_stop_fix157 (2026-12-03 01:11:45), MATLAB 25.2.0.2998904 (R2025b), 8 threads
+
+Encountered 2 state components: 
+ x₁(t,s1,s2),    of size 1, differentiable up to order (4,4) in variables (s1,s2);
+ x₂(t,s1,s2),    of size 1, differentiable up to order (4,4) in variables (s1,s2);
+
+Encountered 16 boundary conditions: 
+ F₁(t,s2) = 0,    of size 1;
+ F₂(t,s2) = 0,    of size 1;
+ F₃(t,s2) = 0,    of size 1;
+ F₄(t,s2) = 0,    of size 1;
+ F₅(t,s2) = 0,    of size 1;
+ F₆(t,s2) = 0,    of size 1;
+ F₇(t,s2) = 0,    of size 1;
+ F₈(t,s2) = 0,    of size 1;
+ F₉(t,s1) = 0,    of size 1;
+ F₁₀(t,s1) = 0,   of size 1;
+ F₁₁(t,s1) = 0,   of size 1;
+ F₁₂(t,s1) = 0,   of size 1;
+ F₁₃(t,s1) = 0,   of size 1;
+ F₁₄(t,s1) = 0,   of size 1;
+ F₁₅(t,s1) = 0,   of size 1;
+ F₁₆(t,s1) = 0,   of size 1;
+
+ --- Reordering the state components to allow for representation as PIE ---
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   x₁(t,s₁,s₂)  <--  (∂/∂s₁)⁴ (∂/∂s₂)⁴  x₁(t,s₁,s₂)
+   x₂(t,s₁,s₂)  <--  (∂/∂s₁)⁴ (∂/∂s₂)⁴  x₂(t,s₁,s₂)
+
+ --- Conversion to PIE was successful --- 
+STEP convert: 7.0 s, alp 0.3, epneg 0
+fix157: LF_pos_deg.d2{3,3} = d2{2,2}
+Top.dim = [00    00    00    22], Aop.dim = [00    00    00    22]
+R opts: exclude [0  0  0  0  0  0  0  1  1  1  1  1  0  0  0  0], sep [0  0  0  0  0  0]
+STEP Q, R: 9.6 s; Q 5184 dvars, R 123904 dvars (Gram 352)
+STEP D: 9.4 s
+N opts: exclude [0  0  0  0  0  0  0  1  0  0  0  0  0  0  0  0], sep [0  0  0  0  0  0]
+STEP N: 15.1 s; N 287296 dvars (Gram 536); program 416384 dvars; build 43.5 s
+Running simplification process:
+Old A size: 416384  81762
+New A size: 412010  41059
+
+ Warning: Primal program infeasible, no solution produced.
+
+RESULT man_stop_fix157: solve_val 0 (The System of equations was not solved.) feasratio -1.0000 pinf 1 dinf 1 numerr 0 iter 0 cpusec 0.0; solve 0.5 s, total 44.0 s
