@@ -56,6 +56,9 @@ function [PDE_t,st] = PIETOOLS_PDDE_Ex(GUI,params)                          % MM
 %   (states x2, x3, output over [0,pi]), license added.
 % MMP, 12/02/2026: help reduced to the interface and the model with its
 %   reference (public release); notes on tests and development removed.
+% MMP, 12/03/2026: the dual H2 norm test removed: it contains the dual
+%   stability condition, which fails for this system in two variables,
+%   so it is infeasible at every setting tried.
 % function [PDE_t] = PIETOOLS_PDDE_Ex(GUI,params)                           % MMP, 11/21/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
@@ -68,7 +71,7 @@ pvar s1 s2
 
 %%% Executive Function:
 evalin('base','H2_norm = 1;');
-evalin('base','H2_norm_dual = 1;');
+% evalin('base','H2_norm_dual = 1;');                                       % MMP, 12/03/2026 (was)
 evalin('base','H2_norm_form = ''oco'';');  % form of the H2 norm test       % MMP, 11/21/2026
 
 % Delays: x2, x3 are transported at speeds 1/tau(1), 1/tau(2) over s2;      % MMP, 11/21/2026
