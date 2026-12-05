@@ -20,6 +20,12 @@ function PIE = initialize(PIE)
 % - The operators T and f are mandatory. Any other of the operators that
 %   has not been specified is initialized as a zero operator between the
 %   spaces specified by the other operators.
+% - A PIE without dynamics, e.g. from a boundary value problem, only has
+%   the operators T, Tw, Tu and K, Kw, Ku specified (K without rows if
+%   there is no constraint), and none of f, Bw, Bu, gz, Dzw, Dzu, gy, Dyw,
+%   Dyu. Then f is not mandatory (defaults to zero), and the output spaces
+%   of T, Tw, Tu, those of x_pde=T*x+Tw*w+Tu*u and the input spaces of
+%   PIE.pie2pde.X, need not match x.
 % - Operators other than the polynomials that are not of type 'tensopmat',
 %   e.g. 'sopvar' objects, are converted to 'tensopmat' objects.
 %   The polynomials f, gz, and gy must be specified as 'polyopvar' objects,
@@ -84,6 +90,7 @@ function PIE = initialize(PIE)
 % DJ, 10/29/2026: Initial coding;
 % DJ, 11/20/2026: Check the spaces of the pie2pde fields X, T, Tw, Tu, W,
 %                   U, Y, Z;
+% DJ, 12/05/2026: Support a PIE without dynamics (e.g. from a BVP);
 
 % Names of the operators, with the output (row) space of the operator
 % specified by the row type, and the input (column) space by the column.
@@ -106,6 +113,15 @@ for n = opnames(5,~has_rows)
         PIE.(n{1}) = [];
     end
 end
+% A PIE without dynamics, e.g. converted from a BVP, has operators T and K
+% specified (K possibly without rows), but none of those of the dynamics or
+% outputs. The outputs of T, Tw, Tu, defining x_pde, are of a space 'p'
+% that need not match x.
+is_BVP = all(all(cellfun(@(n) is_unset(PIE.(n)),opnames(2:4,:)))) &&...
+            any(cellfun(@(n) ~is_unset(PIE.(n)),opnames(5,:)));
+if is_BVP
+    row_type{1} = 'p';                                                      % DJ, 12/05/2026
+end
 
 % % % Check that the operators are specified, and convert them to tensopmat
 % % % objects. The polynomials must be polyopvar objects, as the monomials
@@ -114,7 +130,7 @@ for k=1:numel(opnames)
     fname = opnames{k};
     Pop = PIE.(fname);
     if is_unset(Pop)
-        if any(strcmp(fname,{'T','f'}))
+        if strcmp(fname,'T') || (strcmp(fname,'f') && ~is_BVP)              % DJ, 12/05/2026
             error(['PIE.',fname,' is a mandatory element of PIE structure and cannot be defaulted to zero']);
         end
     elseif any(strcmp(fname,poly_names))
@@ -158,7 +174,7 @@ end
 % spaces of all the operators involving this component, in the form of a
 % depmat indicating on which variables each space depends, and the number of
 % components in the space.
-spaces = struct('x',[],'w',[],'u',[],'z',[],'y',[],'k',[]);
+spaces = struct('x',[],'w',[],'u',[],'z',[],'y',[],'k',[],'p',[]);          % DJ, 12/05/2026
 for ii=1:numel(opnames)
     fname = opnames{ii};
     Pop = PIE.(fname);
@@ -346,13 +362,19 @@ end
 % % % and refer to components in the PDE.
 % Each map from PIE to PDE (field of pie2pde, type of its columns in
 % PIE.space, type of its rows in PIE.space_pde), if specified; the columns
-% of X are the rows of T, those of x for an 'npie_struct'
+% of X are the rows of T, those of x for an 'npie_struct', or those of the
+% space 'p' (as T) for a PIE without dynamics
 p2p_maps = {'X','x','x'; 'T','x','x'; 'Tw','w','x'; 'Tu','u','x';           % DJ, 11/20/2026
             'W','w','w'; 'U','u','u'; 'Y','y','y'; 'Z','z','z'};
+sp_in = PIE.space;
+sp_in.p = spaces.p;
+if is_BVP
+    p2p_maps{1,2} = 'p';
+end
 for m = 1:size(p2p_maps,1)
     [fname,col_ty,row_ty] = p2p_maps{m,:};
     P_pde = PIE.pie2pde.(fname);
-    if ~isempty(P_pde.ops) && ~isequal(P_pde.dims.in(:),PIE.space.(col_ty).dims(:))
+    if ~isempty(P_pde.ops) && ~isequal(P_pde.dims.in(:),sp_in.(col_ty).dims(:))  % DJ, 12/05/2026
         error(['The input space of PIE.pie2pde.',fname,' does not match the components in PIE.space.',col_ty,'.'])
     elseif ~isempty(P_pde.ops) && ~isempty(PIE.space_pde.(row_ty).dims) && ~isequal(P_pde.dims.out(:),PIE.space_pde.(row_ty).dims(:))
         error(['The output space of PIE.pie2pde.',fname,' does not match the components in PIE.space_pde.',row_ty,'.'])

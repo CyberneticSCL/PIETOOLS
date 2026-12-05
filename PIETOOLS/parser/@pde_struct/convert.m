@@ -28,6 +28,7 @@ function PIE = convert(PDE,out_type)
 %   for the fundamental state xf and inputs wf, uf. A PDE without dynamics
 %   cannot have delays. Its static constraints 0=F(s) on the whole domain,
 %   and other algebraic constraints, are rows of K.
+%   With the flag 'nonlinear', PIE will be an 'npie_struct' object.
 % - Each state needs at least as many boundary conditions along each
 %   direction as its order. A condition reducing to 0=0, such as
 %   x(0)==x(0), is an error: states free along a direction are not
@@ -78,6 +79,7 @@ function PIE = convert(PDE,out_type)
 %                   pie2pde.X, T, Tw, Tu; print a heading and summary;
 % DJ, 11/25/2026: Order the components of xf of a BVP by their number of
 %                   variables, as for a PDE with dynamics;
+% DJ, 12/05/2026: Support 'nonlinear' flag for BVPs;
 
 % We support only PDE to PIE conversion. The second argument is 'pie', or
 % flags of the converter, with the 'pie' left out.
@@ -97,13 +99,16 @@ if ~PDE.is_initialized
 end
 
 % Check if any dynamics have been specified
-is_BVP = ~isempty(PDE.x) && ~PDE.is_nonlinear && ~ismember('nonlinear',flag) &&...
+is_BVP = ~isempty(PDE.x) && ~PDE.is_nonlinear &&...
             all(cellfun(@(xi) isfield(xi,'tdiff') && isnan(xi.tdiff),PDE.x(:)));
 
 % Call the appropriate converter.
 if is_BVP
     % Convert BVP to PIE
     PIE = BVP2pie_struct(PDE,ismember('silent',flag));
+    if ismember('nonlinear',flag)
+        PIE = pie2npie_struct(PIE);                                         % DJ, 12/05/2026
+    end
 else
     % Convert PDE to PIE
     PIE = convert_PIETOOLS_PDE(PDE,flag);

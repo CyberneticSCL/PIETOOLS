@@ -86,23 +86,48 @@ end
 % the operators.
 space_pie = PIE_in.space;      
 space_pie.k = struct('dims',[],'depmat',[]);
+% The outputs 'p' of T, Tw, Tu (and inputs of pie2pde.X) are x, except in a
+% PIE without dynamics (A, ..., Dyu zero, e.g. a BVP), where they are the
+% PDE state, which may lack auxiliary components of x.
+is_zero = @(P) all(cellfun(@(B) isempty(B) || (isa(B,'sopvar') && ~any(cellfun(@nnz,B.params(:)))),P.C(:)));
+is_BVP = all(cellfun(@(n) is_zero(PIE_in.(n)),{'A','Bw','Bu','Cz','Dzw','Dzu','Cy','Dyw','Dyu'}));
+space_pie.p = space_pie.x;
+if is_BVP
+    space_pie.p = space_pie.k;
+end
 cop_convert = @(P,so,vo,si,vi) opvar2tensopmat(P,struct('out',so.dims,'in',si.dims),...
         struct('out',{vo},'in',{vi}),struct('out',so.depmat,'in',si.depmat));
 
 % Convert the operators to 'tensopmat' objects
-ops = {'T','T','x','x';     'Tw','Tw','x','w';      'Tu','Tu','x','u';
+ops = {'T','T','p','x';     'Tw','Tw','p','w';      'Tu','Tu','p','u';
        'Bw','Bw','x','w';   'Bu','Bu','x','u';      'Dzw','Dzw','z','w';
        'Dzu','Dzu','z','u'; 'Dyw','Dyw','y','w';    'Dyu','Dyu','y','u';
        'K','K','k','x';      'Kw','Kw','k','w';      'Ku','Ku','k','u'};
+% Without dynamics, the zero B and D operators stay unset
+if is_BVP
+    ops = ops([1:3,10:12],:);
+end
 for k=1:size(ops,1)
     P = PIE_in.(ops{k,2});
     if size(P,1)>0 && size(P,2)>0
         PIE_out.(ops{k,1}) = cop_convert(P,space_pie.(ops{k,3}),vnames,space_pie.(ops{k,4}),vnames);
     end
 end
-% Convert A, Cz, and Cy to polynomials in the state
+% Without dynamics, K must be set to mark the PIE as such
+if is_BVP && size(PIE_in.K,1)==0
+    used = any(space_pie.x.depmat,1);
+    [vars_x,idx] = sort(reshape(vnames(used),1,[]));
+    dom_x = PIE_in.space.dom(used,:);    depmat_x = double(space_pie.x.depmat(:,used));
+    PIE_out.K = mat2tensopmat(sparse(0,sum(space_pie.x.dims)),struct('out',zeros(0,1),'in',space_pie.x.dims),...
+        struct('out',{cell(1,0)},'in',{vars_x}),struct('out',zeros(0,2),'in',dom_x(idx,:)),struct('out',zeros(0,0),'in',depmat_x(:,idx)));
+end
+% Convert A, Cz, and Cy to polynomials in the state; without dynamics,
+% f, gz, gy stay unset.
 x = PIE_out.x;
 polys = {'f','A','x';   'gz','Cz','z';  'gy','Cy','y'};
+if is_BVP
+    polys = cell(0,3);
+end
 for k=1:size(polys,1)
     P = PIE_in.(polys{k,2});
     if size(P,1)>0 && size(P,2)>0
@@ -110,24 +135,29 @@ for k=1:size(polys,1)
     end
 end
 
-% Copy the maps between the PDE and the PIE, converting the operators
+% Copy the maps between the PDE and the PIE, converting the operators; a
+% map without rows or columns (e.g. pie2pde.Tw without inputs) keeps its
+% empty default.
 for obj = obj_types
     p2p = PIE_in.pde2pie.(obj{1});
     for f = setdiff(fieldnames(p2p)','C','stable')
         PIE_out.pde2pie.(obj{1}).(f{1}) = p2p.(f{1});
     end
-    if isfield(p2p,'C') && isa(p2p.C,'opvar')
+    if isfield(p2p,'C') && isa(p2p.C,'opvar') && all(size(p2p.C)>0)
         PIE_out.pde2pie.(obj{1}).C = cop_convert(p2p.C,space_pie.(obj{1}),vnames,space_pie.k,[]);
     end
 end
 % The maps from PIE to PDE: field of pie2pde, type of its rows (in
-% space_pde) and of its columns (in space_pie; for X the rows of T, as x)
-p2p_maps = {'X','x','x'; 'T','x','x'; 'Tw','x','w'; 'Tu','x','u';
+% space_pde) and of its columns (in space_pie; for X the rows 'p' of T).
+% The rows, one space of the grid per PDE component, are taken from the
+% grid: the map is in the variables of the PIE, which may be renamed from
+% space_pde.vars (e.g. s -> s1 with delays).
+p2p_maps = {'X','x','p'; 'T','x','x'; 'Tw','x','w'; 'Tu','x','u';
             'W','w','w'; 'U','u','u'; 'Y','y','y'; 'Z','z','z'};
 for m = 1:size(p2p_maps,1)
-    [fname,row_ty,col_ty] = p2p_maps{m,:};
-    if isfield(PIE_in.pie2pde,fname) && isa(PIE_in.pie2pde.(fname),'opvar')
-        PIE_out.pie2pde.(fname) = cop_convert(PIE_in.pie2pde.(fname),space_pde.(row_ty),space_pde.vars,space_pie.(col_ty),vnames);
+    [fname,~,col_ty] = p2p_maps{m,:};
+    if isfield(PIE_in.pie2pde,fname) && isa(PIE_in.pie2pde.(fname),'opvar') && all(size(PIE_in.pie2pde.(fname))>0)
+        PIE_out.pie2pde.(fname) = cop_convert(PIE_in.pie2pde.(fname),space_pie.k,[],space_pie.(col_ty),vnames);
     end
 end
 PIE_out.misc = PIE_in.misc;
