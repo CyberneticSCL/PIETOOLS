@@ -52,7 +52,8 @@ if ~P.chkval
     P = initialize(P);
 end
 
-% Replace the states by their values: stack the values of the states that are given
+% Replace the states by their values: stack the values of the states that
+% are given
 nstates = numel(P.varname);
 xvals = xvals(:);
 xvals(end+1:nstates) = {[]};
@@ -66,18 +67,26 @@ elseif any(cellfun(@(a) isa(a,'dpvar') && ~isempty(a.dvarname),xvals))
     error("State values cannot depend on decision variables.")
 end
 if any(any(P.depmat.out>1))
-    % An output that is a tensor product of its factors, a function of several copies of a
-    % variable (s_1,s_2,...), cannot be represented by the constant polyopvar that subs returns:
-    % apply the operators to the values directly.
+    % An output that is a tensor product of its factors, a function of
+    % several copies of a variable (s_1,s_2,...), cannot be represented by
+    % the constant polyopvar that subs returns: apply the operators to the
+    % values directly.
     Z = full(P.Z);
     nfac = max(num_factors(P),1);
     Xcell = cell(1,size(Z,1));
+    Dcell = cell(1,size(Z,1));
     for k=1:size(Z,1)
-        Xk = num2cell(ones(1,nfac(k)));         % multipliers from R take the dummy input 1
+        % Multipliers from R take the dummy input 1
+        Xk = num2cell(ones(1,nfac(k)));
         Xk(find(Z(k,:))) = reshape(xvals(Z(k,Z(k,:)~=0)),1,[]);
         Xcell{k} = Xk;
+        % The variables of the state of each factor, which its value need
+        % not depend on
+        Dk = repmat({cell(1,0)},1,nfac(k));
+        Dk(find(Z(k,:))) = arrayfun(@(z) P.vars.in(logical(P.depmat.in(z,:))),Z(k,Z(k,:)~=0),'UniformOutput',false);
+        Dcell{k} = Dk;
     end
-    Y = apply_op(P.C,Xcell);
+    Y = apply_op(P.C,Xcell,Dcell);
     return
 end
 if any(has_val)
@@ -91,16 +100,18 @@ if any(any(P.Z))
     error("Values must be specified for all states appearing in the polynomial.")
 end
 
-% Read off the constant: each factor of each monomial is a multiplier from R, taking the dummy input 1
+% Read off the constant: each factor of each monomial is a multiplier
+% from R, taking the dummy input 1
 nfac = max(num_factors(P),1);
 Xcell = cell(1,size(P.Z,1));
 for k=1:numel(Xcell)
     Xcell{k} = num2cell(ones(1,nfac(k)));
 end
 Y = apply_op(P.C,Xcell);
-% apply_op renames output variables s to s_1 for operators with a Kronecker (otype(1)=2) output;
-% as depmat.out<=1 here, rename them back, as subs_const does, so that the result is in the same
-% variables with or without the substitution
+% apply_op renames output variables s to s_1 for operators with a Kronecker
+% (otype(1)=2) output; as depmat.out<=1 here, rename them back,
+% as subs_const does, so that the result is in the same variables with
+% or without the substitution
 if isa(Y,'polynomial')
     % The only copy of each variable, and its bare name
     names_cp = get_tensorvars(P.vars.out,1,'full');

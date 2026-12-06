@@ -123,10 +123,11 @@ if iscellstr(var) && iscellstr(val)
 
     % Remove duplicate variables, canonicalizing to sorted order
     nvars_old = numel(f.varname);
-    [varname_new,~,idcs2] = unique(varname_new);   % varname_unique(idcs2)=varname_new
+    % varname_unique(idcs2)=varname_new
+    [varname_new,~,idcs2] = unique(varname_new);
     f.varname = varname_new;
-    % Move the function space of each state to its new position. States renamed to
-    % the same name must live on the same space
+    % Move the function space of each state to its new position. States
+    % renamed to the same name must live on the same space
     dims_new = zeros(numel(varname_new),1);
     depmat_new = zeros(numel(varname_new),size(f.depmat.in,2));
     dims_new(idcs2) = f.dims.in;
@@ -138,7 +139,8 @@ if iscellstr(var) && iscellstr(val)
     f.depmat.in = cast(depmat_new,'like',f.depmat.in);
     idcs2 = [0; idcs2(:)];
     [ridcs,cidcs,vals] = find(f.Z);
-    f.Z = sparse(ridcs,cidcs,idcs2(vals+1),size(f.Z,1),size(f.Z,2));    % keep the zeros of Z
+    % Keep the zeros of Z
+    f.Z = sparse(ridcs,cidcs,idcs2(vals+1),size(f.Z,1),size(f.Z,2));
     if numel(varname_new)<nvars_old
         % Monomials that coincide after merging states must be added
         f = combine_terms(f);
@@ -156,7 +158,8 @@ elseif isa(var,'polyopvar')
     var = var_names;
 end
 
-% Names that are not states of f are ignored, together with their rows of val
+% Names that are not states of f are ignored, together with their rows
+% of val
 is_state = ismember(var(:),f.varname);
 if ~all(is_state)
     if isa(val,'polyopvar')
@@ -213,7 +216,8 @@ for j=1:size(Z,1)
     f_j.C.ops = C.ops(:,j);
     f_j.C.dims.in = C.dims.in(j);
     f_j.C.depmat.in = C.depmat.in(j,:);
-    % A column of the checked C is consistent: editing its fields unset chkval
+    % A column of the checked C is consistent: editing its fields unset
+    % chkval
     f_j.C.chkval = true;
     % Determine which factors in the monomial correspond to variables to
     % substitute, including repeated factors
@@ -311,9 +315,9 @@ if size(f.Z,1)==0
 elseif size(f.Z,1)>1
     error("Substitution of individual factor in multiple monomials is not supported.")
 end
-% The monomial has nf factors: its degree, the number of nonzeros in Z (padded
-% with zeros), and the multipliers from R at the other zeros of Z, if the
-% operator has more factors
+% The monomial has nf factors: its degree, the number of nonzeros in Z
+% (padded with zeros), and the multipliers from R at the other zeros of Z,
+% if the operator has more factors
 nf = num_factors(f);
 zf = full(f.Z(1,:));        zf(end+1:nf) = 0;
 if any(fctr>nf)
@@ -332,7 +336,8 @@ end
 % Express the functional and new value in terms of the same variables
 if ~isequal(f.varname,val.varname)
     [f,val] = common_states(f,val);
-    zf = full(f.Z(1,:));        zf(end+1:nf) = 0;   % states of f may have been renumbered
+    % States of f may have been renumbered
+    zf = full(f.Z(1,:));        zf(end+1:nf) = 0;
 end
 
 % Perform substitution of the monomial defining f:
@@ -340,16 +345,18 @@ end
 %   --> f.Z|_{xi=val} = (I1 o ... o I{i-1} o val.C o ... o Id)
 %                           (x1 o ... o x{i-1} o val.Z o ... o xd)
 %                     = Rop * Z
-% A constant (degree-0) val stays as a factor, a multiplier from R (zero in Z)
+% A constant (degree-0) val stays as a factor, a multiplier from R (zero
+% in Z)
 Rop = 1;
-Zrows = {zeros(1,0)};       % new monomials, each as long as its number of factors
+% New monomials, each as long as its number of factors
+Zrows = {zeros(1,0)};
 for j=1:nf
     % Check whether factor j is substituted
     is_fctr_j = fctr==j;
     if any(is_fctr_j)
-        % Factor j is replaced by val(j), which must live on the space of factor j,
-        % compared by variable name as the output variables of val_j may be a
-        % subset of those of f
+        % Factor j is replaced by val(j), which must live on the space of
+        % factor j, compared by variable name as the output variables of
+        % val_j may be a subset of those of f
         dim_j = f.dims.in(zf(j));
         depmat_j = logical(f.depmat.in(zf(j),:));
         val_j = val_rows(val,is_fctr_j);
@@ -359,8 +366,9 @@ for j=1:nf
         end
         % Take tensor product of the coefficients
         Rop = otimes(Rop,val_j.C,2);
-        % Take tensor product of the monomials, giving each monomial of val_j as many
-        % entries as it has factors (zeros for multipliers from R)
+        % Take tensor product of the monomials, giving each monomial of
+        % val_j as many entries as it has factors (zeros for multipliers
+        % from R)
         nval = size(val_j.Z,1);
         nfac_val = num_factors(val_j);
         Zval = cell(1,nval);
@@ -374,7 +382,8 @@ for j=1:nf
         Rop = otimes(Rop,mat2tensopvar(1),2);
         Zrows = cellfun(@(a) [a,0],Zrows,'UniformOutput',false);
     else
-        % Factor j is retained as is: identity on the space of the state f.Z(j)
+        % Factor j is retained as is: identity on the space of the state
+        % f.Z(j)
         dim_j = f.dims.in(zf(j));
         depmat_j = logical(f.depmat.in(zf(j),:));
         vars_in_j = f.vars.in(depmat_j);
@@ -387,8 +396,8 @@ for j=1:nf
         Zrows = cellfun(@(a) [a,zf(j)],Zrows,'UniformOutput',false);
     end
 end
-% Pad the monomials with zeros after the last factor. The zeros before it are
-% the positions of multipliers from R, and must stay in place
+% Pad the monomials with zeros after the last factor. The zeros before it
+% are the positions of multipliers from R, and must stay in place
 Z = zeros(numel(Zrows),max([0,cellfun(@numel,Zrows)]));
 for k=1:numel(Zrows)
     Z(k,1:numel(Zrows{k})) = Zrows{k};
@@ -480,7 +489,8 @@ if isa(val,'dpvar')
     if ~isempty(val.dvarname)
         error("Substitution by a constant depending on decision variables is not supported.")
     end
-    val = dpvar2poly(val);      % no decision variables: polynomial(dpvar) is not supported
+    % No decision variables: polynomial(dpvar) is not supported
+    val = dpvar2poly(val);
 end
 if size(val,2)~=1
     error("Constants for substitution must be specified as column vector, stacking the values of all variables or factors to substitute.")
@@ -489,12 +499,12 @@ nZ = size(f.Z,1);
 nfac = num_factors(f);          % number of factors of each monomial
 
 % Determine for each monomial the values of its factors
-%   Xcell{j}:   1 x nfac(j) cell with the values of the factors in monomial j (the dummy
-%               input 1 for multipliers from R), or empty if not all states in monomial j
-%               are substituted
-%   Pcell{j}:   if only some of the states in monomial j are substituted, 1 x 2 cell with the
-%               positions in Z(j,:) of these factors, and 1 x m cell with their values,
-%               otherwise empty
+%   Xcell{j}:   1 x nfac(j) cell with the values of the factors in
+%               monomial j (the dummy input 1 for multipliers from R), or
+%               empty if not all states in monomial j are substituted
+%   Pcell{j}:   if only some of the states in monomial j are substituted,
+%               1 x 2 cell with the positions in Z(j,:) of these factors,
+%               and 1 x m cell with their values, otherwise empty
 Xcell = cell(nZ,1);
 Pcell = cell(nZ,1);
 if isa(var,'polyopvar')
@@ -541,7 +551,8 @@ elseif isnumeric(var)
     if nZ~=1
         error("Substitution of individual factors is only supported for polynomials defined by a single monomial.")
     end
-    zj = full(f.Z(1,:));        zj(end+1:nfac(1)) = 0;      % factors by position in Z
+    % Factors by position in Z
+    zj = full(f.Z(1,:));        zj(end+1:nfac(1)) = 0;
     Zj = zj(zj~=0);
     fctr = var(:)';
     if any(round(abs(fctr))~=fctr) || any(fctr<1) || any(fctr>numel(zj)) || numel(unique(fctr))~=numel(fctr)
@@ -554,7 +565,8 @@ elseif isnumeric(var)
         error("Number of rows of constant should match the sum of the dimensions of the factors to substitute.")
     end
     rows = [0;cumsum(dims(:))];
-    X = num2cell(ones(1,numel(zj)));    % dummy input 1 for multipliers from R
+    % Dummy input 1 for multipliers from R
+    X = num2cell(ones(1,numel(zj)));
     for k=1:numel(fctr)
         X{fctr(k)} = val(rows(k)+1:rows(k+1));
     end
@@ -575,11 +587,11 @@ if isempty(sub_idcs) && isempty(part_idcs)
     return
 end
 
-% Monomials in which only some of the states are replaced: each factor replaced
-% stays in the operator, as a multiplier from R mapping the dummy input 1 to the
-% constant. All factors of the monomial at once: subs_factor may compact or
-% reorder the monomial, so that positions in f.Z would point at other factors
-% after a first substitution
+% Monomials in which only some of the states are replaced: each factor
+% replaced stays in the operator, as a multiplier from R mapping the dummy
+% input 1 to the constant. All factors of the monomial at once: subs_factor
+% may compact or reorder the monomial, so that positions in f.Z would point
+% at other factors after a first substitution
 fpart = 0;
 for j=part_idcs
     f_j = f;
@@ -597,8 +609,9 @@ for j=part_idcs
         if isa(Yk,'polynomial') && ~all(ismember(Yk.varname,f.vars.in(deps)))
             error("Polynomials for substitution may only be expressed in terms of the spatial variables of the variable they replace.")
         end
-        % The constant function as degree-0 polyopvar, a multiplier from R to the
-        % function space of the state (states left empty: determined by 'initialize')
+        % The constant function as degree-0 polyopvar, a multiplier from R
+        % to the function space of the state (states left empty:
+        % determined by 'initialize')
         vars = struct('in',{cell(1,0)},'out',{f.vars.in(deps)});
         dom = struct('in',zeros(0,2),'out',f.dom.in(deps,:));
         g = polyopvar();
@@ -618,21 +631,31 @@ else
     if any(any(f.depmat.out>1))
         error("Substitution of a constant in a polynomial function whose output is a tensor product of its factors is not supported.")
     end
-    % Apply the operators acting on the substituted monomials to the constants,
+    % Apply the operators acting on the substituted monomials to the
+    % constants,
     %   Kop_j*(val_1 o ... o val_d),
-    % for each row i of operators separately, as rows may depend on different
-    % output variables
+    % for each row i of operators separately, as rows may depend on
+    % different output variables
     nr = size(f.C.ops,1);
     Yrows = cell(nr,1);
     for j=sub_idcs
         Zj = full(f.Z(j,f.Z(j,:)~=0));
-        % A functional of degree d>1 acts on the tensor product of the d values (apply_op of 'intop')
+        % A functional of degree d>1 acts on the tensor product of the d
+        % values (apply_op of 'intop')
         zpos = find(f.Z(j,:));          % positions of the states in Z
         for k=1:numel(Zj)
-            % A constant function may only depend on the variables of the state
+            % A constant function may only depend on the variables of the
+            % state
             if isa(Xcell{j}{zpos(k)},'polynomial') && ~all(ismember(Xcell{j}{zpos(k)}.varname,f.vars.in(logical(f.depmat.in(Zj(k),:)))))
                 error("Polynomials for substitution may only be expressed in terms of the spatial variables of the variable they replace.")
             end
+        end
+        % The variables of the state of each factor (none for a multiplier 
+        % from R), as a value constant in a variable of its state still 
+        % takes a copy of that variable in the functional
+        vars_j = repmat({cell(1,0)},1,numel(Xcell{j}));
+        for k=1:numel(Zj)
+            vars_j{zpos(k)} = f.vars.in(logical(f.depmat.in(Zj(k),:)));
         end
         for i=1:nr
             % Extract the operator in row i acting on monomial j
@@ -644,15 +667,16 @@ else
             Cij.depmat.out = f.C.depmat.out(i,:);
             Cij.chkval = true;
             if isempty(Yrows{i})
-                Yrows{i} = apply_op(Cij,Xcell(j));
+                Yrows{i} = apply_op(Cij,Xcell(j),{vars_j});
             else
-                Yrows{i} = Yrows{i} + apply_op(Cij,Xcell(j));
+                Yrows{i} = Yrows{i} + apply_op(Cij,Xcell(j),{vars_j});
             end
         end
     end
 
-    % Declare the resulting constant (degree-0) term, mapping the dummy input 1
-    % to Y, which is a function of the same output variables as f, row by row
+    % Declare the resulting constant (degree-0) term, mapping the dummy
+    % input 1 to Y, which is a function of the same output variables as f,
+    % row by row
     Gcell = cell(nr,1);
     % The only copy of each variable, and its bare name
     names_cp = get_tensorvars(f.vars.out,1,'full');
@@ -660,12 +684,14 @@ else
     for i=1:nr
         Y = Yrows{i};
         if isa(Y,'double')
-            % Empty operators (zero) give a scalar double; expand to the size of row i
+            % Empty operators (zero) give a scalar double; expand to the
+            % size of row i
             Y = polynomial(Y.*ones(f.C.dims.out(i),1));
         end
-        % apply_op of 'tensopvar' renames the output variables s to s_1 for operators with a
-        % Kronecker (otype(1)=2) output; as the output depends at most linearly
-        % on each variable (depmat.out<=1), rename them back
+        % apply_op of 'tensopvar' renames the output variables s to s_1 for
+        % operators with a Kronecker (otype(1)=2) output; as the output
+        % depends at most linearly on each variable (depmat.out<=1),
+        % rename them back
         for k=1:numel(f.vars.out)
             Y.varname(strcmp(Y.varname,names_cp{k})) = names_bare(k);
         end
@@ -678,7 +704,8 @@ else
         vars = struct('in',{cell(1,0)},'out',{f.vars.out(is_out_i)});
         dom = struct('in',zeros(0,2),'out',f.dom.out(is_out_i,:));
         if isa(Y,'dpvar')
-            % Coefficients with decision variables: a 'dpvar' block acting on R
+            % Coefficients with decision variables: a 'dpvar' block acting
+            % on R
             Gcell{i} = Y;
         else
             Gcell{i} = mat2tensopvar(Y,vars,dom);
@@ -692,7 +719,8 @@ else
     else
         g0.C = tensopmat(Gcell);
     end
-    g0.varname = cell(0,1);         % no states: input spaces determined by 'initialize'
+    % No states: input spaces determined by 'initialize'
+    g0.varname = cell(0,1);
     g0 = initialize(g0);
 end
 

@@ -1,5 +1,5 @@
-function c = apply_op(Kop,v)
-% C = APPLY_OP(KOP,V) applies the functional KOP to the function V,
+function c = apply_op(Kop,v,vars)
+% C = APPLY_OP(KOP,V,VARS) applies the functional KOP to the function V,
 % returning the result C.
 %
 % INPUTS
@@ -8,6 +8,9 @@ function c = apply_op(Kop,v)
 % - v:      n x p 'polynomial' (or 'double') array, representing a
 %           polynomial function in L2^{n}[[a1,b1]^d1 x ... x [aN,bN]^dN],
 %           or a 1 x d cell of the d factors of a monomial, see NOTES;
+% - vars:   (optional) for V a 1 x d cell of factors, the 1 x d cell with
+%           vars{k} the 'cellstr' of the spatial variables of the state of
+%           factor k (empty for a constant factor), see NOTES;
 %
 % OUTPUTS
 % - c:      m x p 'polynomial' array (m x p 'dpvar' array if Kop has
@@ -27,6 +30,9 @@ function c = apply_op(Kop,v)
 %   variable s of the factors in order, e.g. v(s_1,s_2) = v1(s_1)*v2(s_2).
 %   If fewer than d factors depend on s, Kop must have as many copies of s
 %   as there are such factors.
+% - Without VARS, the factors depending on s are those whose value does,
+%   so that the value of a state that is constant in s (e.g. a constant
+%   history) is not supported in a monomial with such factors.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % PIETOOLS - apply_op
@@ -66,7 +72,10 @@ end
 if iscell(v) && isscalar(v)
     v = v{1};
 elseif iscell(v)
-    v = kron_factors(v,Kop);
+    if nargin<3
+        vars = [];
+    end
+    v = kron_factors(v,Kop,vars);
 end
 if isa(v,'double')
     v = polynomial(v);
@@ -116,20 +125,23 @@ v.varname = v_varname;
 
 % % Apply the operator
 if N==0
-    % No spatial variables: Kop is a plain constant multiplier, which multiplies v
-    % (v can still depend on variables other than the spatial variables)
+    % No spatial variables: Kop is a plain constant multiplier, which
+    % multiplies v (v can still depend on variables other than the spatial
+    % variables)
     Kc = kernels(Kop);
     c = Kc{1}*v;
     return
 end
 
-% Separate the monomials of v: the variables of integration, direction by direction, and
-% the other variables, on which the result depends
+% Separate the monomials of v: the variables of integration, direction by
+% direction, and the other variables, on which the result depends
 [nmons,~,nZ] = Zdims(Kop.Z.in);
-dpos = [0,cumsum(Kop.depmat.in)];               % dummy variables of direction i: dpos(i)+1:dpos(i+1)
+% Dummy variables of direction i: dpos(i)+1:dpos(i+1)
+dpos = [0,cumsum(Kop.depmat.in)];
 dumnames = [cell(1,0),varnames_in{:}];
 np = n*p;
-Cv = full(v.C);                                 % monomial in each row, entry (j,l) of v in column (l-1)*n+j
+% Monomial in each row, entry (j,l) of v in column (l-1)*n+j
+Cv = full(v.C);
 nmv = size(Cv,1);
 if nmv==0 || ~any(Cv(:))
     % v is zero
@@ -157,8 +169,9 @@ for i=1:N
     [Mdeg{i},~,iM(:,i)] = unique(degD(:,dpos(i)+1:dpos(i+1)),'rows');
     nmv_i(i) = size(Mdeg{i},1);
 end
-% Coefficients of v in a tensor, with a dimension for the monomials in each direction, and one for
-% the monomials in the other variables, the entries (f,j,l) in the last dimension, f fastest
+% Coefficients of v in a tensor, with a dimension for the monomials in each
+% direction, and one for the monomials in the other variables, the entries
+% (f,j,l) in the last dimension, f fastest
 szT = [nmv_i,nF];
 idx = num2cell([iM,iF],1);
 lin = sub2ind(szT,idx{:});
@@ -169,14 +182,15 @@ end
 dimsT = [nmv_i,nF*np];
 T = reshape(T,dimsT);
 
-% Integral of the product of each monomial in the kernels and each monomial in v, along each
-% direction, for each of the terms
+% Integral of the product of each monomial in the kernels and each monomial
+% in v, along each direction, for each of the terms
 int_order = Kop.int_order;
 A = cell(1,N);
 for i=1:N
     Zi = Kop.Z.in{i};       Mi = Mdeg{i};
     nzi = size(Zi,1);       nmi = size(Mi,1);
-    % The exponents of all products, with the monomial in Zi changing fastest
+    % The exponents of all products, with the monomial in Zi changing
+    % fastest
     S = Zi(repmat((1:nzi)',nmi,1),:) + Mi(repelem((1:nmi)',nzi,1),:);
     [Eu,~,iE] = unique(S,'rows');
     nE = size(Eu,1);
@@ -189,7 +203,8 @@ for i=1:N
     end
 end
 
-% Contract with the integrals along each direction, and combine with the coefficients
+% Contract with the integrals along each direction, and combine with the
+% coefficients
 % Sparse: Cres has a row per decision variable
 Cres = sparse(m*(nd+1),nF*p);
 sz_params = [size(Kop.params,1:N),1];
@@ -199,7 +214,8 @@ Cres = apply_regions(Cres,T,dimsT,1,cell(1,0),Kop,A,sz_params,nmons,nZ,n,p,nF);
 if nd==0 && isempty(namesF)
     c = polynomial(full(Cres));
 elseif nd==0
-    % Polynomial in the other variables: monomials as rows, entry (i,l) in column (l-1)*m+i
+    % Polynomial in the other variables: monomials as rows, entry (i,l) in
+    % column (l-1)*m+i
     [ii,jj,vv] = find(Cres);
     ii = ii(:);     jj = jj(:);     vv = vv(:);
     f = mod(jj-1,nF)+1;     l = ceil(jj/nF);
@@ -246,8 +262,9 @@ function Cres = apply_regions(Cres,T,dimsT,i,jidx,Kop,A,sz_params,nmons,nZ,n,p,n
 %               contributions of all terms along directions i,...,N added.
 N = numel(Kop.vars.in);
 if i>N
-    % T has dimensions [nF*n*p,nmons_1,...,nmons_N]. Order the monomials with the first variable
-    % changing slowest, and move the matrix columns j to the rows, W_r has rows (j-1)*nZ+z
+    % T has dimensions [nF*n*p,nmons_1,...,nmons_N]. Order the monomials
+    % with the first variable changing slowest, and move the matrix columns
+    % j to the rows, W_r has rows (j-1)*nZ+z
     Tz = permute(T,[N+1:-1:2,1]);
     Tz = reshape(Tz,[nZ,nF,n,p]);
     W = reshape(permute(Tz,[1,3,2,4]),[nZ*n,nF*p]);
@@ -260,7 +277,8 @@ end
 nterms_i = numel(A{i});
 Tm = reshape(T,dimsT(1),[]);
 for j=1:nterms_i
-    % Integrate along direction i for term j, and move the monomials of the kernel to the last dimension
+    % Integrate along direction i for term j, and move the monomials of the
+    % kernel to the last dimension
     Tj = A{i}{j}*Tm;
     dims_new = [dimsT(2:end),nmons(i)];
     Tj = permute(reshape(Tj,[nmons(i),dimsT(2:end)]),[2:numel(dims_new),1]);
@@ -304,7 +322,8 @@ for k=1:di
     L = pvars_i(A(j,idx)+1);
     U = pvars_i(B(j,idx)+1);
     % Perform the integration
-    if isequal(A(j,idx),B(j,idx)) && ~ismember(A(j,idx),[0;di+1])   % currently, prohibit boundary evaluation
+    % Currently, prohibit boundary evaluation
+    if isequal(A(j,idx),B(j,idx)) && ~ismember(A(j,idx),[0;di+1])
         % Multiplier operator (incl. evaluation at either boundary,
         % per chi_{[x,y]}(z):=delta(x,z) for x==y)
         Zj = subs(Zj,var,U);
@@ -313,7 +332,8 @@ for k=1:di
         Zj = int_simple(Zj,var,L,U);
     end
 end
-% The integrated polynomials have no variables left: the values are the coefficients, summed over the monomials
+% The integrated polynomials have no variables left: the values are the
+% coefficients, summed over the monomials
 if any(any(Zj.degmat~=0))
     error("The integrated polynomial still depends on spatial variables.")
 end
@@ -324,15 +344,17 @@ end
 
 
 %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %%
-function v = kron_factors(vc,Kop)
-% V = KRON_FACTORS(VC,KOP) returns the tensor product of the factors in
-% the 1 x d cell VC, as a function of the copies s_1,...,s_ncp of each
+function v = kron_factors(vc,Kop,vars)
+% V = KRON_FACTORS(VC,KOP,VARS) returns the tensor product of the factors
+% in the 1 x d cell VC, as a function of the copies s_1,...,s_ncp of each
 % variable s of Kop, the k-th factor depending on s taking the copy s_k.
 %
 % INPUTS
 % - vc:     1 x d cell of 'polynomial' (or 'double') factors in the
 %           spatial variables Kop.vars.in;
 % - Kop:    'intop' object, defining the copies of its variables;
+% - vars:   1 x d cell, with vars{k} the 'cellstr' of the variables of the
+%           state of factor k, or [] to take the variables of its value;
 %
 % OUTPUTS
 % - v:      'polynomial', the Kronecker product of the factors.
@@ -347,9 +369,21 @@ end
 for i=1:numel(Kop.vars.in)
     ncp = Kop.depmat.in(i);
     has_var = cellfun(@(a) ismember(Kop.vars.in{i},a.varname),vc);
-    % Copy of the variable in each factor: all factors have one if there are d copies (also if the factor
-    % is constant), else only those factors in which the variable occurs, which must match the copies
-    if ncp==d
+    % Copy of the variable in each factor: all factors have one if there
+    % are d copies (also if the factor is constant), else only those
+    % factors in which the variable occurs, which must match the copies
+    if ~isempty(vars)
+        % The factors whose state depends on s take the copies, also if
+        % their value is constant in s
+        is_dep = cellfun(@(a) any(strcmp(Kop.vars.in{i},a)),vars);
+        if any(has_var & ~is_dep)
+            error("A factor depends on variable "+Kop.vars.in{i}+", but its state does not.")
+        elseif sum(is_dep)~=ncp
+            error("The number of factors depending on variable "+Kop.vars.in{i}+" does not match the number of its copies in the functional.")
+        end
+        copies = zeros(1,d);
+        copies(is_dep) = 1:ncp;
+    elseif ncp==d
         copies = 1:d;
     elseif sum(has_var)==ncp
         copies = zeros(1,d);

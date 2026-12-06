@@ -34,6 +34,10 @@
 %                        one test per function); chk_error takes the
 %                        expected message as an option; tol 1e-9, as
 %                        there;
+% DJ (CC), 12/05/2026: Cases 14, 20 evaluate dV at the zero history
+%                        directly (apply_poly accepts values constant in a
+%                        variable of their state since 12/03), no longer as
+%                        the mean at h and -h; case 14 also at history s1;
 
 % tol = 1e-10;                                                              % DJ (CC), 12/02/2026 (was)
 tol = 1e-9;                                                                 % DJ (CC), 12/02/2026
@@ -429,15 +433,26 @@ chk(isequal(Y.varname,PIE.space_pde.x.varname(PIE.space_pde.x.ID==ud.x{1}.ID)),'
 chk(maxdiff(apply_poly(Y'*Y,{da}),int(da^2,s1,-1,1))<tol,'14: Y''*Y = int u^2 over [-1,1]');
 % For s in [0,1] rescaled to r = 2s-1 in [-1,1], u_t = 4u_rr - 0.5u(t-1).
 % With the history component zero, the delayed state equals u, so that
-% d/dt int u^2 dr = 2 int u*(4u_rr-0.5u) dr, with u_rr = x. dV is affine
-% in the history (u does not depend on it): its value at history 0 is the
-% mean of those at h and -h (apply_poly takes no constant value for a
-% state on two variables)
+% d/dt int u^2 dr = 2 int u*(4u_rr-0.5u) dr, with u_rr = x.
+% DJ (CC), 12/05/2026: start (dV at the zero history directly)
+% The history is a state on (s1,s2); its values 0 and s1 are constant in
+% s2, which apply_poly accepts since its copies of s2 follow the state's
+% variables, not the value. dV is affine in the history (u does not
+% depend on it), so with h depending on s2: dV(h) + dV(-h) = 2*dV(0), and
+% dV(s1+h) + dV(0) = dV(s1) + dV(h)
 dV = Liediff(Y'*Y,PIE);
+dV0 = eval_pie(dV,PIE,vals_a);
+chk(maxdiff(dV0,2*int(da*(4*vals_a{kmain}-0.5*da),s1,-1,1))<tol,'14: Liediff of int u^2');
 vals_c = vals_a;
 vals_c{khist} = -vals_b{khist};
-dV0 = (eval_pie(dV,PIE,vals_b)+eval_pie(dV,PIE,vals_c))/2;
-chk(maxdiff(dV0,2*int(da*(4*vals_a{kmain}-0.5*da),s1,-1,1))<tol,'14: Liediff of int u^2');
+dVb = eval_pie(dV,PIE,vals_b);
+chk(maxdiff(dVb+eval_pie(dV,PIE,vals_c),2*dV0)<tol,'14: dV affine in the history');
+vals_d = vals_a;
+vals_d{khist} = s1;
+vals_e = vals_a;
+vals_e{khist} = s1+vals_b{khist};
+chk(maxdiff(eval_pie(dV,PIE,vals_e)+dV0,eval_pie(dV,PIE,vals_d)+dVb)<tol,'14: history s1, constant in s2');
+% DJ (CC), 12/05/2026: end
 
 %% 15. Inputs: a disturbance in the equation of ua (not in T_pde), a control
 %% in a BC of ub (Tu_pde nonzero in its row: ub is not a function of x)
@@ -548,7 +563,7 @@ chk(strcmp(wid,'pdevar2polyopvar:rescaledVars')==is_merged && isequal(Yb.vars.in
 
 %% 20. A delay in ua(s1), s1 in [0,1], and ub(s2), s2 in [0,2]: convert
 %% merges s2 into s1 and rescales both to [-1,1] (r = 2*s1-1 = s2-1).
-%% Nonlinear: npie_struct fails for the linear PIE (README_TODOs)
+%% Nonlinear, so that convert returns an npie_struct (case 14: linear)      % DJ (CC), 12/05/2026
 ua = pde_var(s1,[0,1]);
 ub = pde_var(s2,[0,2]);
 evalc(['PIE = convert([diff(ua,t)==diff(ua,s1,2)-0.5*subs(ua,t,t-1)+int(ub,s2,0,2)-ua*ua; diff(ub,t)==diff(ub,s2,2); ', ...
@@ -569,7 +584,7 @@ chk(isequal(Xa.vars.out,Ya.vars.in) && isequal(Xb.vars.out,Yb.vars.in) && isequa
 chk(isequal(polyopvar([ub;ua],PIE),[Yb;Ya]),'20: stack');
 % History zero: d/dt int (ua^2+ub^2) dr = 2 int ua*(4ua_rr-0.5ua+int ub dr-ua^2)
 % + 2 int ub*ub_rr dr, with ua_rr, ub_rr the main components; dV at
-% history 0 as the mean of those at h and -h (as in case 14)
+% history 0 directly, and affine in the history (as in case 14)             % DJ (CC), 12/05/2026
 comps = state_comps(PIE,ua);
 khist = setdiff(comps,main_comp(PIE,ua));
 chk(isscalar(khist),'20: one history component');
@@ -584,13 +599,16 @@ bval = eval_pie(Xb,PIE,vals);
 chk(maxdiff(diff(aval,s1,2),xa)<tol && maxdiff(diff(bval,s1,2),xb)<tol && ...
     maxdiff([subs(aval,s1,-1);subs(aval,s1,1);subs(bval,s1,-1);subs(bval,s1,1)],zeros(4,1))<tol,'20: ua, ub = T_pde*x');
 dV = Liediff(Ya'*Ya+Yb'*Yb,PIE);
+% DJ (CC), 12/05/2026: start (dV at the zero history directly)
+dV0 = eval_pie(dV,PIE,vals);
+dV_ref = 2*int(aval*(4*xa-0.5*aval+int(bval,s1,-1,1)-aval^2),s1,-1,1) + 2*int(bval*xb,s1,-1,1);
+chk(maxdiff(dV0,dV_ref)<tol,'20: Liediff of int ua^2 + ub^2');
 vals_b = vals;
 vals_b{khist} = s1*s2-2*s2^2;
 vals_c = vals;
 vals_c{khist} = -vals_b{khist};
-dV0 = (eval_pie(dV,PIE,vals_b)+eval_pie(dV,PIE,vals_c))/2;
-dV_ref = 2*int(aval*(4*xa-0.5*aval+int(bval,s1,-1,1)-aval^2),s1,-1,1) + 2*int(bval*xb,s1,-1,1);
-chk(maxdiff(dV0,dV_ref)<tol,'20: Liediff of int ua^2 + ub^2');
+chk(maxdiff(eval_pie(dV,PIE,vals_b)+eval_pie(dV,PIE,vals_c),2*dV0)<tol,'20: dV affine in the history');
+% DJ (CC), 12/05/2026: end
 
 disp('Test_polyopvar_pdevar passed (20 cases).')
 

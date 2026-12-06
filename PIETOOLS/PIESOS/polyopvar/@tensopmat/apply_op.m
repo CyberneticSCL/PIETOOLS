@@ -1,6 +1,6 @@
-function Y = apply_op(Cop,X)    
-% Y = APPLY_OP(COP,X) applies the 'tensopmat' object COP to the 1 x d cell
-% X of inputs, one for each column-block, and returns the vertical
+function Y = apply_op(Cop,X,vars)
+% Y = APPLY_OP(COP,X,VARS) applies the 'tensopmat' object COP to the 1 x d
+% cell X of inputs, one for each column-block, and returns the vertical
 % concatenation Y of the outputs of the p row-blocks.
 %
 % INPUTS
@@ -11,6 +11,9 @@ function Y = apply_op(Cop,X)
 %           a 1 x 1 cell containing it), which the block multiplies. For
 %           an operator block, X{j} is the input passed to its 'apply_op'
 %           (to 'apply_sopvar' for a 'sopvar');
+% - vars:   (optional) 1 x d 'cell', with vars{j} passed to the
+%           'apply_op' of an 'intop' block in column j: for X{j} a cell of
+%           factors, the cell of the variables of the state of each factor;
 %
 % OUTPUTS
 % - Y:      'polynomial' array (or 'dpvar', if a block depends on
@@ -53,6 +56,8 @@ end
 [p,d] = size(Cop.ops);
 if ~isa(X,'cell') || numel(X)~=d
     error("Input must be specified as 1 x d cell, matching the number of column-blocks of Cop.")
+elseif nargin>2 && (~isa(vars,'cell') || numel(vars)~=d)
+    error("Variables of the inputs must be specified as 1 x d cell, matching the number of column-blocks of Cop.")
 end
 
 Yblocks = cell(p,1);
@@ -72,8 +77,12 @@ for i=1:p
                 xj = xj{1};
             end 
             Yij = Cop.ops{i,j}*xj;
-        elseif isa(Cop.ops{i,j},'sopvar') 
+        elseif isa(Cop.ops{i,j},'sopvar')
             Yij = apply_sopvar(Cop.ops{i,j},X{j});
+        elseif nargin>2 && isa(Cop.ops{i,j},'intop')
+            % Only a functional acts on several factors at once, and
+            % needs the variables of their states
+            Yij = apply_op(Cop.ops{i,j},X{j},vars{j});
         else
             Yij = apply_op(Cop.ops{i,j},X{j});
         end
