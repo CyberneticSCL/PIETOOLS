@@ -33,7 +33,15 @@ end
 if any(strcmp(v,'stop')),  addpath(fullfile(here,'shadow'));  end
 fprintf('## %s\n## %s\n## %s\n',which('PIETOOLS_stability'),which('exec_tools'),which('Sedumi2Mosek'));
 evalin('base','silent_initialize_pde = true;');
-if any(strcmp(v,'ex73')) || any(strcmp(v,'ex74'))     % the 3-D library examples in the form 'Q'
+nv = 3;     % variables of the PIE: the entry of deg_Q set by q122, qs3
+if any(strcmp(v,'e3hu')) || any(strcmp(v,'e56u'))     % the unit-box copies (light; 12/06)
+    [PDE_t,st] = feval(v{find(ismember(v,{'e3hu','e56u'}),1)},0,{},any(strcmp(v,'flip')));
+    if any(strcmp(v,'q122')),  st.sop.deg_Q{nv} = [1 2 2];  end
+elseif any(strcmp(v,'e3h')) || any(strcmp(v,'e2h'))   % heat in s2, delay in s3 (light; 12/06)
+    if any(strcmp(v,'e2h')),  nv = 2;  end
+    [PDE_t,st] = feval(sprintf('e%dh',nv),0,{},any(strcmp(v,'flip')));
+    if any(strcmp(v,'q122')),  st.sop.deg_Q{nv} = [1 2 2];  end
+elseif any(strcmp(v,'ex73')) || any(strcmp(v,'ex74'))     % the 3-D library examples in the form 'Q'
     if any(strcmp(v,'ex73')),  [PDE_t,st] = PIETOOLS_PDE_Ex_3D_Damped_Wave_Eq(0,{});
     else,                      [PDE_t,st] = PIETOOLS_PDE_Ex_3D_Transport_Reaction_Eq(0,{});  end
 elseif any(strcmp(v,'e3')) || any(strcmp(v,'e2'))
@@ -55,8 +63,16 @@ if any(strcmp(v,'dD1')),  st.lpi.ineq.dD = 1;  end
 if any(strcmp(v,'capauto')),  st.lpi.ineq.cap_inc = 'auto';  end
 if any(strcmp(v,'psnone')),  st.lpi.ineq.psatz{3} = 'none';  end     % the plain slack term only
 if any(strcmp(v,'capQ')),  st.sop.cap_Q = true;  end      % slack caps span Q where T integrates
+if any(strcmp(v,'cd1')),  st.sop.cap_delta = [NaN NaN 1];  end     % caps Jmax(T) + 1 (12/06)
 if any(strcmp(v,'qs3'))     % Q of degree 1, integral degree 2 in s3 only (lpivar byvar)
-    st.sop.deg_Q{3} = struct('mult',1,'int',[1 1],'out',1,'in',1,'byvar',struct('s3',struct('int',[2 2])));
+    st.sop.deg_Q{nv} = struct('mult',1,'int',[1 1],'out',1,'in',1,'byvar',struct('s3',struct('int',[2 2])));
+end
+bv = struct();      % qs2, qs12, qs23: integral degree 2 in s2; s1 and s2; s2 and s3 (12/06)
+if any(strcmp(v,'qs2')),   bv = struct('s2',struct('int',[2 2]));  end
+if any(strcmp(v,'qs12')),  bv = struct('s1',struct('int',[2 2]),'s2',struct('int',[2 2]));  end
+if any(strcmp(v,'qs23')),  bv = struct('s2',struct('int',[2 2]),'s3',struct('int',[2 2]));  end
+if ~isempty(fieldnames(bv))
+    st.sop.deg_Q{nv} = struct('mult',1,'int',[1 1],'out',1,'in',1,'byvar',bv);
 end
 PDE = initialize_PIETOOLS_PDE(PDE_t,true);  PIE = convert_PIETOOLS_PDE(PDE);
 t0 = tic;

@@ -1,0 +1,33 @@
+=== node sc057 job 3133921 cpus 32 label ex_56 started 2026-12-04T03:00:32-07:00
+Lmod has detected the following error: convertSh2MF script failed to produce 7
+blocks
+
+While processing the following module(s):
+    Module fullname  Module Filename
+    ---------------  ---------------
+    matlab/2025b     /packages/modulefiles/apps/matlab/2025b.lua
+module load failed; using the install path
+sol_nd: label ex_56, mosekopt /scratch/mpeet/pietools/solvers/mosek/11.0/toolbox/r2019b/mosekopt.mexa64, 32 threads
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you
+rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath (line 96)
+In pietools_path_update (line 43)
+In run (line 112)
+In t56_exec (line 23)
+In sol_nd (line 7)
+In run (line 112)] 
+## /scratch/mpeet/pietools/nd56/head/PIETOOLS/executives/PIETOOLS_stability.m
+## /scratch/mpeet/pietools/nd56/head/PIETOOLS/executives/utility_functions/exec_tools.m
+## /scratch/mpeet/pietools/nd56/head/PIETOOLS/SOSTOOLS400/internal/processing/Sedumi2Mosek.m
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf₁(t,s₁,s₂)    <--          (∂/∂s₁)² (∂/∂s₂)²   x₁(t,s₁,s₂)
+   xf₂(t,s₁,s₂,s₃)  <--  (∂/∂s₁)² (∂/∂s₂)² (∂/∂s₃)  x₂(t,s₁,s₂,s₃)
+ - lpi_ineq: 2071552 decision variables in the certificate (Gram blocks [544 544 544 544 544 544 544], sized from the operator); 2073052 in the program.
+ - lpi_ineq: 6888448 decision variables in the certificate (Gram blocks [992 992 992 992 992 992 992], sized from the operator); 8961500 in the program.
+Size: 8961500    90381
+ 
+[2026-12-04T07:00:45.051] error: *** JOB 3133921 ON sc057 CANCELLED AT 2026-12-04T07:00:45 DUE TO TIME LIMIT ***

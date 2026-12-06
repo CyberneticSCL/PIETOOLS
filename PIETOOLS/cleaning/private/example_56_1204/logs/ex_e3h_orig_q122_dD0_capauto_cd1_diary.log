@@ -1,0 +1,20 @@
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath (line 96)
+In pietools_path_update (line 43)
+In run (line 112)
+In t56_exec (line 25)] 
+## C:\Users\mpeet\AppData\Local\Temp\claude\363c499c6332a503\af90e0a1-bcff-4e8d-9a24-9aa4c52491cc\scratchpad\nd56\orig\PIETOOLS_stability.m
+## C:\Users\mpeet\AppData\Local\Temp\claude\363c499c6332a503\af90e0a1-bcff-4e8d-9a24-9aa4c52491cc\scratchpad\nd56\orig\exec_tools.m
+## C:\Users\mpeet\AppData\Local\Temp\claude\363c499c6332a503\af90e0a1-bcff-4e8d-9a24-9aa4c52491cc\scratchpad\nd56\head\PIETOOLS\SOSTOOLS400\internal\processing\Sedumi2Mosek.m
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf₁(t,s₁,s₂)    <--                   (∂/∂s₂)²   x₁(t,s₁,s₂)
+   xf₂(t,s₁,s₂,s₃)  <--           (∂/∂s₂)² (∂/∂s₃)  x₂(t,s₁,s₂,s₃)
+ - lpi_ineq: 5822208 decision variables in the certificate (Gram blocks [912 912 912 912 912 912 912], sized from the operator); 5832208 in the program.
+ - lpi_ineq: 9946048 decision variables in the certificate (Gram blocks [1192 1192 1192 1192 1192 1192 1192], sized from the operator); 15778256 in the program.
+Size: 15778256    111777
+ 
+

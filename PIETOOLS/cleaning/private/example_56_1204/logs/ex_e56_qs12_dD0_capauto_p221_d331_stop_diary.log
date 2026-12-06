@@ -1,0 +1,19 @@
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath (line 96)
+In pietools_path_update (line 43)
+In run (line 112)
+In t56_capm (line 11)] 
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf₁(t,s₁,s₂)    <--          (∂/∂s₁)² (∂/∂s₂)²   x₁(t,s₁,s₂)
+   xf₂(t,s₁,s₂,s₃)  <--  (∂/∂s₁)² (∂/∂s₂)² (∂/∂s₃)  x₂(t,s₁,s₂,s₃)
+ - lpi_ineq: 9879408 decision variables in the certificate (Gram blocks [1188 1188 1188 1188 1188 1188 1188], sized from the operator); 9885408 in the program.
+ - lpi_ineq: 14839552 decision variables in the certificate (Gram blocks [1456 1456 1456 1456 1456 1456 1456], sized from the operator); 24724960 in the program.
+Size: 24724960    140814
+ 
+SDP: At 140814 x 24724960, nnz 152316607, norm(b) 1.000e+00, nnz(b) 494, K.f 6000, K.l 0, K.s [1188  1188  1188  1188  1188  1188  1188  1456  1456  1456  1456  1456  1456  1456]
+ROWS touching each PSD block: [30051  37466  37466  37466  37466  40256  40256  29978  35450  35489  35450  35489  42320  44181]; touching both: 0; only free variables: 30525; touching free variables: 70593
+RESULT ex_e56_qs12_dD0_capauto_p221_d331_stop: ERROR Stopped before the solver (shadow Sedumi2Mosek). (pdj:stop), 326.7 s
