@@ -1,0 +1,33 @@
+--- a/executives/PIETOOLS_positivity.m
++++ b/executives/PIETOOLS_positivity.m
+@@ -147,7 +147,7 @@
+ % the origin is ill-conditioned (multipliers on [2,3]x[3,5]: 7 of 48 true
+ % inequalities certified). U*P*U', U unitary (RESCALE_DOM), has the
+ % quadratic form of P; its certificate is checked there and mapped back
+-unit = repmat([0 1],nv,1);
++unit = repmat([0 1],nv,1);   if strcmp(getenv('PV_TARGET'),'sym'),   unit = repmat([-1 1],nv,1);  end
+ resc = nv>0 && ~isequal(P.dom,unit);
+ Peu = [];       % Pe as posed (on the unit box when rescaled), read by ASSEMBLE
+ 
+--- a/domain_scaling_1203/harness/ds_unitpie.m
++++ b/domain_scaling_1203/harness/ds_unitpie.m
+@@ -15,7 +15,7 @@
+ % of the rounding of the new coefficients.
+ % Prototype for the record cleaning/private/domain_scaling_1203; not a
+ % toolbox function. MMP, 12/03/2026.
+-nv = size(PIE.dom,1);   unit = repmat([0 1],nv,1);
++nv = size(PIE.dom,1);   unit = repmat([0 1],nv,1);   if strcmp(getenv('PV_TARGET'),'sym'),   unit = repmat([-1 1],nv,1);  end
+ PIEu = PIE;     err = struct();
+ for f = {'T','Tw','Tu','A','Bw','Bu','Cz','Cy','Dzw','Dzu','Dyw','Dyu','K','Kw','Ku'}
+     X = PIE.(f{1});
+--- a/domain_scaling_1203/harness/ds_sweep.m
++++ b/domain_scaling_1203/harness/ds_sweep.m
+@@ -52,7 +52,7 @@
+     [~,tr] = ds_lamstar(sk,dom);
+     for r = rats
+         lam = r*tr;     n = n + 1;
+-        for v = {'a','b','c'}
++        for v = {'c'}
+             tag = sprintf('%s%s-%03d%s',fam,tier(1),n,v{1});
+             row = ds_row(exe,fam,dom,lam,v{1},st,tag);
+             row.note = strtrim([tier,' ',row.note]);
