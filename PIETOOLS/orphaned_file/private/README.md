@@ -142,3 +142,19 @@ Moved with `mv`, paths below `PIETOOLS/` kept, ahead of the rename of `copvar` a
     (`private/build_stab_1d.m`, `build_l2gain_1d.m`, `build_poincare_1d.m`). Comments in four package
     files and in `testing_codes/private/PIETOOLS_demos/lowrank_2d_stability/BENCH.md` cite the suite
     by its old folder.
+
+## Moved 12/06/2026
+
+Moved with `mv` (maintainer, 12/06/2026: "lets drop these examples. Move a copy to orphaned code").
+
+- **Library case 44 and its 2-D copy X3**, from `PIETOOLS_examples/Examples_Library/2D/`:
+  `PIETOOLS_PDE_Ex_Wave_Eq_w_Boundary_Delay.m` (case 44) and `PIETOOLS_PDE_Ex_Wave_Eq_w_Boundary_Delay_2D.m`
+  (X3, outside the library: the system of 44 with the delay states on a second variable).
+  - The system is the wave equation on [0,1] with its boundary damping at s = 1 partly delayed, mu = 0.4,
+    tau = 1.
+  - As written (ODE state, u, u_t, delayed u and u_t), no stability form certifies it: 'Q', 'P', 'Pd' and
+    'Qd' end infeasible with MOSEK certificates (`cleaning/private/problem_cases_1120/REPORT.md`;
+    `cleaning/private/autonomous_1203/REPORT.md`).
+  - The minimal position form (u, u_t, delayed u_t) certifies in 'Pd', with 2,520 variables for 44 and
+    9,000 for X3 (`cleaning/private/problem_cases_1120/pc_lib44x3_edit.pl`).
+  - The library entry 44 now stops with an error that names the removal.

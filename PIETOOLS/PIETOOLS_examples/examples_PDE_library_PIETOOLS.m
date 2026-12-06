@@ -25,7 +25,8 @@
 % Inputs:
 %     (output1,output2) = examples_PDE_library_PIETOOLS(example,option1,option2,option3,...)
 %       - example - integer (or possibly double) number (1-72; the variants 2.1-2.4, 4.1-4.5, 13.1, 13.2; 16 stops with an error) corresponding to selected example problem % MMP, 12/01/2026 (was)
-%       - example - integer (or possibly double) number (1-80; the variants 2.1-2.4, 4.1-4.5, 13.1, 13.2; 16 stops with an error) corresponding to selected example problem % MMP, 12/01/2026
+%       - example - integer (or possibly double) number (1-80; the variants 2.1-2.4, 4.1-4.5, 13.1, 13.2; 16 stops with an error) corresponding to selected example problem % MMP, 12/06/2026 (was)
+%       - example - integer (or possibly double) number (1-80; the variants 2.1-2.4, 4.1-4.5, 13.1, 13.2; 16 and 44 stop with an error) corresponding to selected example problem % MMP, 12/06/2026
 %       - option1,option2,option3, etc.
 %            - option# - 'batch' or 'BATCH' (or 1) - output# will be the PDE data structure in batch format  
 %            - option# - 'terms' or 'TERMS' (or 2) - output# will be the PDE data structure in terms format
@@ -158,6 +159,10 @@
 %                n_examples 80; references [35]-[39].
 % MMP, 12/02/2026: case 76 test line without the note on a workstation; the
 %                example file states the memory its test needs.
+% MMP, 12/06/2026: case 44 (wave equation with partly delayed boundary
+%                damping) stops with an error: as written, no stability
+%                form certifies it; its file, and the 2-D copy outside the
+%                library, moved to orphaned_file/private.
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -862,7 +867,10 @@ switch index
     end    
 %   Test: stability, form 'Q'
 %    [PDE_t] = PIETOOLS_PDE_Ex_Wave_Eq_w_Boundary_Delay(GUI,params);        % DB, MMP, DJ, 11/21/2026 (was)
-    [PDE_t,st] = PIETOOLS_PDE_Ex_Wave_Eq_w_Boundary_Delay(GUI,params);      % DB, MMP, DJ, 11/21/2026
+%    [PDE_t,st] = PIETOOLS_PDE_Ex_Wave_Eq_w_Boundary_Delay(GUI,params);     % MMP, 12/06/2026 (was)
+    % Removed: as written, no stability form certifies it ('Q', 'P', 'Pd',  % MMP, 12/06/2026
+    % 'Qd'); the file is in orphaned_file/private.                          % MMP, 12/06/2026
+    error('Example 44 was removed from the library.');                      % MMP, 12/06/2026
 %
 %==========================================================================
 %       Hinf-gain analysis
