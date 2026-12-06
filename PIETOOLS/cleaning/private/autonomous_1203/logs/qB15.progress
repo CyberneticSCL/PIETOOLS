@@ -1,0 +1,6 @@
+11:17:08 QUEUE START C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/af90e0a1-bcff-4e8d-9a24-9aa4c52491cc/scratchpad/auto1203/qB15.txt
+11:17:08 start s56_Pu (cap 600s)
+11:17:42 end s56_Pu: exited, peak 1.61 GB, 34 s
+11:17:42 start s56_Ps (cap 600s)
+11:18:28 end s56_Ps: exited, peak 1.58 GB, 46 s
+11:18:28 QUEUE DONE C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/af90e0a1-bcff-4e8d-9a24-9aa4c52491cc/scratchpad/auto1203/qB15.txt

@@ -1,0 +1,9 @@
+# Queue 2 (12/03): VPA check of residuals; 2-D sweep D2 per rectangle at the default (light, simplify 1); 1-D D subset at light and with SeDuMi
+V1	ds_vpa_cases('C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/906c87b6-4f12-4ca7-b0f8-23618a346680/scratchpad/head_c4557f5e/PIETOOLS')
+P1	ds_proto_test('C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/906c87b6-4f12-4ca7-b0f8-23618a346680/scratchpad/head_c4557f5e/PIETOOLS')
+S1Dl	ds_sweep('C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/906c87b6-4f12-4ca7-b0f8-23618a346680/scratchpad/head_c4557f5e/PIETOOLS','D','sweep_D_light','light',{[0 1],[1 2],[2 3],[10 11],[0 10]})
+S1Ds	ds_sweep('C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/906c87b6-4f12-4ca7-b0f8-23618a346680/scratchpad/head_c4557f5e/PIETOOLS','D','sweep_D_sedumi','heavy+sedumi',{[0 1],[1 2],[2 3],[10 11],[0 10]})
+S2a	ds_sweep('C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/906c87b6-4f12-4ca7-b0f8-23618a346680/scratchpad/head_c4557f5e/PIETOOLS','D2','sweep_D2a','',{[0 1;0 1]})
+S2c	ds_sweep('C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/906c87b6-4f12-4ca7-b0f8-23618a346680/scratchpad/head_c4557f5e/PIETOOLS','D2','sweep_D2c','',{[2 3;3 5]})
+S2b	ds_sweep('C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/906c87b6-4f12-4ca7-b0f8-23618a346680/scratchpad/head_c4557f5e/PIETOOLS','D2','sweep_D2b','',{[0 2;1 2]})
+S2d	ds_sweep('C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/906c87b6-4f12-4ca7-b0f8-23618a346680/scratchpad/head_c4557f5e/PIETOOLS','D2','sweep_D2d','',{[5 6;5 6]})

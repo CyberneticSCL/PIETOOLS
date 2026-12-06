@@ -1,0 +1,4 @@
+# Queue 7 (12/03): synthesis on the library plants moved to [a,a+1], closed loops on the domain and on the unit box
+U3s	ue_syn2('C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/906c87b6-4f12-4ca7-b0f8-23618a346680/scratchpad/stock_1ab117f4/PIETOOLS','syn2_stock',[0 2 10])
+U3e	ue_syn2('C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/906c87b6-4f12-4ca7-b0f8-23618a346680/scratchpad/edit_1203/PIETOOLS','syn2_edit',[0 2 10])
+U3c	ds_setup('C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/906c87b6-4f12-4ca7-b0f8-23618a346680/scratchpad/edit_1203/PIETOOLS'); ue_compare_syn('syn2_stock','syn2_edit')

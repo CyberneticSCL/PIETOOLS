@@ -1,0 +1,13 @@
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath (line 96)
+In pietools_path_update (line 43)
+In run (line 112)
+In t56_caps (line 10)] 
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf₁(t,s₁,s₂)    <--          (∂/∂s₁)² (∂/∂s₂)²   x₁(t,s₁,s₂)
+   xf₂(t,s₁,s₂,s₃)  <--  (∂/∂s₁)² (∂/∂s₂)² (∂/∂s₃)  x₂(t,s₁,s₂,s₃)
+CAPS vars {s1,s2,s3}: Jmax(T) [2  2  0], cap_delta 0, capfor [2  2  0], capfor with qi=1 [2  2  1], qi=2 [2  2  2]

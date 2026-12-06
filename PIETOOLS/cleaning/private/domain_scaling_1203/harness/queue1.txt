@@ -1,0 +1,4 @@
+# Queue 1 (12/03 04:05): 1-D sweeps D, R, G at the default settings of the executives (stability heavy, gain light)
+S1D	ds_sweep('C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/906c87b6-4f12-4ca7-b0f8-23618a346680/scratchpad/head_c4557f5e/PIETOOLS','D','sweep_D')
+S1R	ds_sweep('C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/906c87b6-4f12-4ca7-b0f8-23618a346680/scratchpad/head_c4557f5e/PIETOOLS','R','sweep_R')
+S1G	ds_sweep('C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/906c87b6-4f12-4ca7-b0f8-23618a346680/scratchpad/head_c4557f5e/PIETOOLS','G','sweep_G')

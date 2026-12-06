@@ -1,0 +1,28 @@
+04:58:00 QUEUE START C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/af90e0a1-bcff-4e8d-9a24-9aa4c52491cc/scratchpad/auto1203/qB.txt
+04:58:00 start s56_122 (cap 1800s)
+05:00:04 end s56_122: exited, peak 8.05 GB, 124 s
+05:00:04 start s56_112 (cap 1800s)
+05:01:11 end s56_112: exited, peak 2.52 GB, 67 s
+05:01:11 start s56_121 (cap 1800s)
+05:02:07 end s56_121: exited, peak 3.19 GB, 55 s
+05:02:07 start g77_base (cap 1500s)
+05:12:36 end g77_base: exited, peak 9.85 GB, 629 s
+05:12:36 start g77_psn (cap 1500s)
+05:37:47 end g77_psn: STOPPED (t=1508s, 15.15 GB), peak 17.62 GB, 1511 s
+05:37:47 start g77_dwQ1 (cap 2400s)
+05:47:13 end g77_dwQ1: exited, peak 10.04 GB, 566 s
+05:47:13 start g77_q111 (cap 1500s)
+05:55:22 end g77_q111: exited, peak 10 GB, 489 s
+05:55:22 start g77_dD2 (cap 2700s)
+06:00:01 end g77_dD2: exited, peak 9.98 GB, 279 s
+06:00:01 start d43_122_psn (cap 600s)
+06:01:10 end d43_122_psn: exited, peak 2.46 GB, 69 s
+06:01:10 start g77_heavyq (cap 2400s)
+06:11:20 end g77_heavyq: exited, peak 10.06 GB, 610 s
+06:11:20 start g77_heavy (cap 2400s)
+06:17:15 end g77_heavy: STOPPED (t=352s, 30.2 GB), peak 30.2 GB, 355 s
+06:17:15 start s56_q2a (cap 1200s)
+06:19:33 end s56_q2a: exited, peak 7 GB, 138 s
+06:19:33 start s56_q2b (cap 1200s)
+06:22:03 end s56_q2b: exited, peak 7.46 GB, 151 s
+06:22:04 QUEUE DONE C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/af90e0a1-bcff-4e8d-9a24-9aa4c52491cc/scratchpad/auto1203/qB.txt

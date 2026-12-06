@@ -1,0 +1,114 @@
+tag|id|file|index|mods|flags|stop|tree
+d43_122|43|PIETOOLS_PDE_Ex_Heat_Eq_w_Interior_Delay||||0|ndopvar
+d43_112|43|PIETOOLS_PDE_Ex_Heat_Eq_w_Interior_Delay||st.sop.deg_Q{2} = [1 1 2];||0|ndopvar
+d43_121|43|PIETOOLS_PDE_Ex_Heat_Eq_w_Interior_Delay||st.sop.deg_Q{2} = [1 2 1];||0|ndopvar
+d43_022|43|PIETOOLS_PDE_Ex_Heat_Eq_w_Interior_Delay||st.sop.deg_Q{2} = [0 2 2];||0|ndopvar
+d43_012|43|PIETOOLS_PDE_Ex_Heat_Eq_w_Interior_Delay||st.sop.deg_Q{2} = [0 1 2];||0|ndopvar
+d43_021|43|PIETOOLS_PDE_Ex_Heat_Eq_w_Interior_Delay||st.sop.deg_Q{2} = [0 2 1];||0|ndopvar
+g80_base|80|PIETOOLS_PDE_Ex_2D_Wave_Eq_Disturbance|||stability = 0;|0|ndopvar
+g80_dD0|80|PIETOOLS_PDE_Ex_2D_Wave_Eq_Disturbance||st.lpi.ineq.dD = 0;|stability = 0;|0|ndopvar
+g80_dD2|80|PIETOOLS_PDE_Ex_2D_Wave_Eq_Disturbance||st.lpi.ineq.dD = 2;|stability = 0;|0|ndopvar
+g80_q011|80|PIETOOLS_PDE_Ex_2D_Wave_Eq_Disturbance||st.sop.deg_Q{2} = [0 1 1];|stability = 0;|0|ndopvar
+g80_psn|80|PIETOOLS_PDE_Ex_2D_Wave_Eq_Disturbance||st.lpi.ineq.psatz{2} = 'none';|stability = 0;|0|ndopvar
+g80_psf|80|PIETOOLS_PDE_Ex_2D_Wave_Eq_Disturbance||st.lpi.ineq.psatz{2} = 'faces1';|stability = 0;|0|ndopvar
+g80_dwQ1|80|PIETOOLS_PDE_Ex_2D_Wave_Eq_Disturbance||st.sop.dw_Q = 1;|stability = 0;|0|ndopvar
+g80_heavy|80|PIETOOLS_PDE_Ex_2D_Wave_Eq_Disturbance||st = lpisettings('heavy');|stability = 0;|0|ndopvar
+h50_base|50|PIETOOLS_PDDE_Ex||||0|ndopvar
+h50_o|50|PIETOOLS_PDDE_Ex|||H2_norm_form = 'o';|0|ndopvar
+h50_dD1|50|PIETOOLS_PDDE_Ex||st.lpi.ineq.dD = 1;||0|ndopvar
+h50_o_dD1|50|PIETOOLS_PDDE_Ex||st.lpi.ineq.dD = 1;|H2_norm_form = 'o';|0|ndopvar
+h50_psn|50|PIETOOLS_PDDE_Ex||st.lpi.ineq.psatz{2} = 'none';||0|ndopvar
+h50_dwP1|50|PIETOOLS_PDDE_Ex||st.sop.dw_P = 1;||0|ndopvar
+h50_heavy|50|PIETOOLS_PDDE_Ex||st = lpisettings('heavy'); st.lpi.ineq.dD = 0;||0|ndopvar
+h50_strip|50|PIETOOLS_PDDE_Ex||st = lpisettings('stripped');||0|ndopvar
+p44_psf|44|PIETOOLS_PDE_Ex_Wave_Eq_w_Boundary_Delay||st.lpi.ineq.psatz{1} = 'faces1';||0|ndopvar
+p44_heavy0|44|PIETOOLS_PDE_Ex_Wave_Eq_w_Boundary_Delay||st = lpisettings('heavy'); st.lpi.ineq.dD = 0;||0|ndopvar
+pX3_psf|X3|PIETOOLS_PDE_Ex_Wave_Eq_w_Boundary_Delay_2D||st.lpi.ineq.psatz{2} = 'faces1';||0|ndopvar
+s56_122|56|PIETOOLS_PDE_Ex_2D_Delayed_Heat_Eq_Fridman||st.sop.deg_Q{3} = [1 2 2]; st.lpi.ineq.dD = 0; st.lpi.ineq.cap_inc = 'auto';||1|ndopvar
+s56_112|56|PIETOOLS_PDE_Ex_2D_Delayed_Heat_Eq_Fridman||st.sop.deg_Q{3} = [1 1 2]; st.lpi.ineq.dD = 0; st.lpi.ineq.cap_inc = 'auto';||1|ndopvar
+s56_121|56|PIETOOLS_PDE_Ex_2D_Delayed_Heat_Eq_Fridman||st.sop.deg_Q{3} = [1 2 1]; st.lpi.ineq.dD = 0; st.lpi.ineq.cap_inc = 'auto';||1|ndopvar
+g77_base|77|PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged|||stability = 0;|0|ndopvar
+g77_psn|77|PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged||st.lpi.ineq.psatz{2} = 'none';|stability = 0;|0|ndopvar
+g77_dwQ1|77|PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged||st.sop.dw_Q = 1;|stability = 0;|0|ndopvar
+g77_q111|77|PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged||st.sop.deg_Q{2} = [1 1 1];|stability = 0;|0|ndopvar
+g77_dD2|77|PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged||st.lpi.ineq.dD = 2;|stability = 0;|0|ndopvar
+u50_base|50|PIETOOLS_PDDE_Ex||||0|unitbox
+u50_dD1|50|PIETOOLS_PDDE_Ex||st.lpi.ineq.dD = 1;||0|unitbox
+u50_o|50|PIETOOLS_PDDE_Ex|||H2_norm_form = 'o';|0|unitbox
+u56_base|56|PIETOOLS_PDE_Ex_2D_Delayed_Heat_Eq_Fridman||||0|unitbox
+x56_122|56|PIETOOLS_PDE_Ex_2D_Delayed_Heat_Eq_Fridman||st.sop.deg_Q{3} = [1 2 2]; st.lpi.ineq.dD = 0; st.lpi.ineq.cap_inc = 'auto';||0|ndopvar
+d43_122_psn|43|PIETOOLS_PDE_Ex_Heat_Eq_w_Interior_Delay||st.lpi.ineq.psatz{2} = 'none';||0|ndopvar
+f80_dD2|80|PIETOOLS_PDE_Ex_2D_Wave_Eq_Disturbance||st.lpi.ineq.dD = 2;||0|ndopvar
+g77_heavyq|77|PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged||st = lpisettings('heavy'); st.sop.deg_Q{2} = [0 1 1];|stability = 0;|0|ndopvar
+g77_heavy|77|PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged||st = lpisettings('heavy');|stability = 0;|0|ndopvar
+s56_q2a|56|PIETOOLS_PDE_Ex_2D_Delayed_Heat_Eq_Fridman||st.sop.deg_Q{3} = [1 2 2]; st.sop.deg_Q{2} = [2 2 2]; st.lpi.ineq.dD = 0; st.lpi.ineq.cap_inc = 'auto';||1|ndopvar
+s56_q2b|56|PIETOOLS_PDE_Ex_2D_Delayed_Heat_Eq_Fridman||st.sop.deg_Q{3} = [1 2 2]; st.sop.deg_Q{2} = [4 2 2]; st.lpi.ineq.dD = 0; st.lpi.ineq.cap_inc = 'auto';||1|ndopvar
+x56_q2a|56|PIETOOLS_PDE_Ex_2D_Delayed_Heat_Eq_Fridman||st.sop.deg_Q{3} = [1 2 2]; st.sop.deg_Q{2} = [2 2 2]; st.lpi.ineq.dD = 0; st.lpi.ineq.cap_inc = 'auto';||0|ndopvar
+x56_q2b|56|PIETOOLS_PDE_Ex_2D_Delayed_Heat_Eq_Fridman||st.sop.deg_Q{3} = [1 2 2]; st.sop.deg_Q{2} = [4 2 2]; st.lpi.ineq.dD = 0; st.lpi.ineq.cap_inc = 'auto';||0|ndopvar
+x56_122_dD1|56|PIETOOLS_PDE_Ex_2D_Delayed_Heat_Eq_Fridman||st.sop.deg_Q{3} = [1 2 2]; st.lpi.ineq.dD = 1; st.lpi.ineq.cap_inc = 'auto';||0|ndopvar
+x56_222|56|PIETOOLS_PDE_Ex_2D_Delayed_Heat_Eq_Fridman||st.sop.deg_Q{3} = [2 2 2]; st.lpi.ineq.dD = 0; st.lpi.ineq.cap_inc = 'auto';||0|ndopvar
+s56_122_dD1|56|PIETOOLS_PDE_Ex_2D_Delayed_Heat_Eq_Fridman||st.sop.deg_Q{3} = [1 2 2]; st.lpi.ineq.dD = 1; st.lpi.ineq.cap_inc = 'auto';||1|ndopvar
+s56_222|56|PIETOOLS_PDE_Ex_2D_Delayed_Heat_Eq_Fridman||st.sop.deg_Q{3} = [2 2 2]; st.lpi.ineq.dD = 0; st.lpi.ineq.cap_inc = 'auto';||1|ndopvar
+g77_strip|77|PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged||st = lpisettings('stripped');|stability = 0;|0|ndopvar
+g77_stripq|77|PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged||st = lpisettings('stripped'); st.sop.deg_Q{2} = [0 1 1];|stability = 0;|0|ndopvar
+x56_122_dw1|56|PIETOOLS_PDE_Ex_2D_Delayed_Heat_Eq_Fridman||st.sop.deg_Q{3} = [1 2 2]; st.lpi.ineq.dD = 1; st.lpi.ineq.cap_inc = 'auto'; st.sop.dw_Q = 1;||0|ndopvar
+x56_133|56|PIETOOLS_PDE_Ex_2D_Delayed_Heat_Eq_Fridman||st.sop.deg_Q{3} = [1 3 3]; st.lpi.ineq.dD = 1; st.lpi.ineq.cap_inc = 'auto';||0|ndopvar
+F50|50|PIETOOLS_PDDE_Ex||||0|final
+F80|80|PIETOOLS_PDE_Ex_2D_Wave_Eq_Disturbance||||0|final
+u56_122_dD1|56|PIETOOLS_PDE_Ex_2D_Delayed_Heat_Eq_Fridman||st.sop.deg_Q{3} = [1 2 2]; st.lpi.ineq.dD = 1; st.lpi.ineq.cap_inc = 'auto';||0|unitbox
+g77_d0_psn|77|PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged||st.lpi.ineq.dD = 0; st.lpi.ineq.psatz{2} = 'none';|stability = 0;|0|ndopvar
+g77_d0_q111|77|PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged||st.lpi.ineq.dD = 0; st.sop.deg_Q{2} = [1 1 1];|stability = 0;|0|ndopvar
+g77_d0_q012|77|PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged||st.lpi.ineq.dD = 0; st.sop.deg_Q{2} = [0 1 2];|stability = 0;|0|ndopvar
+g77_d1_q012|77|PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged||st.sop.deg_Q{2} = [0 1 2];|stability = 0;|0|ndopvar
+g77_d1_q021|77|PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged||st.sop.deg_Q{2} = [0 2 1];|stability = 0;|0|ndopvar
+g77_d0_q021|77|PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged||st.lpi.ineq.dD = 0; st.sop.deg_Q{2} = [0 2 1];|stability = 0;|0|ndopvar
+x56_122_dD1_nocap|56|PIETOOLS_PDE_Ex_2D_Delayed_Heat_Eq_Fridman||st.sop.deg_Q{3} = [1 2 2]; st.lpi.ineq.dD = 1;||0|ndopvar
+g77_P|77|PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged|||stability = 0; Hinf_gain_form = 'P';|0|ndopvar
+s56_123_dD1|56|PIETOOLS_PDE_Ex_2D_Delayed_Heat_Eq_Fridman||st.sop.deg_Q{3} = [1 2 3]; st.lpi.ineq.dD = 1;||1|ndopvar
+s56_132_dD1|56|PIETOOLS_PDE_Ex_2D_Delayed_Heat_Eq_Fridman||st.sop.deg_Q{3} = [1 3 2]; st.lpi.ineq.dD = 1;||1|ndopvar
+x56_123_dD1|56|PIETOOLS_PDE_Ex_2D_Delayed_Heat_Eq_Fridman||st.sop.deg_Q{3} = [1 2 3]; st.lpi.ineq.dD = 1;||0|ndopvar
+x56_132_dD1|56|PIETOOLS_PDE_Ex_2D_Delayed_Heat_Eq_Fridman||st.sop.deg_Q{3} = [1 3 2]; st.lpi.ineq.dD = 1;||0|ndopvar
+ctl80|80|PIETOOLS_PDE_Ex_2D_Wave_Eq_Disturbance||st.lpi.ineq.dD = 2; st.sop.gam_fixed = 0.090;|stability = 0;|0|ndopvar
+g77_tolA|77|PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged||st.sos_opts.params.MSK_DPAR_INTPNT_CO_TOL_PFEAS = 1e-10; st.sos_opts.params.MSK_DPAR_INTPNT_CO_TOL_DFEAS = 1e-10; st.sos_opts.params.MSK_DPAR_INTPNT_CO_TOL_REL_GAP = 1e-10;|stability = 0;|0|ndopvar
+g77_tolB|77|PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged||st.sos_opts.params.MSK_DPAR_INTPNT_CO_TOL_PFEAS = 1e-10; st.sos_opts.params.MSK_DPAR_INTPNT_CO_TOL_DFEAS = 1e-10; st.sos_opts.params.MSK_DPAR_INTPNT_CO_TOL_REL_GAP = 1e-10; st.sos_opts.params.MSK_DPAR_INTPNT_CO_TOL_NEAR_REL = 1;|stability = 0;|0|ndopvar
+g77_nores|77|PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged||st.sos_opts.rescale_b = false;|stability = 0;|0|ndopvar
+h50_strip_dD1|50|PIETOOLS_PDDE_Ex||st = lpisettings('stripped'); st.lpi.ineq.dD = 1;||0|ndopvar
+h50_strip_dD2|50|PIETOOLS_PDDE_Ex||st = lpisettings('stripped'); st.lpi.ineq.dD = 2;||0|ndopvar
+t56_25|56|e56_tau25||st.sop.deg_Q{3} = [1 2 2]; st.lpi.ineq.dD = 1;||0|ndopvar
+t56_50|56|e56_tau50||st.sop.deg_Q{3} = [1 2 2]; st.lpi.ineq.dD = 1;||0|ndopvar
+w56_25L|56|e56_tau25||||0|ndopvar
+w56_50L|56|e56_tau50||||0|ndopvar
+t56_75|56|e56_tau75||st.sop.deg_Q{3} = [1 2 2]; st.lpi.ineq.dD = 1;||0|ndopvar
+w56_75L|56|e56_tau75||||0|ndopvar
+w56_0L|56|e56_tau0||||0|ndopvar
+w56_cascL|56|e56_casc||||0|ndopvar
+s56_Pu|56|PIETOOLS_PDE_Ex_2D_Delayed_Heat_Eq_Fridman|||stability_form = 'P';|1|ndopvar
+s56_Ps|56|PIETOOLS_PDE_Ex_2D_Delayed_Heat_Eq_Fridman||st.lpi.pos.patterns{3} = 'separable';|stability_form = 'P';|1|ndopvar
+w56_Pu|56|PIETOOLS_PDE_Ex_2D_Delayed_Heat_Eq_Fridman|||stability_form = 'P';|0|ndopvar
+w56_Ps|56|PIETOOLS_PDE_Ex_2D_Delayed_Heat_Eq_Fridman||st.lpi.pos.patterns{3} = 'separable';|stability_form = 'P';|0|ndopvar
+w56_cascP|56|e56_casc|||stability_form = 'P';|0|ndopvar
+w43_P|43|PIETOOLS_PDE_Ex_Heat_Eq_w_Interior_Delay|||stability_form = 'P';|0|ndopvar
+t56_casc122|56|e56_casc||st.sop.deg_Q{3} = [1 2 2]; st.lpi.ineq.dD = 1;||0|ndopvar
+t56_decL|56|e56_dec||||0|ndopvar
+w56_flipL|56|e56_flip||||0|ndopvar
+w43_50|43|e43_tau50||||0|ndopvar
+w43_25|43|e43_tau25||||0|ndopvar
+w56_nos2L|56|e56_nos2||||0|ndopvar
+t56_nos2_122|56|e56_nos2||st.sop.deg_Q{3} = [1 2 2]; st.lpi.ineq.dD = 0; st.lpi.ineq.cap_inc = 'auto';||0|ndopvar
+w56_nos2_122|56|e56_nos2||st.sop.deg_Q{3} = [1 2 2]; st.lpi.ineq.dD = 0; st.lpi.ineq.cap_inc = 'auto';||0|ndopvar
+t56_nos2_222|56|e56_nos2||st.sop.deg_Q{3} = [2 2 2]; st.lpi.ineq.dD = 0; st.lpi.ineq.cap_inc = 'auto';||0|ndopvar
+t56_nos2_133|56|e56_nos2||st.sop.deg_Q{3} = [1 3 3]; st.lpi.ineq.dD = 0; st.lpi.ineq.cap_inc = 'auto';||0|ndopvar
+w56_nos2b_122|56|e56_nos2b||st.sop.deg_Q{3} = [1 2 2]; st.lpi.ineq.dD = 0; st.lpi.ineq.cap_inc = 'auto';||0|ndopvar
+w56_nos2_122w|56|e56_nos2||st.sop.deg_Q{3} = [1 2 2]; st.lpi.ineq.dD = 0; st.lpi.ineq.cap_inc = 'auto'; st.lpi.ineq.wmin = [2 2 2];||0|ndopvar
+w56_nos2_122d2|56|e56_nos2||st.sop.deg_Q{3} = [1 2 2]; st.lpi.ineq.dD = 2; st.lpi.ineq.cap_inc = 'auto';||0|ndopvar
+w56_nos2_122d3|56|e56_nos2||st.sop.deg_Q{3} = [1 2 2]; st.lpi.ineq.dD = 3; st.lpi.ineq.cap_inc = 'auto';||0|ndopvar
+w56_nos2_122nc|56|e56_nos2||st.sop.deg_Q{3} = [1 2 2]; st.lpi.ineq.dD = 0; st.lpi.ineq.cap_inc = [];||0|ndopvar
+w56_nos2_122ncd2|56|e56_nos2||st.sop.deg_Q{3} = [1 2 2]; st.lpi.ineq.dD = 2; st.lpi.ineq.cap_inc = [];||0|ndopvar
+w2_heat1d|56|e2_heat1d||||0|ndopvar
+w3_heat1d|56|e3_heat1d||||0|ndopvar
+w2_dde|56|e2_dde||||0|ndopvar
+w2_dde43|56|e2_dde||st.sop.deg_Q{2} = [1 2 2]; st.lpi.ineq.dD = 0; st.lpi.ineq.cap_inc = 'auto';||0|ndopvar
+w3_dde|56|e3_dde||||0|ndopvar
+w3_dde43|56|e3_dde||st.sop.deg_Q{3} = [1 2 2]; st.lpi.ineq.dD = 0; st.lpi.ineq.cap_inc = 'auto';||0|ndopvar
+w3_dde43d|56|e3_dde||st.sop.deg_Q{3} = [1 2 2]; st.lpi.ineq.dD = 0; st.lpi.ineq.cap_inc = 'auto';|stability_form = 'Qd';|0|ndopvar
+w2_dde43d|56|e2_dde||st.sop.deg_Q{2} = [1 2 2]; st.lpi.ineq.dD = 0; st.lpi.ineq.cap_inc = 'auto';|stability_form = 'Qd';|0|ndopvar

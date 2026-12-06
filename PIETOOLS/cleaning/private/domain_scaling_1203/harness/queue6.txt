@@ -1,0 +1,4 @@
+# Queue 6 (12/03): synthesis, H2, well-posedness, other stability forms; stock 1ab117f4 against the unit-box edit
+U2s	ue_syn('C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/906c87b6-4f12-4ca7-b0f8-23618a346680/scratchpad/stock_1ab117f4/PIETOOLS','syn_stock',[0 2 10])
+U2e	ue_syn('C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/906c87b6-4f12-4ca7-b0f8-23618a346680/scratchpad/edit_1203/PIETOOLS','syn_edit',[0 2 10])
+U2c	ds_setup('C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/906c87b6-4f12-4ca7-b0f8-23618a346680/scratchpad/edit_1203/PIETOOLS'); ue_compare_syn('syn_stock','syn_edit')

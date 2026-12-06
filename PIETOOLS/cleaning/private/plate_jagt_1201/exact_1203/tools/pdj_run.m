@@ -12,23 +12,42 @@ function pdj_run(label)
 %              fix157  LF_pos_deg.d2{3,3} = d2{2,2} (line 157 of the
 %                      settings file is the no-op d2{3,3} = d2{3,3});
 %              al2     alp = 0.2 (the paper) in place of 0.3;
-%              ep<k>   epneg = k in place of 0.
+%              ep<k>   epneg = k in place of 0;
+%              v50     the export of the tag v5.0 in place of master;
+%              ineq    with 'asis': variants/PlateEq_PIE2PDE_ineq.m, the
+%                      script with settings(1,'lpi_ineq') at line 106, so
+%                      the executive enforces T'Q >= 0 and -D >= 0 with
+%                      lpi_ineq_2d_alt (degrees from degbalance_alt).
+% 12/03 16:10: D. Jagt sent lpivar_2d_new, lpi_ineq_2d_alt, degbalance_alt
+% (dj/), so 'asis' now reaches the solver. 'asis' saves prog.solinfo.info
+% to logs/<LABEL>_info.mat: the script stops after the solve, at its line
+% 139, which reads the unassigned prog_sol.
 here = fileparts(fileparts(mfilename('fullpath')));
 if ~exist(fullfile(here,'logs'),'dir'),  mkdir(fullfile(here,'logs'));  end
 diary(fullfile(here,'logs',[label '_diary.log']));
 v = strsplit(label,'_');
-pdj_path(any(strcmp(v,'stop')));
+tree = 'master';    if any(strcmp(v,'v50')),  tree = 'v50';  end
+pdj_path(any(strcmp(v,'stop')),tree);
 isdiag = any(strcmp(v,'diag'));     % diag: the copy of sospsimplify that reports the rows 0 = b_i
 if isdiag,  addpath(fullfile(here,'diag'));  fprintf('## sospsimplify %s\n',which('sospsimplify'));  end
 % fastconv: Sedumi2Mosek of ndopvar HEAD (one pass per PSD block; the same
 % prob as the master routine, isequal on 12 random SDPs, s2mtest/), whose
 % row-by-row extraction is O(m*n): days at m 257k, n 16M
 if any(strcmp(v,'fastconv')),  addpath(fullfile(here,'fastconv'));  fprintf('## Sedumi2Mosek %s\n',which('Sedumi2Mosek'));  end
+% conv: shadow2/ runs that conversion, reports time and memory, and stops
+% before mosekopt (12/03 17:30: job 3100127 died at 600 GiB with no MOSEK output)
+if any(strcmp(v,'conv')),  addpath(fullfile(here,'shadow2'));  fprintf('## Sedumi2Mosek %s\n',which('Sedumi2Mosek'));  end
+% task: shadow3/ runs that conversion, writes task/plate_asis.task for the
+% MOSEK command-line tool, and stops (12/04: MOSEK presolve and factor log)
+if any(strcmp(v,'task')),  addpath(fullfile(here,'shadow3'));  fprintf('## Sedumi2Mosek %s\n',which('Sedumi2Mosek'));  end
 fprintf('--- pdj_run %s (%s), MATLAB %s, %d threads\n',label,datestr(now,'yyyy-mm-dd HH:MM:SS'),version,maxNumCompThreads);
 T0 = tic;
 if strcmp(v{1},'asis')
+    scr = fullfile(here,'dj','PlateEq_PIE2PDE.m');
+    if any(strcmp(v,'ineq')),  scr = fullfile(here,'variants','PlateEq_PIE2PDE_ineq.m');  end
+    fprintf('ASIS: %s\n',scr);
     try
-        run_script(fullfile(here,'dj','PlateEq_PIE2PDE.m'));    % own workspace: the script starts with clear
+        run_script(scr);    % own workspace: the script starts with clear
         fprintf('ASIS: the script ran to the end.\n');
     catch ME
         fprintf('ASIS: error %s: %s\n',ME.identifier,ME.message);
@@ -36,6 +55,8 @@ if strcmp(v{1},'asis')
             fprintf('   at %s line %d\n',ME.stack(k).name,ME.stack(k).line);
         end
     end
+    f = fullfile(here,'logs','asis_last_info.mat');      % written by run_script after a solve
+    if exist(f,'file'),  movefile(f,fullfile(here,'logs',[label '_info.mat']));  fprintf('ASIS: solinfo in logs/%s_info.mat\n',label);  end
     fprintf('ASIS: %.1f s\n',toc(T0));
     diary off;  return
 end
@@ -147,7 +168,26 @@ diary off
 end
 
 function run_script(f)
-run(f);
+% The script runs in this workspace (it starts with clear, so f is gone
+% after its first line). After a solve, keep prog.solinfo.info and
+% solve_val even if the script errors later (line 139 reads prog_sol).
+try
+    run(f);
+catch ME
+    if exist('prog','var') && isstruct(prog) && isfield(prog,'solinfo')
+        in = prog.solinfo.info;     sv = {'in'};
+        if exist('solve_val','var'),  sv{end+1} = 'solve_val';  end
+        if exist('Qop','var') && exist('PIE','var')     % for the a posteriori check of T'Q = Q'T
+            try
+                Qsol = getsol_lpivar_2d(prog,Qop);  Tsol = PIE.T;  sv = [sv,{'Qsol','Tsol'}];
+            catch ME2
+                fprintf('ASIS: getsol_lpivar_2d failed: %s\n',ME2.message);
+            end
+        end
+        save(fullfile(fileparts(fileparts(mfilename('fullpath'))),'logs','asis_last_info.mat'),sv{:});
+    end
+    rethrow(ME);
+end
 end
 
 function lab = cells22(P,sym)

@@ -1,0 +1,32 @@
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath (line 96)
+In pietools_path_update (line 43)
+In run (line 112)
+In t56_lvcmp (line 11)] 
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf₁(t,s₁)     <--                     x₁(t,s₁)
+   xf₂(t,s₁,s₂)  <--           (∂/∂s₂)  x₂(t,s₁,s₂)
+CMP e2 deg 1: 150 dvars, identical 1
+CMP e2 deg [1 2 2]: 500 dvars, identical 1
+CMP e2 deg [2 2 2]: 588 dvars, identical 1
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf₁(t,s₁)     <--          (∂/∂s₁)²   x₁(t,s₁)
+   xf₂(t,s₁,s₂)  <--  (∂/∂s₁)² (∂/∂s₂)  x₂(t,s₁,s₂)
+CMP 43 deg 1: 150 dvars, identical 1
+CMP 43 deg [1 2 2]: 500 dvars, identical 1
+CMP 43 deg [2 2 2]: 588 dvars, identical 1
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s)    <--  (∂/∂s)²  x(t,s)
+CMP 1D deg 1: 10 dvars, identical 1
+CMP 1D deg [1 2 2]: 20 dvars, identical 1
+CMP 1D deg [2 2 2]: 21 dvars, identical 1

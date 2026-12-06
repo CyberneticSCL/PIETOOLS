@@ -1,0 +1,85 @@
+--- a/PIETOOLS/executives/utility_functions/exec_tools.m	2026-12-04 02:50:59.784696800 -0700
++++ b/PIETOOLS/executives/utility_functions/exec_tools.m	2026-12-04 04:11:23.755223500 -0700
+@@ -209,7 +209,8 @@
+ % Per-direction bounds on the slack bases (settings.sop.cap_delta): Jmax
+ % of T plus the delta, laid over the variables of each target; none by
+ % default and where the delta of this dimension is NaN
+-tl.capfor = @(X) [];
++% tl.capfor = @(X) [];                                                    % MMP, 12/04/2026 (was)
++tl.capfor = @(X,varargin) [];  % no cap; the optional QI as with a cap  % MMP, 12/04/2026
+ cd = [];    if isstruct(tl.sop) && isfield(tl.sop,'cap_delta'),     cd = tl.sop.cap_delta;  end
+ if ~isempty(cd) && ~isnan(cd)
+     Tc = PIE.T;     [~,~,ti] = get_lift_degs(Tc,struct());  % an 'opvar'
+@@ -225,7 +226,13 @@
+     end                                                                     % MMP, 11/30/2026
+ %   ct = max(ti.Jmax,0) + cd;                                               % MMP, 11/30/2026 (was)
+     ct = max(ti.Jmax,0) + cd + 2*(la-1);                                    % MMP, 11/30/2026
+-    tl.capfor = @(X) cap_for(X,Tc.vars,ct);
++    % capfor(X,QI): with QI, the integral degree of a free operator of the     % MMP, 12/04/2026
++    % target (Q of the form Q), the cap in each direction where T integrates    % MMP, 12/04/2026
++    % is at least QI + cap_delta: a delay or transport direction has kernels   % MMP, 12/04/2026
++    % of degree 0 in T, so Jmax(T) gave cap 0 there and no slack monomial    % MMP, 12/04/2026
++    tint = int_dirs(Tc);                                                    % MMP, 12/04/2026
++%   tl.capfor = @(X) cap_for(X,Tc.vars,ct);                                 % MMP, 12/04/2026 (was)
++    tl.capfor = @(X,varargin) cap_for(X,Tc.vars,ct,tint,cd,varargin{:});    % MMP, 12/04/2026
+ end
+ end
+ 
+@@ -369,12 +376,17 @@
+ end
+ end
+ 
+-function c = cap_for(X,tv,tc)
+-% C = CAP_FOR(X,TV,TC) lays the bounds TC, one per variable TV of T, over
+-% the registry of X.
++% function c = cap_for(X,tv,tc)                                             % MMP, 12/04/2026 (was)
++function c = cap_for(X,tv,tc,tint,cd,qi)                                    % MMP, 12/04/2026
++% C = CAP_FOR(X,TV,TC,TINT,CD,QI) lays the bounds TC, one per variable TV
++% of T, over the registry of X.
+ % INPUT  X:   'opvar' or 'dopvar' object, the target of a slack;
+ %        tv:  1 x nv 'cellstr', the variables of T (sorted);
+-%        tc:  1 x nv double, the bounds.
++%        tc:  1 x nv double, the bounds;
++%        tint: 1 x nv logical, the directions where T integrates;           % MMP, 12/04/2026
++%        cd:  double, cap_delta;                                            % MMP, 12/04/2026
++%        qi:  (optional) the integral degree of a free operator of X: TC   % MMP, 12/04/2026
++%             raised to at least QI + CD where TINT.                        % MMP, 12/04/2026
+ % OUTPUT c:   1 x numel(X.vars) double, the bounds of the variables of X;
+ %             [] when X has no variable or one that TV lacks (no bound).
+ c = [];
+@@ -382,6 +394,10 @@
+ if isempty(xv),     return,     end
+ [ok,ix] = ismember(xv,tv);
+ if ~all(ok),    return,     end
++if nargin>=6 && ~isempty(qi)                                                % MMP, 12/04/2026
++    if isscalar(qi),  qi = qi*ones(size(tc));  end   % or one per variable of T % MMP, 12/04/2026
++    tc(tint) = max(tc(tint),qi(tint) + cd);                                 % MMP, 12/04/2026
++end                                                                         % MMP, 12/04/2026
+ c = reshape(tc(ix),1,[]);
+ end
+ 
+@@ -405,3 +421,24 @@
+     m = max(c(:));
+ end
+ end
++
++function ti = int_dirs(T)                                                   % MMP, 12/04/2026
++% TI = INT_DIRS(T) marks the directions of the registry of the 'opvar' T in
++% which T integrates: a nonzero parameter cell of a block with gamma_d = 2
++% or 3 (lower, upper integral), or d on one side of a block only.
++% INPUT  T:  'opvar' object (container);
++% OUTPUT ti: 1 x nv logical, over T.vars.
++ti = false(1,numel(T.vars));
++for k = 1:numel(T.C)
++    B = T.C{k};     if isempty(B),  continue,   end
++    vo = B.vars.out;    vi = B.vars.in;
++    S3 = vo(ismember(vo,vi));       % [S2,S3] canonical: S3 in sorted order
++    ti = ti | ismember(T.vars,setxor(vo,vi));
++    for g = 1:numel(B.params)
++        X = B.params{g};    if isempty(X) || ~any(X(:)),  continue,  end
++        r = g-1;    gam = zeros(1,numel(S3));
++        for t = 1:numel(S3),  gam(t) = mod(r,3)+1;  r = floor(r/3);  end    % direction 1 fastest
++        ti = ti | ismember(T.vars,S3(gam>1));
++    end
++end
++end

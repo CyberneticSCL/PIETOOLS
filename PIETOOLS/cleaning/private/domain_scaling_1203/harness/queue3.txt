@@ -1,0 +1,3 @@
+# Queue 3 (12/03): VPA residual check, second version (maxdeg + 2 Gauss nodes; V1 stopped at 04:06)
+V2	ds_vpa_cases('C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/906c87b6-4f12-4ca7-b0f8-23618a346680/scratchpad/head_c4557f5e/PIETOOLS')
+M1	ds_maptime('C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/906c87b6-4f12-4ca7-b0f8-23618a346680/scratchpad/head_c4557f5e/PIETOOLS')

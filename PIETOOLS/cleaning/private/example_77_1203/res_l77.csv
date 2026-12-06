@@ -1,0 +1,3 @@
+id,file,executive,status,eta,gate,value,ndv,m,seconds,source,note
+77,PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged,stability,optimal,1.85e-08,certified,NaN,288324,13629,630.2,st,""
+77,PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged,Hinf_gain,optimal,7.42e-07,refused,0.2230739,1449945,21021,630.2,st,""

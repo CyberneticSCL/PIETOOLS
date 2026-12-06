@@ -1,0 +1,6 @@
+11:30:43 QUEUE START C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/af90e0a1-bcff-4e8d-9a24-9aa4c52491cc/scratchpad/auto1203/qB17.txt
+11:30:43 start w43_P (cap 600s)
+11:31:06 end w43_P: exited, peak 1.21 GB, 22 s
+11:31:06 start w56_cascP (cap 900s)
+11:36:18 end w56_cascP: exited, peak 12.53 GB, 312 s
+11:36:18 QUEUE DONE C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/af90e0a1-bcff-4e8d-9a24-9aa4c52491cc/scratchpad/auto1203/qB17.txt

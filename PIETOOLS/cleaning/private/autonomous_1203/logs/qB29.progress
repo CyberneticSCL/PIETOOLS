@@ -1,0 +1,6 @@
+12:36:21 QUEUE START C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/af90e0a1-bcff-4e8d-9a24-9aa4c52491cc/scratchpad/auto1203/qB29.txt
+12:36:21 start w3_dde (cap 400s)
+12:37:17 end w3_dde: exited, peak 4 GB, 56 s
+12:37:17 start w3_dde43 (cap 400s)
+12:37:39 end w3_dde43: exited, peak 1.38 GB, 22 s
+12:37:39 QUEUE DONE C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/af90e0a1-bcff-4e8d-9a24-9aa4c52491cc/scratchpad/auto1203/qB29.txt

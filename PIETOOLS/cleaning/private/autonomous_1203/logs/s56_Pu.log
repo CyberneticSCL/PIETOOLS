@@ -1,0 +1,23 @@
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath (line 96)
+In pietools_path_update (line 43)
+In run (line 112)
+In av_one (line 26)] 
+### av_one s56_Pu (03-Dec-2026 11:17:16): id 56, PIETOOLS_PDE_Ex_2D_Delayed_Heat_Eq_Fridman
+### tree C:\Users\mpeet\AppData\Local\Temp\claude\363c499c6332a503\af90e0a1-bcff-4e8d-9a24-9aa4c52491cc\scratchpad\platedj\ndopvar\PIETOOLS
+### mods: 
+### flags: stability_form = 'P';
+### file C:\Users\mpeet\AppData\Local\Temp\claude\363c499c6332a503\af90e0a1-bcff-4e8d-9a24-9aa4c52491cc\scratchpad\platedj\ndopvar\PIETOOLS\PIETOOLS_examples\Examples_Library\Mixed_Domain_Examples\PIETOOLS_PDE_Ex_2D_Delayed_Heat_Eq_Fridman.m
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf₁(t,s₁,s₂)    <--          (∂/∂s₁)² (∂/∂s₂)²   x₁(t,s₁,s₂)
+   xf₂(t,s₁,s₂,s₃)  <--  (∂/∂s₁)² (∂/∂s₂)² (∂/∂s₃)  x₂(t,s₁,s₂,s₃)
+ - lpi_ineq: 828352 decision variables in the certificate (Gram blocks [344 344 344 344 344 344 344], sized from opts.like); 829508 in the program.
+Size: 829508   19116
+ 
+SDP: At 19116 x 829508, nnz 5755082, norm(b) 1.000e+00, nnz(b) 223, K.f 0, K.l 0, K.s [34  344  344  344  344  344  344  344]
+ROWS touching each PSD block: [4286   8878  11386  11386  11386  11386   8878  13641]; touching both: 1195; only free variables: 0; touching free variables: 0
+##### s56_Pu (56)  : stopped, eta NaN -> refused; value NaN; NaN variables, NaN rows; 21.4 s Stopped before the solver (shadow Sedumi2Mosek).

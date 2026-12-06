@@ -1,0 +1,115 @@
+=== node sc032 job 3093241 cpus 32 tag t56_nos2_122 started 2026-12-03T11:55:05-07:00
+Lmod has detected the following error: convertSh2MF script failed to produce 7
+blocks
+
+While processing the following module(s):
+    Module fullname  Module Filename
+    ---------------  ---------------
+    matlab/2025b     /packages/modulefiles/apps/matlab/2025b.lua
+module load failed; using the install path
+av_sol: tag t56_nos2_122, mosekopt /scratch/mpeet/pietools/solvers/mosek/11.0/toolbox/r2019b/mosekopt.mexa64, 32 threads
+### av_one t56_nos2_122 (03-Dec-2026 11:56:05): id 56, e56_nos2
+### tree /scratch/mpeet/pietools/auto1203/ndopvar/PIETOOLS
+### mods: st.sop.deg_Q{3} = [1 2 2]; st.lpi.ineq.dD = 0; st.lpi.ineq.cap_inc = 'auto';
+### flags: 
+### file /scratch/mpeet/pietools/auto1203/e56_nos2.m
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf₁(t,s₁,s₂)    <--                  (∂/∂s₁)²    x₁(t,s₁,s₂)
+   xf₂(t,s₁,s₂,s₃)  <--          (∂/∂s₁)²  (∂/∂s₃)  x₂(t,s₁,s₂,s₃)
+ - lpi_ineq: 326592 decision variables in the certificate (Gram blocks [216 216 216 216 216 216 216], sized from the operator); 336592 in the program.
+ - lpi_ineq: 533232 decision variables in the certificate (Gram blocks [276 276 276 276 276 276 276], sized from the operator); 869824 in the program.
+Size: 869824   60888
+ 
+
+MOSEK Version 11.0.30 (Build date: 2025-11-17 20:15:02)
+Copyright (c) MOSEK ApS, Denmark WWW: mosek.com
+Platform: Linux/64-X86
+
+Problem
+  Name                   :                 
+  Objective sense        : minimize        
+  Type                   : CONIC (conic optimization problem)
+  Constraints            : 60888           
+  Affine conic cons.     : 0               
+  Disjunctive cons.      : 0               
+  Cones                  : 0               
+  Scalar variables       : 10000           
+  Matrix variables       : 14 (scalarized: 431634)
+  Integer variables      : 0               
+
+Optimizer started.
+Presolve started.
+Linear dependency checker started.
+Linear dependency checker terminated.
+Eliminator started.
+Freed constraints in eliminator : 1846
+Eliminator terminated.
+Eliminator started.
+Freed constraints in eliminator : 360
+Eliminator terminated.
+Eliminator - tries                  : 2                 time                   : 0.00            
+Lin. dep.  - tries                  : 1                 time                   : 0.08            
+Lin. dep.  - primal attempts        : 1                 successes              : 1               
+Lin. dep.  - dual attempts          : 0                 successes              : 0               
+Lin. dep.  - primal deps.           : 4673              dual deps.             : 0               
+Presolve terminated. Time: 0.14    
+Optimizer  - threads                : 32              
+Optimizer  - solved problem         : the primal      
+Optimizer  - Constraints            : 15871           
+Optimizer  - Cones                  : 1               
+Optimizer  - Scalar variables       : 950               conic                  : 950             
+Optimizer  - Semi-definite variables: 14                scalarized             : 431634          
+Factor     - setup time             : 10.04           
+Factor     - dense det. time        : 2.80              GP order time          : 0.01            
+Factor     - nonzeros before factor : 5.37e+07          after factor           : 5.87e+07        
+Factor     - dense dim.             : 0                 flops                  : 3.37e+11        
+ITE PFEAS    DFEAS    GFEAS    PRSTATUS   POBJ              DOBJ              MU       TIME  
+0   5.0e+00  1.0e+00  1.0e+00  0.00e+00   0.000000000e+00   0.000000000e+00   1.0e+00  11.26 
+1   2.2e+00  4.4e-01  3.4e-01  7.05e-01   0.000000000e+00   7.452531963e-02   4.4e-01  14.36 
+2   1.1e+00  2.2e-01  1.2e-01  7.88e-01   0.000000000e+00   3.046443568e-02   2.2e-01  16.04 
+3   2.2e-01  4.4e-02  1.4e-02  8.26e-01   0.000000000e+00   3.330947690e-02   4.4e-02  18.40 
+4   4.8e-02  9.7e-03  2.3e-03  4.25e-01   0.000000000e+00   3.396052476e-02   9.7e-03  20.91 
+5   9.6e-03  1.9e-03  4.6e-04  1.09e-01   0.000000000e+00   4.981276925e-02   1.9e-03  23.32 
+6   3.1e-03  6.2e-04  2.1e-04  -3.64e-01  0.000000000e+00   1.093193645e-01   6.2e-04  25.16 
+7   7.5e-04  1.5e-04  1.1e-04  -7.65e-01  0.000000000e+00   5.460786838e-01   1.5e-04  28.45 
+8   2.0e-04  3.9e-05  6.4e-05  -1.09e+00  0.000000000e+00   2.588718992e+00   3.9e-05  30.38 
+9   2.9e-05  5.7e-06  2.8e-05  -1.22e+00  0.000000000e+00   2.398125061e+01   5.8e-06  32.76 
+10  2.1e-05  4.3e-06  2.4e-05  -1.23e+00  0.000000000e+00   3.222649465e+01   4.3e-06  34.40 
+11  3.3e-06  6.6e-07  9.4e-06  -1.19e+00  0.000000000e+00   2.057004201e+02   6.7e-07  36.74 
+12  4.6e-07  9.0e-08  3.6e-06  -1.12e+00  0.000000000e+00   1.572966009e+03   9.5e-08  38.91 
+13  6.8e-08  1.3e-08  1.4e-06  -9.94e-01  0.000000000e+00   1.139420206e+04   1.4e-08  42.00 
+14  3.7e-09  6.3e-10  2.9e-07  -9.98e-01  0.000000000e+00   2.553271026e+05   6.3e-10  44.36 
+15  1.3e-09  1.2e-10  9.7e-09  -1.00e+00  0.000000000e+00   2.180042187e+08   7.3e-13  47.52 
+16  4.6e-12  4.7e-11  1.2e-10  -1.00e+00  0.000000000e+00   1.426807308e+14   1.1e-18  52.30 
+Optimizer terminated. Time: 59.05   
+
+
+Interior-point solution summary
+  Problem status  : PRIMAL_INFEASIBLE
+  Solution status : PRIMAL_INFEASIBLE_CER
+  Dual.    obj: 1.2414040043e-02    nrm: 3e+03    Viol.  con: 0e+00    var: 3e-14    barvar: 1e-13  
+Optimizer summary
+  Optimizer                 -                        time: 59.05   
+    Interior-point          - iterations : 17        time: 59.05   
+    Simplex                 - iterations : 0         time: 0.00    
+    Mixed integer           - relaxations: 0         time: 0.00    
+
+ 
+Residual norm: 0.00039312
+ 
+       cpusec: 59.0493
+         iter: 17
+    feasratio: -1.0000
+         dinf: 0
+         pinf: 1
+       numerr: 0
+       relres: 1.0000
+          eta: 1.0000
+
+  [stability Q] dw 0: infeasible, residual 1.0e+00, eta 1.0e+00, objective NaN, 869824 decision variables, 60888 rows, build 20.0 s, solve 61.0 s
+  [stability Q] infeasible: certificate at epneg 0: 0; numerical spectrum max Re NaN
+##### t56_nos2_122 (56) stability : infeasible, eta 1.00e+00 -> refused; value NaN; 869824 variables, 60888 rows; 89.4 s 
+=== matlab exit 0 finished 2026-12-03T11:57:37-07:00

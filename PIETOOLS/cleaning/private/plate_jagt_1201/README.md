@@ -191,3 +191,119 @@ two give isequal prob on 12 random SDPs (exact_1203/s2mtest/). Job 3070206: publ
 started. Paused until lpivar_2d_new arrives; the Sol layout /scratch/mpeet/pietools/platedj stays (resubmit:
 `sbatch --export=ALL,PDJ_LABEL=man_fastconv run_pdj.slurm` in its sol/ folder, after adding the file to dj/ and
 pointing pdj_run at it).
+
+## 12/03 16:00: the three files of D. Jagt
+
+**16:00, maintainer: "here are the missing files from Declan".** `lpivar_2d_new.m`, `lpi_ineq_2d_alt.m` and
+`degbalance_alt.m`, unchanged in original/jagt_1203/.
+
+- `lpivar_2d_new` (DJ, 07/01/2024; its function line reads `lpivar_2d`) is master `lpivar_2d` (DJ, 04/09/2026)
+  without the 16-element numeric `exclude` that master added, and with the warning of `reduce_joint_degs` active.
+  With the 4x4-cell `exclude` of the settings file both declare the same Q, so the hand-built master programs above
+  are the LPI of the script.
+- `lpi_ineq_2d_alt` and `degbalance_alt` are earlier forms of master `lpi_ineq_2d` and `@dopvar2d/degbalance`: half
+  the degrees of the operator (DJ, 12/16/2024), where master (04/09/2026) chooses larger degrees and lowers each psatz
+  term one degree. The executive calls them only when `LF_use_ineq` or `use_lpi_ineq` is true;
+  `settings_PIETOOLS_stripped_2D_PIE2PDE_PlateEq_Top(1)`, as the script calls it, sets both false. The script as sent
+  calls `lpivar_2d_new` only.
+
+**The script as sent reaches the solver** with the three files on the path (label asis_stop: shadow Sedumi2Mosek;
+logs/asis_stop_diary.log, logs/asis_stop_v50_diary.log):
+
+| Tree | Build | Peak memory | SDP after simplify |
+|---|---|---|---|
+| origin/master 998a68cc | 340 s | 11.5 GB | At 256,954 x 15,989,034, nnz 65,971,044, K.f 4294, K.s [3962 536], norm(b) 1.317e-05, nnz(b) 2740 |
+| tag v5.0 79176b29 (the 2025 release) | 340 s | 11.7 GB | the same sizes, nnz, norm(b) and nnz(b) |
+
+Both match the hand-built master program above (man_stop) in the same quantities. Rows touching the 3962 block:
+228,424; the 536 block: 7,736; both: none; only free variables: 20,794. The converter of v5.0
+(`convert_PIETOOLS_PDE`, `Compute_Tmap_PDE_2D_Separable` differ from master) gives the same quantities.
+
+**Sol job 3100127**, label asis_fastconv: the script as sent on the master export, MOSEK 11, the Sedumi2Mosek of
+ndopvar HEAD; highmem, 64 cores, 600 GB (3070206 had public, 384 GB), 72 h cap; started 16:19 on sh003. Estimate
+15–30 h: per iteration a dense Cholesky factor of order 228,424 to 256,954 (4.0e15 to 5.7e15 flops) at an assumed
+1.6 TFLOP/s, 20–30 iterations (the 12/01 plate runs took 16–31); memory 290–370 GiB, the lower triangle (194–246
+GiB) times 1.5, the ratio of MaxRSS to the lower triangle on 12/01 (76 GiB at m 117k). pdj_run saves
+`prog.solinfo.info` before the script stops at its line 139 (`prog_sol`). On Sol the program has 261,686 rows
+before simplify (workstation 261,746) and the same 256,954 after.
+
+**17:18, result: OUT OF MEMORY.** 3100127 was killed by the OOM handler after 59:52 at MaxRSS 600.0 GiB (629,143,188
+K, the full request), with no MOSEK output. The build and simplify ended at 16:25 (diary); the next 53 min were
+spent after the last line of sossolve before the solver, `Size: 15989034 256954`. On the workstation
+(label asis_conv: shadow2/ runs the same `Sedumi2Mosek`, md5 b34733f9, then stops) the conversion takes 2.7 s and
+raises the memory of MATLAB from 13.0 to 15.4 GB: `prob` 2.40 GB, `bara` 63,471,240 entries, `a` 256,954 x 4,294.
+So MOSEK used the 600 GiB, before printing its first log line (or with the log lost to buffering at the kill). With
+64 threads, MOSEK 11 needs more than 600 GiB on the as-written program. Whether fewer threads, another MOSEK version
+or other parameters bring it under 128 GB is not measured; the dense lower triangle of a Schur complement of order
+228,424 alone is 194 GiB.
+
+**12/04 00:50, maintainer: "you must be implementing this wrong, because this compiles at under 128GB on another
+machine using MOSEK".** Checks:
+
+- MOSEK on the plate programs of 12/01 (Sol diaries, q1_dD0): presolve 62,826 -> 59,092 constraints (595 linear
+  dependencies); factor 1.00e9 nonzeros (dense lower triangle 1.75e9); MaxRSS 44 GiB, about 47 bytes per factor
+  nonzero.
+- MOSEK on this program, its own log (label asis_task: the script as sent, master export, conversion as above, task
+  file task/plate_asis.task 0.99 GB; then the MOSEK 11.0.30 command-line tool, 8 threads, one iteration;
+  logs/mosek_cli_asis.log): 256,954 constraints, 4,294 scalar and 2 matrix variables (scalarized 7,994,619 = 3962 x
+  3963/2 + 536 x 537/2); presolve removes 9,482 linear dependencies and frees 209 constraints, about 247,263 remain;
+  after 210 s at 37.2 GB the optimizer stops with MSK_RES_ERR_SPACE, before the first iteration.
+- `poslpivar_2d` at 65fce72c (12/28/2024, the time of the executive and `lpi_ineq_2d_alt`) and at v5.0 builds Z2bb
+  from d2{3,3} with the same `build_monoms`; between the two it changed outputs, argument checks and monomial order
+  only. `get_eq_opts_2D` changed only in its handling of empty fields (01/2025) and a default tolerance (09/2025).
+
+So every repository version since 12/2024 builds this program from the script and settings as sent, and MOSEK keeps
+about 247,000 rows on it. A run under 128 GB elsewhere solved a different program; the lines `Old A size`, `New A
+size` of sossolve and `Constraints`, `Matrix variables (scalarized)` of MOSEK from that run identify which.
+
+**16:22, maintainer: "try the lpi_ineq variant too".** variants/PlateEq_PIE2PDE_ineq.m is the script with line 106
+`settings_PIETOOLS_stripped_2D_PIE2PDE_PlateEq_Top(1,'lpi_ineq')`, which sets `LF_use_ineq` and `use_lpi_ineq` true
+and nothing else (psatz stays 0). The executive then enforces T'Q >= 0 and -D >= 0 with `lpi_ineq_2d_alt`, whose
+slack degrees come from `degbalance_alt`.
+
+- The build on the master export (label asis_stop_ineq) reached 39.2 GB after 53 s inside the first
+  `lpi_ineq_2d_alt` call, while declaring the slack of T'Q, and the watchdog stopped it (cap 35 GB).
+- Sizes without declaring the slacks (tools/pdj_ineq_count.m: the executive and `lpi_ineq_2d_alt` up to
+  `poslpivar_2d`, monomials counted with the routines of master `poslpivar_2d`; logs/ineq_count_diary.log, 29 s):
+
+| Slack | Blocks kept | Max degrees of the operator, R22{2,2} | `degbalance_alt` degrees, d2{2,2} | Monomials per component | Gram | Gram variables | Rows, lower bound |
+|---|---|---|---|---|---|---|---|
+| R (T'Q >= 0) | aa, ba, ab, bb | x 7, tt 10, x*tt 13 (y, nu alike) | x 4, tt 10, x*tt 10 | 7,680 | 15,360 | 2.36e8 | 19,872 |
+| N (-D >= 0) | all but oo | x 10, tt 10, x*tt 13 | x 5, tt 10, x*tt 10 | 10,556 | 21,112 | 4.46e8 | 33,160 |
+
+  The script as sent has Gram blocks 3962 and 536 and 1.6e7 Gram variables; this variant has 6.8e8, 42 times as
+  many. `degbalance_alt` keeps the full degree of the operator in each dummy variable and halves only the degree in
+  the primary variables. The row bound counts the monomials of the lower cells of T'Q and -D; the supports of the
+  slacks contain them and are larger.
+- **In this mode nothing constrains T'Q to be self-adjoint** (from the code, not measured). `lpi_ineq_2d_alt` ends
+  with `lpi_eq_2d(prog,Deop-Pop,'symmetric')`, which writes only the cells {1,1}, {2,1}, {1,2}, {2,2}, {3,2}; with
+  Pop = T'Q, the cells {2,3} and {3,3} of T'Q are not tied to the slack. For V(v) = <v,T'Q v>, the identity
+  dV/dt = <v,(A'Q + Q'A)v> needs T'Q = Q'T, which the equality path imposes (`lpi_eq_2d(prog,TQop-Rop)`, every cell).
+  Master `PIETOOLS_PIE2PDEstability_2D` (line 141) passes T'Q to `lpi_ineq_2d` the same way. A feasible solve in this
+  mode certifies stability only after a check that T'Q is self-adjoint at the solution (tools/pdj_symcheck.m;
+  pdj_run 'asis' saves Qsol and Tsol for it). Code of D. Jagt: reported, not patched.
+- Not run further: the build needs more than this workstation (64 GB), and its time and memory on a highmem node of
+  Sol (up to 2 TB) are not measured.
+
+**16:45, maintainer: "lpi_eq_2d(prog, TQop-Rop) forces T'Q to be self-adjoint" and "The settings use
+use_lpi_ineq = false"**, with the three files of the archive attached again (byte-identical to original/). Both hold
+for the script as sent, which job 3100127 runs: the settings file sets `use_lpi_ineq = false` (line 52) and
+`settings.LF_use_ineq = use_lpi_ineq` (line 159), and line 168 of the executive imposes T'Q = R on every cell. The
+option 'lpi_ineq' sets both flags true, so the executive runs line 147 (`lpi_ineq_2d_alt`) in place of line 168.
+
+Measured (tools/pdj_ineq_symdemo.m): the executive and the settings file unchanged except `LF_deg` built from
+`degs_1d = [0,1,1,2]` in place of `dval*[0,3,3,6]` (Q of degree 1, so that the slacks fit here; with Q of degree 3
+the build passed 30 GB after 128 s), on the 2-D heat equation x_t = x_s1s1 + x_s2s2 + lam x, Dirichlet on [0,1]^2,
+which is unstable for lam > 2 pi^2 = 19.74; MOSEK; logs/heat_ineq_q1*_diary.log.
+
+| lam | Mode | Variables; rows | Result | max abs of T'Q - (T'Q)* over max abs of T'Q, 200 points | The same for T'T (control) |
+|---|---|---|---|---|---|
+| 0 | 'lpi_ineq' | 395,828; 7,434 | solve_val 1, feasratio 1.0000, pinf 0, dinf 0, numerr 0; 59 s | 1.07 (0.53 to 1.07 in the four cells) | 0 |
+| 30 | 'lpi_ineq' | 646,660 | solve_val 0, feasratio -1, numerr 2 | – | – |
+| 100 | 'lpi_ineq' | 646,660 | solve_val 0, feasratio -1, numerr 2 | – | – |
+
+At lam = 0 the executive reports success with a T'Q far from self-adjoint: in the 'lpi_ineq' mode the LPI does not
+impose T'Q = Q'T, on which dV/dt = <v,(A'Q + Q'A)v> rests. At lam = 30 and 100 the mode refuses, so these two cases
+give no false verdict. A variant with only `use_lpi_ineq` true (negativity by `lpi_ineq_2d_alt`, `LF_use_ineq` false)
+keeps line 168; -D is then self-adjoint and the 'symmetric' option applies. Its slacks: R as sent (Gram 3962) and N
+from `degbalance_alt` (Gram 21,112), 4.6e8 Gram variables, 29 times as many as the script as sent.

@@ -1,0 +1,8 @@
+# Queue 11 (12/03): the gated edit (map only when some |s_k| > 2): stability/gain set, library plants, DDE/NDS/DDF blocks, delay-PDE examples, 2-D/3-D map
+U1g	ue_run('C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/906c87b6-4f12-4ca7-b0f8-23618a346680/scratchpad/edit_1203/PIETOOLS','edit_g','sg')
+U1gc	ds_setup('C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/906c87b6-4f12-4ca7-b0f8-23618a346680/scratchpad/edit_1203/PIETOOLS'); ue_compare('stock','edit_g')
+U3g	ue_syn2('C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/906c87b6-4f12-4ca7-b0f8-23618a346680/scratchpad/edit_1203/PIETOOLS','syn2_edit_g',[0 2 10])
+U3gc	ds_setup('C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/906c87b6-4f12-4ca7-b0f8-23618a346680/scratchpad/edit_1203/PIETOOLS'); ue_compare_syn('syn2_stock','syn2_edit_g')
+B1g	ue_blocks('C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/906c87b6-4f12-4ca7-b0f8-23618a346680/scratchpad/edit_1203/PIETOOLS','C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/906c87b6-4f12-4ca7-b0f8-23618a346680/scratchpad/bl1118','ue_edit_g','blocks')
+L1g	ue_blocks('C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/906c87b6-4f12-4ca7-b0f8-23618a346680/scratchpad/edit_1203/PIETOOLS','C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/906c87b6-4f12-4ca7-b0f8-23618a346680/scratchpad/bl1118','ue_edit_g','lib')
+M2	ue_map3d('C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/906c87b6-4f12-4ca7-b0f8-23618a346680/scratchpad/edit_1203/PIETOOLS')

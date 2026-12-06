@@ -1,0 +1,10 @@
+09:15:43 start ctl 80
+09:24:35 ctl 80 STOPPED (t=530s, 33.39 GB)
+09:24:35 end ctl 80, peak 33.39 GB: 
+09:24:35 start ctl 50
+09:49:46 ctl 50 STOPPED (t=1507s, 21.64 GB)
+09:49:46 end ctl 50, peak 21.64 GB: 
+09:49:46 start ctl 77
+10:14:59 ctl 77 STOPPED (t=1510s, 19.7 GB)
+10:14:59 end ctl 77, peak 20.53 GB: 
+10:14:59 CTL DONE

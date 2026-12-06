@@ -1,0 +1,119 @@
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath (line 96)
+In pietools_path_update (line 43)
+In run (line 112)
+In t56_exec (line 19)] 
+## C:\Users\mpeet\AppData\Local\Temp\claude\363c499c6332a503\af90e0a1-bcff-4e8d-9a24-9aa4c52491cc\scratchpad\nd56\head\PIETOOLS\executives\PIETOOLS_stability.m
+## C:\Users\mpeet\AppData\Local\Temp\claude\363c499c6332a503\af90e0a1-bcff-4e8d-9a24-9aa4c52491cc\scratchpad\nd56\head\PIETOOLS\executives\utility_functions\exec_tools.m
+## C:\Users\mpeet\AppData\Local\Temp\claude\363c499c6332a503\af90e0a1-bcff-4e8d-9a24-9aa4c52491cc\scratchpad\nd56\head\PIETOOLS\SOSTOOLS400\internal\processing\Sedumi2Mosek.m
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf₁(t,s₁)     <--                     x₁(t,s₁)
+   xf₂(t,s₁,s₂)  <--           (∂/∂s₂)  x₂(t,s₁,s₂)
+RESULT ex_e2: ERROR Too many input arguments. (MATLAB:TooManyInputs), 1.8 s
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath (line 96)
+In pietools_path_update (line 43)
+In run (line 112)
+In t56_exec (line 23)] 
+## C:\Users\mpeet\AppData\Local\Temp\claude\363c499c6332a503\af90e0a1-bcff-4e8d-9a24-9aa4c52491cc\scratchpad\nd56\head\PIETOOLS\executives\PIETOOLS_stability.m
+## C:\Users\mpeet\AppData\Local\Temp\claude\363c499c6332a503\af90e0a1-bcff-4e8d-9a24-9aa4c52491cc\scratchpad\nd56\head\PIETOOLS\executives\utility_functions\exec_tools.m
+## C:\Users\mpeet\AppData\Local\Temp\claude\363c499c6332a503\af90e0a1-bcff-4e8d-9a24-9aa4c52491cc\scratchpad\nd56\head\PIETOOLS\SOSTOOLS400\internal\processing\Sedumi2Mosek.m
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf₁(t,s₁)     <--                     x₁(t,s₁)
+   xf₂(t,s₁,s₂)  <--           (∂/∂s₂)  x₂(t,s₁,s₂)
+ - lpi_ineq: 15716 decision variables in the certificate (Gram blocks [104 35 35 35 35], sized from the operator); 16216 in the program.
+ - lpi_ineq: 8784 decision variables in the certificate (Gram blocks [72 30 30 30 30], sized from the operator); 25000 in the program.
+Size: 25000   1970
+ 
+
+MOSEK Version 11.0.30 (Build date: 2025-11-17 21:19:36)
+Copyright (c) MOSEK ApS, Denmark WWW: mosek.com
+Platform: Windows/64-X86
+
+Problem
+  Name                   :                 
+  Objective sense        : minimize        
+  Type                   : CONIC (conic optimization problem)
+  Constraints            : 1970            
+  Affine conic cons.     : 0               
+  Disjunctive cons.      : 0               
+  Cones                  : 0               
+  Scalar variables       : 500             
+  Matrix variables       : 10 (scalarized: 12468)
+  Integer variables      : 0               
+
+Optimizer started.
+Presolve started.
+Linear dependency checker started.
+Linear dependency checker terminated.
+Eliminator started.
+Freed constraints in eliminator : 270
+Eliminator terminated.
+Eliminator started.
+Freed constraints in eliminator : 0
+Eliminator terminated.
+Eliminator - tries                  : 2                 time                   : 0.00            
+Lin. dep.  - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - primal attempts        : 1                 successes              : 1               
+Lin. dep.  - dual attempts          : 0                 successes              : 0               
+Lin. dep.  - primal deps.           : 167               dual deps.             : 0               
+Presolve terminated. Time: 0.00    
+Optimizer  - threads                : 24              
+Optimizer  - solved problem         : the primal      
+Optimizer  - Constraints            : 1273            
+Optimizer  - Cones                  : 1               
+Optimizer  - Scalar variables       : 113               conic                  : 113             
+Optimizer  - Semi-definite variables: 10                scalarized             : 12468           
+Factor     - setup time             : 0.05            
+Factor     - dense det. time        : 0.01              GP order time          : 0.00            
+Factor     - nonzeros before factor : 4.07e+05          after factor           : 4.29e+05        
+Factor     - dense dim.             : 2                 flops                  : 3.94e+08        
+ITE PFEAS    DFEAS    GFEAS    PRSTATUS   POBJ              DOBJ              MU       TIME  
+0   3.5e+00  1.0e+00  1.0e+00  0.00e+00   0.000000000e+00   0.000000000e+00   1.0e+00  0.06  
+1   1.4e+00  3.9e-01  4.8e-01  -5.94e-01  0.000000000e+00   7.566848432e-01   3.9e-01  0.10  
+2   5.0e-01  1.4e-01  3.4e-01  -6.67e-01  0.000000000e+00   4.774880001e+00   1.4e-01  0.13  
+3   2.1e-01  5.9e-02  1.5e-01  -7.92e-01  0.000000000e+00   5.502125730e+00   5.9e-02  0.16  
+4   1.2e-01  3.4e-02  5.5e-02  4.32e-01   0.000000000e+00   2.167808373e+00   3.4e-02  0.19  
+5   2.1e-02  6.0e-03  4.1e-03  6.27e-01   0.000000000e+00   4.124718604e-01   6.0e-03  0.23  
+6   2.5e-03  7.2e-04  1.8e-04  9.98e-01   0.000000000e+00   5.740362440e-02   7.2e-04  0.26  
+7   1.0e-04  3.0e-05  1.6e-06  9.90e-01   0.000000000e+00   2.654931167e-03   3.0e-05  0.30  
+8   9.2e-07  2.6e-07  1.3e-09  1.00e+00   0.000000000e+00   2.320635170e-05   2.6e-07  0.38  
+9   1.4e-08  3.7e-09  2.1e-12  9.98e-01   0.000000000e+00   3.118660852e-07   3.5e-09  0.42  
+10  1.0e-10  1.1e-08  6.4e-16  1.00e+00   0.000000000e+00   1.417898671e-09   1.7e-11  0.48  
+Optimizer terminated. Time: 0.48    
+
+
+Interior-point solution summary
+  Problem status  : PRIMAL_AND_DUAL_FEASIBLE
+  Solution status : OPTIMAL
+  Primal.  obj: 0.0000000000e+00    nrm: 3e+02    Viol.  con: 5e-09    var: 0e+00    barvar: 0e+00  
+  Dual.    obj: 1.4178986874e-09    nrm: 1e+02    Viol.  con: 0e+00    var: 7e-11    barvar: 8e-11  
+Optimizer summary
+  Optimizer                 -                        time: 0.48    
+    Interior-point          - iterations : 10        time: 0.48    
+    Simplex                 - iterations : 0         time: 0.00    
+    Mixed integer           - relaxations: 0         time: 0.00    
+
+ 
+Residual norm: 7.4206e-12
+ 
+       cpusec: 0.4813
+         iter: 10
+    feasratio: 1.0000
+         dinf: 0
+         pinf: 0
+       numerr: 0
+       relres: 2.7161e-08
+          eta: 1.7065e-12
+
+  [stability Q] dw 0: optimal, residual 2.7e-08, eta 1.7e-12, objective NaN, 25000 decision variables, 1970 rows, build 4.0 s, solve 0.7 s
+  [stability Q] optimal: certificate at epneg 0: 1; numerical spectrum max Re NaN
+RESULT ex_e2: optimal, certified 1, eta NaN, 25000 dvars, 4.7 s

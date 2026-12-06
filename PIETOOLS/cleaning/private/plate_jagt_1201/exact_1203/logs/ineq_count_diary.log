@@ -1,0 +1,132 @@
+## lpivar_2d                                            master\PIETOOLS\lpi_programming\2D\lpivar_2d.m
+## poslpivar_2d                                         master\PIETOOLS\lpi_programming\2D\poslpivar_2d.m
+## lpi_eq_2d                                            master\PIETOOLS\lpi_programming\2D\lpi_eq_2d.m
+## get_eq_opts_2D                                       master\PIETOOLS\executives\utility_functions\get_eq_opts_2D.m
+## lpiprogram                                           master\PIETOOLS\lpi_programming\lpiprogram.m
+## lpisolve                                             master\PIETOOLS\lpi_programming\lpisolve.m
+## sossolve                                             master\PIETOOLS\SOSTOOLS400\sossolve.m
+## pde_var                                              master\PIETOOLS\converters\pde_var.m
+## opvar2d                                              master\PIETOOLS\opvar\2D\@opvar2d\opvar2d.m
+## dopvar2d                                             master\PIETOOLS\opvar\2D\@dopvar2d\dopvar2d.m
+## dpvar                                                master\PIETOOLS\SOSTOOLS400\dpvar\@dpvar\dpvar.m
+## Sedumi2Mosek                                         master\PIETOOLS\SOSTOOLS400\internal\processing\Sedumi2Mosek.m
+## settings_PIETOOLS_stripped_2D_PIE2PDE_PlateEq_Top    dj\settings_PIETOOLS_stripped_2D_PIE2PDE_PlateEq_Top.m
+## PIETOOLS_PIE2PDE_stability_2D_Top                    dj\PIETOOLS_PIE2PDE_stability_2D_Top.m
+## PlateEq_PIE2PDE                                      dj\PlateEq_PIE2PDE.m
+## lpivar_2d_new                                        dj\lpivar_2d_new.m
+## lpi_ineq_2d_alt                                      dj\lpi_ineq_2d_alt.m
+## degbalance_alt                                       dj\degbalance_alt.m
+## mosekopt C:\Program Files\Mosek\11.0\toolbox\r2019b\mosekopt.mexw64
+
+Encountered 2 state components: 
+ x₁(t,s1,s2),    of size 1, differentiable up to order (4,4) in variables (s1,s2);
+ x₂(t,s1,s2),    of size 1, differentiable up to order (4,4) in variables (s1,s2);
+
+Encountered 16 boundary conditions: 
+ F₁(t,s2) = 0,    of size 1;
+ F₂(t,s2) = 0,    of size 1;
+ F₃(t,s2) = 0,    of size 1;
+ F₄(t,s2) = 0,    of size 1;
+ F₅(t,s2) = 0,    of size 1;
+ F₆(t,s2) = 0,    of size 1;
+ F₇(t,s2) = 0,    of size 1;
+ F₈(t,s2) = 0,    of size 1;
+ F₉(t,s1) = 0,    of size 1;
+ F₁₀(t,s1) = 0,   of size 1;
+ F₁₁(t,s1) = 0,   of size 1;
+ F₁₂(t,s1) = 0,   of size 1;
+ F₁₃(t,s1) = 0,   of size 1;
+ F₁₄(t,s1) = 0,   of size 1;
+ F₁₅(t,s1) = 0,   of size 1;
+ F₁₆(t,s1) = 0,   of size 1;
+
+ --- Reordering the state components to allow for representation as PIE ---
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   x₁(t,s₁,s₂)  <--  (∂/∂s₁)⁴ (∂/∂s₂)⁴  x₁(t,s₁,s₂)
+   x₂(t,s₁,s₂)  <--  (∂/∂s₁)⁴ (∂/∂s₂)⁴  x₂(t,s₁,s₂)
+
+ --- Conversion to PIE was successful --- 
+Q: 5184 dvars
+R (T'Q >= 0): exclude [0  0  0  0  0  0  0  1  1  1  1  1  0  0  0  0]
+  P max degrees R22{2,2} = [0 7 10 13;7 14 17 20;10 17 20 23;13 20 23 26]; d2{2,2} = [0 4 10 10;4 7 13 13;10 13 20 20;10 13 20 20] -> aa 1920 monomials
+  P max degrees R22{2,3} = [0 7 10 13;7 14 17 20;10 17 20 23;13 20 23 26]; d2{2,3} = [0 4 10 10;4 7 13 13;10 13 20 20;10 13 20 20] -> ab 1920 monomials
+  P max degrees R22{3,2} = [0 7 10 13;7 14 17 20;10 17 20 23;13 20 23 26]; d2{3,2} = [0 4 10 10;4 7 13 13;10 13 20 20;10 13 20 20] -> ba 1920 monomials
+  P max degrees R22{3,3} = [0 7 10 13;7 14 17 20;10 17 20 23;13 20 23 26]; d2{3,3} = [0 4 10 10;4 7 13 13;10 13 20 20;10 13 20 20] -> bb 1920 monomials
+R (T'Q >= 0): monomials per component 7680; Gram 15360; dvars (all G^2 entries) 2.359e+08
+N (-D >= 0): exclude [0  0  0  0  0  0  0  1  0  0  0  0  0  0  0  0]
+  P max degrees R22{2,2} = [0 10 10 13;10 20 17 23;10 17 20 23;13 23 23 26]; d2{2,2} = [0 5 10 10;5 10 13 14;10 13 20 20;10 14 20 20] -> aa 2504 monomials
+  P max degrees R22{2,3} = [0 10 10 13;10 20 17 23;10 17 20 23;13 23 23 26]; d2{2,3} = [0 5 10 10;5 10 13 14;10 13 20 20;10 14 20 20] -> ab 2504 monomials
+  P max degrees R22{3,2} = [0 10 10 13;10 20 17 23;10 17 20 23;13 23 23 26]; d2{3,2} = [0 5 10 10;5 10 13 14;10 13 20 20;10 14 20 20] -> ba 2504 monomials
+  P max degrees R22{3,3} = [0 10 10 13;10 20 17 23;10 17 20 23;13 23 23 26]; d2{3,3} = [0 5 10 10;5 10 13 14;10 13 20 20;10 14 20 20] -> bb 2504 monomials
+N (-D >= 0): monomials per component 10556; Gram 21112; dvars (all G^2 entries) 4.457e+08
+elapsed 29.9 s
+## lpivar_2d                                            master\PIETOOLS\lpi_programming\2D\lpivar_2d.m
+## poslpivar_2d                                         master\PIETOOLS\lpi_programming\2D\poslpivar_2d.m
+## lpi_eq_2d                                            master\PIETOOLS\lpi_programming\2D\lpi_eq_2d.m
+## get_eq_opts_2D                                       master\PIETOOLS\executives\utility_functions\get_eq_opts_2D.m
+## lpiprogram                                           master\PIETOOLS\lpi_programming\lpiprogram.m
+## lpisolve                                             master\PIETOOLS\lpi_programming\lpisolve.m
+## sossolve                                             master\PIETOOLS\SOSTOOLS400\sossolve.m
+## pde_var                                              master\PIETOOLS\converters\pde_var.m
+## opvar2d                                              master\PIETOOLS\opvar\2D\@opvar2d\opvar2d.m
+## dopvar2d                                             master\PIETOOLS\opvar\2D\@dopvar2d\dopvar2d.m
+## dpvar                                                master\PIETOOLS\SOSTOOLS400\dpvar\@dpvar\dpvar.m
+## Sedumi2Mosek                                         master\PIETOOLS\SOSTOOLS400\internal\processing\Sedumi2Mosek.m
+## settings_PIETOOLS_stripped_2D_PIE2PDE_PlateEq_Top    dj\settings_PIETOOLS_stripped_2D_PIE2PDE_PlateEq_Top.m
+## PIETOOLS_PIE2PDE_stability_2D_Top                    dj\PIETOOLS_PIE2PDE_stability_2D_Top.m
+## PlateEq_PIE2PDE                                      dj\PlateEq_PIE2PDE.m
+## lpivar_2d_new                                        dj\lpivar_2d_new.m
+## lpi_ineq_2d_alt                                      dj\lpi_ineq_2d_alt.m
+## degbalance_alt                                       dj\degbalance_alt.m
+## mosekopt C:\Program Files\Mosek\11.0\toolbox\r2019b\mosekopt.mexw64
+
+Encountered 2 state components: 
+ x₁(t,s1,s2),    of size 1, differentiable up to order (4,4) in variables (s1,s2);
+ x₂(t,s1,s2),    of size 1, differentiable up to order (4,4) in variables (s1,s2);
+
+Encountered 16 boundary conditions: 
+ F₁(t,s2) = 0,    of size 1;
+ F₂(t,s2) = 0,    of size 1;
+ F₃(t,s2) = 0,    of size 1;
+ F₄(t,s2) = 0,    of size 1;
+ F₅(t,s2) = 0,    of size 1;
+ F₆(t,s2) = 0,    of size 1;
+ F₇(t,s2) = 0,    of size 1;
+ F₈(t,s2) = 0,    of size 1;
+ F₉(t,s1) = 0,    of size 1;
+ F₁₀(t,s1) = 0,   of size 1;
+ F₁₁(t,s1) = 0,   of size 1;
+ F₁₂(t,s1) = 0,   of size 1;
+ F₁₃(t,s1) = 0,   of size 1;
+ F₁₄(t,s1) = 0,   of size 1;
+ F₁₅(t,s1) = 0,   of size 1;
+ F₁₆(t,s1) = 0,   of size 1;
+
+ --- Reordering the state components to allow for representation as PIE ---
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   x₁(t,s₁,s₂)  <--  (∂/∂s₁)⁴ (∂/∂s₂)⁴  x₁(t,s₁,s₂)
+   x₂(t,s₁,s₂)  <--  (∂/∂s₁)⁴ (∂/∂s₂)⁴  x₂(t,s₁,s₂)
+
+ --- Conversion to PIE was successful --- 
+Q: 5184 dvars
+R (T'Q >= 0): exclude [0  0  0  0  0  0  0  1  1  1  1  1  0  0  0  0]
+  P max degrees R22{2,2} = [0 7 10 13;7 14 17 20;10 17 20 23;13 20 23 26]; d2{2,2} = [0 4 10 10;4 7 13 13;10 13 20 20;10 13 20 20] -> aa 1920 monomials
+  P max degrees R22{2,3} = [0 7 10 13;7 14 17 20;10 17 20 23;13 20 23 26]; d2{2,3} = [0 4 10 10;4 7 13 13;10 13 20 20;10 13 20 20] -> ab 1920 monomials
+  P max degrees R22{3,2} = [0 7 10 13;7 14 17 20;10 17 20 23;13 20 23 26]; d2{3,2} = [0 4 10 10;4 7 13 13;10 13 20 20;10 13 20 20] -> ba 1920 monomials
+  P max degrees R22{3,3} = [0 7 10 13;7 14 17 20;10 17 20 23;13 20 23 26]; d2{3,3} = [0 4 10 10;4 7 13 13;10 13 20 20;10 13 20 20] -> bb 1920 monomials
+R (T'Q >= 0): monomials per component 7680; Gram 15360; dvars (all G^2 entries) 2.359e+08
+R (T'Q >= 0): rows >= 19872 (monomials of the lower cells of Pop times 4 entries)
+N (-D >= 0): exclude [0  0  0  0  0  0  0  1  0  0  0  0  0  0  0  0]
+  P max degrees R22{2,2} = [0 10 10 13;10 20 17 23;10 17 20 23;13 23 23 26]; d2{2,2} = [0 5 10 10;5 10 13 14;10 13 20 20;10 14 20 20] -> aa 2504 monomials
+  P max degrees R22{2,3} = [0 10 10 13;10 20 17 23;10 17 20 23;13 23 23 26]; d2{2,3} = [0 5 10 10;5 10 13 14;10 13 20 20;10 14 20 20] -> ab 2504 monomials
+  P max degrees R22{3,2} = [0 10 10 13;10 20 17 23;10 17 20 23;13 23 23 26]; d2{3,2} = [0 5 10 10;5 10 13 14;10 13 20 20;10 14 20 20] -> ba 2504 monomials
+  P max degrees R22{3,3} = [0 10 10 13;10 20 17 23;10 17 20 23;13 23 23 26]; d2{3,3} = [0 5 10 10;5 10 13 14;10 13 20 20;10 14 20 20] -> bb 2504 monomials
+N (-D >= 0): monomials per component 10556; Gram 21112; dvars (all G^2 entries) 4.457e+08
+N (-D >= 0): rows >= 33160 (monomials of the lower cells of Pop times 4 entries)
+elapsed 28.5 s

@@ -1,0 +1,41 @@
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath (line 96)
+In pietools_path_update (line 43)
+In run (line 112)
+In t56_lvcmp (line 11)] 
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf₁(t,s₁,s₂)    <--                              x₁(t,s₁,s₂)
+   xf₂(t,s₁,s₂,s₃)  <--                    (∂/∂s₃)  x₂(t,s₁,s₂,s₃)
+CMP e3 deg 1: 1500 dvars, identical 1
+CMP e3 deg [1 2 2]: 10000 dvars, identical 1
+CMP e3 deg [2 2 2]: 12348 dvars, identical 1
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf₁(t,s₁,s₂)    <--          (∂/∂s₁)² (∂/∂s₂)²   x₁(t,s₁,s₂)
+   xf₂(t,s₁,s₂,s₃)  <--  (∂/∂s₁)² (∂/∂s₂)² (∂/∂s₃)  x₂(t,s₁,s₂,s₃)
+CMP 56 deg 1: 1500 dvars, identical 1
+CMP 56 deg [1 2 2]: 10000 dvars, identical 1
+CMP 56 deg [2 2 2]: 12348 dvars, identical 1
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf₁(t,s₁,s₂,s₃)  <--  (∂/∂s₁)² (∂/∂s₂)² (∂/∂s₃)²  x₁(t,s₁,s₂,s₃)
+   xf₂(t,s₁,s₂,s₃)  <--  (∂/∂s₁)² (∂/∂s₂)² (∂/∂s₃)²  x₂(t,s₁,s₂,s₃)
+CMP 73 deg 1: 4000 dvars, identical 1
+CMP 73 deg [1 2 2]: 32000 dvars, identical 1
+CMP 73 deg [2 2 2]: 37044 dvars, identical 1
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s₁,s₂,s₃)  <--  (∂/∂s₁) (∂/∂s₂) (∂/∂s₃)  x(t,s₁,s₂,s₃)
+CMP 74 deg 1: 1000 dvars, identical 1
+CMP 74 deg [1 2 2]: 8000 dvars, identical 1
+CMP 74 deg [2 2 2]: 9261 dvars, identical 1

@@ -1,0 +1,2 @@
+g77_strip 1500
+g77_stripq 1500

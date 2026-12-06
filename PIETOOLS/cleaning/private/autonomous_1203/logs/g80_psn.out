@@ -1,0 +1,242 @@
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\converters\legacy\2D] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\executives_sopvar\utility_functions] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\lpi_programming_sopvar\misc] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\settings_sopvar] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\harness\sol] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\inhom] 
+[Warning: Name is nonexistent or not a directory: C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS\PIETOOLS\sopvar\psatz_faces_results\mixed_domain\harness\qform] 
+Toolbox "fourier:1.0:pcwin64" added to the Matlab path.
+Toolbox "sedumi:1.3:pcwin64" added to the Matlab path.
+Toolbox "cddmex:1.0.1:pcwin64" added to the Matlab path.
+Toolbox "yalmip:R20230609:all" added to the Matlab path.
+Toolbox "glpkmex:1.0:pcwin64" added to the Matlab path.
+Toolbox "hysdel:2.0.6:pcwin64" added to the Matlab path.
+Toolbox "mptdoc:3.0.4:all" added to the Matlab path.
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath (line 96)
+In pietools_path_update (line 43)
+In run (line 112)
+In av_one (line 24)] 
+### av_one g80_psn (03-Dec-2026 05:16:35): id 80, PIETOOLS_PDE_Ex_2D_Wave_Eq_Disturbance
+### tree C:\Users\mpeet\AppData\Local\Temp\claude\363c499c6332a503\af90e0a1-bcff-4e8d-9a24-9aa4c52491cc\scratchpad\platedj\ndopvar\PIETOOLS
+### mods: st.lpi.ineq.psatz{2} = 'none';
+### flags: stability = 0;
+### file C:\Users\mpeet\AppData\Local\Temp\claude\363c499c6332a503\af90e0a1-bcff-4e8d-9a24-9aa4c52491cc\scratchpad\platedj\ndopvar\PIETOOLS\PIETOOLS_examples\Examples_Library\2D\PIETOOLS_PDE_Ex_2D_Wave_Eq_Disturbance.m
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s,s)  <--  (/s)ý(/s)ýx(t,s,s)
+   xf(t,s,s)  <--                  x(t,s,s)
+ - lpi_ineq: 115600 decision variables in the certificate (Gram blocks 340, sized from the operator); 116001 in the program.
+ - lpi_ineq: 154449 decision variables in the certificate (Gram blocks 393, sized from the operator); 270450 in the program.
+Size: 270451   14523
+ 
+
+TBB Warning: The number of workers is currently limited to 7. The request for 23 workers is ignored. Further requests for more workers will be silently ignored until the limit changes.
+
+MOSEK Version 11.0.30 (Build date: 2025-11-17 21:19:36)
+Copyright (c) MOSEK ApS, Denmark WWW: mosek.com
+Platform: Windows/64-X86
+
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #1 (nearly) zero elements are specified in sparse col '' (53) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #1 (nearly) zero elements are specified in sparse col '' (74) of matrix 'A'.
+Problem
+  Name                   :                 
+  Objective sense        : minimize        
+  Type                   : CONIC (conic optimization problem)
+  Constraints            : 14523           
+  Affine conic cons.     : 0               
+  Disjunctive cons.      : 0               
+  Cones                  : 0               
+  Scalar variables       : 401             
+  Matrix variables       : 3 (scalarized: 135392)
+  Integer variables      : 0               
+
+Optimizer started.
+Presolve started.
+Linear dependency checker started.
+Linear dependency checker terminated.
+Eliminator started.
+Freed constraints in eliminator : 96
+Eliminator terminated.
+Eliminator - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - primal attempts        : 1                 successes              : 1               
+Lin. dep.  - dual attempts          : 0                 successes              : 0               
+Lin. dep.  - primal deps.           : 84                dual deps.             : 0               
+Presolve terminated. Time: 0.00    
+Optimizer  - threads                : 24              
+Optimizer  - solved problem         : the primal      
+Optimizer  - Constraints            : 13392           
+Optimizer  - Cones                  : 1               
+Optimizer  - Scalar variables       : 80                conic                  : 79              
+Optimizer  - Semi-definite variables: 2                 scalarized             : 135391          
+Factor     - setup time             : 5.41            
+Factor     - dense det. time        : 1.68              GP order time          : 0.00            
+Factor     - nonzeros before factor : 4.54e+07          after factor           : 4.54e+07        
+Factor     - dense dim.             : 0                 flops                  : 2.53e+11        
+ITE PFEAS    DFEAS    GFEAS    PRSTATUS   POBJ              DOBJ              MU       TIME  
+0   1.8e+00  1.0e+00  1.0e+00  0.00e+00   0.000000000e+00   0.000000000e+00   1.0e+00  5.57  
+1   2.8e-01  1.6e-01  2.8e-02  1.61e+00   1.264399296e-01   8.757577318e-02   1.6e-01  8.36  
+2   4.5e-02  2.5e-02  1.6e-03  1.59e+00   8.202371658e-02   7.792342679e-02   2.5e-02  10.50 
+3   6.9e-03  3.9e-03  1.6e-04  6.57e-01   7.676313605e-02   7.657064333e-02   3.9e-03  12.29 
+4   3.4e-03  1.9e-03  8.3e-05  -3.41e-02  1.036807685e-01   1.040452592e-01   1.9e-03  13.64 
+5   5.7e-04  3.2e-04  9.8e-06  1.41e-01   1.515438077e-01   1.520334886e-01   3.2e-04  15.72 
+6   9.7e-05  5.5e-05  7.8e-07  5.65e-01   1.788648143e-01   1.789698498e-01   5.5e-05  18.27 
+7   6.2e-05  3.5e-05  4.6e-07  5.01e-01   1.828521738e-01   1.829472517e-01   3.5e-05  20.05 
+8   1.1e-05  6.4e-06  5.2e-08  5.29e-01   1.918533351e-01   1.918990524e-01   6.4e-06  21.96 
+9   8.2e-06  4.6e-06  3.6e-08  3.21e-01   1.933346194e-01   1.933808386e-01   4.6e-06  23.59 
+10  2.2e-06  1.3e-06  7.0e-09  4.11e-01   1.972925691e-01   1.973168403e-01   1.3e-06  25.04 
+11  5.5e-07  3.1e-07  1.2e-09  5.43e-01   1.997104015e-01   1.997230954e-01   3.1e-07  27.31 
+12  1.5e-07  8.5e-08  2.7e-10  4.11e-01   2.011958986e-01   2.012054833e-01   8.5e-08  29.50 
+13  3.6e-08  1.3e-08  5.4e-11  -1.08e-01  2.040654079e-01   2.040848714e-01   1.4e-08  31.89 
+14  2.2e-08  7.6e-09  3.6e-11  -4.82e-01  2.059905635e-01   2.060218193e-01   7.2e-09  34.75 
+15  1.9e-08  8.4e-09  2.8e-11  -3.90e-01  2.073008622e-01   2.073356983e-01   5.3e-09  36.68 
+16  1.9e-08  2.5e-08  2.5e-11  -3.90e-01  2.081042616e-01   2.081409813e-01   4.5e-09  38.25 
+17  1.4e-08  9.0e-09  1.2e-11  -3.76e-01  2.138403548e-01   2.138900225e-01   1.9e-09  39.75 
+18  1.4e-08  9.0e-09  1.2e-11  -3.76e-01  2.138403548e-01   2.138900225e-01   1.9e-09  42.21 
+19  1.4e-08  1.7e-08  1.2e-11  2.27e-01   2.139865570e-01   2.140358627e-01   1.8e-09  44.72 
+20  1.3e-08  4.4e-08  1.2e-11  2.32e-01   2.140048056e-01   2.140540654e-01   1.8e-09  46.76 
+21  1.3e-08  3.6e-08  1.2e-11  2.33e-01   2.140093673e-01   2.140586157e-01   1.8e-09  49.02 
+22  1.3e-08  5.2e-08  1.2e-11  2.33e-01   2.140116483e-01   2.140608909e-01   1.8e-09  50.87 
+23  1.3e-08  8.4e-08  1.2e-11  2.33e-01   2.140127888e-01   2.140620286e-01   1.8e-09  52.61 
+24  1.3e-08  7.7e-08  1.2e-11  2.33e-01   2.140129314e-01   2.140621708e-01   1.8e-09  54.40 
+25  1.3e-08  1.5e-07  1.2e-11  2.33e-01   2.140129358e-01   2.140621752e-01   1.8e-09  56.25 
+26  1.3e-08  1.5e-07  1.2e-11  2.33e-01   2.140129358e-01   2.140621752e-01   1.8e-09  58.04 
+Optimizer terminated. Time: 59.89   
+
+
+Interior-point solution summary
+  Problem status  : UNKNOWN
+  Solution status : UNKNOWN
+  Primal.  obj: 2.1401293584e-01    nrm: 4e+01    Viol.  con: 7e-06    var: 0e+00    barvar: 0e+00  
+  Dual.    obj: 2.1406217520e-01    nrm: 7e+03    Viol.  con: 0e+00    var: 3e-07    barvar: 3e-05  
+Optimizer summary
+  Optimizer                 -                        time: 59.89   
+    Interior-point          - iterations : 27        time: 59.89   
+    Simplex                 - iterations : 0         time: 0.00    
+    Mixed integer           - relaxations: 0         time: 0.00    
+
+ 
+Residual norm: 9.7025e-06
+ 
+       cpusec: 59.8865
+         iter: 27
+    feasratio: 0.2334
+         dinf: 0
+         pinf: 0
+       numerr: 2
+       relres: 1.9405e-05
+          eta: 3.9964e-08
+
+  [Hinf_gain Q] dw 0: unknown, residual 1.9e-05, eta 4.0e-08, objective 0.10700647, 270450 decision variables, 14523 rows, build 4.6 s, solve 60.2 s
+ - lpi_ineq: 585225 decision variables in the certificate (Gram blocks 765, sized from the operator); 585626 in the program.
+ - lpi_ineq: 779689 decision variables in the certificate (Gram blocks 883, sized from the operator); 1365315 in the program.
+Size: 1365316    29938
+ 
+
+MOSEK Version 11.0.30 (Build date: 2025-11-17 21:19:36)
+Copyright (c) MOSEK ApS, Denmark WWW: mosek.com
+Platform: Windows/64-X86
+
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #1 (nearly) zero elements are specified in sparse col '' (53) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #1 (nearly) zero elements are specified in sparse col '' (74) of matrix 'A'.
+Problem
+  Name                   :                 
+  Objective sense        : minimize        
+  Type                   : CONIC (conic optimization problem)
+  Constraints            : 29938           
+  Affine conic cons.     : 0               
+  Disjunctive cons.      : 0               
+  Cones                  : 0               
+  Scalar variables       : 401             
+  Matrix variables       : 3 (scalarized: 683282)
+  Integer variables      : 0               
+
+Optimizer started.
+Presolve started.
+Linear dependency checker started.
+Linear dependency checker terminated.
+Eliminator started.
+Freed constraints in eliminator : 96
+Eliminator terminated.
+Eliminator - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - primal attempts        : 1                 successes              : 1               
+Lin. dep.  - dual attempts          : 0                 successes              : 0               
+Lin. dep.  - primal deps.           : 84                dual deps.             : 0               
+Presolve terminated. Time: 0.00    
+Optimizer  - threads                : 24              
+Optimizer  - solved problem         : the primal      
+Optimizer  - Constraints            : 28807           
+Optimizer  - Cones                  : 1               
+Optimizer  - Scalar variables       : 80                conic                  : 79              
+Optimizer  - Semi-definite variables: 2                 scalarized             : 683281          
+Factor     - setup time             : 33.91           
+Factor     - dense det. time        : 8.25              GP order time          : 0.00            
+Factor     - nonzeros before factor : 2.11e+08          after factor           : 2.11e+08        
+Factor     - dense dim.             : 0                 flops                  : 3.05e+12        
+ITE PFEAS    DFEAS    GFEAS    PRSTATUS   POBJ              DOBJ              MU       TIME  
+0   2.4e+00  1.0e+00  1.0e+00  0.00e+00   0.000000000e+00   0.000000000e+00   1.0e+00  35.09 
+1   4.5e-01  1.9e-01  2.5e-02  1.65e+00   1.210426702e-01   6.731240472e-02   1.9e-01  61.02 
+2   1.2e-01  5.0e-02  3.2e-03  2.21e+00   6.601811462e-02   5.952870856e-02   5.0e-02  78.60 
+3   2.4e-02  1.0e-02  3.7e-04  1.00e+00   5.400489300e-02   5.282071297e-02   1.0e-02  105.07
+4   8.5e-03  3.6e-03  1.3e-04  2.69e-01   7.261113702e-02   7.231940358e-02   3.6e-03  129.19
+5   2.3e-03  9.8e-04  3.2e-05  -1.15e-03  1.151002225e-01   1.153635745e-01   9.8e-04  155.12
+6   3.8e-04  1.6e-04  2.5e-06  2.80e-01   1.599906190e-01   1.600449164e-01   1.6e-04  181.03
+7   3.0e-04  1.3e-04  1.9e-06  5.51e-01   1.645354064e-01   1.645862926e-01   1.3e-04  201.93
+8   4.9e-05  2.1e-05  1.2e-07  6.80e-01   1.840541134e-01   1.840591603e-01   2.1e-05  224.30
+9   3.3e-05  1.4e-05  7.5e-08  6.65e-01   1.860711911e-01   1.860768111e-01   1.4e-05  247.25
+10  5.5e-06  2.3e-06  5.6e-09  7.35e-01   1.905596559e-01   1.905614081e-01   2.3e-06  293.39
+11  2.6e-06  1.1e-06  2.2e-09  7.05e-01   1.912672689e-01   1.912689103e-01   1.1e-06  315.99
+12  1.7e-06  7.1e-07  1.2e-09  8.12e-01   1.915224750e-01   1.915237813e-01   7.1e-07  344.19
+13  3.7e-07  1.5e-07  1.5e-10  7.52e-01   1.919832238e-01   1.919837667e-01   1.5e-07  373.70
+14  8.2e-08  3.7e-08  2.5e-11  5.71e-01   1.921925877e-01   1.921929865e-01   3.6e-08  401.67
+15  6.3e-08  1.8e-08  8.6e-12  5.15e-01   1.922829864e-01   1.922832684e-01   1.5e-08  451.81
+16  6.2e-08  5.2e-08  8.5e-12  6.58e-01   1.922837242e-01   1.922840046e-01   1.5e-08  483.43
+17  6.2e-08  5.2e-08  8.5e-12  6.58e-01   1.922837242e-01   1.922840046e-01   1.5e-08  516.48
+18  6.1e-08  1.0e-07  8.4e-12  9.82e-01   1.922840672e-01   1.922843461e-01   1.5e-08  547.15
+19  6.1e-08  1.3e-07  8.4e-12  9.89e-01   1.922841507e-01   1.922844293e-01   1.5e-08  581.49
+20  6.1e-08  9.3e-08  8.4e-12  9.89e-01   1.922841716e-01   1.922844501e-01   1.5e-08  614.20
+21  6.1e-08  1.5e-07  8.4e-12  9.89e-01   1.922841820e-01   1.922844605e-01   1.5e-08  643.26
+22  6.1e-08  1.5e-07  8.4e-12  9.89e-01   1.922841823e-01   1.922844608e-01   1.5e-08  679.38
+23  6.1e-08  1.3e-07  8.4e-12  9.89e-01   1.922841824e-01   1.922844609e-01   1.5e-08  713.00
+24  6.1e-08  1.3e-07  8.4e-12  9.89e-01   1.922841824e-01   1.922844609e-01   1.5e-08  747.14
+Optimizer terminated. Time: 783.90  
+
+
+Interior-point solution summary
+  Problem status  : PRIMAL_AND_DUAL_FEASIBLE
+  Solution status : OPTIMAL
+  Primal.  obj: 1.9228418243e-01    nrm: 6e+00    Viol.  con: 3e-07    var: 0e+00    barvar: 0e+00  
+  Dual.    obj: 1.9228446092e-01    nrm: 4e+02    Viol.  con: 0e+00    var: 7e-08    barvar: 7e-07  
+Optimizer summary
+  Optimizer                 -                        time: 783.90  
+    Interior-point          - iterations : 25        time: 783.90  
+    Simplex                 - iterations : 0         time: 0.00    
+    Mixed integer           - relaxations: 0         time: 0.00    
+
+ 
+Residual norm: 1.6364e-06
+ 
+       cpusec: 783.9027
+         iter: 25
+    feasratio: 0.9889
+         dinf: 0
+         pinf: 0
+       numerr: 0
+       relres: 3.2727e-06
+          eta: 2.5879e-08
+
+  [Hinf_gain Q] dw 1: optimal, residual 3.3e-06, eta 2.6e-08, objective 0.096142091, 1365315 decision variables, 29938 rows, build 5.0 s, solve 784.9 s
+  [Hinf_gain Q] optimal: gamma 0.096142091 (certified upper bound: 1); numerical lower bound NaN at omega NaN; gap NaN; dual alignment NaN
+The upper bound on the H-infty norm has been saved as "Hinf_gain" (certificate and witness in "info_Hinf_gain").
+##### g80_psn (80) Hinf_gain Q: optimal, eta 2.59e-08 -> CERTIFIED; value 0.096142091; 1.36532e+06 variables, 29938 rows; 859.8 s 

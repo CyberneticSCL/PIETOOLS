@@ -1,0 +1,112 @@
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath (line 96)
+In pietools_path_update (line 43)
+In run (line 112)
+In av_one (line 24)] 
+### av_one h50_o_dD1 (03-Dec-2026 06:11:27): id 50, PIETOOLS_PDDE_Ex
+### tree C:\Users\mpeet\AppData\Local\Temp\claude\363c499c6332a503\af90e0a1-bcff-4e8d-9a24-9aa4c52491cc\scratchpad\platedj\ndopvar\PIETOOLS
+### mods: st.lpi.ineq.dD = 1;
+### flags: H2_norm_form = 'o';
+### file C:\Users\mpeet\AppData\Local\Temp\claude\363c499c6332a503\af90e0a1-bcff-4e8d-9a24-9aa4c52491cc\scratchpad\platedj\ndopvar\PIETOOLS\PIETOOLS_examples\Examples_Library\2D\PIETOOLS_PDDE_Ex.m
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf₁(t,s₁)     <--          (∂/∂s₁)²   x₁(t,s₁)
+   xf₂(t,s₁,s₂)  <--           (∂/∂s₂)  x₂(t,s₁,s₂)
+   xf₃(t,s₁,s₂)  <--           (∂/∂s₂)  x₃(t,s₁,s₂)
+ - lpi_ineq: 550184 decision variables in the certificate (Gram blocks [610 211 211 211 211], sized from opts.like); 565499 in the program.
+ - lpi_ineq: 550184 decision variables in the certificate (Gram blocks [610 211 211 211 211], sized from opts.like); 1115683 in the program.
+Size: 1115684    38311
+ 
+
+MOSEK Version 11.0.30 (Build date: 2025-11-17 21:19:36)
+Copyright (c) MOSEK ApS, Denmark WWW: mosek.com
+Platform: Windows/64-X86
+
+Problem
+  Name                   :                 
+  Objective sense        : minimize        
+  Type                   : CONIC (conic optimization problem)
+  Constraints            : 38311           
+  Affine conic cons.     : 0               
+  Disjunctive cons.      : 0               
+  Cones                  : 0               
+  Scalar variables       : 11714           
+  Matrix variables       : 13 (scalarized: 553470)
+  Integer variables      : 0               
+
+Optimizer started.
+Presolve started.
+Linear dependency checker started.
+Linear dependency checker terminated.
+Eliminator started.
+Freed constraints in eliminator : 163
+Eliminator terminated.
+Eliminator started.
+Freed constraints in eliminator : 2
+Eliminator terminated.
+Eliminator - tries                  : 2                 time                   : 0.00            
+Lin. dep.  - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - primal attempts        : 1                 successes              : 1               
+Lin. dep.  - dual attempts          : 0                 successes              : 0               
+Lin. dep.  - primal deps.           : 98                dual deps.             : 0               
+Presolve terminated. Time: 0.02    
+Optimizer  - threads                : 24              
+Optimizer  - solved problem         : the primal      
+Optimizer  - Constraints            : 21834           
+Optimizer  - Cones                  : 1               
+Optimizer  - Scalar variables       : 590               conic                  : 588             
+Optimizer  - Semi-definite variables: 11                scalarized             : 553468          
+Factor     - setup time             : 19.60           
+Factor     - dense det. time        : 5.89              GP order time          : 0.04            
+Factor     - nonzeros before factor : 1.10e+08          after factor           : 1.11e+08        
+Factor     - dense dim.             : 2                 flops                  : 1.08e+12        
+Factor     - GP saved nzs           : 1.88e+05          GP saved flops         : 3.93e+08        
+ITE PFEAS    DFEAS    GFEAS    PRSTATUS   POBJ              DOBJ              MU       TIME  
+0   3.3e+00  1.0e+00  1.0e+00  0.00e+00   0.000000000e+00   0.000000000e+00   1.0e+00  21.02 
+1   9.4e-01  2.8e-01  1.0e-01  1.54e+00   8.392708700e-02   1.673597451e-02   2.8e-01  32.20 
+2   2.4e-01  7.3e-02  1.4e-02  1.22e+00   5.030657103e-02   4.003807015e-02   7.3e-02  39.42 
+3   5.4e-02  1.6e-02  2.1e-03  7.87e-01   9.781615492e-02   9.996409966e-02   1.6e-02  48.10 
+4   8.4e-03  2.5e-03  2.1e-04  5.15e-01   1.709750609e-01   1.746687759e-01   2.5e-03  57.21 
+5   1.5e-03  4.4e-04  3.7e-05  1.12e-01   2.493515497e-01   2.552565389e-01   4.4e-04  65.71 
+6   1.7e-04  5.1e-05  5.3e-06  -6.42e-02  3.705180436e-01   3.805867617e-01   5.1e-05  73.94 
+7   1.3e-05  3.8e-06  6.7e-07  -3.31e-01  6.384259073e-01   6.700526958e-01   3.8e-06  82.53 
+8   1.9e-06  5.8e-07  2.0e-07  -6.86e-01  1.196147334e+00   1.309139278e+00   5.9e-07  94.67 
+9   2.7e-07  8.0e-08  3.9e-08  -4.74e-01  2.108652626e+00   2.346393998e+00   8.3e-08  101.79
+10  2.5e-08  5.7e-09  2.9e-09  -2.69e-01  4.475937579e+00   4.740352938e+00   6.1e-09  109.77
+11  1.8e-08  3.5e-09  2.0e-09  -3.06e-01  5.211821502e+00   5.529200798e+00   3.7e-09  123.18
+12  1.8e-08  3.5e-09  2.0e-09  -3.06e-01  5.211821502e+00   5.529200798e+00   3.7e-09  131.75
+13  1.8e-08  3.5e-09  2.0e-09  -3.06e-01  5.211821502e+00   5.529200798e+00   3.7e-09  141.70
+Optimizer terminated. Time: 151.42  
+
+
+Interior-point solution summary
+  Problem status  : UNKNOWN
+  Solution status : UNKNOWN
+  Primal.  obj: 5.2118215018e+00    nrm: 6e+02    Viol.  con: 1e-02    var: 0e+00    barvar: 0e+00  
+  Dual.    obj: 5.5292007979e+00    nrm: 3e+07    Viol.  con: 0e+00    var: 2e-05    barvar: 2e-05  
+Optimizer summary
+  Optimizer                 -                        time: 151.42  
+    Interior-point          - iterations : 14        time: 151.42  
+    Simplex                 - iterations : 0         time: 0.00    
+    Mixed integer           - relaxations: 0         time: 0.00    
+
+ 
+Residual norm: 0.050294
+ 
+       cpusec: 151.4240
+         iter: 14
+    feasratio: -0.3058
+         dinf: 0
+         pinf: 0
+       numerr: 2
+       relres: 0.0305
+          eta: 2.3484e-07
+
+  [H2_norm o] dw 0: unknown, residual 3.1e-02, eta 2.3e-07, objective 8.5914488, 1115683 decision variables, 38311 rows, build 13.2 s, solve 152.6 s
+ - lpi_ineq: 2940425 decision variables in the certificate (Gram blocks [1205 610 610 610 610], sized from opts.like); 2955740 in the program.
+ - lpi_ineq: 2940425 decision variables in the certificate (Gram blocks [1205 610 610 610 610], sized from opts.like); 5896165 in the program.
+Size: 5896166    56624
+ 

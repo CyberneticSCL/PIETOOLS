@@ -1,0 +1,4 @@
+# Queue 5 (12/03): stability and gain executives, stock 1ab117f4 against the unit-box edit
+U1s	ue_run('C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/906c87b6-4f12-4ca7-b0f8-23618a346680/scratchpad/stock_1ab117f4/PIETOOLS','stock','sg')
+U1e	ue_run('C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/906c87b6-4f12-4ca7-b0f8-23618a346680/scratchpad/edit_1203/PIETOOLS','edit','sg')
+U1c	ds_setup('C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/906c87b6-4f12-4ca7-b0f8-23618a346680/scratchpad/edit_1203/PIETOOLS'); ue_compare('stock','edit')

@@ -1,0 +1,10 @@
+08:06:43 QUEUE START C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/af90e0a1-bcff-4e8d-9a24-9aa4c52491cc/scratchpad/auto1203/qB7.txt
+08:06:43 start g77_d1_q012 (cap 1500s)
+08:31:46 end g77_d1_q012: STOPPED (t=1500s, 15.64 GB), peak 15.76 GB, 1503 s
+08:31:46 start g77_d1_q021 (cap 1500s)
+08:56:51 end g77_d1_q021: STOPPED (t=1501s, 18.94 GB), peak 18.94 GB, 1505 s
+08:56:51 start g77_d0_q021 (cap 1500s)
+09:22:04 end g77_d0_q021: STOPPED (t=1509s, 15.62 GB), peak 15.62 GB, 1513 s
+09:22:04 start pX3_psf (cap 600s)
+09:22:38 end pX3_psf: exited, peak 1.48 GB, 34 s
+09:22:38 QUEUE DONE C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/af90e0a1-bcff-4e8d-9a24-9aa4c52491cc/scratchpad/auto1203/qB7.txt

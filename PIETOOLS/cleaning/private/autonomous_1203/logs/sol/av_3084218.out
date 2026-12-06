@@ -1,0 +1,26 @@
+=== node sc035 job 3084218 cpus 32 tag g77_heavy started 2026-12-03T06:23:58-07:00
+Lmod has detected the following error: convertSh2MF script failed to produce 7
+blocks
+
+While processing the following module(s):
+    Module fullname  Module Filename
+    ---------------  ---------------
+    matlab/2025b     /packages/modulefiles/apps/matlab/2025b.lua
+module load failed; using the install path
+av_sol: tag g77_heavy, mosekopt /scratch/mpeet/pietools/solvers/mosek/11.0/toolbox/r2019b/mosekopt.mexa64, 32 threads
+### av_one g77_heavy (03-Dec-2026 06:24:42): id 77, PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged
+### tree /scratch/mpeet/pietools/auto1203/ndopvar/PIETOOLS
+### mods: st = lpisettings('heavy');
+### flags: stability = 0;
+### file /scratch/mpeet/pietools/auto1203/ndopvar/PIETOOLS/PIETOOLS_examples/Examples_Library/2D/Hinf_Gain_Examples/PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged.m
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf₁(t,s₁,s₂)  <--  (∂/∂s₁)² (∂/∂s₂)²  x₁(t,s₁,s₂)
+   xf₂(t,s₁,s₂)  <--  (∂/∂s₁)² (∂/∂s₂)²  x₂(t,s₁,s₂)
+ - lpi_ineq: 327680 decision variables in the certificate (Gram blocks [512 128 128 128 128], sized from the operator); 329445 in the program.
+ - lpi_ineq: 14881300 decision variables in the certificate (Gram blocks [2562 1442 1442 1442 1442], sized from the operator); 15210745 in the program.
+Size: 15210746     63591
+ 
+[2026-12-03T09:23:58.038] error: *** JOB 3084218 ON sc035 CANCELLED AT 2026-12-03T09:23:58 DUE TO TIME LIMIT ***

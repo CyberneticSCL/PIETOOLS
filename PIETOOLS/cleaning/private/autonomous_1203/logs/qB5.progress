@@ -1,0 +1,6 @@
+07:34:42 QUEUE START C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/af90e0a1-bcff-4e8d-9a24-9aa4c52491cc/scratchpad/auto1203/qB5.txt
+07:34:42 start F50 (cap 1800s)
+07:52:46 end F50: exited, peak 9.28 GB, 1084 s
+07:52:46 start F80 (cap 1800s)
+08:06:13 end F80: exited, peak 13.93 GB, 807 s
+08:06:13 QUEUE DONE C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/af90e0a1-bcff-4e8d-9a24-9aa4c52491cc/scratchpad/auto1203/qB5.txt

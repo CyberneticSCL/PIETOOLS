@@ -1,0 +1,69 @@
+
+MOSEK Version 11.0.30 (Build date: 2025-11-17 21:19:36)
+Copyright (c) MOSEK ApS, Denmark WWW: mosek.com
+Platform: Windows/64-X86
+
+Open file 'C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/af90e0a1-bcff-4e8d-9a24-9aa4c52491cc/scratchpad/platedj/task/plate_asis.task'
+Reading started.
+Reading terminated. Time: 1.74
+
+Read summary
+  Type                     : CONIC (conic optimization problem)
+  Objective sense          : minimize
+  Scalar variables         : 4294        
+  Matrix variables         : 2           
+  Scalar constraints       : 256954      
+  Affine conic constraints : 0           
+  Disjunctive constraints  : 0           
+  Cones                    : 0           
+  Integers                 : 0           
+  Time                     : 1.7     
+
+Problem
+  Name                   :                 
+  Objective sense        : minimize        
+  Type                   : CONIC (conic optimization problem)
+  Constraints            : 256954          
+  Affine conic cons.     : 0               
+  Disjunctive cons.      : 0               
+  Cones                  : 0               
+  Scalar variables       : 4294            
+  Matrix variables       : 2 (scalarized: 7994619)
+  Integer variables      : 0               
+
+Optimizer started.
+Presolve started.
+Linear dependency checker started.
+Linear dependency checker terminated.
+Eliminator started.
+Freed constraints in eliminator : 209
+Eliminator terminated.
+Eliminator started.
+Freed constraints in eliminator : 0
+Eliminator terminated.
+Eliminator - tries                  : 2                 time                   : 0.00            
+Lin. dep.  - tries                  : 1                 time                   : 13.27           
+Lin. dep.  - primal attempts        : 1                 successes              : 1               
+Lin. dep.  - dual attempts          : 0                 successes              : 0               
+Lin. dep.  - primal deps.           : 9482              dual deps.             : 0               
+Presolve terminated. Time: 13.39   
+Optimizer terminated. Time: 224.04  
+
+
+Interior-point solution summary
+  Problem status  : UNKNOWN
+  Solution status : UNKNOWN
+  Primal.  obj: 0.0000000000e+00    nrm: 0e+00    Viol.  con: 2e-06    var: 0e+00    barvar: 0e+00  
+  Dual.    obj: 0.0000000000e+00    nrm: 0e+00    Viol.  con: 0e+00    var: 0e+00    barvar: 0e+00  
+
+Optimizer summary
+  Optimizer                 -                        time: 224.04  
+    Interior-point          - iterations : 0         time: 224.02  
+    Simplex                 - iterations : 0         time: 0.00    
+    Mixed integer           - relaxations: 0         time: 0.00    
+
+Open file 'C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/af90e0a1-bcff-4e8d-9a24-9aa4c52491cc/scratchpad/platedj/task/plate_asis.sol'
+Writing started.
+MOSEK warning 503 (MSK_RES_WRN_USING_GENERIC_NAMES): Generic names are used because a name is invalid.
+Writing terminated. Time: 3.85
+Return code - 1051  [MSK_RES_ERR_SPACE]

@@ -1,0 +1,128 @@
+=== node sc034 job 3079868 cpus 32 tag g77_dD2 started 2026-12-03T05:17:45-07:00
+Lmod has detected the following error: convertSh2MF script failed to produce 7
+blocks
+
+While processing the following module(s):
+    Module fullname  Module Filename
+    ---------------  ---------------
+    matlab/2025b     /packages/modulefiles/apps/matlab/2025b.lua
+module load failed; using the install path
+av_sol: tag g77_dD2, mosekopt /scratch/mpeet/pietools/solvers/mosek/11.0/toolbox/r2019b/mosekopt.mexa64, 32 threads
+### av_one g77_dD2 (03-Dec-2026 05:18:14): id 77, PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged
+### tree /scratch/mpeet/pietools/auto1203/ndopvar/PIETOOLS
+### mods: st.lpi.ineq.dD = 2;
+### flags: stability = 0;
+### file /scratch/mpeet/pietools/auto1203/ndopvar/PIETOOLS/PIETOOLS_examples/Examples_Library/2D/Hinf_Gain_Examples/PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged.m
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf₁(t,s₁,s₂)  <--  (∂/∂s₁)² (∂/∂s₂)²  x₁(t,s₁,s₂)
+   xf₂(t,s₁,s₂)  <--  (∂/∂s₁)² (∂/∂s₂)²  x₂(t,s₁,s₂)
+ - lpi_ineq: 81920 decision variables in the certificate (Gram blocks [128 128 128 128 128], sized from the operator); 82245 in the program.
+ - lpi_ineq: 517140 decision variables in the certificate (Gram blocks [642 162 162 162 162], sized from the operator); 599385 in the program.
+Size: 599386   22865
+ 
+
+MOSEK Version 11.0.30 (Build date: 2025-11-17 20:15:02)
+Copyright (c) MOSEK ApS, Denmark WWW: mosek.com
+Platform: Linux/64-X86
+
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #1 (nearly) zero elements are specified in sparse col '' (38) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #1 (nearly) zero elements are specified in sparse col '' (55) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #2 (nearly) zero elements are specified in sparse col '' (281) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #2 (nearly) zero elements are specified in sparse col '' (298) of matrix 'A'.
+Problem
+  Name                   :                 
+  Objective sense        : minimize        
+  Type                   : CONIC (conic optimization problem)
+  Constraints            : 22865           
+  Affine conic cons.     : 0               
+  Disjunctive cons.      : 0               
+  Cones                  : 0               
+  Scalar variables       : 325             
+  Matrix variables       : 11 (scalarized: 300496)
+  Integer variables      : 0               
+
+Optimizer started.
+Presolve started.
+Linear dependency checker started.
+Linear dependency checker terminated.
+Eliminator started.
+Freed constraints in eliminator : 80
+Eliminator terminated.
+Eliminator - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - tries                  : 1                 time                   : 0.01            
+Lin. dep.  - primal attempts        : 1                 successes              : 1               
+Lin. dep.  - dual attempts          : 0                 successes              : 0               
+Lin. dep.  - primal deps.           : 320               dual deps.             : 0               
+Presolve terminated. Time: 0.08    
+Optimizer  - threads                : 32              
+Optimizer  - solved problem         : the primal      
+Optimizer  - Constraints            : 21405           
+Optimizer  - Cones                  : 1               
+Optimizer  - Scalar variables       : 111               conic                  : 110             
+Optimizer  - Semi-definite variables: 10                scalarized             : 300495          
+Factor     - setup time             : 26.41           
+Factor     - dense det. time        : 10.65             GP order time          : 0.02            
+Factor     - nonzeros before factor : 1.22e+08          after factor           : 1.22e+08        
+Factor     - dense dim.             : 3                 flops                  : 1.24e+12        
+Factor     - GP saved nzs           : 2.70e+04          GP saved flops         : 3.89e+07        
+ITE PFEAS    DFEAS    GFEAS    PRSTATUS   POBJ              DOBJ              MU       TIME  
+0   3.8e+00  1.0e+00  1.0e+00  0.00e+00   0.000000000e+00   0.000000000e+00   1.0e+00  27.39 
+1   7.5e-01  2.0e-01  5.2e-02  2.41e+00   5.177575462e-02   4.204367633e-02   2.0e-01  36.44 
+2   1.3e-01  3.4e-02  4.0e-03  1.05e+00   6.056707733e-02   6.020081056e-02   3.4e-02  42.62 
+3   2.1e-02  5.5e-03  1.9e-04  9.41e-01   5.231024067e-02   5.101381305e-02   5.5e-03  50.98 
+4   1.7e-02  4.4e-03  1.4e-04  6.00e-01   5.340246456e-02   5.232157598e-02   4.4e-03  56.47 
+5   3.8e-03  1.0e-03  2.8e-05  5.09e-01   6.996894191e-02   6.992033539e-02   1.0e-03  63.15 
+6   1.3e-03  3.5e-04  8.4e-06  1.84e-01   1.018873305e-01   1.020457901e-01   3.5e-04  69.47 
+7   4.2e-04  1.1e-04  2.6e-06  2.01e-02   1.477826343e-01   1.480926853e-01   1.1e-04  75.47 
+8   1.4e-04  3.8e-05  8.3e-07  4.42e-02   2.017932299e-01   2.021306274e-01   3.8e-05  81.24 
+9   4.9e-05  1.3e-05  2.6e-07  1.54e-01   2.704589086e-01   2.707805343e-01   1.3e-05  86.81 
+10  3.4e-05  9.1e-06  1.6e-07  5.46e-01   2.969417236e-01   2.972053193e-01   9.1e-06  92.28 
+11  1.3e-05  3.5e-06  4.8e-08  5.09e-01   3.561318718e-01   3.562904565e-01   3.5e-06  103.06
+12  2.8e-06  7.3e-07  4.7e-09  6.52e-01   4.184224541e-01   4.184574187e-01   7.5e-07  109.98
+13  9.3e-07  2.4e-07  1.0e-09  8.73e-01   4.365318397e-01   4.365467069e-01   2.5e-07  116.04
+14  3.4e-07  8.7e-08  2.5e-10  8.47e-01   4.439081548e-01   4.439154053e-01   8.8e-08  121.09
+15  1.7e-07  3.8e-08  8.1e-11  8.44e-01   4.474618683e-01   4.474658764e-01   3.9e-08  133.47
+16  1.4e-07  1.9e-08  3.0e-11  8.14e-01   4.495229235e-01   4.495252212e-01   1.9e-08  139.39
+17  1.4e-07  1.9e-08  3.0e-11  8.14e-01   4.495229235e-01   4.495252212e-01   1.9e-08  147.11
+18  1.4e-07  1.9e-08  2.9e-11  9.97e-01   4.495492952e-01   4.495515465e-01   1.9e-08  153.67
+19  1.4e-07  1.8e-08  2.8e-11  9.97e-01   4.495558123e-01   4.495580521e-01   1.9e-08  160.21
+20  1.4e-07  1.9e-08  2.8e-11  9.97e-01   4.495590612e-01   4.495612953e-01   1.8e-08  167.08
+21  1.4e-07  1.9e-08  2.8e-11  9.97e-01   4.495606833e-01   4.495629145e-01   1.8e-08  173.97
+22  1.4e-07  1.9e-08  2.8e-11  9.97e-01   4.495608859e-01   4.495631168e-01   1.8e-08  181.20
+23  1.4e-07  1.9e-08  2.8e-11  9.97e-01   4.495609872e-01   4.495632179e-01   1.8e-08  188.37
+24  1.4e-07  2.0e-08  2.8e-11  9.97e-01   4.495609888e-01   4.495632195e-01   1.8e-08  196.28
+25  1.4e-07  2.0e-08  2.8e-11  9.97e-01   4.495609888e-01   4.495632195e-01   1.8e-08  204.20
+Optimizer terminated. Time: 212.31  
+
+
+Interior-point solution summary
+  Problem status  : PRIMAL_AND_DUAL_FEASIBLE
+  Solution status : OPTIMAL
+  Primal.  obj: 4.4956098880e-01    nrm: 8e+00    Viol.  con: 3e-05    var: 0e+00    barvar: 0e+00  
+  Dual.    obj: 4.4956321948e-01    nrm: 2e+03    Viol.  con: 0e+00    var: 2e-07    barvar: 3e-07  
+Optimizer summary
+  Optimizer                 -                        time: 212.31  
+    Interior-point          - iterations : 26        time: 212.31  
+    Simplex                 - iterations : 0         time: 0.00    
+    Mixed integer           - relaxations: 0         time: 0.00    
+
+ 
+Residual norm: 5.484e-05
+ 
+       cpusec: 212.3096
+         iter: 26
+    feasratio: 0.9967
+         dinf: 0
+         pinf: 0
+       numerr: 0
+       relres: 1.0968e-04
+          eta: 3.2658e-06
+
+  [Hinf_gain Q] dw 0: optimal, residual 1.1e-04, eta 3.3e-06, objective 0.22478049, 599385 decision variables, 22865 rows, build 7.4 s, solve 213.9 s
+  [Hinf_gain Q] optimal: gamma 0.22478049 (certified upper bound: 1); numerical lower bound NaN at omega NaN; gap NaN; dual alignment NaN
+The upper bound on the H-infty norm has been saved as "Hinf_gain" (certificate and witness in "info_Hinf_gain").
+##### g77_dD2 (77) Hinf_gain Q: optimal, eta 3.27e-06 -> refused; value 0.22478049; 599385 variables, 22865 rows; 226.6 s 
+=== matlab exit 0 finished 2026-12-03T05:22:04-07:00

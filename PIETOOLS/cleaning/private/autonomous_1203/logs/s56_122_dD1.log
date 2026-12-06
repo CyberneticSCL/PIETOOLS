@@ -1,0 +1,24 @@
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath (line 96)
+In pietools_path_update (line 43)
+In run (line 112)
+In av_one (line 24)] 
+### av_one s56_122_dD1 (03-Dec-2026 06:22:57): id 56, PIETOOLS_PDE_Ex_2D_Delayed_Heat_Eq_Fridman
+### tree C:\Users\mpeet\AppData\Local\Temp\claude\363c499c6332a503\af90e0a1-bcff-4e8d-9a24-9aa4c52491cc\scratchpad\platedj\ndopvar\PIETOOLS
+### mods: st.sop.deg_Q{3} = [1 2 2]; st.lpi.ineq.dD = 1; st.lpi.ineq.cap_inc = 'auto';
+### flags: 
+### file C:\Users\mpeet\AppData\Local\Temp\claude\363c499c6332a503\af90e0a1-bcff-4e8d-9a24-9aa4c52491cc\scratchpad\platedj\ndopvar\PIETOOLS\PIETOOLS_examples\Examples_Library\Mixed_Domain_Examples\PIETOOLS_PDE_Ex_2D_Delayed_Heat_Eq_Fridman.m
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf₁(t,s₁,s₂)    <--          (∂/∂s₁)² (∂/∂s₂)²   x₁(t,s₁,s₂)
+   xf₂(t,s₁,s₂,s₃)  <--  (∂/∂s₁)² (∂/∂s₂)² (∂/∂s₃)  x₂(t,s₁,s₂,s₃)
+ - lpi_ineq: 1455552 decision variables in the certificate (Gram blocks [456 456 456 456 456 456 456], sized from the operator); 1465552 in the program.
+ - lpi_ineq: 2690800 decision variables in the certificate (Gram blocks [620 620 620 620 620 620 620], sized from the operator); 4156352 in the program.
+Size: 4156352   130614
+ 
+SDP: At 130614 x 4156352, nnz 24757281, norm(b) 1.000e+00, nnz(b) 494, K.f 10000, K.l 0, K.s [456  456  456  456  456  456  456  620  620  620  620  620  620  620]
+ROWS touching each PSD block: [13206  16638  16638  16638  16638  13206  18969  14504  18290  18330  18290  18330  20378  21063]; touching both: 0; only free variables: 76066; touching free variables: 106858
+##### s56_122_dD1 (56)  : stopped, eta NaN -> refused; value NaN; NaN variables, NaN rows; 58.2 s Stopped before the solver (shadow Sedumi2Mosek).

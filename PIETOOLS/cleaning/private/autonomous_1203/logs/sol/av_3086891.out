@@ -1,0 +1,26 @@
+=== node sc029 job 3086891 cpus 32 tag x56_133 started 2026-12-03T07:43:57-07:00
+Lmod has detected the following error: convertSh2MF script failed to produce 7
+blocks
+
+While processing the following module(s):
+    Module fullname  Module Filename
+    ---------------  ---------------
+    matlab/2025b     /packages/modulefiles/apps/matlab/2025b.lua
+module load failed; using the install path
+av_sol: tag x56_133, mosekopt /scratch/mpeet/pietools/solvers/mosek/11.0/toolbox/r2019b/mosekopt.mexa64, 32 threads
+### av_one x56_133 (03-Dec-2026 07:44:16): id 56, PIETOOLS_PDE_Ex_2D_Delayed_Heat_Eq_Fridman
+### tree /scratch/mpeet/pietools/auto1203/ndopvar/PIETOOLS
+### mods: st.sop.deg_Q{3} = [1 3 3]; st.lpi.ineq.dD = 1; st.lpi.ineq.cap_inc = 'auto';
+### flags: 
+### file /scratch/mpeet/pietools/auto1203/ndopvar/PIETOOLS/PIETOOLS_examples/Examples_Library/Mixed_Domain_Examples/PIETOOLS_PDE_Ex_2D_Delayed_Heat_Eq_Fridman.m
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf₁(t,s₁,s₂)    <--          (∂/∂s₁)² (∂/∂s₂)²   x₁(t,s₁,s₂)
+   xf₂(t,s₁,s₂,s₃)  <--  (∂/∂s₁)² (∂/∂s₂)² (∂/∂s₃)  x₂(t,s₁,s₂,s₃)
+ - lpi_ineq: 9879408 decision variables in the certificate (Gram blocks [1188 1188 1188 1188 1188 1188 1188], sized from the operator); 9924492 in the program.
+ - lpi_ineq: 16003008 decision variables in the certificate (Gram blocks [1512 1512 1512 1512 1512 1512 1512], sized from the operator); 25927500 in the program.
+Size: 25927500    445000
+ 
+[2026-12-03T08:00:46.144] error: *** JOB 3086891 ON sc029 CANCELLED AT 2026-12-03T08:00:46 DUE to SIGNAL Terminated ***

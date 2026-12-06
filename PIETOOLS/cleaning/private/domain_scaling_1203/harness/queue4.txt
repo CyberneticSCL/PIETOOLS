@@ -1,0 +1,2 @@
+# Queue 4 (12/03 04:21): the rows of A x = b behind eta (1-D, 5 solves, est. 1 min)
+E1	ds_etarows('C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/906c87b6-4f12-4ca7-b0f8-23618a346680/scratchpad/head_c4557f5e/PIETOOLS')

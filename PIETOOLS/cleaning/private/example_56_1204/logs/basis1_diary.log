@@ -1,0 +1,118 @@
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath (line 96)
+In pietools_path_update (line 43)
+In run (line 112)
+In t56_basis (line 14)] 
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf₁(t,s₁)     <--                     x₁(t,s₁)
+   xf₂(t,s₁,s₂)  <--           (∂/∂s₂)  x₂(t,s₁,s₂)
+ - lpi_ineq: 15716 decision variables in the certificate (Gram blocks [104 35 35 35 35], sized from the operator); 16216 in the program.
+=== nv 2, P inequality: vars {s2,s3}, cap [], D [2  2], w [1  1], Dmin [2  2], Dmax [2  5], Mdeg [1 -1], cap_inc [1  4], N [104   35   35   35   35]
+  space 1 deg: int=[1  0] mult=[2  0] cap_inc=[1  4]; include [1;2;3]
+  space 2 deg: int=[1  1] mult=[2  2] cap_inc=[1  4]; include [1 2;2 2;3 2;1 3;2 3;3 3]
+  basis  1: space 1 alpha [1  0]     2 monomials, max exponents [1  0  0]
+  basis  2: space 1 alpha [2  0]     3 monomials, max exponents [1  0  1]
+  basis  3: space 1 alpha [3  0]     3 monomials, max exponents [1  0  1]
+  basis  4: space 2 alpha [1  2]    12 monomials, max exponents [1  1  0  2]
+  basis  5: space 2 alpha [2  2]    18 monomials, max exponents [1  1  1  2]
+  basis  6: space 2 alpha [3  2]    18 monomials, max exponents [1  1  1  2]
+  basis  7: space 2 alpha [1  3]    12 monomials, max exponents [1  1  0  2]
+  basis  8: space 2 alpha [2  3]    18 monomials, max exponents [1  1  1  2]
+  basis  9: space 2 alpha [3  3]    18 monomials, max exponents [1  1  1  2]
+ - lpi_ineq: 8784 decision variables in the certificate (Gram blocks [72 30 30 30 30], sized from the operator); 9284 in the program.
+=== nv 2, D inequality: vars {s2,s3}, cap [], D [2  2], w [1  1], Dmin [2  2], Dmax [2  2], Mdeg [1  1], cap_inc [1  1], N [72  30  30  30  30]
+  space 1 deg: int=[1  0] mult=[2  0] cap_inc=[1  1]; include [1;2;3]
+  space 2 deg: int=[1  1] mult=[2  2] cap_inc=[1  1]; include [1 1;2 1;3 1;1 2;2 2;3 2;1 3;2 3;3 3]
+  basis  1: space 1 alpha [1  0]     2 monomials, max exponents [1  0  0]
+  basis  2: space 1 alpha [2  0]     3 monomials, max exponents [1  0  1]
+  basis  3: space 1 alpha [3  0]     3 monomials, max exponents [1  0  1]
+  basis  4: space 2 alpha [1  1]     4 monomials, max exponents [1  1  0  0]
+  basis  5: space 2 alpha [2  1]     6 monomials, max exponents [1  1  1  0]
+  basis  6: space 2 alpha [3  1]     6 monomials, max exponents [1  1  1  0]
+  basis  7: space 2 alpha [1  2]     6 monomials, max exponents [1  1  0  1]
+  basis  8: space 2 alpha [2  2]     9 monomials, max exponents [1  1  1  1]
+  basis  9: space 2 alpha [3  2]     9 monomials, max exponents [1  1  1  1]
+  basis 10: space 2 alpha [1  3]     6 monomials, max exponents [1  1  0  1]
+  basis 11: space 2 alpha [2  3]     9 monomials, max exponents [1  1  1  1]
+  basis 12: space 2 alpha [3  3]     9 monomials, max exponents [1  1  1  1]
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf₁(t,s₁,s₂)    <--                              x₁(t,s₁,s₂)
+   xf₂(t,s₁,s₂,s₃)  <--                    (∂/∂s₃)  x₂(t,s₁,s₂,s₃)
+ - lpi_ineq: 47068 decision variables in the certificate (Gram blocks [82 82 82 82 82 82 82], sized from the operator); 57068 in the program.
+=== nv 3, P inequality: vars {s1,s2,s3}, cap [0  0  0], D [2  2  2], w [1  1  1], Dmin [2  2  2], Dmax [2  2  5], Mdeg [1  1 -1], cap_inc [1  1  4], N [82  82  82  82  82  82  82]
+  space 1 deg: int=[1  1  0] mult=[2  2  0] cap_inc=[1  1  4]; include [1 1;2 1;3 1;1 2;2 2;3 2;1 3;2 3;3 3]
+  space 2 deg: int=[1  1  1] mult=[2  2  2] cap_inc=[1  1  4] subset=[0  1  1  2  1  2  2  3  2  0  3  1  3  1  4  2  2  3  0  1  3  4  1  2  4  2  2  0  5  3  3  1  2  3  3  4  0  1  1  2  4  2  5  3  2  0  3  1  4  5  2  3  2  3  0  1  6  4  4  2  4  2  2  0]; include [1 1 2;2 1 2;3 1 2;1 2 2;2 2 2;3 2 2;1 3 2;2 3 2;3 3 2;1 1 3;2 1 3;3 1 3;1 2 3;2 2 3;3 2 3;1 3 3;2 3 3;3 3 3]
+  basis  1: space 1 alpha [1  1  0]     4 monomials, max exponents [1  1  0  0  0]
+  basis  2: space 1 alpha [2  1  0]     6 monomials, max exponents [1  1  0  1  0]
+  basis  3: space 1 alpha [3  1  0]     6 monomials, max exponents [1  1  0  1  0]
+  basis  4: space 1 alpha [1  2  0]     6 monomials, max exponents [1  1  0  0  1]
+  basis  5: space 1 alpha [2  2  0]     9 monomials, max exponents [1  1  0  1  1]
+  basis  6: space 1 alpha [3  2  0]     9 monomials, max exponents [1  1  0  1  1]
+  basis  7: space 1 alpha [1  3  0]     6 monomials, max exponents [1  1  0  0  1]
+  basis  8: space 1 alpha [2  3  0]     9 monomials, max exponents [1  1  0  1  1]
+  basis  9: space 1 alpha [3  3  0]     9 monomials, max exponents [1  1  0  1  1]
+  basis 10: space 2 alpha [1  1  2]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 11: space 2 alpha [2  1  2]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 12: space 2 alpha [3  1  2]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 13: space 2 alpha [1  2  2]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 14: space 2 alpha [2  2  2]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 15: space 2 alpha [3  2  2]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 16: space 2 alpha [1  3  2]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 17: space 2 alpha [2  3  2]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 18: space 2 alpha [3  3  2]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 19: space 2 alpha [1  1  3]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 20: space 2 alpha [2  1  3]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 21: space 2 alpha [3  1  3]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 22: space 2 alpha [1  2  3]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 23: space 2 alpha [2  2  3]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 24: space 2 alpha [3  2  3]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 25: space 2 alpha [1  3  3]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 26: space 2 alpha [2  3  3]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 27: space 2 alpha [3  3  3]     1 monomials, max exponents [0  0  0  0  0  0]
+ - lpi_ineq: 57967 decision variables in the certificate (Gram blocks [91 91 91 91 91 91 91], sized from the operator); 67967 in the program.
+=== nv 3, D inequality: vars {s1,s2,s3}, cap [0  0  0], D [2  2  2], w [1  1  1], Dmin [2  2  2], Dmax [2  2  2], Mdeg [1  1  1], cap_inc [1  1  1], N [91  91  91  91  91  91  91]
+  space 1 deg: int=[1  1  0] mult=[2  2  0] cap_inc=[1  1  1]; include [1 1;2 1;3 1;1 2;2 2;3 2;1 3;2 3;3 3]
+  space 2 deg: int=[1  1  1] mult=[2  2  2] cap_inc=[1  1  1] subset=[0  1  1  2  1  2  2  3  2  0  3  1  3  1  4  2  2  3  0  1  3  4  1  2  4  2  2  0  5  3  3  1  2  3  3  4  0  1  1  2  4  2  5  3  2  0  3  1  4  5  2  3  2  3  0  1  6  4  4  2  4  2  2  0]; include [1 1 1;2 1 1;3 1 1;1 2 1;2 2 1;3 2 1;1 3 1;2 3 1;3 3 1;1 1 2;2 1 2;3 1 2;1 2 2;2 2 2;3 2 2;1 3 2;2 3 2;3 3 2;1 1 3;2 1 3;3 1 3;1 2 3;2 2 3;3 2 3;1 3 3;2 3 3;3 3 3]
+  basis  1: space 1 alpha [1  1  0]     4 monomials, max exponents [1  1  0  0  0]
+  basis  2: space 1 alpha [2  1  0]     6 monomials, max exponents [1  1  0  1  0]
+  basis  3: space 1 alpha [3  1  0]     6 monomials, max exponents [1  1  0  1  0]
+  basis  4: space 1 alpha [1  2  0]     6 monomials, max exponents [1  1  0  0  1]
+  basis  5: space 1 alpha [2  2  0]     9 monomials, max exponents [1  1  0  1  1]
+  basis  6: space 1 alpha [3  2  0]     9 monomials, max exponents [1  1  0  1  1]
+  basis  7: space 1 alpha [1  3  0]     6 monomials, max exponents [1  1  0  0  1]
+  basis  8: space 1 alpha [2  3  0]     9 monomials, max exponents [1  1  0  1  1]
+  basis  9: space 1 alpha [3  3  0]     9 monomials, max exponents [1  1  0  1  1]
+  basis 10: space 2 alpha [1  1  1]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 11: space 2 alpha [2  1  1]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 12: space 2 alpha [3  1  1]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 13: space 2 alpha [1  2  1]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 14: space 2 alpha [2  2  1]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 15: space 2 alpha [3  2  1]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 16: space 2 alpha [1  3  1]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 17: space 2 alpha [2  3  1]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 18: space 2 alpha [3  3  1]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 19: space 2 alpha [1  1  2]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 20: space 2 alpha [2  1  2]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 21: space 2 alpha [3  1  2]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 22: space 2 alpha [1  2  2]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 23: space 2 alpha [2  2  2]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 24: space 2 alpha [3  2  2]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 25: space 2 alpha [1  3  2]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 26: space 2 alpha [2  3  2]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 27: space 2 alpha [3  3  2]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 28: space 2 alpha [1  1  3]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 29: space 2 alpha [2  1  3]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 30: space 2 alpha [3  1  3]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 31: space 2 alpha [1  2  3]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 32: space 2 alpha [2  2  3]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 33: space 2 alpha [3  2  3]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 34: space 2 alpha [1  3  3]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 35: space 2 alpha [2  3  3]     1 monomials, max exponents [0  0  0  0  0  0]
+  basis 36: space 2 alpha [3  3  3]     1 monomials, max exponents [0  0  0  0  0  0]

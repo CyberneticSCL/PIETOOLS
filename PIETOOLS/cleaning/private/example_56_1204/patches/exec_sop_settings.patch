@@ -1,0 +1,22 @@
+--- a/PIETOOLS/executives/utility_functions/exec_sop_settings.m	2026-12-04 03:15:16.480941600 -0700
++++ b/PIETOOLS/executives/utility_functions/exec_sop_settings.m	2026-12-04 03:16:48.765359900 -0700
+@@ -75,6 +75,11 @@
+ %             raise_Q     char, 'slack' (default), 'deg' or 'both': what a
+ %                         raise of the stability form 'Q' adds, the weight
+ %                         of the slacks, the first entry of deg_Q, or both;
++%             cap_Q       logical (default false): with cap_delta set, the   % MMP, 12/04/2026
++%                         slack caps of the stability form 'Q' are at least  % MMP, 12/04/2026
++%                         the integral degree of deg_Q plus cap_delta in     % MMP, 12/04/2026
++%                         each direction where T integrates (a delay or      % MMP, 12/04/2026
++%                         transport direction has degree 0 in T, cap 0);     % MMP, 12/04/2026
+ %           lpi       'struct' with fields pos and var, the positive and
+ %                     free operators of the LPIs (default those of the
+ %                     'light' tier).
+@@ -127,6 +132,7 @@
+            'N_cheb',24,'nfreq',240,'keepdual',true,'verbose',true, ...
+            'dw_feas',[],'max_raise_feas',[],'eppos_stab',[],'cap_delta',[], ...
+            'deg_Q',[],'max_raise_Q',[],'raise_Q','slack');
++d.cap_Q = false;    % the opt-in slack caps of the form Q (header)          % MMP, 12/04/2026
+ % Check ST
+ if ~isstruct(st),   error('exec_sop_settings:st','ST should be a settings struct (lpisettings).');   end
+ % Stock-format fields: an error naming the replacement

@@ -1,0 +1,43 @@
+## lpivar_2d                                            master\PIETOOLS\lpi_programming\2D\lpivar_2d.m
+## poslpivar_2d                                         master\PIETOOLS\lpi_programming\2D\poslpivar_2d.m
+## lpi_eq_2d                                            master\PIETOOLS\lpi_programming\2D\lpi_eq_2d.m
+## get_eq_opts_2D                                       master\PIETOOLS\executives\utility_functions\get_eq_opts_2D.m
+## lpiprogram                                           master\PIETOOLS\lpi_programming\lpiprogram.m
+## lpisolve                                             master\PIETOOLS\lpi_programming\lpisolve.m
+## sossolve                                             master\PIETOOLS\SOSTOOLS400\sossolve.m
+## pde_var                                              master\PIETOOLS\converters\pde_var.m
+## opvar2d                                              master\PIETOOLS\opvar\2D\@opvar2d\opvar2d.m
+## dopvar2d                                             master\PIETOOLS\opvar\2D\@dopvar2d\dopvar2d.m
+## dpvar                                                master\PIETOOLS\SOSTOOLS400\dpvar\@dpvar\dpvar.m
+## Sedumi2Mosek                                         master\PIETOOLS\SOSTOOLS400\internal\processing\Sedumi2Mosek.m
+## settings_PIETOOLS_stripped_2D_PIE2PDE_PlateEq_Top    dj\settings_PIETOOLS_stripped_2D_PIE2PDE_PlateEq_Top.m
+## PIETOOLS_PIE2PDE_stability_2D_Top                    dj\PIETOOLS_PIE2PDE_stability_2D_Top.m
+## PlateEq_PIE2PDE                                      dj\PlateEq_PIE2PDE.m
+## lpivar_2d_new                                        dj\lpivar_2d_new.m
+## lpi_ineq_2d_alt                                      dj\lpi_ineq_2d_alt.m
+## degbalance_alt                                       dj\degbalance_alt.m
+## mosekopt C:\Program Files\Mosek\11.0\toolbox\r2019b\mosekopt.mexw64
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 4 boundary conditions: 
+ F₁(t,s2) = 0,   of size 1;
+ F₂(t,s2) = 0,   of size 1;
+ F₃(t,s1) = 0,   of size 1;
+ F₄(t,s1) = 0,   of size 1;
+
+ --- Reordering the state components to allow for representation as PIE ---
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   x(t,s₁,s₂)   <--  (∂/∂s₁)² (∂/∂s₂)²  x(t,s₁,s₂)
+
+ --- Conversion to PIE was successful --- 
+SYMDEMO heat_ineq: mode lpi_ineq, LF_use_ineq 1, use_lpi_ineq 1
+ === Executing primal stability test === 
+ - Parameterizing a coercive Lyapunov functional with respect to the PDE state
+ - Computing the Lie derivative of the Lyapunov functional along the PIE
+ - Enforcing the Negativity Constraint
+   - Using lpi_ineq...

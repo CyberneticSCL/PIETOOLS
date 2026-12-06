@@ -1,0 +1,4 @@
+10:16:28 QUEUE START C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/af90e0a1-bcff-4e8d-9a24-9aa4c52491cc/scratchpad/auto1203/qB10.txt
+10:16:28 start g77_tolB (cap 1500s)
+10:41:41 end g77_tolB: STOPPED (t=1507s, 16.58 GB), peak 21.08 GB, 1514 s
+10:41:42 QUEUE DONE C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/af90e0a1-bcff-4e8d-9a24-9aa4c52491cc/scratchpad/auto1203/qB10.txt

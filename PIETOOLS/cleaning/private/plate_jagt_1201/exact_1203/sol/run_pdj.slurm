@@ -1,12 +1,14 @@
 #!/bin/bash
 #SBATCH --job-name=pdj
-#SBATCH --partition=public
+#SBATCH --partition=highmem
 #SBATCH --cpus-per-task=64
-#SBATCH --mem=384G
+#SBATCH --mem=600G
 #SBATCH --time=3-00:00:00
 #SBATCH --output=/scratch/mpeet/pietools/platedj/logs/%x_%j.out
 # The clamped plate of D. Jagt on origin/master (12/03/2026):
 #   sbatch --export=ALL,PDJ_LABEL=<label> run_pdj.slurm
+# 12/03 16:20: highmem, 600G (was public, 384G): the Schur complement of the
+# as-written program, scaled from 76 GiB at m 117k (12/01), is 172-345 GiB.
 set -u
 echo "=== node $(hostname) job $SLURM_JOB_ID cpus $SLURM_CPUS_PER_TASK label ${PDJ_LABEL:-unset} started $(date -Is)"
 module purge

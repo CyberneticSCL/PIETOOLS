@@ -1,0 +1,52 @@
+04:57:58 QUEUE START C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/af90e0a1-bcff-4e8d-9a24-9aa4c52491cc/scratchpad/auto1203/qA.txt
+04:57:58 start d43_112 (cap 600s)
+04:58:32 end d43_112: exited, peak 1.91 GB, 34 s
+04:58:32 start d43_121 (cap 600s)
+04:59:17 end d43_121: exited, peak 2.4 GB, 45 s
+04:59:17 start d43_022 (cap 600s)
+05:00:47 end d43_022: exited, peak 3.46 GB, 90 s
+05:00:47 start d43_012 (cap 600s)
+05:01:20 end d43_012: exited, peak 1.87 GB, 33 s
+05:01:20 start d43_021 (cap 600s)
+05:02:05 end d43_021: exited, peak 2.32 GB, 45 s
+05:02:05 start g80_base (cap 900s)
+05:03:58 end g80_base: exited, peak 5.17 GB, 113 s
+05:03:58 start g80_dD0 (cap 900s)
+05:06:04 end g80_dD0: exited, peak 5.06 GB, 126 s
+05:06:04 start g80_dD2 (cap 1140s)
+05:14:52 end g80_dD2: exited, peak 10.09 GB, 528 s
+05:14:52 start g80_q011 (cap 900s)
+05:16:26 end g80_q011: exited, peak 5.17 GB, 93 s
+05:16:26 start g80_psn (cap 900s)
+05:30:59 end g80_psn: exited, peak 9.88 GB, 873 s
+05:30:59 start g80_psf (cap 900s)
+05:32:55 end g80_psf: exited, peak 5.22 GB, 116 s
+05:32:55 start g80_dwQ1 (cap 1140s)
+05:35:03 end g80_dwQ1: exited, peak 5.31 GB, 128 s
+05:35:03 start g80_heavy (cap 1800s)
+05:43:34 end g80_heavy: exited, peak 9 GB, 511 s
+05:43:34 start h50_base (cap 900s)
+05:45:52 end h50_base: exited, peak 3.88 GB, 138 s
+05:45:52 start h50_o (cap 900s)
+05:51:39 end h50_o: exited, peak 8.51 GB, 347 s
+05:51:39 start h50_dD1 (cap 1500s)
+06:11:20 end h50_dD1: exited, peak 9.27 GB, 1181 s
+06:11:20 start h50_o_dD1 (cap 1500s)
+06:36:24 end h50_o_dD1: STOPPED (t=1502s, 8.95 GB), peak 18.72 GB, 1504 s
+06:36:24 start h50_psn (cap 900s)
+06:42:18 end h50_psn: exited, peak 5.06 GB, 354 s
+06:42:18 start h50_dwP1 (cap 1500s)
+06:44:45 end h50_dwP1: exited, peak 4.59 GB, 148 s
+06:44:46 start h50_heavy (cap 1800s)
+07:10:07 end h50_heavy: exited, peak 12.12 GB, 1521 s
+07:10:07 start h50_strip (cap 900s)
+07:11:25 end h50_strip: exited, peak 4.37 GB, 78 s
+07:11:25 start p44_psf (cap 600s)
+07:11:58 end p44_psf: exited, peak 1.7 GB, 33 s
+07:11:58 start p44_heavy0 (cap 900s)
+07:12:31 end p44_heavy0: exited, peak 1.66 GB, 33 s
+07:12:31 start pX3_psf (cap 600s)
+07:12:42 end pX3_psf: exited, peak 0 GB, 11 s
+07:12:42 start f80_dD2 (cap 1500s)
+07:27:11 end f80_dD2: exited, peak 13.95 GB, 869 s
+07:27:11 QUEUE DONE C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/af90e0a1-bcff-4e8d-9a24-9aa4c52491cc/scratchpad/auto1203/qA.txt

@@ -1,0 +1,27 @@
+diff --git a/PIETOOLS_examples/Examples_Library/2D/PIETOOLS_PDDE_Ex.m b/PIETOOLS_examples/Examples_Library/2D/PIETOOLS_PDDE_Ex.m
+index 8b73dc0..9d8c052 100644
+--- a/PIETOOLS_examples/Examples_Library/2D/PIETOOLS_PDDE_Ex.m
++++ b/PIETOOLS_examples/Examples_Library/2D/PIETOOLS_PDDE_Ex.m
+@@ -60,6 +60,8 @@ function [PDE_t,st] = PIETOOLS_PDDE_Ex(GUI,params)                          % MM
+ %   stability condition, which fails for this system in two variables,
+ %   so it is infeasible at every setting tried.
+ % function [PDE_t] = PIETOOLS_PDDE_Ex(GUI,params)                           % MMP, 11/21/2026 (was)
++% MMP, 12/03/2026: slack lift degree dD = 1 in place of 0, with which the
++%   H2 norm test certifies; memory estimate of these settings.
+ 
+ % Determine the location of this example file <-- DO NOT MOVE THE FILE
+ loc = mfilename('fullpath');
+@@ -106,9 +108,11 @@ output=y==int(x1,s1,[0,pi]);
+ PDE_t=[PDE1;PDE2;PDE3;BC1;BC2;BC3;BC4;output];
+ 
+ % Example-specific settings                                                 % MMP, 11/21/2026
+-% (light tier; slack lift degree at its minimum Dmin)
++% (light tier; slack lift degree Dmin + 1)                                  % MMP, 12/03/2026
++% Estimated memory requirement: about 9 GB.                                 % MMP, 12/03/2026
+ st = lpisettings('light');                                                  % MMP, 11/21/2026
+-st.lpi.ineq.dD = 0;                                                         % MMP, 11/21/2026
++% st.lpi.ineq.dD = 0;                                                       % MMP, 12/03/2026 (was)
++st.lpi.ineq.dD = 1;                                                         % MMP, 12/03/2026
+ 
+ 
+ % No GUI representation of this system

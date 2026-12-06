@@ -1,0 +1,124 @@
+=== node sc030 job 3092630 cpus 32 tag t56_casc122 started 2026-12-03T11:34:54-07:00
+Lmod has detected the following error: convertSh2MF script failed to produce 7
+blocks
+
+While processing the following module(s):
+    Module fullname  Module Filename
+    ---------------  ---------------
+    matlab/2025b     /packages/modulefiles/apps/matlab/2025b.lua
+module load failed; using the install path
+av_sol: tag t56_casc122, mosekopt /scratch/mpeet/pietools/solvers/mosek/11.0/toolbox/r2019b/mosekopt.mexa64, 32 threads
+### av_one t56_casc122 (03-Dec-2026 11:35:42): id 56, e56_casc
+### tree /scratch/mpeet/pietools/auto1203/ndopvar/PIETOOLS
+### mods: st.sop.deg_Q{3} = [1 2 2]; st.lpi.ineq.dD = 1;
+### flags: 
+### file /scratch/mpeet/pietools/auto1203/e56_casc.m
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf₁(t,s₁,s₂)    <--          (∂/∂s₁)² (∂/∂s₂)²   x₁(t,s₁,s₂)
+   xf₂(t,s₁,s₂,s₃)  <--  (∂/∂s₁)² (∂/∂s₂)² (∂/∂s₃)  x₂(t,s₁,s₂,s₃)
+ - lpi_ineq: 1455552 decision variables in the certificate (Gram blocks [456 456 456 456 456 456 456], sized from the operator); 1465552 in the program.
+ - lpi_ineq: 2690800 decision variables in the certificate (Gram blocks [620 620 620 620 620 620 620], sized from the operator); 4156352 in the program.
+Size: 4156352   130614
+ 
+
+MOSEK Version 11.0.30 (Build date: 2025-11-17 20:15:02)
+Copyright (c) MOSEK ApS, Denmark WWW: mosek.com
+Platform: Linux/64-X86
+
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #1 (nearly) zero elements are specified in sparse col '' (167) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #1 (nearly) zero elements are specified in sparse col '' (171) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #1 (nearly) zero elements are specified in sparse col '' (250) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #1 (nearly) zero elements are specified in sparse col '' (254) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #1 (nearly) zero elements are specified in sparse col '' (1534) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #1 (nearly) zero elements are specified in sparse col '' (1535) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #1 (nearly) zero elements are specified in sparse col '' (1542) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #1 (nearly) zero elements are specified in sparse col '' (1543) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #1 (nearly) zero elements are specified in sparse col '' (1700) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #1 (nearly) zero elements are specified in sparse col '' (1701) of matrix 'A'.
+Warning number 710 is disabled.
+Problem
+  Name                   :                 
+  Objective sense        : minimize        
+  Type                   : CONIC (conic optimization problem)
+  Constraints            : 130614          
+  Affine conic cons.     : 0               
+  Disjunctive cons.      : 0               
+  Cones                  : 0               
+  Scalar variables       : 10000           
+  Matrix variables       : 14 (scalarized: 2076942)
+  Integer variables      : 0               
+
+Optimizer started.
+Presolve started.
+Linear dependency checker started.
+Linear dependency checker terminated.
+Eliminator started.
+Freed constraints in eliminator : 805
+Eliminator terminated.
+Eliminator started.
+Freed constraints in eliminator : 63
+Eliminator terminated.
+Eliminator - tries                  : 2                 time                   : 0.00            
+Lin. dep.  - tries                  : 1                 time                   : 1.03            
+Lin. dep.  - primal attempts        : 1                 successes              : 1               
+Lin. dep.  - dual attempts          : 0                 successes              : 0               
+Lin. dep.  - primal deps.           : 7997              dual deps.             : 0               
+Presolve terminated. Time: 1.21    
+Optimizer  - threads                : 32              
+Optimizer  - solved problem         : the primal      
+Optimizer  - Constraints            : 56413           
+Optimizer  - Cones                  : 1               
+Optimizer  - Scalar variables       : 2078              conic                  : 2078            
+Optimizer  - Semi-definite variables: 14                scalarized             : 2076942         
+Factor     - setup time             : 167.04          
+Factor     - dense det. time        : 44.46             GP order time          : 0.06            
+Factor     - nonzeros before factor : 6.75e+08          after factor           : 6.75e+08        
+Factor     - dense dim.             : 0                 flops                  : 1.24e+13        
+ITE PFEAS    DFEAS    GFEAS    PRSTATUS   POBJ              DOBJ              MU       TIME  
+0   5.7e+00  1.0e+00  1.0e+00  0.00e+00   0.000000000e+00   0.000000000e+00   1.0e+00  182.79
+1   1.7e+00  2.9e-01  1.7e-01  9.59e-01   0.000000000e+00   1.568582312e-02   2.9e-01  277.05
+2   6.4e-01  1.1e-01  4.1e-02  9.25e-01   0.000000000e+00   7.887653514e-03   1.1e-01  326.85
+3   1.2e-01  2.1e-02  3.3e-03  9.52e-01   0.000000000e+00   1.746573838e-03   2.1e-02  383.57
+4   2.3e-02  4.1e-03  2.9e-04  9.89e-01   0.000000000e+00   4.346727171e-04   4.1e-03  440.36
+5   4.9e-03  8.6e-04  2.9e-05  9.79e-01   0.000000000e+00   1.194495808e-04   8.6e-04  537.77
+6   8.7e-04  1.5e-04  2.2e-06  9.72e-01   0.000000000e+00   2.506258973e-05   1.5e-04  594.32
+7   4.0e-04  7.1e-05  6.9e-07  9.85e-01   0.000000000e+00   1.142577721e-05   7.1e-05  685.74
+8   6.8e-05  1.2e-05  4.8e-08  9.89e-01   0.000000000e+00   1.840184457e-06   1.2e-05  742.66
+9   8.9e-06  1.6e-06  2.3e-09  1.01e+00   0.000000000e+00   2.386792609e-07   1.6e-06  799.22
+10  8.5e-06  1.4e-06  1.9e-09  1.02e+00   0.000000000e+00   2.116866918e-07   1.4e-06  895.03
+11  8.5e-06  1.4e-06  1.9e-09  1.02e+00   0.000000000e+00   2.116866918e-07   1.4e-06  956.26
+12  8.4e-06  1.4e-06  1.9e-09  1.05e+00   0.000000000e+00   2.102108156e-07   1.4e-06  1015.10
+13  8.4e-06  1.4e-06  1.9e-09  1.05e+00   0.000000000e+00   2.102108156e-07   1.4e-06  1077.91
+Optimizer terminated. Time: 1134.88 
+
+
+Interior-point solution summary
+  Problem status  : PRIMAL_AND_DUAL_FEASIBLE
+  Solution status : OPTIMAL
+  Primal.  obj: 0.0000000000e+00    nrm: 1e+02    Viol.  con: 1e-03    var: 0e+00    barvar: 0e+00  
+  Dual.    obj: 2.1021081561e-07    nrm: 3e+05    Viol.  con: 0e+00    var: 6e-07    barvar: 2e-06  
+Optimizer summary
+  Optimizer                 -                        time: 1134.88 
+    Interior-point          - iterations : 14        time: 1134.87 
+    Simplex                 - iterations : 0         time: 0.00    
+    Mixed integer           - relaxations: 0         time: 0.00    
+
+ 
+Residual norm: 8.019e-06
+ 
+       cpusec: 1.1349e+03
+         iter: 14
+    feasratio: 1.0510
+         dinf: 0
+         pinf: 0
+       numerr: 0
+       relres: 0.0123
+          eta: 1.7874e-07
+
+  [stability Q] dw 0: optimal, residual 1.2e-02, eta 1.8e-07, objective NaN, 4156352 decision variables, 130614 rows, build 42.5 s, solve 1144.9 s
+  [stability Q] optimal: certificate at epneg 0: 1; numerical spectrum max Re NaN
+##### t56_casc122 (56) stability : optimal, eta 1.79e-07 -> refused; value NaN; 4.15635e+06 variables, 130614 rows; 1202.3 s 
+=== matlab exit 0 finished 2026-12-03T11:55:48-07:00

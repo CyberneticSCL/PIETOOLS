@@ -1,0 +1,174 @@
+## lpivar_2d                                            master\PIETOOLS\lpi_programming\2D\lpivar_2d.m
+## poslpivar_2d                                         master\PIETOOLS\lpi_programming\2D\poslpivar_2d.m
+## lpi_eq_2d                                            master\PIETOOLS\lpi_programming\2D\lpi_eq_2d.m
+## get_eq_opts_2D                                       master\PIETOOLS\executives\utility_functions\get_eq_opts_2D.m
+## lpiprogram                                           master\PIETOOLS\lpi_programming\lpiprogram.m
+## lpisolve                                             master\PIETOOLS\lpi_programming\lpisolve.m
+## sossolve                                             master\PIETOOLS\SOSTOOLS400\sossolve.m
+## pde_var                                              master\PIETOOLS\converters\pde_var.m
+## opvar2d                                              master\PIETOOLS\opvar\2D\@opvar2d\opvar2d.m
+## dopvar2d                                             master\PIETOOLS\opvar\2D\@dopvar2d\dopvar2d.m
+## dpvar                                                master\PIETOOLS\SOSTOOLS400\dpvar\@dpvar\dpvar.m
+## Sedumi2Mosek                                         master\PIETOOLS\SOSTOOLS400\internal\processing\Sedumi2Mosek.m
+## settings_PIETOOLS_stripped_2D_PIE2PDE_PlateEq_Top    dj\settings_PIETOOLS_stripped_2D_PIE2PDE_PlateEq_Top.m
+## PIETOOLS_PIE2PDE_stability_2D_Top                    dj\PIETOOLS_PIE2PDE_stability_2D_Top.m
+## PlateEq_PIE2PDE                                      dj\PlateEq_PIE2PDE.m
+## lpivar_2d_new                                        dj\lpivar_2d_new.m
+## lpi_ineq_2d_alt                                      dj\lpi_ineq_2d_alt.m
+## degbalance_alt                                       dj\degbalance_alt.m
+## mosekopt C:\Program Files\Mosek\11.0\toolbox\r2019b\mosekopt.mexw64
+
+Encountered 1 state component: 
+ x(t,s1,s2),    of size 1, differentiable up to order (2,2) in variables (s1,s2);
+
+Encountered 4 boundary conditions: 
+ F₁(t,s2) = 0,   of size 1;
+ F₂(t,s2) = 0,   of size 1;
+ F₃(t,s1) = 0,   of size 1;
+ F₄(t,s1) = 0,   of size 1;
+
+ --- Reordering the state components to allow for representation as PIE ---
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   x(t,s₁,s₂)   <--  (∂/∂s₁)² (∂/∂s₂)²  x(t,s₁,s₂)
+
+ --- Conversion to PIE was successful --- 
+SYMDEMO heat_ineq_q1_lam30: mode lpi_ineq, LF_use_ineq 1, use_lpi_ineq 1
+ === Executing primal stability test === 
+ - Parameterizing a coercive Lyapunov functional with respect to the PDE state
+ - Computing the Lie derivative of the Lyapunov functional along the PIE
+ - Enforcing the Negativity Constraint
+   - Using lpi_ineq...
+ - Solving the LPI using the specified SDP solver
+Running simplification process:
+Old A size: 646660  9592
+New A size: 646660  9592
+Size: 646660    9592
+ 
+
+MOSEK Version 11.0.30 (Build date: 2025-11-17 21:19:36)
+Copyright (c) MOSEK ApS, Denmark WWW: mosek.com
+Platform: Windows/64-X86
+
+Problem
+  Name                   :                 
+  Objective sense        : minimize        
+  Type                   : CONIC (conic optimization problem)
+  Constraints            : 9592            
+  Affine conic cons.     : 0               
+  Disjunctive cons.      : 0               
+  Cones                  : 0               
+  Scalar variables       : 100             
+  Matrix variables       : 2 (scalarized: 323844)
+  Integer variables      : 0               
+
+Optimizer started.
+Presolve started.
+Linear dependency checker started.
+Linear dependency checker terminated.
+Eliminator started.
+Freed constraints in eliminator : 0
+Eliminator terminated.
+Eliminator - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - primal attempts        : 1                 successes              : 1               
+Lin. dep.  - dual attempts          : 0                 successes              : 0               
+Lin. dep.  - primal deps.           : 0                 dual deps.             : 0               
+Presolve terminated. Time: 0.00    
+Optimizer  - threads                : 24              
+Optimizer  - solved problem         : the primal      
+Optimizer  - Constraints            : 9592            
+Optimizer  - Cones                  : 1               
+Optimizer  - Scalar variables       : 101               conic                  : 101             
+Optimizer  - Semi-definite variables: 2                 scalarized             : 323844          
+Factor     - setup time             : 2.72            
+Factor     - dense det. time        : 0.79              GP order time          : 0.01            
+Factor     - nonzeros before factor : 2.31e+07          after factor           : 2.33e+07        
+Factor     - dense dim.             : 2                 flops                  : 3.63e+11        
+Factor     - GP saved nzs           : 1805              GP saved flops         : 1.46e+06        
+ITE PFEAS    DFEAS    GFEAS    PRSTATUS   POBJ              DOBJ              MU       TIME  
+0   2.4e+00  1.0e+00  1.0e+00  0.00e+00   0.000000000e+00   0.000000000e+00   1.0e+00  3.22  
+1   4.1e-01  1.7e-01  7.4e-02  1.00e+00   0.000000000e+00   -6.391022293e-07  1.7e-01  9.07  
+2   6.6e-02  2.8e-02  4.9e-03  1.00e+00   0.000000000e+00   -5.539000732e-07  2.8e-02  13.07 
+3   1.6e-02  6.9e-03  5.9e-04  1.00e+00   0.000000000e+00   1.046830580e-07   6.9e-03  16.08 
+4   3.2e-03  1.4e-03  5.3e-05  1.00e+00   0.000000000e+00   2.581753409e-07   1.4e-03  19.43 
+5   5.9e-04  2.5e-04  4.1e-06  1.00e+00   0.000000000e+00   2.877415989e-07   2.5e-04  22.59 
+6   9.0e-05  3.8e-05  2.5e-07  9.98e-01   0.000000000e+00   3.582081552e-07   3.8e-05  25.50 
+7   2.9e-05  1.2e-05  4.8e-08  9.79e-01   0.000000000e+00   4.751266848e-07   1.2e-05  28.54 
+8   5.8e-06  2.5e-06  4.7e-09  9.25e-01   0.000000000e+00   6.114984324e-07   2.5e-06  33.97 
+9   9.4e-07  4.0e-07  5.4e-10  6.07e-01   0.000000000e+00   1.112953234e-06   4.1e-07  37.09 
+10  1.6e-07  6.5e-08  1.9e-10  -3.20e-01  0.000000000e+00   7.711567049e-06   6.8e-08  40.03 
+11  2.5e-08  8.8e-09  6.5e-11  -8.53e-01  0.000000000e+00   6.160946433e-05   8.9e-09  45.41 
+12  1.9e-08  8.1e-09  5.6e-11  -9.81e-01  0.000000000e+00   7.966104093e-05   6.7e-09  48.09 
+13  3.6e-09  2.1e-09  2.1e-11  -9.89e-01  0.000000000e+00   4.635387303e-04   1.0e-09  50.84 
+14  2.9e-09  3.1e-09  1.6e-11  -9.99e-01  0.000000000e+00   7.996935206e-04   6.0e-10  56.95 
+15  2.8e-09  2.5e-09  1.5e-11  -9.99e-01  0.000000000e+00   8.448757445e-04   5.6e-10  59.96 
+16  2.8e-09  4.2e-09  1.5e-11  -9.99e-01  0.000000000e+00   8.462934014e-04   5.6e-10  63.15 
+17  1.3e-09  8.8e-09  5.8e-12  -9.99e-01  0.000000000e+00   5.909389992e-03   8.1e-11  66.07 
+18  9.8e-10  2.8e-08  1.9e-12  -1.00e+00  0.000000000e+00   5.378211064e-02   9.0e-12  68.99 
+19  7.0e-10  1.1e-07  1.4e-12  -1.00e+00  0.000000000e+00   9.948909416e-02   4.9e-12  74.19 
+20  7.0e-10  1.1e-07  1.4e-12  -1.00e+00  0.000000000e+00   1.009635254e-01   4.8e-12  77.47 
+21  6.9e-10  1.1e-07  1.4e-12  -1.00e+00  0.000000000e+00   1.011482858e-01   4.8e-12  80.72 
+22  6.9e-10  1.4e-07  1.4e-12  -1.00e+00  0.000000000e+00   1.011944995e-01   4.8e-12  84.06 
+23  6.9e-10  1.7e-07  1.4e-12  -1.00e+00  0.000000000e+00   1.012060546e-01   4.8e-12  87.88 
+24  6.9e-10  1.5e-07  1.4e-12  -1.00e+00  0.000000000e+00   1.012074990e-01   4.8e-12  91.63 
+25  6.9e-10  1.5e-07  1.4e-12  -1.00e+00  0.000000000e+00   1.012074990e-01   4.8e-12  95.67 
+Optimizer terminated. Time: 99.79   
+
+
+Interior-point solution summary
+  Problem status  : UNKNOWN
+  Solution status : UNKNOWN
+  Primal.  obj: 0.0000000000e+00    nrm: 9e+03    Viol.  con: 3e-03    var: 0e+00    barvar: 0e+00  
+  Dual.    obj: 1.0120749901e-01    nrm: 8e+06    Viol.  con: 0e+00    var: 2e-09    barvar: 2e-02  
+Optimizer summary
+  Optimizer                 -                        time: 99.79   
+    Interior-point          - iterations : 26        time: 99.79   
+    Simplex                 - iterations : 0         time: 0.00    
+    Mixed integer           - relaxations: 0         time: 0.00    
+
+ 
+Residual norm: 0.0085875
+ 
+       cpusec: 99.7945
+         iter: 26
+    feasratio: -1.0000
+         dinf: 0
+         pinf: 0
+       numerr: 2
+
+The System of equations was not solved.
+SYMDEMO heat_ineq_q1_lam30: 153.8 s, 646660 dvars, solve_val 0, feasratio -1.0000, pinf 0, dinf 0, numerr 2
+## lpivar_2d                                            master\PIETOOLS\lpi_programming\2D\lpivar_2d.m
+## poslpivar_2d                                         master\PIETOOLS\lpi_programming\2D\poslpivar_2d.m
+## lpi_eq_2d                                            master\PIETOOLS\lpi_programming\2D\lpi_eq_2d.m
+## get_eq_opts_2D                                       master\PIETOOLS\executives\utility_functions\get_eq_opts_2D.m
+## lpiprogram                                           master\PIETOOLS\lpi_programming\lpiprogram.m
+## lpisolve                                             master\PIETOOLS\lpi_programming\lpisolve.m
+## sossolve                                             master\PIETOOLS\SOSTOOLS400\sossolve.m
+## pde_var                                              master\PIETOOLS\converters\pde_var.m
+## opvar2d                                              master\PIETOOLS\opvar\2D\@opvar2d\opvar2d.m
+## dopvar2d                                             master\PIETOOLS\opvar\2D\@dopvar2d\dopvar2d.m
+## dpvar                                                master\PIETOOLS\SOSTOOLS400\dpvar\@dpvar\dpvar.m
+## Sedumi2Mosek                                         master\PIETOOLS\SOSTOOLS400\internal\processing\Sedumi2Mosek.m
+## settings_PIETOOLS_stripped_2D_PIE2PDE_PlateEq_Top    dj\settings_PIETOOLS_stripped_2D_PIE2PDE_PlateEq_Top.m
+## PIETOOLS_PIE2PDE_stability_2D_Top                    dj\PIETOOLS_PIE2PDE_stability_2D_Top.m
+## PlateEq_PIE2PDE                                      dj\PlateEq_PIE2PDE.m
+## lpivar_2d_new                                        dj\lpivar_2d_new.m
+## lpi_ineq_2d_alt                                      dj\lpi_ineq_2d_alt.m
+## degbalance_alt                                       dj\degbalance_alt.m
+## mosekopt C:\Program Files\Mosek\11.0\toolbox\r2019b\mosekopt.mexw64
+SYMCHECK heat_ineq_q1_lam30: cell | max|coef E| / max|coef T'Q| | max|E(pts)| / max|T'Q(pts)|
+  {1,1}  0.000e+00 / 0.000e+00 = 0.000e+00   0.000e+00 / 0.000e+00 = 0.000e+00
+  {1,2}  0.000e+00 / 0.000e+00 = 0.000e+00   0.000e+00 / 0.000e+00 = 0.000e+00
+  {1,3}  0.000e+00 / 0.000e+00 = 0.000e+00   0.000e+00 / 0.000e+00 = 0.000e+00
+  {2,1}  0.000e+00 / 0.000e+00 = 0.000e+00   0.000e+00 / 0.000e+00 = 0.000e+00
+  {2,2}  2.904e-02 / 5.318e-02 = 5.461e-01   1.097e-03 / 7.188e-04 = 1.526e+00
+  {2,3}  2.781e-02 / 8.049e-02 = 3.455e-01   2.903e-03 / 4.697e-03 = 6.181e-01
+  {3,1}  0.000e+00 / 0.000e+00 = 0.000e+00   0.000e+00 / 0.000e+00 = 0.000e+00
+  {3,2}  2.781e-02 / 5.268e-02 = 5.278e-01   1.636e-03 / 8.099e-04 = 2.020e+00
+  {3,3}  2.904e-02 / 8.222e-02 = 3.532e-01   1.904e-03 / 3.371e-03 = 5.647e-01
+SYMCHECK heat_ineq_q1_lam30: largest relative asymmetry on the points 2.020e+00
+SYMCHECK heat_ineq_q1_lam30: control T'T, largest relative asymmetry on the points 0.000e+00

@@ -1,0 +1,24 @@
+diff --git a/PIETOOLS_examples/Examples_Library/2D/PIETOOLS_PDE_Ex_2D_Wave_Eq_Disturbance.m b/PIETOOLS_examples/Examples_Library/2D/PIETOOLS_PDE_Ex_2D_Wave_Eq_Disturbance.m
+index f92761a..4097359 100644
+--- a/PIETOOLS_examples/Examples_Library/2D/PIETOOLS_PDE_Ex_2D_Wave_Eq_Disturbance.m
++++ b/PIETOOLS_examples/Examples_Library/2D/PIETOOLS_PDE_Ex_2D_Wave_Eq_Disturbance.m
+@@ -52,6 +52,8 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Wave_Eq_Disturbance(GUI,params)
+ %   reference (public release); notes on tests and development removed.
+ % MMP, 12/02/2026: estimated memory requirement of the stated settings;
+ %                'on the workstation' removed.
++% MMP, 12/03/2026: slack lift degree dD = 2 (the tier has 1), with which the
++%   gain test certifies; memory estimate of these settings.
+ 
+ % Initialize variables
+ pvar s1 s2
+@@ -89,8 +91,9 @@ PDE_t = [diff(x1,'t')==x2;
+ 
+ 
+ % Example-specific settings: the light tier.                                % MMP, 12/02/2026
+-% Estimated memory requirement: about 7 GB.                                 % MMP, 12/02/2026
++% Estimated memory requirement: about 14 GB.                                % MMP, 12/03/2026
+ st = lpisettings('light');
++st.lpi.ineq.dD = 2;                     % slack lift degree Dmin + 2        % MMP, 12/03/2026
+ 
+ % No GUI representation of this system
+ if GUI~=0

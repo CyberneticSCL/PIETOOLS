@@ -1,0 +1,17 @@
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath (line 96)
+In pietools_path_update (line 43)
+In run (line 112)
+In t56_cap (line 15)] 
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf₁(t,s₁,s₂)    <--                              x₁(t,s₁,s₂)
+   xf₂(t,s₁,s₂,s₃)  <--                    (∂/∂s₃)  x₂(t,s₁,s₂,s₃)
+ - lpi_ineq: 4845568 decision variables in the certificate (Gram blocks [832 832 832 832 832 832 832], sized from the operator); 4855568 in the program.
+ - lpi_ineq: 2322432 decision variables in the certificate (Gram blocks [576 576 576 576 576 576 576], sized from the operator); 7178000 in the program.
+Size: 7178000    66001
+ 
+

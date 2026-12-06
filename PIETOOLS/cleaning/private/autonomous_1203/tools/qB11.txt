@@ -1,0 +1,2 @@
+h50_strip_dD1 900
+h50_strip_dD2 1200

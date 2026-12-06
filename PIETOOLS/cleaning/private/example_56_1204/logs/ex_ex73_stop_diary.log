@@ -1,0 +1,22 @@
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath (line 96)
+In pietools_path_update (line 43)
+In run (line 112)
+In t56_exec (line 23)] 
+## C:\Users\mpeet\AppData\Local\Temp\claude\363c499c6332a503\af90e0a1-bcff-4e8d-9a24-9aa4c52491cc\scratchpad\nd56\head\PIETOOLS\executives\PIETOOLS_stability.m
+## C:\Users\mpeet\AppData\Local\Temp\claude\363c499c6332a503\af90e0a1-bcff-4e8d-9a24-9aa4c52491cc\scratchpad\nd56\head\PIETOOLS\executives\utility_functions\exec_tools.m
+## C:\Users\mpeet\AppData\Local\Temp\claude\363c499c6332a503\af90e0a1-bcff-4e8d-9a24-9aa4c52491cc\scratchpad\nd56\shadow\Sedumi2Mosek.m
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf₁(t,s₁,s₂,s₃)  <--  (∂/∂s₁)² (∂/∂s₂)² (∂/∂s₃)²  x₁(t,s₁,s₂,s₃)
+   xf₂(t,s₁,s₂,s₃)  <--  (∂/∂s₁)² (∂/∂s₂)² (∂/∂s₃)²  x₂(t,s₁,s₂,s₃)
+ - lpi_ineq: 211200 decision variables in the certificate (Gram blocks [432 64 64 64 64 64 64], sized from the operator); 215200 in the program.
+ - lpi_ineq: 475200 decision variables in the certificate (Gram blocks [648 96 96 96 96 96 96], sized from the operator); 690400 in the program.
+Size: 690400   75922
+ 
+SDP: At 75922 x 690400, nnz 4631527, norm(b) 1.000e+00, nnz(b) 216, K.f 4000, K.l 0, K.s [432   64   64   64   64   64   64  648   96   96   96   96   96   96]
+ROWS touching each PSD block: [13719   2251   4051   2251   4051   2251   4051  17059   4080   5215   4080   5215   4080   5215]; touching both: 0; only free variables: 45144; touching free variables: 65436
+RESULT ex_ex73_stop: ERROR Stopped before the solver (shadow Sedumi2Mosek). (pdj:stop), 27.3 s

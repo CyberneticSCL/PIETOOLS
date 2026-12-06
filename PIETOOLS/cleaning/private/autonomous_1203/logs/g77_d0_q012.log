@@ -1,0 +1,123 @@
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath (line 96)
+In pietools_path_update (line 43)
+In run (line 112)
+In av_one (line 26)] 
+### av_one g77_d0_q012 (03-Dec-2026 08:29:00): id 77, PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged
+### tree C:\Users\mpeet\AppData\Local\Temp\claude\363c499c6332a503\af90e0a1-bcff-4e8d-9a24-9aa4c52491cc\scratchpad\platedj\ndopvar\PIETOOLS
+### mods: st.lpi.ineq.dD = 0; st.sop.deg_Q{2} = [0 1 2];
+### flags: stability = 0;
+### file C:\Users\mpeet\AppData\Local\Temp\claude\363c499c6332a503\af90e0a1-bcff-4e8d-9a24-9aa4c52491cc\scratchpad\platedj\ndopvar\PIETOOLS\PIETOOLS_examples\Examples_Library\2D\Hinf_Gain_Examples\PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged.m
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf₁(t,s₁,s₂)  <--  (∂/∂s₁)² (∂/∂s₂)²  x₁(t,s₁,s₂)
+   xf₂(t,s₁,s₂)  <--  (∂/∂s₁)² (∂/∂s₂)²  x₂(t,s₁,s₂)
+ - lpi_ineq: 148480 decision variables in the certificate (Gram blocks [288 128 128 128 128], sized from the operator); 149157 in the program.
+ - lpi_ineq: 3816404 decision variables in the certificate (Gram blocks [1202 770 770 770 770], sized from the operator); 3965561 in the program.
+Size: 3965562    23023
+ 
+
+MOSEK Version 11.0.30 (Build date: 2025-11-17 21:19:36)
+Copyright (c) MOSEK ApS, Denmark WWW: mosek.com
+Platform: Windows/64-X86
+
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #1 (nearly) zero elements are specified in sparse col '' (74) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #1 (nearly) zero elements are specified in sparse col '' (78) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #1 (nearly) zero elements are specified in sparse col '' (109) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #1 (nearly) zero elements are specified in sparse col '' (113) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #2 (nearly) zero elements are specified in sparse col '' (581) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #2 (nearly) zero elements are specified in sparse col '' (585) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #2 (nearly) zero elements are specified in sparse col '' (616) of matrix 'A'.
+MOSEK warning 710 (MSK_RES_WRN_ZEROS_IN_SPARSE_COL): #2 (nearly) zero elements are specified in sparse col '' (620) of matrix 'A'.
+Problem
+  Name                   :                 
+  Objective sense        : minimize        
+  Type                   : CONIC (conic optimization problem)
+  Constraints            : 23023           
+  Affine conic cons.     : 0               
+  Disjunctive cons.      : 0               
+  Cones                  : 0               
+  Scalar variables       : 677             
+  Matrix variables       : 11 (scalarized: 1984984)
+  Integer variables      : 0               
+
+Optimizer started.
+Presolve started.
+Linear dependency checker started.
+Linear dependency checker terminated.
+Eliminator started.
+Freed constraints in eliminator : 110
+Eliminator terminated.
+Eliminator started.
+Freed constraints in eliminator : 10
+Eliminator terminated.
+Eliminator - tries                  : 2                 time                   : 0.00            
+Lin. dep.  - tries                  : 1                 time                   : 0.01            
+Lin. dep.  - primal attempts        : 1                 successes              : 1               
+Lin. dep.  - dual attempts          : 0                 successes              : 0               
+Lin. dep.  - primal deps.           : 604               dual deps.             : 0               
+Presolve terminated. Time: 0.01    
+Optimizer  - threads                : 24              
+Optimizer  - solved problem         : the primal      
+Optimizer  - Constraints            : 20481           
+Optimizer  - Cones                  : 1               
+Optimizer  - Scalar variables       : 275               conic                  : 274             
+Optimizer  - Semi-definite variables: 10                scalarized             : 1984983         
+Factor     - setup time             : 29.35           
+Factor     - dense det. time        : 7.87              GP order time          : 0.13            
+Factor     - nonzeros before factor : 1.36e+08          after factor           : 1.37e+08        
+Factor     - dense dim.             : 3                 flops                  : 4.66e+12        
+ITE PFEAS    DFEAS    GFEAS    PRSTATUS   POBJ              DOBJ              MU       TIME  
+0   8.8e+00  1.0e+00  1.0e+00  0.00e+00   0.000000000e+00   0.000000000e+00   1.0e+00  35.66 
+1   2.1e+00  2.4e-01  6.2e-02  2.44e+00   3.907989108e-02   2.064285062e-02   2.4e-01  138.26
+2   4.6e-01  5.3e-02  6.7e-03  1.25e+00   2.939866820e-02   2.673039214e-02   5.3e-02  176.71
+3   7.0e-02  8.0e-03  4.6e-04  8.34e-01   3.998818875e-02   3.986986395e-02   8.0e-03  215.28
+4   9.7e-03  1.1e-03  4.4e-05  3.69e-01   6.299858829e-02   6.381239145e-02   1.1e-03  256.05
+5   1.4e-03  1.6e-04  5.5e-06  9.50e-02   1.020081416e-01   1.029124697e-01   1.6e-04  294.23
+6   8.0e-04  9.1e-05  3.2e-06  -4.01e-02  1.261653511e-01   1.272247212e-01   9.1e-05  345.75
+7   5.1e-04  5.8e-05  1.9e-06  2.02e-01   1.508472566e-01   1.517159121e-01   5.8e-05  397.53
+8   1.2e-04  1.4e-05  3.9e-07  1.02e-01   2.156468161e-01   2.163629147e-01   1.4e-05  452.21
+9   1.6e-05  1.8e-06  3.4e-08  1.47e-01   3.204260898e-01   3.207690956e-01   1.8e-06  552.26
+10  1.4e-05  1.6e-06  2.9e-08  3.19e-01   3.288745434e-01   3.292085017e-01   1.6e-06  600.86
+11  7.6e-06  8.6e-07  1.3e-08  4.14e-01   3.688876342e-01   3.690974750e-01   8.7e-07  653.04
+12  2.1e-06  2.4e-07  1.9e-09  6.82e-01   4.164366385e-01   4.164992149e-01   2.4e-07  706.40
+13  4.6e-07  3.4e-08  1.0e-10  7.98e-01   4.380328999e-01   4.380419488e-01   3.6e-08  805.42
+14  4.0e-07  3.0e-08  8.6e-11  8.52e-01   4.390709182e-01   4.390790381e-01   3.1e-08  852.70
+15  2.2e-07  1.6e-08  3.3e-11  7.85e-01   4.435812479e-01   4.435858982e-01   1.6e-08  912.80
+16  1.6e-07  9.4e-09  1.2e-11  8.89e-01   4.463135382e-01   4.463160272e-01   7.4e-09  963.86
+17  1.6e-07  9.4e-09  1.2e-11  8.89e-01   4.463135382e-01   4.463160272e-01   7.4e-09  1030.10
+18  1.6e-07  9.4e-09  1.2e-11  8.89e-01   4.463135382e-01   4.463160272e-01   7.4e-09  1093.06
+19  1.6e-07  1.1e-08  1.2e-11  9.97e-01   4.463145828e-01   4.463170672e-01   7.4e-09  1156.96
+Optimizer terminated. Time: 1223.01 
+
+
+Interior-point solution summary
+  Problem status  : PRIMAL_AND_DUAL_FEASIBLE
+  Solution status : OPTIMAL
+  Primal.  obj: 4.4631458282e-01    nrm: 3e+01    Viol.  con: 1e-04    var: 0e+00    barvar: 0e+00  
+  Dual.    obj: 4.4631706719e-01    nrm: 1e+04    Viol.  con: 0e+00    var: 1e-07    barvar: 2e-07  
+Optimizer summary
+  Optimizer                 -                        time: 1223.01 
+    Interior-point          - iterations : 20        time: 1223.00 
+    Simplex                 - iterations : 0         time: 0.00    
+    Mixed integer           - relaxations: 0         time: 0.00    
+
+ 
+Residual norm: 0.0001357
+ 
+       cpusec: 1.2230e+03
+         iter: 20
+    feasratio: 0.9971
+         dinf: 0
+         pinf: 0
+       numerr: 0
+       relres: 2.7139e-04
+          eta: 7.9240e-06
+
+  [Hinf_gain Q] dw 0: optimal, residual 2.7e-04, eta 7.9e-06, objective 0.22315729, 3965561 decision variables, 23023 rows, build 25.8 s, solve 1226.8 s
+  [Hinf_gain Q] optimal: gamma 0.22315729 (certified upper bound: 1); numerical lower bound NaN at omega NaN; gap NaN; dual alignment NaN
+The upper bound on the H-infty norm has been saved as "Hinf_gain" (certificate and witness in "info_Hinf_gain").
+##### g77_d0_q012 (77) Hinf_gain Q: optimal, eta 7.92e-06 -> refused; value 0.22315729; 3.96556e+06 variables, 23023 rows; 1259.7 s 

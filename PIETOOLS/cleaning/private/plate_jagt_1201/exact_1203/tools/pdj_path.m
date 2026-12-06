@@ -1,12 +1,16 @@
-function pdj_path(withShadow)
-% PDJ_PATH(WITHSHADOW) puts the export of origin/master (998a68cc), the
-% three files of D. Jagt and the scratch tools on the path, and no other
-% PIETOOLS copy. WITHSHADOW true puts the folder shadow/ (a Sedumi2Mosek
-% that records the SDP sizes and stops) first. Asserts that each name
-% below resolves exactly once, in the expected folder. MMP, 12/03/2026.
+function pdj_path(withShadow,tree)
+% PDJ_PATH(WITHSHADOW,TREE) puts the export TREE ('master', the default:
+% origin/master 998a68cc; 'v50': the tag v5.0 79176b29), the files of
+% D. Jagt and the scratch tools on the path, and no other PIETOOLS copy.
+% WITHSHADOW true puts the folder shadow/ (a Sedumi2Mosek that records the
+% SDP sizes and stops) first. Asserts that each name below resolves
+% exactly once, in the expected folder. MMP, 12/03/2026.
+% 12/03 16:10: TREE added; the three files D. Jagt sent on 12/03
+% (lpivar_2d_new, lpi_ineq_2d_alt, degbalance_alt) are checked too.
 if nargin<1,  withShadow = false;  end
+if nargin<2,  tree = 'master';  end
 here = fileparts(fileparts(mfilename('fullpath')));     % .../platedj
-H = fullfile(here,'master','PIETOOLS');
+H = fullfile(here,tree,'PIETOOLS');
 p = strsplit(path,pathsep);
 p = p(startsWith(lower(p),lower('C:\Users\mpeet\OneDrive\Documents\GitHub\PIETOOLS')));
 if ~isempty(p),  rmpath(p{:});  end
@@ -16,7 +20,8 @@ addpath(fullfile(here,'tools'));
 if withShadow,  addpath(fullfile(here,'shadow'));  end
 names = {'lpivar_2d','poslpivar_2d','lpi_eq_2d','get_eq_opts_2D','lpiprogram','lpisolve', ...
     'sossolve','pde_var','opvar2d','dopvar2d','dpvar','Sedumi2Mosek', ...
-    'settings_PIETOOLS_stripped_2D_PIE2PDE_PlateEq_Top','PIETOOLS_PIE2PDE_stability_2D_Top','PlateEq_PIE2PDE'};
+    'settings_PIETOOLS_stripped_2D_PIE2PDE_PlateEq_Top','PIETOOLS_PIE2PDE_stability_2D_Top','PlateEq_PIE2PDE', ...
+    'lpivar_2d_new','lpi_ineq_2d_alt','degbalance_alt'};
 for i = 1:numel(names)
     w = which(names{i},'-all');
     w = w(~startsWith(w,'built-in') & ~contains(w,'is a built-in') & ~startsWith(lower(w),lower(matlabroot)));

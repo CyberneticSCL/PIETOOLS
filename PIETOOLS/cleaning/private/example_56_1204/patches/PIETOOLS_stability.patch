@@ -1,0 +1,67 @@
+--- a/PIETOOLS/executives/PIETOOLS_stability.m	2026-12-04 02:51:34.506795700 -0700
++++ b/PIETOOLS/executives/PIETOOLS_stability.m	2026-12-04 04:11:23.734059500 -0700
+@@ -282,6 +282,7 @@
+         % (the direct 'Qd' and 'FQ' run the code of 'Q')                    % MMP, 11/21/2026
+         fq = form;  if dq,  fq = 'Q';  end                                  % MMP, 11/21/2026
+         Npm = [];   lip = [];   % slack of the margin of P (direct forms)   % MMP, 11/21/2026
++        qi = [];    % the integral degree of Q (form Q), for the slack caps  % MMP, 12/04/2026
+ %       switch form                                                         % MMP, 11/21/2026 (was)
+         switch fq                                                           % MMP, 11/21/2026
+             case 'P'
+@@ -301,6 +302,11 @@
+                 % Also 'Qd' (T, A their adjoints, set above) and 'FQ' in    % MMP, 11/21/2026
+                 % two or more variables                                     % MMP, 11/21/2026
+                 q = qdeg;   if isnumeric(q),   q(1) = q(1) + dwq;   end
++                % with sop.cap_Q, its integral degree for the slack caps:     % MMP, 12/04/2026
++                % int = [d3 d2] of a 1x3 [d1 d2 d3]                          % MMP, 12/04/2026
++                if st.sop.cap_Q                                             % MMP, 12/04/2026
++                    if isstruct(q),  qi = q_int_dirs(q,Tm.vars);  elseif isscalar(q),  qi = q;  else,  qi = max(q(2:3));  end % MMP, 12/04/2026
++                end                                                         % MMP, 12/04/2026
+                 [prog,Qm] = lpivar(prog,Tm,q);           % deg_Q + ladder
+                 % T'*Q self-adjoint; P its symmetric part, = T'*Q on the
+                 % equality, written symmetric for the inequality
+@@ -310,7 +316,9 @@
+                 % in 1-D). Each slack is sized from its own support: sized
+                 % like P = T'*Q, the lift degree misses the support of
+                 % A'*Q + Q'*A
+-                o = struct('dw',dwbase+dws,'margin',st.sop.margin,'cap',tl.capfor(Pm));
++%                o = struct('dw',dwbase+dws,'margin',st.sop.margin,'cap',tl.capfor(Pm)); % MMP, 12/04/2026 (was)
++                % the cap spans Q in the directions where T integrates        % MMP, 12/04/2026
++                o = struct('dw',dwbase+dws,'margin',st.sop.margin,'cap',tl.capfor(Pm,qi)); % MMP, 12/04/2026
+ %               prog = lpi_ineq_sop(prog,Pm - min(eppos(min(2,end):end))*(Tm'*Tm),o); % MMP, 11/21/2026 (was)
+                 if fe       % 'FQ': P >= 0, no margin                       % MMP, 11/21/2026
+ %                   prog = lpi_ineq_sop(prog,Pm,o);                         % MMP, 11/21/2026 (was)
+@@ -359,7 +367,9 @@
+             [prog,tag] = lpi_eq(prog,Dm+Nm,'symmetric');
+             li = struct('tag',tag,'degrees',[],'terms',[]);
+         else
+-            o = struct('like',Pm,'dw',dwbase+dws,'margin',st.sop.margin,'cap',tl.capfor(Dm));
++%           o = struct('like',Pm,'dw',dwbase+dws,'margin',st.sop.margin,'cap',tl.capfor(Dm)); % MMP, 12/04/2026 (was)
++            % qi is empty outside the form Q: the cap of T alone            % MMP, 12/04/2026
++            o = struct('like',Pm,'dw',dwbase+dws,'margin',st.sop.margin,'cap',tl.capfor(Dm,qi)); % MMP, 12/04/2026
+             % 'Q': sized from the support of Dm itself, not like the
+             % generalized storage T'*Q
+ %           if strcmp(form,'Q'),    o = rmfield(o,'like');  end             % MMP, 11/21/2026 (was)
+@@ -371,3 +381,22 @@
+                      'Npm',Npm,'lip',lip);  % the slack of the margin of P  % MMP, 11/21/2026
+     end
+ end
++
++
++function qi = q_int_dirs(q,vars)                                            % MMP, 12/04/2026
++% QI = Q_INT_DIRS(Q,VARS) returns the integral degree of the degree
++% specification Q (a 'struct') in each direction of VARS: max(int) of Q
++% (default 1), or of Q.byvar.(name) for a variable that has an entry.
++% INPUT  q:    'struct' with any of the fields mult, int, out, in, byvar;
++%        vars: 1 x nv cellstr, the registry of T.
++% OUTPUT qi:   1 x nv double.
++b = 1;  if isfield(q,'int') && ~isempty(q.int),  b = max(q.int);  end
++qi = b*ones(1,numel(vars));
++if isfield(q,'byvar') && ~isempty(q.byvar)
++    f = fieldnames(q.byvar);
++    for k = 1:numel(f)
++        e = q.byvar.(f{k});     j = find(strcmp(vars,f{k}));
++        if ~isempty(j) && isfield(e,'int'),  qi(j) = max(e.int);  end
++    end
++end
++end

@@ -1,0 +1,22 @@
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath (line 96)
+In pietools_path_update (line 43)
+In run (line 112)
+In av_one (line 26)] 
+### av_one w56_nos2_122ncd2 (03-Dec-2026 12:22:54): id 56, e56_nos2
+### tree C:\Users\mpeet\AppData\Local\Temp\claude\363c499c6332a503\af90e0a1-bcff-4e8d-9a24-9aa4c52491cc\scratchpad\platedj\ndopvar\PIETOOLS
+### mods: st.sop.deg_Q{3} = [1 2 2]; st.lpi.ineq.dD = 2; st.lpi.ineq.cap_inc = [];
+### flags: 
+### file C:\Users\mpeet\AppData\Local\Temp\claude\363c499c6332a503\af90e0a1-bcff-4e8d-9a24-9aa4c52491cc\scratchpad\auto1203\e56_nos2.m
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf₁(t,s₁,s₂)    <--                  (∂/∂s₁)²    x₁(t,s₁,s₂)
+   xf₂(t,s₁,s₂,s₃)  <--          (∂/∂s₁)²  (∂/∂s₃)  x₂(t,s₁,s₂,s₃)
+ - lpi_ineq: 1750000 decision variables in the certificate (Gram blocks [500 500 500 500 500 500 500], sized from the operator); 1760000 in the program.
+ - lpi_ineq: 2306332 decision variables in the certificate (Gram blocks [574 574 574 574 574 574 574], sized from the operator); 4066332 in the program.
+Size: 4066332    86317
+ 
+

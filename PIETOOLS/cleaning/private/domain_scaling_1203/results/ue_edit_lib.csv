@@ -1,0 +1,4 @@
+id,file,executive,status,value,ndv,m,seconds,source,note
+P41,PIETOOLS_PDE_Ex_Heat_Eq_w_Delayed_Boundary_Input,stability,unknown,NaN,7124,262,5.4,st,""
+PID,PIETOOLS_PDE_Ex_Heat_Eq_w_Interior_Delay,stability,optimal,NaN,132609,5086,9.2,st,""
+PCD,PIETOOLS_PDE_Ex_Coupled_ODE_Heat_Eq_w_Delay,stability,optimal,NaN,6197,930,7.3,st,""

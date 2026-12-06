@@ -1,0 +1,84 @@
+--- a/PIETOOLS/lpi_programming/lpivar.m	2026-12-04 04:10:18.332220400 -0700
++++ b/PIETOOLS/lpi_programming/lpivar.m	2026-12-04 04:11:23.656455100 -0700
+@@ -333,9 +333,19 @@
+ % The left basis of a shared variable must hold both the multiplier
+ % degrees and the integral ones; the right basis only the integral ones,
+ % since a multiplier direction carries no dummy variable degree.
+-dl3 = max(dg.mult,dg.int(1));
+-ZL = [repmat({(0:dg.out)'},1,n2), repmat({(0:dl3)'},1,n3)];
+-ZR = [repmat({(0:dg.int(2))'},1,n3), repmat({(0:dg.in)'},1,n1)];
++% dl3 = max(dg.mult,dg.int(1));                                            % MMP, 12/04/2026 (was)
++% ZL = [repmat({(0:dg.out)'},1,n2), repmat({(0:dl3)'},1,n3)];              % MMP, 12/04/2026 (was)
++% ZR = [repmat({(0:dg.int(2))'},1,n3), repmat({(0:dg.in)'},1,n1)];         % MMP, 12/04/2026 (was)
++% Caps per variable: DG, or its entry dg.byvar.(name) for that variable     % MMP, 12/04/2026
++% (a degree per direction, such as a delay direction only)                  % MMP, 12/04/2026
++ZL = cell(1,n2+n3);     ZR = cell(1,n3+n1);     cL3 = zeros(n3,2);  cR3 = zeros(n3,1); % MMP, 12/04/2026
++for p = 1:n2,   c = var_caps(dg,S2{p});     ZL{p} = (0:c.out)';     end      % MMP, 12/04/2026
++for t = 1:n3                                                                % MMP, 12/04/2026
++    c = var_caps(dg,S3{t});                                                 % MMP, 12/04/2026
++    ZL{n2+t} = (0:max(c.mult,c.int(1)))';   ZR{t} = (0:c.int(2))';          % MMP, 12/04/2026
++    cL3(t,:) = [c.int(1), c.mult];          cR3(t) = c.int(2);              % MMP, 12/04/2026
++end                                                                         % MMP, 12/04/2026
++for p = 1:n1,   c = var_caps(dg,S1{p});     ZR{n3+p} = (0:c.in)';   end      % MMP, 12/04/2026
+ % Basis sizes, the coefficient matrix (nrow x n*NR, nC entries), and the
+ % Kronecker strides of the two bases
+ nL = cellfun(@numel,ZL);    nR = cellfun(@numel,ZR);
+@@ -352,12 +362,14 @@
+     iL = cell(1,n2+n3);
+     for p = 1:n2,   iL{p} = 0:nL(p)-1;      end
+     for t = 1:n3
+-        cap = dg.int(1);    if gam(t)==1,   cap = dg.mult;  end
++%       cap = dg.int(1);    if gam(t)==1,   cap = dg.mult;  end              % MMP, 12/04/2026 (was)
++        cap = cL3(t,1);     if gam(t)==1,   cap = cL3(t,2); end              % MMP, 12/04/2026
+         iL{n2+t} = find(ZL{n2+t}<=cap)'-1;
+     end
+     iR = cell(1,n3+n1);
+     for t = 1:n3
+-        cap = dg.int(2);    if gam(t)==1,   cap = 0;        end
++%       cap = dg.int(2);    if gam(t)==1,   cap = 0;        end              % MMP, 12/04/2026 (was)
++        cap = cR3(t);       if gam(t)==1,   cap = 0;        end              % MMP, 12/04/2026
+         iR{t} = find(ZR{t}<=cap)'-1;
+     end
+     for p = 1:n1,   iR{n3+p} = 0:nR(n3+p)-1;    end
+@@ -403,12 +415,24 @@
+     d = struct('mult',1,'int',[1,1],'out',1,'in',1);
+     f = fieldnames(x);
+     for k = 1:numel(f)
++        if strcmp(f{k},'byvar'),    continue,   end     % below            % MMP, 12/04/2026
+         if ~isfield(d,f{k})
+             error("Unknown degree field '%s'; use mult, int, out or in.",f{k})
+         end
+         d.(f{k}) = x.(f{k});
+     end
+     if isscalar(d.int),     d.int = [d.int,d.int];      end
++    % byvar: a struct, field = a variable name, value a struct of any of     % MMP, 12/04/2026
++    % mult, int, out, in, the caps of that variable over those of D          % MMP, 12/04/2026
++    if isfield(x,'byvar') && ~isempty(x.byvar)                              % MMP, 12/04/2026
++        bv = x.byvar;   fb = fieldnames(bv);                                % MMP, 12/04/2026
++        for k = 1:numel(fb)                                                 % MMP, 12/04/2026
++            e = bv.(fb{k});                                                 % MMP, 12/04/2026
++            if isfield(e,'int') && isscalar(e.int),  e.int = [e.int,e.int];  end % MMP, 12/04/2026
++            bv.(fb{k}) = e;                                                 % MMP, 12/04/2026
++        end                                                                 % MMP, 12/04/2026
++        d.byvar = bv;                                                       % MMP, 12/04/2026
++    end                                                                     % MMP, 12/04/2026
+ else
+     error("A degree should be a scalar, a 1x3 array [d1 d2 d3], or a struct "...
+           +"with fields mult, int, out, in.")
+@@ -458,3 +482,16 @@
+ meta.Zd = cell(0,1);
+ Pop = dopvar(cell(numel(meta.dim_out),numel(meta.dim_in)),meta);
+ end
++
++
++function c = var_caps(dg,name)                                              % MMP, 12/04/2026
++% C = VAR_CAPS(DG,NAME) returns the caps of the variable NAME: the fields
++% mult, int, out, in of DG, overridden by those of DG.byvar.(NAME), if any.
++% INPUT  dg:   'struct' from NORM_DEG;  name: char, a variable name.
++% OUTPUT c:    'struct' with fields mult, int (1 x 2), out, in.
++c = dg;
++if isfield(dg,'byvar') && isfield(dg.byvar,name)
++    e = dg.byvar.(name);    f = fieldnames(e);
++    for k = 1:numel(f),     c.(f{k}) = e.(f{k});    end
++end
++end
