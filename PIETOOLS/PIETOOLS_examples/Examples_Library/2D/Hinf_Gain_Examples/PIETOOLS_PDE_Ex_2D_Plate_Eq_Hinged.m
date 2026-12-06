@@ -58,6 +58,9 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged(GUI,params)
 % MMP, 12/02/2026: help reduced to the interface and the model with its
 %   reference (public release); notes on tests and development removed.
 % MMP, 12/02/2026: estimated memory requirement of the stated settings.
+% MMP, 12/03/2026: slack lift degree dD = 1 in place of 0, with which
+%   the gain bound certifies with the bound fixed 1 % above its minimum;
+%   the memory estimate of these settings.
 
 % Initialize variables
 pvar s1 s2
@@ -98,10 +101,11 @@ PDE_t = [diff(v,'t')==diff(x2,s1,2)+diff(x2,s2,2);
 % Example-specific settings: the light tier with Q of degree 0 in the
 % multiplier and 1 in the integral kernels and the slack lift at its        % MMP, 12/02/2026
 % least degree.                                                             % MMP, 12/02/2026
-% Estimated memory requirement: about 5 GB.                                 % MMP, 12/02/2026
+% Estimated memory requirement: about 12 GB.                                % MMP, 12/03/2026
 st = lpisettings('light');
 st.sop.deg_Q{2} = [0 1 1];
-st.lpi.ineq.dD = 0;
+% st.lpi.ineq.dD = 0;                                                       % MMP, 12/03/2026 (was)
+st.lpi.ineq.dD = 1;                                                         % MMP, 12/03/2026
 
 % No GUI representation of this system
 if GUI~=0
