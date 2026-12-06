@@ -3,6 +3,10 @@
 Window 05:15–15:15. Records: `RUN_LOG.md` (chronology), `PLAN.md` (phases), `harness/` (MATLAB drivers),
 `results/` (one CSV row per run), `logs/`. Every number below is measured unless marked otherwise.
 
+`logs/` (148 files of MATLAB output, 253 MB) is kept out of git. Since 12/03/2026 it lies at
+`C:\Users\mpeet\cuadmm_out\positivity_1202\logs` on the workstation; each `logs/` path in these records refers to
+that folder.
+
 ## Summary
 
 - The final executive certified no inequality whose proven bound exceeds the true least spectral value: 24,063
