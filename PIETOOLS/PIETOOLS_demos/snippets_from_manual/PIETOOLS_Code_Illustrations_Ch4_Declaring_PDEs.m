@@ -39,7 +39,9 @@
 %   X(0) = 0 made identically zero; the regulated output of 4.1.2 is the
 %   integral of x4; added the 3D reaction-diffusion equation of 4.1.3, and
 %   renumbered the examples of 4.1.4, of which 4.1.4b prints the size of
-%   PIE.T; help text and step comments added.
+%   PIE.T; the dynamics, outputs and BCs of 4.1.1 are declared separately;
+%   added the examples 4.1.4e (periodic BCs) and 4.1.4f (a boundary value
+%   problem); help text and step comments added.
 
 % Clear the workspace
 clear
@@ -58,14 +60,17 @@ z = pde_var('out',2);
 u = pde_var('control');
 y = pde_var('sense');
 
-% Output, dynamics and BCs; initialize and convert to a PIE
-out_eq = z==[int(X,s,[0,1]); u];
-eqns = [diff(x,t)==-5*x+int(diff(X,s,1),s,[0,1])+u;
-        diff(X,t)==9*X+diff(X,s,2)+s*w;
-        subs(X,s,0)==0;
-        subs(diff(X,s),s,1)==-x+2*w;
-        y==subs(X,s,1)];
-odepde = [eqns; out_eq];
+% Dynamics of the ODE and PDE states
+dyn_eqs = [diff(x,t)==-5*x+int(diff(X,s,1),s,[0,1])+u;
+           diff(X,t)==9*X+diff(X,s,2)+s*w];
+% Output equations
+out_eqs = [z==[int(X,s,[0,1]); u];
+           y==subs(X,s,1)];
+% Boundary conditions
+BCs = [subs(X,s,0)==0;
+       subs(diff(X,s),s,1)==-x+2*w];
+% Combine, initialize and convert to a PIE
+odepde = [dyn_eqs; out_eqs; BCs];
 odepde = initialize(odepde);
 PIE = convert(odepde,'pie');
 
@@ -175,6 +180,32 @@ eqns = [diff(x,t)==A0*x+A1*diff(x,s);
         B*[subs(x,s,0); subs(x,s,1)]==0];
 PDE = initialize(eqns);
 PIE = convert(PDE,'pie');
+
+
+%% 4.1.4e PDE with Periodic Boundary Conditions
+% x_t = lam*x + x_ss on [-1,1],   x(-1) = x(1),   x_s(-1) = x_s(1);
+% the PIE involves auxiliary states and a constraint PIE.K*xf = 0
+clear stateNameGenerator
+pvar s t
+lam = pi^2-1;
+x = pde_var(s,[-1,1]);
+PDE = [diff(x,t)==lam*x+diff(x,s,2);
+       subs(x,s,-1)==subs(x,s,1);
+       subs(diff(x,s),s,-1)==subs(diff(x,s),s,1)];
+PDE = initialize(PDE);
+PIE = convert(PDE,'pie');
+
+
+%% 4.1.4f Boundary Value Problem
+% x_ss = v on [0,1],   x(0) = x(1) = 0; the solution is x = T*v, with
+%   (T*v)(s) = int_0^s th*(s-1)*v(th) dth + int_s^1 s*(th-1)*v(th) dth
+clear stateNameGenerator
+pvar s
+x = pde_var(s,[0,1],2);
+BVP = [subs(x,s,0)==0;
+       subs(x,s,1)==0];
+BVP_sol = convert(BVP,'silent');
+T = BVP_sol.T;
 
 
 %% 4.3 Batch Input Format for DDEs
