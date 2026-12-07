@@ -18,7 +18,9 @@ function Cop = initialize(Cop)
 %
 % NOTES
 % - Empty blocks Cop.ops{i,j} represent zero operators, but each block row
-%   and block column needs a nonempty block, fixing its dimension.
+%   and block column needs a nonempty block to infer the dimensions.
+%   Alternatively, if dims.in, vars.in, dom.in and depmat.in are set for
+%   all columns, a column without blocks keeps its input space from these.
 % - Blocks of type 'sopvar' are converted to 'tensopvar' objects in
 %   Cop.ops.
 % - An error is thrown if the blocks in a block row or block column do not
@@ -56,7 +58,21 @@ function Cop = initialize(Cop)
 [p,d] = size(Cop.ops);
 dims_in = zeros(d,1);   vars_in = cell(1,0);    dom_in = zeros(0,2);
 is_nat = native_mask(Cop.ops);        % blocks of type double/polynomial/dpvar
+% For a column without blocks, take the input space from the fields of Cop, 
+% if set for all d columns. Otherwise it is ambiguous.
+is_empty_col = ~any(~cellfun('isempty',Cop.ops),1) & p>0;
+nvars_in = numel(Cop.vars.in);
+has_stored_in = numel(Cop.dims.in)==d && size(Cop.dom.in,1)==nvars_in ...
+    && isequal(size(Cop.depmat.in),[d,nvars_in]);
 for j=1:d
+    if is_empty_col(j) && has_stored_in
+        dims_in(j) = Cop.dims.in(j);
+        is_dep = Cop.depmat.in(j,:)>0;
+        [vars_in,idcs1_in] = unique([vars_in,Cop.vars.in(is_dep)]);
+        dom_in_full = [dom_in; Cop.dom.in(is_dep,:)];
+        dom_in = dom_in_full(idcs1_in,:);
+        continue
+    end
     for i=1:p
         op_ij = Cop.ops{i,j};
         if isempty(op_ij)
@@ -214,6 +230,12 @@ for i=1:p
         end
     end
 end
+% Degrees of the columns without blocks, from the fields of Cop
+for j=find(is_empty_col)
+    is_dep = Cop.depmat.in(j,:)>0;
+    [~,idcs_dep] = ismember(Cop.vars.in(is_dep),vars_in);
+    depmat_in(j,idcs_dep) = Cop.depmat.in(j,is_dep);
+end
 
 % Set the input and output domains of the operators
 dims = struct();        dims.in = dims_in;      dims.out = dims_out;
@@ -228,8 +250,11 @@ Cop.depmat = depmat;
 Cop.chkval = true;
 
 end
+% % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % %
 
 
+
+%% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %%
 function dom = lookup_dom(Cop,is_nat,names)
 % DOM = LOOKUP_DOM(COP,IS_NAT,NAMES) returns the domains of the variables
 % NAMES that appear in the blocks of type 'double', 'polynomial' or
@@ -270,3 +295,4 @@ if ~all(is_found)
 end
 dom = pool_dom(idcs,:);
 end
+% % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % %

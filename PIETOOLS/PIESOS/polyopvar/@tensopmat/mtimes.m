@@ -148,11 +148,10 @@ if isa(A,'double') && ~all(size(A)==1) && isa(B,'tensopmat')
                  'by an earlier column.'],j)
         end
     end
-    if any(native_mask(ops_new))
-        C = tensopmat(ops_new,B.vars,B.dom);    % domains of the variables in the matrices
-    else
-        C = tensopmat(ops_new);
-    end
+    % Keep the fields of B
+    C = B;
+    C.ops = ops_new;
+    C = initialize(C);
     return
 end
 
