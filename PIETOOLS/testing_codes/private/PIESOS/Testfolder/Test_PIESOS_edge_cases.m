@@ -52,8 +52,8 @@ function Test_PIESOS_edge_cases(only)
 %   case_vector_scalar      a vector times a scalar distributed polynomial
 %                           ([u;u]*u, u*[u;u], [u;xo]*u, y*u for a vector
 %                           state y, [y;u]*u, [V;V]*V for V = u'*u),
-%                           against values computed by hand; y.*[u;u]
-%                           (different row-blocks) gives a clear error;
+%                           against values computed by hand, and y.*[u;u]
+%                           (different row-blocks, split to [1;1]);
 %   case_quadopvar_order    piesos_quadopvar with a basis on (s1,s2):
 %                           opts.intmat = {'full','steps'} follows this
 %                           order as psatz does (steps in s2), and the
@@ -86,6 +86,8 @@ function Test_PIESOS_edge_cases(only)
 %                        basis, here as a struct (space2struct);
 % DJ (CC), 11/28/2026: PIETOOLS: case_quadopvar_order with a 'polyopvar'
 %                        basis (space2basis), its variables sorted;
+% DJ (CC), 12/06/2026: case_vector_scalar: y.*[u;u] is computed (factors
+%                        split by @tensopmat/otimes), no longer an error;
 
 here = fileparts(mfilename('fullpath'));
 addpath(fullfile(here,'intop'),fullfile(here,'tensopvar'),fullfile(here,'polyopvar'));
@@ -389,7 +391,8 @@ vals_of = struct('u',1+s^2,'y',[1+s;3-s],'xo',polynomial(2));
 % Values at s = 0.5: u = 1.25, y = [1.5;2.5], xo = 2, V = 28/15
 U = 1.25;  Y = [1.5;2.5];  X = 2;  I = 28/15;
 cs = {'[u;u]*u', [U^2;U^2];   'u*[u;u]', [U^2;U^2];   '[u;xo]*u', [U^2;X*U];
-      'y*u', Y*U;             '[y;u]*u', [Y*U;U^2];   '[V;V]*V', [I^2;I^2]};
+      'y*u', Y*U;             '[y;u]*u', [Y*U;U^2];   '[V;V]*V', [I^2;I^2];
+      'y.*[u;u]', Y.*[U;U]};      % different row-blocks, split to [1;1]
 for k=1:size(cs,1)
     P = eval(cs{k,1});
     vals = cellfun(@(n) vals_of.(n),P.varname(:)','UniformOutput',false);
@@ -397,10 +400,6 @@ for k=1:size(cs,1)
     assert(isequal(size(v),size(cs{k,2})) && max(abs(v-cs{k,2}))<1e-10, ...
         '%s = %s, expected %s.',cs{k,1},mat2str(v',6),mat2str(cs{k,2}',6));
 end
-% Vectors of equal length with different row-blocks: a clear error
-msg = '';
-try, y.*[u;u]; catch err, msg = err.message; end %#ok<VUNUS>
-assert(contains(msg,'same row-blocks'),'y.*[u;u] gave "%s".',msg);
 end
 
 function case_quadopvar_order()

@@ -4,12 +4,16 @@ function Test_polyopvar_times()
 %                           which has a constant (degree-0) term, e.g
 %   case_single_nonzero     @polyopvar/times.m for B with a single nonzero
 %                           in B.Z (e.g
+%   case_row_blocks         A.*B for vectors with the same number of rows
+%                           in different row-blocks, e.g. (M*v).*v
 %
 % DJ (CC), 10/15/2026: Initial coding;
 % DJ (CC), 10/23/2026: Merge Test_polyopvar_times_constant_term,
 %   Test_polyopvar_times_single_nonzero into this test, as cases;
+% DJ (CC), 12/06/2026: Add case_row_blocks, factors in different
+%   row-blocks (split by @tensopmat/otimes, an error before);
 
-cases = {@case_constant_term, @case_single_nonzero};
+cases = {@case_constant_term, @case_single_nonzero, @case_row_blocks};
 nfail = 0;
 for i=1:numel(cases)
     tstart = tic;
@@ -133,7 +137,75 @@ function case_single_nonzero()
     fprintf('case_single_nonzero passed (%d cases).\n',ncases)
 end
 
+%% --------------------------------------------------------------------------
+function case_row_blocks()
+% case_row_blocks -- A.*B for vectors with the same number of rows in
+% different row-blocks, e.g. (M*v).*v (one row-block of 2 rows, and one
+% per state): @tensopmat/otimes splits both to the common refinement of
+% their row-blocks. The value is compared with the elementwise product of
+% the values of A and B at polynomial states, the row-blocks of A.*B with
+% the common refinement.
+%
+
+    tol = 1e-10;
+    pvar s1 s2
+    v = polyopvar({'x1';'x2';'x3'},{'s1','s2'},[0,1;-1,2],[1 0;1 1;0 1]);
+    y = polyopvar('y',2,{'s1','s2'},[0,1;-1,2]);
+    vals = struct('x1',1+s1-2*s1^2,'x2',s1*s2-2+s2^2,'x3',3-s2,'y',[1+s1*s2;2-s2]);
+    M2 = [2 1;0 3];     M3 = [1 2 0;-1 0 1;0 1 1];
+    v12 = v(1:2);
+    F1 = [1;2]*(v'*v);                  % functionals in one row-block
+    F2 = [v(1)'*v(1); v(2)'*v(2)];      % and in two
+    % Factors A, B, with row-blocks: [2] and [1;1], [3] and [1;1;1], [2;1]
+    % and [1;2], y.*[x;x] for a 2x1 state y, degree 2
+    cases = {   M2*v12,                 v12
+                v12,                    M2*v12
+                M3*v,                   v
+                [M2*v12; v(3)],         [v(1); M2*v(2:3)]
+                y,                      [v(1); v(1)]
+                [y; v(3)],              M3*v
+                F1,                     F2
+                (M2*v12).*(M2*v12),     v12.*v12        };
+    for k=1:size(cases,1)
+        A = cases{k,1};     B = cases{k,2};
+        if isequal(A.C.dims.out,B.C.dims.out)
+            error("case_row_blocks (%d): the factors have the same row-blocks; test would be vacuous.",k)
+        end
+        AB = A.*B;
+        rends = union(cumsum(A.C.dims.out),cumsum(B.C.dims.out));
+        if ~isequal(AB.C.dims.out,diff([0;rends(:)]))
+            error("case_row_blocks failed (%d): row-blocks %s, expected the common refinement %s.", ...
+                k,mat2str(AB.C.dims.out'),mat2str(diff([0;rends(:)])'))
+        end
+        ref = polynomial(eval_by_name(A,vals).*eval_by_name(B,vals));
+        D = polynomial(eval_by_name(AB,vals))-ref;
+        if isempty(nonzeros(ref.coefficient))
+            error("case_row_blocks (%d): reference value is zero; test would be vacuous.",k)
+        elseif ~isempty(nonzeros(D.coefficient)) && max(abs(nonzeros(D.coefficient)))>tol
+            error("case_row_blocks failed (%d): residual %.3e.",k,max(abs(nonzeros(D.coefficient))))
+        end
+    end
+    % Different numbers of rows: still an error
+    err_caught = false;
+    try
+        v12.*v; %#ok<VUNUS>
+    catch
+        err_caught = true;
+    end
+    if ~err_caught
+        error("case_row_blocks failed: v(1:2).*v (2 and 3 rows) was not rejected.")
+    end
+
+    fprintf('case_row_blocks passed (%d cases).\n',size(cases,1)+1)
+end
+
 %% ---- helpers --------------------------------------------------------------
+
+function Y = eval_by_name(P,vals)
+% Evaluate the polyopvar P at the states vals.(name) (apply_poly).
+xv = cellfun(@(n) vals.(n),P.varname(:)','UniformOutput',false);
+Y = apply_poly(P,xv);
+end
 
 function Y = eval_V(V,vals)
 % Evaluate the functional V (polyopvar of intop kernels, or constant tensopvar) at the

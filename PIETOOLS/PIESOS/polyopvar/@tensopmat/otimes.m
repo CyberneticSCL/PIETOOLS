@@ -12,7 +12,7 @@ function C = otimes(A,B,otype,keep_factors)
 %           product is taken along the row and column dimensions. Defaults
 %           to [1,2]; a scalar specifies otype(1), with otype(2)=2.
 %               If otype(1)=1, then a pointwise product is taken along the
-%               row dimension, requiring m1=m2, with the same row-blocks.
+%               row dimension, requiring m1=m2.
 %               In this case, if A and B share any output variable, then a
 %               pointwise product is taken along this variable, i.e.
 %                   (C*v^2)(s) = (A*v)(s)*(B*v)(s).
@@ -62,6 +62,8 @@ function C = otimes(A,B,otype,keep_factors)
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % DJ, 11/24/2026: Initial coding;
+% DJ, 12/06/2026: Split factors in different row-blocks to their common
+%                   refinement;
 
 % By default, perform Kronecker product along columns but pointwise product
 % along rows
@@ -124,11 +126,16 @@ end
 % Check that the dimensions are appropriate for elementwise multiplication
 if otype(1)==1 && ~isequal(size(A,1),size(B,1))
     error("Row dimensions of operators must match for elementwise multiplication.")
-elseif otype(1)==1 && ~isequal(A.dims.out(:),B.dims.out(:))
-    % The blocks are multiplied pairwise, so the row-blocks must match
-    error("Elementwise multiplication requires the same row-blocks in both factors, e.g. y.*[x;x] for a 2x1 state y is not supported.")
 elseif otype(2)==1 && ~isequal(size(A,2),size(B,2))
     error("Column dimensions of operators must match for elementwise multiplication.")
+end
+% The blocks are multiplied pairwise: split both factors to the common
+% refinement of their row-blocks, e.g. y.*[x;x] for a 2x1 state y
+if otype(1)==1 && ~isequal(A.dims.out(:),B.dims.out(:))
+    rends = union(cumsum(A.dims.out(:)),cumsum(B.dims.out(:)));
+    dims_new = diff([0;rends(:)]);
+    A = split_row_blocks(A,dims_new);
+    B = split_row_blocks(B,dims_new);
 end
 
 % Express the operators in terms of the same variables

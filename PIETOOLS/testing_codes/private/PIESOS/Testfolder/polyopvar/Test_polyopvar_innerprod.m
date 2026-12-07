@@ -12,12 +12,16 @@
 % / dpvar (rectangular, nonsymmetric), and the one-argument form.
 % innerprod(u1,P) and innerprod(u1,P,[]) are in Part 8, all-zero weights
 % in Part 9, weights depending on space in Part 10, the old argument order
-% innerprod(u1,u2,P) in Part 11.
+% innerprod(u1,u2,P) in Part 11, vectors with the same number of rows in
+% different row-blocks in Part 12.
 %
 % DJ (CC), 10/15/2026: Initial coding;
 % DJ (CC), 11/07/2026: Add Part 11: the old order innerprod(u1,u2,P) is swapped,
 %                        with a warning, instead of failing or giving another
 %                        object;
+% DJ (CC), 12/06/2026: Add Part 12: vectors in different row-blocks, e.g.
+%                        <x,M*x>, split for a scalar weight (an error before);
+%                        one trial per number of spatial variables (1-3);
 
 % NOTES:
 % - 'ntrial' (random trials per part) can be preset in the workspace;
@@ -437,6 +441,75 @@ if max(max(abs(cleanpoly(chk,1e-10).C)))>tol
     error("Test_polyopvar_innerprod failed: old order, constant u1.")
 end
 disp('Test_polyopvar_innerprod Part 11 (old argument order) passed.')
+
+%% Part 12: vectors with the same number of rows in different row-blocks
+% e.g. <x,M*x>: x has one row-block per state, M*x a single one. For a
+% scalar weight, both are split to the common refinement of their
+% row-blocks (@tensopmat/split_row_blocks); matrix and cell weights need
+% no split. Same ground truth as in Parts 1-10. One trial per number of
+% spatial variables: the reference values take most of the time.
+dpvar d1
+for trial = 1:min(ntrial,3)
+    rng(32000+trial);
+    nvars = trial;
+    vars = arrayfun(@(i) ['s',num2str(i)],1:nvars,'UniformOutput',false);
+    dom = sort(randn(nvars,2),2);
+    p1 = randi([2,3]);
+    [x,~,dx] = rand_polyopvar(p1,3,vars,dom);
+    n1 = sum(dx);
+    vals = struct();
+    for i=1:p1,  vals.(['x',num2str(i)]) = rand_poly([dx(i),1],vars,2,4);   end
+    vals_str = sprintf('(trial=%d,dx=%s,nvars=%d)',trial,mat2str(dx'),nvars);
+    Mx = randn(n1)*x;                   % one row-block of n1 rows
+    a = randn;      w = rand_poly([1,1],vars,2,4);
+    P = randn(n1);  Pcell = mat2cell(P,dx(:)',n1);
+
+    check(@() innerprod(x,Mx),          vals,x,Mx,1,dom,vars,tol,['<x,Mx> ',vals_str]);
+    check(@() innerprod(Mx,x),          vals,Mx,x,1,dom,vars,tol,['<Mx,x> ',vals_str]);
+    check(@() x'*Mx,                    vals,x,Mx,1,dom,vars,tol,['x''*Mx ',vals_str]);
+    check(@() Mx'*x,                    vals,Mx,x,1,dom,vars,tol,['Mx''*x ',vals_str]);
+    check(@() innerprod(x,w,Mx),        vals,x,Mx,w,dom,vars,tol,['<x,w*Mx>, spatial weight ',vals_str]);
+    check(@() innerprod(x,Pcell,Mx),    vals,x,Mx,P,dom,vars,tol,['<x,P*Mx>, cell weight ',vals_str]);
+
+    % Scalar dpvar weight, linear in the decision variable
+    u1v = eval_arg(x,vals);     u2v = eval_arg(Mx,vals);
+    D = eval_V(innerprod(x,d1,Mx),vals) - d1*integrate(u1v'*u2v,vars,dom);
+    err = full(D.C);
+    if max(abs(err(:)))>tol*max(1,abs(integrate(u1v'*u2v,vars,dom)))
+        error("Test_polyopvar_innerprod failed: scalar dpvar weight, <x,d1*Mx> %s.",vals_str)
+    end
+
+    % Row-blocks [2;1] and [1;2] of three scalar states: refinement [1;1;1],
+    % also of degree 2 (products of vector-valued states, with Kronecker
+    % columns, cannot be split, see @tensopmat/split_row_blocks)
+    [z,~,~] = rand_polyopvar(3,ones(3,1),vars,dom);
+    for i=1:3,  vals.(['x',num2str(i)]) = rand_poly([1,1],vars,2,4);   end
+    A = [randn(2)*z(1:2); z(3)];        B = [z(1); randn(2)*z(2:3)];
+    check(@() innerprod(A,B),           vals,A,B,1,dom,vars,tol,['<[Mz12;z3],[z1;Mz23]> ',vals_str]);
+    check(@() innerprod(A.*A,B.*B),     vals,A.*A,B.*B,1,dom,vars,tol,['<[Mz12;z3]^2,[z1;Mz23]^2> ',vals_str]);
+    check(@() innerprod(A.*A,a,B),      vals,A.*A,B,a,dom,vars,tol,['<[Mz12;z3]^2,a*[z1;Mz23]> ',vals_str]);
+
+    % Different numbers of rows: still an error
+    err_caught = false;
+    try
+        innerprod(x,Mx(1:n1-1));
+    catch
+        err_caught = true;
+    end
+    if ~err_caught
+        error("Test_polyopvar_innerprod failed: <x,y> with %d and %d rows was not rejected %s.",n1,n1-1,vals_str)
+    end
+end
+% An ODE state and a state on s1: M*[x0;xa] maps both rows to L2[s1], and
+% <x0,(M*[x0;xa])_1> = x0*int (M*[x0;xa])_1 ds1
+rng(32500);
+pvar s1
+x0 = polyopvar('x0');       xa = polyopvar('xa',s1,[0,2]);
+u = [x0; xa];       Mu = [2 1;-1 3]*u;
+vals = struct('x0',polynomial(randn),'xa',rand_poly([1,1],{'s1'},2,4));    % eval_V renames variables
+check(@() innerprod(u,Mu),  vals,u,Mu,1,[0,2],{'s1'},tol,'<[x0;xa],M*[x0;xa]>');
+check(@() Mu'*u,            vals,Mu,u,1,[0,2],{'s1'},tol,'(M*[x0;xa])''*[x0;xa]');
+disp('Test_polyopvar_innerprod Part 12 (different row-blocks) passed.')
 
 nfail = getappdata(0,'innerprod_nfail');
 if nfail>0

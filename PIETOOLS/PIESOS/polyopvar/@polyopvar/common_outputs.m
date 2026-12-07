@@ -19,8 +19,10 @@ function [A_out,B_out] = common_outputs(A_in,B_in)
 %                       A_out.depmat.out = B_out.depmat.out;
 %
 % NOTES
-% - If the dimensions of the row-blocks differ (other than for a scalar
-%   and a vector), the polynomials are returned unchanged.
+% - If the numbers of rows differ (other than for a scalar and a vector),
+%   the polynomials are returned unchanged.
+% - With the same number of rows in different row-blocks, both are split
+%   into the common refinement of their row-blocks.
 % - Output variables that A_in and B_in share must have the same domain.
 %
 
@@ -66,6 +68,15 @@ if isequal(size(A_out),[1,1]) && size(B_out,1)>1 && size(B_out,2)==1
     dims_A = dims_B;
 elseif isequal(size(B_out),[1,1]) && size(A_out,1)>1 && size(A_out,2)==1
     dims_B = dims_A;
+end
+% With the same number of rows in different row-blocks, split both to the
+% common refinement of the row-blocks
+if ~isequal(dims_A,dims_B) && sum(dims_A)==sum(dims_B)
+    rends = union(cumsum(dims_A(:)),cumsum(dims_B(:)));
+    dims_new = diff([0;rends(:)]);
+    A_out.C = split_row_blocks(A_out.C,dims_new);
+    B_out.C = split_row_blocks(B_out.C,dims_new);
+    dims_A = dims_new;      dims_B = dims_new;
 end
 if ~isequal(dims_A,dims_B)
     return

@@ -31,6 +31,9 @@ function V = innerprod(u1,P,u2)
 %   integrated over the output variables of both, e.g.
 %   <x,u> = x*int_a^b u(s) ds for x in R and u in L2[s]. For non-scalar
 %   P, this lifting is inherent.
+% - For a scalar P, vectors with the same number of rows in different
+%   row-blocks, e.g. u and M*u, are split to the common refinement of their
+%   row-blocks. A cell P must be partitioned as the vectors.
 % - V = innerprod(u1,P,u2) is also computed by u1'*P*u2.
 % - A weight P that depends on spatial variables is integrated along with
 %   the functions: for outputs with several copies of a variable si
@@ -63,6 +66,8 @@ function V = innerprod(u1,P,u2)
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % DJ, 11/24/2026: Initial coding;
+% DJ, 12/06/2026: Lift vectors with the same number of rows in different
+%                   row-blocks, which common_outputs splits;
 
 % Check that the inputs are appropriate
 is_symmetric = false;
@@ -118,10 +123,13 @@ end
 n_blks1 = numel(u1.dims.out);
 n_blks2 = numel(u2.dims.out);
 if isscalar(P) && ~isa(P,'cell')
-    % Lift u1 and u2 to a common output space, only if their dimensions match:
-    % common_outputs would also repeat a scalar to the size of a vector
-    if isequal(u1.dims.out,u2.dims.out)
+    % Lift u1 and u2 to a common output space, if their numbers of rows
+    % match. Vectors in different row-blocks are split to the common
+    % refinement of their row-blocks.
+    if sum(u1.dims.out)==sum(u2.dims.out)
         [u1,u2] = common_outputs(u1,u2);
+        n_blks1 = numel(u1.dims.out);
+        n_blks2 = numel(u2.dims.out);
     end
     if ~isequal(u1.dims.out,u2.dims.out)
         error("Dimensions of vectors for which to compute inner product must match.")
