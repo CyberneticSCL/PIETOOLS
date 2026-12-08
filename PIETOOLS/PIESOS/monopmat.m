@@ -561,9 +561,11 @@ for j=1:q
                 offsets = cumsum([0,nr_op_list(ks_g(1:end-1)).']);
                 key(:,ks_g) = sort(lab_ids(key(:,ks_g)+offsets),2);
             end
-            [~,keep_idcs,keep_idcs] = unique([zl_key,key],'rows','stable');
-            wgts = sqrt(accumarray(keep_idcs,1));
-            is_reduced = numel(keep_idcs)<numel(keep_idcs);
+            % First row of each distinct function (keep_idcs), and the kept
+            % row that represents each row (rep_idcs)
+            [~,keep_idcs,rep_idcs] = unique([zl_key,key],'rows','stable');
+            wgts = sqrt(accumarray(rep_idcs,1));
+            is_reduced = numel(keep_idcs)<numel(rep_idcs);
         end
     end
     for t=1:size(otypes_j,1)
