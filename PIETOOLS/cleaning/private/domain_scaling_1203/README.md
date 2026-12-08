@@ -416,7 +416,9 @@ Asked to draft item 1 of Section 5 ("Draft the edit here"), the working tree now
 its verdicts elsewhere were those of the unit box: DDE18 (H-infinity control) and DDE24 (estimator) went from
 certified to 'unknown', DDE13 (control) from 1.34225 to 1.34669 (the reference value in the block is 1.339), DDF03
 by 1.3e-4, and the library example `PIETOOLS_PDE_Ex_Heat_Eq_w_Delayed_Boundary_Input` (a delay variable on [1,2],
-its tuned settings) from certified with 2,496 decision variables to 'unknown' with 7,124. The DDE converter puts
+its tuned settings) from certified with 2,496 decision variables to 'unknown' (correction 12/06/2026: at 2,496
+variables both ways, MOSEK stalling in both solves with the gap open; the 7,124 are those of the raise to dw 1 after
+the first 'unknown', not an effect of the map; the gate became |s_k| > 1 on 12/06, maintainer). The DDE converter puts
 every delay on [-1,0], where |s| <= 1 and no monomial grows. With MOSEK, every false stability certificate of
 Sections 2.1–2.5 sits on a box with max|s| >= 3, and none on one with max|s| <= 2; the gain bounds on [1,2] are at
 most 7.2e-6 below the truth (with B/S 9.7e-7 to 3.6e-6), those with max|s| >= 3 up to 100 % below. So the drafted

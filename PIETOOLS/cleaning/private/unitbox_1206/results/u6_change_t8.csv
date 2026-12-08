@@ -1,0 +1,5 @@
+id,file,executive,status,value,ndv,m,seconds,source,note
+T50,PIETOOLS_PDDE_Ex,H2_norm,optimal,1.0828709,503633,7473,57.1,st,""
+TFW,PIETOOLS_PDE_Ex_Damped_Wave_Interior_Delay_Fridman,stability,optimal,NaN,19840,1912,4.2,st,""
+TFR,PIETOOLS_PDE_Ex_Damped_Wave_Interior_Delay_Riemann_Fridman,stability,unknown,NaN,266900,7506,24.6,st,""
+TNI,PIETOOLS_PDE_Ex_Heat_Delayed_Robin_Boundary_Nicaise,stability,optimal,NaN,552,142,1.6,st,""

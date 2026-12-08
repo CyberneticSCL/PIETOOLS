@@ -1,0 +1,3 @@
+# Example 41 retune, third batch
+X41c	ub_ex41tune3('C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/3e8b02a2-a851-4f29-8488-9ab369ddaa8d/scratchpad/unitbox_1206/change/PIETOOLS','degrees')
+X41t	ub_ex41tune3('C:/Users/mpeet/AppData/Local/Temp/claude/363c499c6332a503/3e8b02a2-a851-4f29-8488-9ab369ddaa8d/scratchpad/unitbox_1206/stock/PIETOOLS','strict')
