@@ -15,7 +15,9 @@ function Test_piesos_program()
 %    infeasible;
 %  - piesos_getsol: c1+c2=5, c1=3 gives c1=3, c2=2, so any linear
 %    combination, in a dpvar, cell, intop, tensopmat or polyopvar
-%    coefficient, is known in closed form.
+%    coefficient, is known in closed form. With a solver flag (pinf,
+%    dinf, numerr) set on this program, the same values and one warning;
+%    with solinfo.RRx emptied (no point produced), an error.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % PIETOOLS - Test_piesos_program
@@ -42,6 +44,9 @@ function Test_piesos_program()
 % authorship, and a brief description of modifications
 %
 % DJ (CC), 10/15/2026: Initial coding;
+% DJ (CC), 12/08/2026: case_getsol_infeasible, for the error of
+%                        piesos_getsol without a point and its warning
+%                        when the solver flags infeasibility;
 
 % NOTES
 % - An equality-only program cannot be solved by SeDuMi ("Size b
@@ -55,7 +60,8 @@ function Test_piesos_program()
 
 tests ={@case_program, @case_program_errors, @case_setobj, @case_setobj_errors, ...
          @case_solve, @case_solve_infeasible, @case_getsol_values, ...
-         @case_getsol_passthrough, @case_getsol_operators, @case_getsol_errors};
+         @case_getsol_passthrough, @case_getsol_operators, @case_getsol_errors, ...
+         @case_getsol_infeasible};
 nfail = 0;
 for i=1:numel(tests)
     try
@@ -103,6 +109,20 @@ end
 
 function v = val(prog,d)
 v = double(piesos_getsol(prog,d));
+end
+
+function [sol,nwarn,wid] = getsol_warned(prog,dvar)
+% GETSOL_WARNED calls piesos_getsol(prog,dvar) and counts its warnings.
+% OUTPUTS: sol, the solution; nwarn, the number of times the warning
+% piesos_getsol:notCertified was printed; wid, the id of the last warning.
+% The warning is switched on for the call: SeDuMi (case_solve) turns all
+% warnings off for the session.
+wstate = warning('on','piesos_getsol:notCertified');
+lastwarn('');
+out = evalc('sol = piesos_getsol(prog,dvar);');
+nwarn = numel(strfind(out,'The solver reported infeasibility'));
+[~,wid] = lastwarn;
+warning(wstate);
 end
 
 
@@ -252,4 +272,41 @@ assert_err(@() piesos_getsol(3,c1),'struct');
 assert_err(@() piesos_getsol(piesos_program(state1(),c1),c1),'has not been solved');
 assert_err(@() piesos_getsol(prog,struct()),'should be specified as object');
 assert_err(@() piesos_getsol(prog,ndopvar()),'ndopvar');
+end
+
+function case_getsol_infeasible()
+dpvar c1 c2;
+prog = solved_c1c2();
+dvar = {c1,{2*c1+c2,intop(c2)}};        % blocks: one warning per call
+[~,nwarn] = getsol_warned(prog,dvar);
+assert(nwarn==0,'No warning for a solved program, %d printed.',nwarn);
+% solver flags set: the values of the point, with one warning
+for fld = {'pinf','dinf','numerr'}
+    progf = prog;
+    progf.solinfo.info.(fld{1}) = 1;
+    [sol,nwarn,wid] = getsol_warned(progf,dvar);
+    assert(nwarn==1 && strcmp(wid,'piesos_getsol:notCertified'),...
+        'With %s set, one warning piesos_getsol:notCertified expected, %d printed (id ''%s'').',fld{1},nwarn,wid);
+    ker = kernels(sol{2}{2});
+    assert(abs(double(sol{1})-3)<1e-6 && abs(double(sol{2}{1})-8)<1e-6 && abs(double(ker{1})-2)<1e-6,...
+        'With %s set, the values 3, 8, 2 of the point expected.',fld{1});
+end
+% no point (RRx empty, info set): an error, also for a constant
+prog0 = prog;
+prog0.solinfo.RRx = [];
+assert_err(@() piesos_getsol(prog0,c1),'No solution was produced');
+assert_err(@() piesos_getsol(prog0,4),'No solution was produced');
+% an infeasible program (c>=1, c<=0) is never returned silently: an error
+% if no point was produced, else the warning
+dpvar c;
+progi = piesos_program(state1(),c);
+progi = sosineq(progi,c-1);
+progi = sosineq(progi,-c);
+evalc('progi = piesos_solve(progi);');
+try
+    [~,nwarn] = getsol_warned(progi,c);
+    assert(nwarn==1,'Infeasible program: one warning expected, %d printed.',nwarn);
+catch err
+    assert(contains(err.message,'No solution was produced'),'Wrong error message: "%s".',err.message);
+end
 end
