@@ -76,6 +76,8 @@ function Test_piesos_quadopvar()
 %                        variables, each used by a state); the cases of
 %                        unsorted or unused variables and of structs
 %                        deleted, case_input_forms on bases;
+% DJ (CC), 12/07/2026: Comments name Test_piesos_sosvar (Part T), which
+%                        now holds the cases of Test_piesos_tensor_gram;
 
 % NOTES
 % - piesos_poslpivar wraps piesos_quadopvar, so case_equals_poslpivar only
@@ -875,7 +877,7 @@ assert_err(@() q1(1,dg,struct('L',5)),'must be specified as');
 assert_err(@() q1(1,dg,struct('R',5,'L',struct())),'must be specified as');
 %assert_err(@() q1(1,dg,struct('otype',[2 2])),'currently not supported');          % DJ (CC), 11/10/2026 (was)
 %assert_err(@() q1(1,dg,struct('L',struct('otype',[2 2]))),'currently not supported');  % DJ (CC), 11/10/2026 (was)
-% otype(1)=2 (tensor-product output, see Test_piesos_tensor_gram): accepted, with
+% otype(1)=2 (tensor-product output, see Test_piesos_sosvar (Part T)): accepted, with
 % Pmat in the copies of the primary variables, also with numeric psatz; not with a
 % logical psatz, or for one operator only
 q1(1,dg,struct('otype',[2 2]));                                             % DJ (CC), 11/10/2026
@@ -883,7 +885,7 @@ q1(1,dg,struct('L',struct('otype',[2 2])));                                 % DJ
 q1(1,dg,struct('otype',[2 2],'pos',true,'psatz',1));                        % DJ (CC), 11/10/2026
 assert_err(@() q1(1,dg,struct('otype',[2 2],'pos',true,'psatz',true(2,1))),'currently not supported');  % DJ (CC), 11/10/2026
 %assert_err(@() q1(1,dg,struct('L',struct(),'R',struct('otype',[2 2]))),'currently not supported');    % DJ (CC), 11/19/2026 (was)
-% ZopL and ZopR of different type (mixed otype, see Test_piesos_tensor_gram):
+% ZopL and ZopR of different type (mixed otype, see Test_piesos_sosvar (Part T)):
 % accepted, for a general Pmat
 q1(1,dg,struct('L',struct(),'R',struct('otype',[2 2])));                    % DJ (CC), 11/19/2026
 % invalid degrees and psatz, as for piesos_poslpivar

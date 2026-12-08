@@ -101,6 +101,12 @@ function Test_piesos_poslpivar()
 %                        unsorted or unused variables deleted
 %                        (case_unsorted_variables, and in case_errors,
 %                        case_positive_form, case_mixed_*);
+% DJ (CC), 12/07/2026: Pointwise rows of factors of the same state are kept
+%                        once (monopmat): row counts of
+%                        case_distributed_deg2 and case_mixed_structure
+%                        (depmat 2);
+% DJ (CC), 12/07/2026: Comments name Test_piesos_sosvar (Part T), which
+%                        now holds the cases of Test_piesos_tensor_gram;
 
 % NOTES
 % - The SDP cases (case_sdp_feasibility,
@@ -592,7 +598,8 @@ function case_distributed_deg2()
 % depmat=2: product of two operator factors, the cumulative dummy degree r
 % split over the factors as [ceil(r/2),r-ceil(r/2)]; primary monomials of
 % degree d on the first factor (so one set of monomials in Pmat), and each
-% factor has (1+2(rk+1)) rows, so m = prod_k(1+2(rk+1))
+% factor has nk=(1+2(rk+1)) rows. The rows of factor 2 are rows of factor 1,
+% and the pointwise product of two of them is kept once: m = n1*n2-n2(n2-1)/2
 rng(8);
 dom = [0.5 2];
 for r=[1,2,3]
@@ -600,7 +607,9 @@ for r=[1,2,3]
     d = 1;
     prog0 = new_prog({'s1'});
     [prog,Pmat,Zop] = poslpivar_space(prog0,1,{'s1'},dom,2,struct('in',r,'out',d),struct()); % DJ (CC), 11/28/2026
-    m = prod(1+2*(rk+1));
+%   m = prod(1+2*(rk+1));                                                   % DJ (CC), 12/07/2026 (was)
+    nk = 1+2*(rk+1);                                                        % DJ (CC), 12/07/2026
+    m = nk(1)*nk(2) - nk(2)*(nk(2)-1)/2;                                    % DJ (CC), 12/07/2026
     assert(size(Zop,1)==m,'depmat=2, r=%d: m=%d expected, got %d.',r,m,size(Zop,1));
     facs = Zop.ops{1,1}.ops;
     assert(numel(facs)==2,'Expected two factors.');
@@ -1079,7 +1088,7 @@ prog = new_prog({'s1'});
 %    'must match');                                                         % DJ (CC), 11/28/2026 (was)
 %assert_err(@() piesos_poslpivar(prog,1,{'s1'},[0 1],1,1,struct('psatz',1,'otype',[2 2])),...   % DJ (CC), 11/10/2026 (was)
 %    'currently not supported');                                            % DJ (CC), 11/10/2026 (was)
-% otype(1)=2 supports a numeric psatz (see Test_piesos_tensor_gram), not a logical one
+% otype(1)=2 supports a numeric psatz (see Test_piesos_sosvar (Part T)), not a logical one
 poslpivar_space(prog,1,{'s1'},[0 1],1,1,struct('psatz',1,'otype',[2 2]));  % DJ (CC), 11/10/2026
 assert_err(@() poslpivar_space(prog,1,{'s1'},[0 1],1,1,struct('psatz',true(2,1),'otype',[2 2])),...   % DJ (CC), 11/10/2026
     'currently not supported');
@@ -1195,11 +1204,14 @@ for c=1:numel(cs)
     end
 end
 % depmat=2 for one state (two factors), 1 for the other: the 5x5 first block
-% and the product of the factors' rows for the second
+% and the product of the factors' rows for the second, with the products of
+% two rows of factor 2 (all also rows of factor 1) once
 dom = [0.5 2;-1 0.7];
 prog0 = new_prog({'s1','s2'});
 [prog,Pmat,Zop] = poslpivar_space(prog0,[1;1],{'s1','s2'},dom,[1 0;2 2],struct('in',[1 1],'out',[1 0]),struct()); % DJ (CC), 11/28/2026
-m2 = (nrows_3pi(1,false(1,3))^2)*(nrows_3pi(0,false(1,3))^2);
+%m2 = (nrows_3pi(1,false(1,3))^2)*(nrows_3pi(0,false(1,3))^2);             % DJ (CC), 12/07/2026 (was)
+n2 = nrows_3pi(0,false(1,3))^2;                                             % DJ (CC), 12/07/2026
+m2 = (nrows_3pi(1,false(1,3))^2)*n2 - n2*(n2-1)/2;                          % DJ (CC), 12/07/2026
 assert(isequal(Zop.dims.out(:),[nrows_3pi(1,false(1,3));m2]),'depmat [1 0;2 2]: wrong row counts %s.',mat2str(Zop.dims.out(:)'));
 assert(numel(Zop.ops{1,1}.ops)==1 && numel(Zop.ops{2,2}.ops)==2,'Expected 1 and 2 factors.');
 for i=1:2

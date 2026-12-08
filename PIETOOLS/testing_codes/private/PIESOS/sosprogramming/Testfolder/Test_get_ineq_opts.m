@@ -53,6 +53,8 @@ function Test_get_ineq_opts()
 % authorship, and a brief description of modifications
 %
 % DJ (CC), 11/20/2026: Initial coding;
+% DJ (CC), 12/07/2026: Comments name Test_piesos_sosvar (Part T), which
+%                        now holds the cases of Test_piesos_tensor_gram;
 
 tests = {@case_structure, @case_two_variables, @case_auto, ...
          @case_feasibility, @case_partial_tie, @case_options};
@@ -183,7 +185,7 @@ function F = functionals()
 %   p1q = p1*<x,x>, p1 a quadratic functional of the lower and upper
 %   integral rows of Zop (no group, all factors integrated) times one
 %   pair: one group (certified by otype 3 only for some p1, see
-%   Test_piesos_tensor_gram, case_certification)
+%   Test_piesos_sosvar (Part T), case_certification)
 pvar s
 x = polyopvar('x',s,[0,1]);
 F.x = x;

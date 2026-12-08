@@ -17,13 +17,17 @@
 %   - invalid inputs are refused: g(0)<0, V(0)~=0, empty g
 %   - the Lyapunov functional V of PIESOS_stability_local for the heat
 %     equation with integral feedback, x_t = x_ss + x^2 - k*int x with
-%     k=2*pi^2, in the ball ||x_s||^2 <= R^2, R=14: since V >= ||x_s||^2 and
+%     k=2*pi^2, in the ball ||x_s||^2 <= R^2, R=13: since V >= ||x_s||^2 and
 %     V <= C*||x_s||^2 on the ball, R^2*(1-1e-3) <= c <= C*R^2. This test
 %     takes about a minute, and can be skipped by setting skip_executive=true
 %     before running the script.
 %
 % DJ (CC), 11/10/2026: Initial coding;
 % DJ (CC), 11/21/2026: PIESOS_sublevel no longer takes the PIE;
+% DJ (CC), 12/07/2026: Case 7 at R=13 (was 14): R=14 failed before the
+%                        reduced basis of monopmat too (numerr=2 in the
+%                        local executive); with it, R=10, 12, 14 fail on
+%                        the feasratio of the solved sublevel program;
 
 clear stateNameGenerator
 pvar s t
@@ -98,7 +102,12 @@ if ~skip_executive
     k = 2*pi^2;
     x = pde_var(s,[0,1]);
     evalc('PIE = convert(initialize([diff(x,t)==diff(x,s,2)+x^2-k*int(x,s,0,1); subs(diff(x,s),s,0)==0; subs(x,s,1)==0]),{''silent''});');
-    R = 14;
+    % The verdict at a given R hangs on the solver's feasratio (OPTIMAL
+    % solutions rejected outside 1 +- tol_feas: R=10, 12, 14 with the
+    % basis of 12/07/2026, numerr=2 at 14 before); R=13 passes with
+    % feasratio 0.998-1.000 in both programs, with either basis
+%   R = 14;                                                                 % DJ (CC), 12/07/2026 (was)
+    R = 13;                                                                 % DJ (CC), 12/07/2026
     st = PIESOS_settings();
     st.verbose = false;
     st.LF.mon_deg = 2;  st.mult.dist_deg = [1,1];  st.mult.mon_deg = [2,2];

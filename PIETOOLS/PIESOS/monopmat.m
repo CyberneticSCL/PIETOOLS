@@ -85,7 +85,10 @@ function Zop = monopmat(Z,degs,opts)
 %           specified degrees on the outputs of the rows of Z.C. Block
 %           column i acts on the output of row i, in block row i, or, if
 %           blocks are split (otype 3), in the one or two block rows of
-%           block i, in the order of the blocks;
+%           block i, in the order of the blocks. A pointwise block row has
+%           one row for each distinct product of rows of the factors,
+%           scaled by the square root of the number of orders it stands
+%           for (see NOTES);
 %
 % NOTES
 % - Factor k of a block depends on the variables of factor k of the
@@ -99,6 +102,9 @@ function Zop = monopmat(Z,degs,opts)
 %   variables in the block: the identity on R^nik.
 % - The types of output coincide if no variable is shared by two factors:
 %   otype 3 then gives a single block row of otype 1.
+% - For factors of the same state, with the same coefficient factor in Z.C, 
+%   variables and separability, pointwise products of the same rows in 
+%   different orders are identical, and only one order is retained.
 % - Option 'exclude' of a block, for a factor that does not depend on some
 %   3-PI variables of the block: a term of the factor is kept if the block
 %   keeps it for some type along these variables. Integral terms along a
@@ -135,6 +141,8 @@ function Zop = monopmat(Z,degs,opts)
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % DJ, 11/28/2026: Initial coding;
+% DJ, 12/07/2026: Pointwise products of factors of the same state kept
+%                   once, scaled by sqrt(number of copies);
 
 
 %% Process the inputs
@@ -369,8 +377,9 @@ for j=1:q
 
     % Each factor: its function space, monomials and terms, and its
     % parameters for a tensor-product output (rows of its own); those of a
-    % pointwise output are taken from these below
-    fctrs = struct('vars',cell(dj,1),'dom',[],'ZL',[],'ZR',[],'nZL',[],'params',[]);
+    % pointwise output are taken from these below. Also its separability,
+    % and a label of each of its rows, to find equal rows of factors
+    fctrs = struct('vars',cell(dj,1),'dom',[],'ZL',[],'ZR',[],'nZL',[],'params',[],'sep',[],'lab',[]);
     nr_op_list = zeros(dj,1);           % number of rows in each operator
     is_mapped = false(1,M);             % output variables of earlier factors
     for k=1:dj
@@ -458,6 +467,9 @@ for j=1:q
         params = cell([3*ones(1,N3_k),1]);
         params_rtn = params(include_k);     % excluded parameters will be set to 0
         r_strt = 0;
+        % Linear index of each term kept, and labels of its rows (below)
+        term_idcs = find(include_k);
+        labs = cell(numel(params_rtn),1);
         for ll=1:numel(params_rtn)
             % Set row and column indices to include all monomials that
             % appear in the parameters, accounting for exclusion of
@@ -467,6 +479,19 @@ for j=1:q
             rtn_idcs_ZR_ll = rtn_idcs_ZR;
             rtn_idcs_ZR_ll([mult_mask,false]) = {1};     % Keep only first monomial
             zr_idcs_ll = zr_idcs_full(rtn_idcs_ZR_ll{:});
+            % Label of each row of this term, in the order of the rows set
+            % below: [left monomial, term, component, exponents of the
+            % right monomial].
+            exps_zr = zeros(numel(zr_idcs_ll),Nk);
+            if Nk>0
+                zr_subs = cell(1,Nk);
+                [zr_subs{Nk:-1:1}] = ind2sub([nZR_arr(end:-1:1),1],zr_idcs_ll(:));
+                for v=1:Nk
+                    exps_zr(:,v) = ZR_k{v}(zr_subs{v});
+                end
+            end
+            [idcs_zr,idcs_zl,idcs_comp] = ndgrid(1:numel(zr_idcs_ll),1:nZL_k,1:nj);
+            labs{ll} = [idcs_zl(:),repmat(term_idcs(ll),numel(idcs_zr),1),idcs_comp(:),exps_zr(idcs_zr(:),:)];
             % Set row and column indices of sparse matrix C, defining a
             % vector of monomials as
             %   Zfull = kron(eye(nZ),ZL)' * C * ZR
@@ -483,7 +508,7 @@ for j=1:q
         params(:) = params(rtn2full_idcs);      % account for separability
 
         fctrs(k) = struct('vars',vars_k,'dom',dom_k,'ZL',{ZL_k},'ZR',{ZR_k}, ...
-            'nZL',nZL_k,'params',{params});
+            'nZL',nZL_k,'params',{params},'sep',is_sep_k,'lab',vertcat(labs{:}));
     end
 
     % A block row for each type of product (two for otype 3)
@@ -491,6 +516,55 @@ for j=1:q
         otypes_j = [1,2;2,2];
     else
         otypes_j = otype(j,:);
+    end
+    % Rows of the pointwise product to keep. For factors of the same state
+    % and coefficient factor (a group), products of the same rows in
+    % another order are the same function. A row's function is fixed by the
+    % multiset of labels (without left monomial) per group and the left
+    % monomial of each factor, as the left monomial of each output variable
+    % is in one factor only. Keep the first row of each, with weight
+    % sqrt(number of rows it stands for). 
+    keep_idcs = (1:prod(nr_op_list))';
+    is_reduced = false;
+    if dj>1 && any(otypes_j(:,1)==1) && all(nr_op_list>0)
+        grp = 1:dj;                     % first factor of the group of each
+        cols_j = find(~cellfun(@isempty,C.ops(j,:)));
+        for k=2:dj
+            for k0=find(grp(1:k-1)==1:k-1)
+                is_same = isequal({fctrs(k).vars,fctrs(k).sep},{fctrs(k0).vars,fctrs(k0).sep});
+                for col=cols_j
+                    blk = C.ops{j,col};
+                    is_same = is_same && nnz(Z.Z(col,:))==dj && Z.Z(col,k)==Z.Z(col,k0) ...
+                        && isequal(blk.ops(:,k),blk.ops(:,k0));
+                end
+                if is_same
+                    grp(k) = k0;
+                    break
+                end
+            end
+        end
+        if any(grp~=1:dj)
+            % Row of each factor in each row of the product (last factor
+            % fastest), replaced by the sorted ids of the labels per group,
+            % and the left monomial of each factor
+            rsubs = cell(1,dj);
+            [rsubs{dj:-1:1}] = ind2sub([nr_op_list(end:-1:1).',1],keep_idcs);
+            key = [rsubs{:}];
+            zl_key = zeros(size(key));
+            for k=1:dj
+                zl_key(:,k) = fctrs(k).lab(key(:,k),1);
+            end
+            for g=unique(grp(grp~=1:dj))
+                ks_g = find(grp==g);
+                lab_g = vertcat(fctrs(ks_g).lab);
+                [~,~,lab_ids] = unique(lab_g(:,2:end),'rows');
+                offsets = cumsum([0,nr_op_list(ks_g(1:end-1)).']);
+                key(:,ks_g) = sort(lab_ids(key(:,ks_g)+offsets),2);
+            end
+            [~,keep_idcs,keep_idcs] = unique([zl_key,key],'rows','stable');
+            wgts = sqrt(accumarray(keep_idcs,1));
+            is_reduced = numel(keep_idcs)<numel(keep_idcs);
+        end
     end
     for t=1:size(otypes_j,1)
         for k=1:dj
@@ -502,13 +576,20 @@ for j=1:q
                 % is row r_k of factor k, with the same left monomial: the
                 % rows of its parameters, repeated over the rows of the
                 % preceding and following factors (selected as columns of
-                % the transpose, sparse arrays being stored by column)
+                % the transpose, sparse arrays being stored by column), for
+                % the rows kept. Their weights go in the first factor only
                 rmap = repmat(reshape(1:nr*F.nZL,F.nZL,1,nr),[1,prod(nr_op_list(k+1:end)),1,prod(nr_op_list(1:k-1))]);
+                rmap = reshape(rmap,F.nZL,[]);
+                rmap = rmap(:,keep_idcs);
                 for ii=find(~cellfun(@isempty,params(:)))'
                     Pt = params{ii}.';
                     params{ii} = Pt(:,rmap(:)).';
+                    if k==1 && is_reduced
+                        % nZL parameter rows per row
+                        params{ii} = kron(wgts,ones(F.nZL,1)).*params{ii};
+                    end
                 end
-                nr = prod(nr_op_list);
+                nr = numel(keep_idcs);
             end
             % Declare the operator in factor k
             Zop_k = sopvar(params,F.vars,F.ZL,F.ZR,F.dom,[nr,fdims{j}(k)]);

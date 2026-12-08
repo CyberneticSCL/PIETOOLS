@@ -7,7 +7,11 @@ function Test_monopmat()
 %  - Part A: for bases whose factors all depend on all variables of their
 %    entry (the bases the earlier monopmat represented by numbers of
 %    copies), the result must be identical (isequal) to that of
-%    monopmat_old, the copy of the earlier monopmat;
+%    monopmat_old, the copy of the earlier monopmat, but in pointwise
+%    blocks of factors of the same state: there the rows applied to a
+%    generic input must be the distinct rows of monopmat_old, each times
+%    sqrt(number of copies), matched bijectively by their values at
+%    points (check_blocks);
 %  - Parts B-C: for monomials of factors on different variables, e.g.
 %    x1(s1) o x2(s1,s2), and with ODE factors, the rows of Zop applied
 %    (apply_op) to a separable polynomial input are matched bijectively
@@ -54,12 +58,21 @@ function Test_monopmat()
 %                        were misplaced in the rows of that factor);
 % DJ (CC), 11/28/2026: PIETOOLS: monopmat takes only a 'polyopvar' basis:
 %                        Part F (the struct form, depmat2basis) deleted;
+% DJ (CC), 12/07/2026: Pointwise rows of factors of the same state are kept
+%                        once, scaled by sqrt(number of copies): Part A
+%                        compares such blocks with monopmat_old by their
+%                        distinct rows (check_blocks), case_B6 row counts,
+%                        new case_B8; new case_B9, pointwise blocks whose
+%                        factors have no rows (exclude with sep): 0 rows;
 
 % NOTES
 % - Needs apply_sopvar (sopvar/misc of PIETOOLS) on the path, and
 %   monopmat_old, a copy of the earlier monopmat kept in the development
 %   copy of PIESOS only: without it, Part A and the comparisons of C1, C2
-%   are skipped.
+%   are skipped. monopmat_old keeps the pointwise products of factors of
+%   the same state in every order, so A1, A3, A7 differ from it in those
+%   block rows (in A2 these factors have one row each, or only multiplier
+%   rows: no copies).
 % - Domains avoid 0 as an endpoint, so that an integral term cannot
 %   coincide with a multiplier term by accident; states have size 1 in the
 %   hand-computed cases.
@@ -80,6 +93,8 @@ cases = {
     'B5: x2ox1, hand rows; composition with 2*Z',                       @case_B5
     'B6: x1ox2ox2, three factors: factors, copies, otype 3',            @case_B6
     'B7: pointwise, degs.out on later factors: products of factor rows', @case_B7    % DJ (CC), 11/28/2026
+    'B8: pointwise, factors of the same state: distinct products once', @case_B8     % DJ (CC), 12/07/2026
+    'B9: pointwise, factors without rows (exclude, sep): 0 rows',       @case_B9     % DJ (CC), 12/07/2026
     'C1: x1oxo (ODE factor): identity factor, rows as monopmat_old',        @case_C1
     'C2: x1(s1)ox3(s2): two factors, rows as the 2D factor',            @case_C2
     'D1: opts.out with s3: output variables and degs.out per factor',   @case_D1
@@ -163,9 +178,92 @@ end
 function check_as_monopmat(Z,degs,opts)
 Zb = monopmat(Z,degs,opts);
 Zm = monopmat_ref(Z,degs,opts);
-assert(isequal(size(Zb),size(Zm)),'size %s differs from monopmat_old %s',mat2str(size(Zb)),mat2str(size(Zm)));
-assert(isequal(Zb,Zm),'monopmat differs from monopmat_old');
+%assert(isequal(size(Zb),size(Zm)),'size %s differs from monopmat_old %s',mat2str(size(Zb)),mat2str(size(Zm))); % DJ (CC), 12/07/2026 (was)
+%assert(isequal(Zb,Zm),'monopmat differs from monopmat_old');
+check_blocks(Zb,Zm,'monopmat');                                             % DJ (CC), 12/07/2026
 end
+
+function check_blocks(Zb,Zm,label)                                          % DJ (CC), 12/07/2026: start
+% Zb (monopmat) against Zm (monopmat_old): the same spaces, and each block
+% identical (isequal), but pointwise blocks of several factors, in which
+% Zb keeps each product of rows of factors of the same state once: there
+% the factors must act on the same spaces, and the rows applied to a
+% generic input (the same for factors of the same space) must be the
+% distinct rows of Zm applied to it, each times sqrt(number of copies)
+assert(isequal(size(Zb.ops),size(Zm.ops)),'%s: %d x %d blocks, monopmat_old %d x %d',label,size(Zb.ops),size(Zm.ops));
+assert(isequal(Zb.dims.in,Zm.dims.in) && isequal(Zb.vars,Zm.vars) && isequal(Zb.dom,Zm.dom) ...
+    && isequal(Zb.depmat,Zm.depmat),'%s: spaces differ from monopmat_old',label);
+is_reduced = false(size(Zb.ops,1),1);
+for i=1:size(Zb.ops,1)
+    for j=1:size(Zb.ops,2)
+        Bb = Zb.ops{i,j};   Bm = Zm.ops{i,j};
+        if isequal(Bb,Bm)
+            continue
+        end
+        nf = size(Bm.ops,2);
+        assert(isa(Bm,'tensopvar') && nf>1 && Bm.otype(1)==1 && isequal(Bb.otype,Bm.otype) ...
+            && size(Bb.ops,2)==nf,'%s: block (%d,%d) differs from monopmat_old',label,i,j);
+        X = cell(1,nf);
+        for k=1:nf
+            Fb = Bb.ops{1,k};   Fm = Bm.ops{1,k};
+            assert(isequal({Fb.vars,Fb.dom,Fb.ZL,Fb.ZR,Fb.dims(2)},{Fm.vars,Fm.dom,Fm.ZL,Fm.ZR,Fm.dims(2)}), ...
+                '%s: block (%d,%d), factor %d acts on other spaces than in monopmat_old',label,i,j,k);
+            X{k} = generic_input(Fm.vars.in,Fm.dims(2));
+        end
+        match_distinct(apply_block(Bb,X),apply_block(Bm,X),sprintf('%s, block (%d,%d)',label,i,j));
+        is_reduced(i) = true;
+    end
+end
+assert(isequal(Zb.dims.out(~is_reduced),Zm.dims.out(~is_reduced)),'%s: rows of the blocks differ from monopmat_old',label);
+end
+
+function p = generic_input(vars_in,n)
+% A polynomial of n components in the variables VARS_IN, not separable and
+% without special coefficients, so that distinct rows of an operator give
+% distinct responses (a separable input can make them coincide)
+p = polynomial(zeros(n,1));
+for c=1:n
+    pc = polynomial(1+0.13*c);
+    cross = polynomial(1);
+    for v=1:numel(vars_in)
+        sv = polynomial(vars_in(v));
+        pc = pc + (0.37+0.11*v-0.05*c)*sv - (1.3-0.17*v)*sv^3;
+        cross = cross*sv;
+    end
+    if numel(vars_in)>1
+        pc = pc + (0.8+0.07*c)*cross^2;
+    end
+    p(c) = pc;
+end
+end
+
+function match_distinct(Yb,Ym,label)
+% The rows of Yb must be the distinct rows of Ym, each times the square
+% root of its number of copies, with at least one copy: matched
+% bijectively by their values at 6 points
+names = unique([Yb.varname(:);Ym.varname(:)]);
+pts = 0.3 + mod((1:6)'*(sqrt(2)+(0:numel(names)-1)*sqrt(3)),1);
+Vb = eval_rows(Yb,names,pts);     Vm = eval_rows(Ym,names,pts);
+tol = 1e-9*max(1,max(abs(Vm(:))));
+[~,ia,ic] = uniquetol(Vm,tol,'ByRows',true,'DataScale',1);
+ncopies = accumarray(ic,1);
+assert(any(ncopies>1),'%s: differs from monopmat_old, but has no copies of a row',label);
+Vexp = sqrt(ncopies).*Vm(ia,:);
+assert(size(Vb,1)==size(Vexp,1),'%s: %d rows, expected the %d distinct of the %d of monopmat_old',label,size(Vb,1),size(Vexp,1),size(Vm,1));
+[is_found,loc] = ismembertol(Vb,Vexp,tol,'ByRows',true,'DataScale',1);
+assert(all(is_found) && numel(unique(loc))==numel(loc),'%s: rows are not the distinct rows of monopmat_old times sqrt(copies)',label);
+end
+
+function V = eval_rows(Y,names,pts)
+% Values of the rows of the polynomial column Y (rows) at the points PTS
+% (columns; PTS has a row per point, a column per variable in NAMES)
+[~,loc] = ismember(Y.varname,names);
+degmat = full(Y.degmat);
+V = zeros(size(Y,1),size(pts,1));
+for p=1:size(pts,1)
+    V(:,p) = full(Y.coefficient.'*prod(pts(p,loc).^degmat,2));
+end
+end                                                                         % DJ (CC), 12/07/2026: end
 
 function case_A1()
 S = states();
@@ -450,7 +548,8 @@ match_rows(apply_block(P.ops{1,1},X),cellfun(@(p) 2*p,expected,'UniformOutput',f
 end
 
 function case_B6()
-% Three factors, x1(s1) o x2(s1,s2) o x2(s1,s2): 3*9*9 rows at degree 0,
+% Three factors, x1(s1) o x2(s1,s2) o x2(s1,s2): 3*9*9 rows at degree 0
+% for otype 2, 3*45 pointwise (each product of rows of x2 o x2 once),
 % copies [3,2] for otype 2
 S = states();
 Z = dmonomials([S.x1;S.x2],[1 2]);
@@ -458,14 +557,17 @@ depC = coef_dep(Z);
 assert(isequal(depC,[true false;true true;true true]),'Test setup: x1ox2ox2 expected');
 Zop = monopmat(Z,0,struct('otype',3));
 assert(isequal(size(Zop.ops),[2,1]),'otype 3: expected two block rows');
+nr = [135;243];                                                             % DJ (CC), 12/07/2026
 for r=1:2
     blk = Zop.ops{r,1};
     assert(isequal(logical(full(blk.depmat.in)),depC),'block row %d: factors on %s',r,mat2str(full(blk.depmat.in)));
-    assert(isequal(size(blk),[243,1]),'block row %d: size %s',r,mat2str(size(blk)));
+%   assert(isequal(size(blk),[243,1]),'block row %d: size %s',r,mat2str(size(blk))); % DJ (CC), 12/07/2026 (was)
+    assert(isequal(size(blk),[nr(r),1]),'block row %d: size %s',r,mat2str(size(blk))); % DJ (CC), 12/07/2026
 end
 assert(isequal(full(Zop.depmat.out),[1,1;3,2]),'copies %s',mat2str(full(Zop.depmat.out)));
 P = Zop*Z.C;
-assert(isequal(size(P),[486,1]),'Zop*Z.C has size %s',mat2str(size(P)));
+%assert(isequal(size(P),[486,1]),'Zop*Z.C has size %s',mat2str(size(P)));  % DJ (CC), 12/07/2026 (was)
+assert(isequal(size(P),[378,1]),'Zop*Z.C has size %s',mat2str(size(P)));   % DJ (CC), 12/07/2026
 end
 
 
@@ -505,6 +607,90 @@ for c=1:numel(cs)
     end
 end
 end
+
+
+function case_B8()                                                          % DJ (CC), 12/07/2026: start
+% Pointwise products commute: for factors of the same state, the rows of
+% the pointwise block are the distinct products of the hand-computed rows
+% of the factors, each once, times sqrt of the number of products equal to
+% it (matched bijectively): x o x o x (10 of 27),
+% x o x with degree 1 split as [1;0] (12 of 15: the rows both factors have
+% once), x1 o x2 o x2 (3*45 of 3*81). Not for factors with different
+% coefficients (x o T*x, T an integral), nor for tensor-product rows. The
+% input of x2 is not separable (the sum of the responses to two monomials),
+% else distinct products of rows of x2 o x2 coincide on it
+S = states();
+s = polynomial({'s1','s2'});
+f0 = factor_rows({'s1'},S.dom(1,:),1,{0});
+f1 = factor_rows({'s1'},S.dom(1,:),1,{[0;1]});
+f2 = cellfun(@plus,factor_rows({'s1','s2'},S.dom(1:2,:),[2,2],{0,0}), ...
+    factor_rows({'s1','s2'},S.dom(1:2,:),[1,3],{0,0}),'UniformOutput',false);
+p2 = s(1)^2*s(2)^2 + s(1)*s(2)^3;
+cs = {
+    dmonomials(S.x,3),          0,                      {s(1),s(1),s(1)},   {f0,f0,f0},     10
+    dmonomials(S.x,2),          struct('in',1,'out',0), {s(1),s(1)},        {f1,f0},        12
+    dmonomials([S.x1;S.x2],[1 2]), 0,                   {s(1),p2,p2},       {f0,f2,f2},     135
+    };
+for c=1:size(cs,1)
+    [Z,dg,X,F,nexp] = cs{c,:};
+    [expected,ncopies] = distinct_rows(block_rows(F));
+    expected = cellfun(@(p,m) sqrt(m)*p,expected,num2cell(ncopies),'UniformOutput',false);
+    assert(numel(expected)==nexp,'Test setup %d: %d distinct products, expected %d',c,numel(expected),nexp);
+    Zop = monopmat(Z,dg,struct('otype',1));
+    match_rows(apply_block(Zop.ops{1,1},X),expected,sprintf('case %d',c));
+    % The tensor-product rows of otype 3 keep every order
+    Zop = monopmat(Z,dg,struct('otype',3));
+    assert(isequal(Zop.dims.out(:),[nexp;numel(block_rows(F))]),'case %d, otype 3: rows %s',c,mat2str(Zop.dims.out));
+end
+% Different coefficients of the factors: all 3*3 products
+T = sopvar({0;1;0},struct('in',{{'s1'}},'out',{{'s1'}}),{0},{0},struct('in',S.dom(1,:),'out',S.dom(1,:)),[1,1]);
+Zop = monopmat(otimes(S.x,T*S.x,2),0,struct('otype',1));
+assert(Zop.dims.out==9,'x o T*x: %d rows, expected 9',Zop.dims.out);
+end
+
+function [D,ncopies] = distinct_rows(rows)
+% The distinct polynomials D in the cell ROWS, in order of first
+% appearance, and the number ncopies(c) of rows equal to D{c}
+D = {};     ncopies = [];
+for r=1:numel(rows)
+    is_new = true;
+    for c=1:numel(D)
+        d = cleanpoly(rows{r}-D{c},1e-10);
+        if nnz(full(d.coefficient))==0
+            is_new = false;
+            ncopies(c) = ncopies(c)+1;                                      %#ok<AGROW>
+            break
+        end
+    end
+    if is_new
+        D{end+1} = rows{r};                                                 %#ok<AGROW>
+        ncopies(end+1) = 1;                                                 %#ok<AGROW>
+    end
+end
+end                                                                         % DJ (CC), 12/07/2026: end
+
+function case_B9()                                                          % DJ (CC), 12/07/2026: start
+% With sep, excluding one integral excludes both, so exclude [1;0;1] or
+% [1;1;0] with sep leaves a factor no term: the pointwise block must have 0
+% rows (the reduction of 12/06 errored there for factors of the same
+% state), for otype 1 and 3, two and three factors of one state, and a
+% monomial of two states; per block, next to a block with rows
+S = states();
+dg = struct('in',1,'out',0);
+Zs = {dmonomials(S.x,2), dmonomials(S.x,3), otimes(S.x1,S.x2)};
+for c=1:numel(Zs)
+    for e = {[true;false;true],[true;true;false]}
+        for ot = [1,3]
+            Zop = monopmat(Zs{c},dg,struct('otype',ot,'exclude',e{1},'sep',true));
+            assert(all(Zop.dims.out==0),'basis %d, exclude %s, otype %d: rows %s, expected none', ...
+                c,mat2str(e{1}),ot,mat2str(Zop.dims.out(:)'));
+        end
+    end
+end
+Z = dmonomials(S.x,(1:2)');
+Zop = monopmat(Z,dg,struct('otype',1,'exclude',{{[false;false;false],[true;false;true]}},'sep',true));
+assert(Zop.dims.out(1)>0 && Zop.dims.out(2)==0,'per block: rows %s, expected [>0 0]',mat2str(Zop.dims.out(:)'));
+end                                                                         % DJ (CC), 12/07/2026: end
 
 
 %% ======================== Part C: ODE and disjoint factors ==============

@@ -341,12 +341,13 @@ PDE = [diff(x,t)==diff(x,s,2)+alp*x-bet*x^2;
         subs(x,s,b)==0];
 
 % Stability test: local stability on the L2 ball of radius 2, verified
-% with default settings
+% with default settings, except the presolve
 use_exec = 'local';     % executive to use
 rad = 2;                % radius of the ball
 alpha = 1;              % weights of the norm: 1 for the L2 norm
 lambda = 0;             % decay rate
 LF_form = 'pie';        % form of the Lyapunov functional
+settings.simplify = false;              % solver stalls (numerr=2) if simplified
 
 %--------------------------------------------------------------------------
     case 10
