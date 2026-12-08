@@ -70,6 +70,11 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Heat_Eq_w_Delayed_Boundary_Input(GUI,param
 %   form 'Q'; with expand_delays = false the stability test runs in the
 %   form 'P' with a reduced storage, whose result may read as unknown
 %   and can be verified a posteriori; estimated memory of both settings.
+% MMP, 12/06/2026: form 'Q' with MOSEK's relaxation of a stalled solve
+%   (MSK_DPAR_INTPNT_CO_TOL_NEAR_REL) at 1e4 in place of 1000: the
+%   executives now pose this PIE (domain [0,1]x[1,2]) on the unit box,
+%   where the stalled solve of the stability test ends beyond the default
+%   relaxation; the primal point it returns satisfies the LPI.
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -181,6 +186,13 @@ if ~expand_delays                                                           % MM
     st.lpi.pos.len_sos{1} = [1;2;0];                                        % MMP, 12/03/2026
     st.sop.max_raise_feas = [1 1 0];                                        % MMP, 12/03/2026
 end                                                                         % MMP, 12/03/2026
+% Form 'Q': MOSEK stalls on this LPI with the duality gap open and          % MMP, 12/06/2026
+% accepts a stalled solve within NEAR_REL times its tolerances (default     % MMP, 12/06/2026
+% 1000); on the unit box, where the executive poses this PIE, the stall     % MMP, 12/06/2026
+% ends beyond that, at a primal point that satisfies the LPI                % MMP, 12/06/2026
+if expand_delays                                                            % MMP, 12/06/2026
+    st.sos_opts.params.MSK_DPAR_INTPNT_CO_TOL_NEAR_REL = 1e4;               % MMP, 12/06/2026
+end                                                                         % MMP, 12/06/2026
 
 % No GUI representation of this system
 if GUI~=0

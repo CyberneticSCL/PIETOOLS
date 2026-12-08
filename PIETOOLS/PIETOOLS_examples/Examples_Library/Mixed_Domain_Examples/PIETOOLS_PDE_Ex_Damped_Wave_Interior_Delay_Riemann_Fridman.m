@@ -62,6 +62,11 @@ function [PDE_t, st] = PIETOOLS_PDE_Ex_Damped_Wave_Interior_Delay_Riemann_Fridma
 % MMP, 12/02/2026: help reduced to the interface and the model with its
 %   reference (public release); notes on tests and development removed.
 % MMP, 12/02/2026: estimated memory requirement of the stated settings.
+% MMP, 12/07/2026: MOSEK's relaxation of a stalled solve
+%   (MSK_DPAR_INTPNT_CO_TOL_NEAR_REL) at 1e4 in place of 1000: the
+%   executives now pose this PIE (domain [0,pi/2]x[0,tau]) on the unit box,
+%   where the stability test certifies after one raise of the weight
+%   degree; memory estimate of these settings (was about 1 GB).
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -101,12 +106,16 @@ PDE_t = [diff(e,'t')==diff(v,s1);
 
 % Example-specific settings (second output only): the light tier, with
 if nargout>1
-% Estimated memory requirement: about 1 GB.                                 % MMP, 12/02/2026
+% Estimated memory requirement: about 3 GB.                                 % MMP, 12/07/2026
     st = lpisettings('light');
     st.lpi.ineq.dD = 0;             % slack lift degree at its minimum Dmin
     st.sop.deg_Q{2} = [1 2 2];      % Q of degree 1 (multiplier), 2 (integrals)
     st.lpi.ineq.psatz{2} = 'none';  % 2-D slack with the plain term only
     st.lpi.ineq.cap_inc = 'auto';   % slack integral bases: theta+s <= Dmax-1
+    % MOSEK stalls on this LPI with the duality gap open; on the unit box,  % MMP, 12/07/2026
+    % where the executive poses this PIE, the stall ends beyond its default % MMP, 12/07/2026
+    % relaxation (1000 times its tolerances)                                % MMP, 12/07/2026
+    st.sos_opts.params.MSK_DPAR_INTPNT_CO_TOL_NEAR_REL = 1e4;               % MMP, 12/07/2026
 end
 
 % No GUI representation of this system
