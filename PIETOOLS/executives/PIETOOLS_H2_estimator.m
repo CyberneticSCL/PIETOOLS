@@ -21,6 +21,9 @@ function [prog,L,gam,P,Z,W,info] = PIETOOLS_H2_estimator(PIE,settings)
 % rebuilt with the degree of the slacks raised by one, up to
 % settings.sop.max_raise times. PIEs with an algebraic constraint (K, Kw or
 % Ku with rows, e.g. from periodic boundary conditions) are not supported.
+% On a box with some |s_k| > 1 the LPI is posed for U*PIE*U', U the         % MMP, 12/06/2026
+% unitary change of variables onto the unit box (EXEC_UNITBOX), and L, P,   % MMP, 12/06/2026
+% Z and W are returned on the domain of the PIE; gam is invariant.          % MMP, 12/06/2026
 %
 % INPUT
 % - PIE:      'pie_struct' object of a PIE (any number of variables),       % MMP, 11/30/2026
@@ -64,6 +67,9 @@ function [prog,L,gam,P,Z,W,info] = PIETOOLS_H2_estimator(PIE,settings)
 %                          mode, its degrees and terms, the size of the SDP,
 %                          and the dual kernel of the negativity constraint
 %                          with its 1-norm.
+%               unitbox    [] when not mapped; else the 'struct' of         % MMP, 12/06/2026
+%                          EXEC_UNITBOX, whose field PIE is the PIE of      % MMP, 12/06/2026
+%                          prog and dual (the unit box).                    % MMP, 12/06/2026
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 
@@ -101,6 +107,14 @@ function [prog,L,gam,P,Z,W,info] = PIETOOLS_H2_estimator(PIE,settings)
 %                (maintainer, 11/30): the LPI, the storage, the slacks,
 %                TRACE_RN and GETOBSERVER (method 'qp') are N-D, so L is
 %                extracted in every dimension.
+% MMP, 12/06/2026: The LPI is posed on the unit box (EXEC_UNITBOX), and L,
+%                P, Z, W (info.P, Z, W, G) are mapped back to the domain of
+%                the PIE; info.unitbox. On a domain away from [0,1] the
+%                monomials of the LPI let MOSEK certify false stability and
+%                gain LPIs (record cleaning/private/domain_scaling_1203). A PIE
+%                on a box within [-1,1]^n is not mapped: no monomial exceeds 1
+%                in modulus there, and the map of the DDE boxes [-1,0] cost
+%                the library certificates of DDE18 and DDE24.
 
 % Default settings; check the PIE
 if nargin<2 || isempty(settings),  settings = lpisettings('light'); end
@@ -108,6 +122,10 @@ if ~isa(PIE,'pie_struct')
     error('PIETOOLS_H2_estimator:pie','The PIE should be a ''pie_struct'' object.');
 end
 PIE = exec_pie(PIE);                        % every operator an 'opvar' or 0
+% The LPI on the unit box: on a domain away from [0,1] its monomials grow   % MMP, 12/06/2026
+% with the domain and the SDP certified false inequalities; the outputs     % MMP, 12/06/2026
+% are mapped back below                                                     % MMP, 12/06/2026
+[PIE,ub] = exec_unitbox(PIE);                                               % MMP, 12/06/2026
 label = 'H2_estimator';
 
 % Complete the options of the executives and read the tools of the
@@ -158,11 +176,15 @@ try
 catch ME
     if st.sop.verbose,  fprintf('  [%s] output extraction: %s\n',label,ME.message);  end
 end
+% L, P, Z, W on the domain of the PIE (U' on the output side of each, U     % MMP, 12/06/2026
+% on the input side)                                                        % MMP, 12/06/2026
+[L,P,Z,W,Gc] = exec_unitbox(ub,L,P,Z,W,Gc);                                 % MMP, 12/06/2026
 
 % Output struct: solver status, slack, SDP shape, dual kernel, and this LPI
 info = exec_info(prog,aux,st,label);
 info.form = 'est';      info.gam = gam;     info.gam_lpi = gam;     info.nv = nv;
 info.P = P;     info.Z = Z;     info.W = W;     info.G = Gc;    info.inv = iinv;
+info.unitbox = ub;  % the map; prog and dual on its PIE (the unit box)      % MMP, 12/06/2026
 if st.sop.verbose
     fprintf('  [%s] %s: value %.8g\n',label,cl.status,gam);
 end

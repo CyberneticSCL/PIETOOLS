@@ -33,6 +33,9 @@ function [prog,R,gam,info] = PIETOOLS_Hinf_gain(PIE,settings,form,gain)
 %
 % PIEs with an algebraic constraint (K, Kw or Ku with rows, e.g. from
 % periodic boundary conditions) are not supported.
+% On a box with some |s_k| > 1 the LPI is posed for U*PIE*U', U the         % MMP, 12/06/2026
+% unitary change of variables onto the unit box (EXEC_UNITBOX), and R is    % MMP, 12/06/2026
+% returned on the domain of the PIE; gam is invariant.                      % MMP, 12/06/2026
 %
 % INPUT
 % - PIE:      'pie_struct' object of a PIE in any number of spatial
@@ -85,6 +88,9 @@ function [prog,R,gam,info] = PIETOOLS_Hinf_gain(PIE,settings,form,gain)
 %                          mode, its degrees and terms, the size of the SDP,
 %                          and the dual kernel of the negativity constraint
 %                          with its 1-norm.
+%               unitbox    [] when not mapped; else the 'struct' of         % MMP, 12/06/2026
+%                          EXEC_UNITBOX, whose field PIE is the PIE of      % MMP, 12/06/2026
+%                          prog, K, N and dual (the unit box).              % MMP, 12/06/2026
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 
@@ -150,6 +156,16 @@ function [prog,R,gam,info] = PIETOOLS_Hinf_gain(PIE,settings,form,gain)
 %                T' (02:55). 'P',
 %                'Pd' unchanged. Help: the 'Q' and 'Qd' lines. Record
 %                cleaning/private/settings_1116/nd_settings_1130.
+% MMP, 12/06/2026: The LPI is posed on the unit box (EXEC_UNITBOX) and R is
+%                mapped back to the domain of the PIE; info.unitbox. Posed
+%                on a domain away from [0,1], its monomials let MOSEK return
+%                'optimal' with eta <= 1e-7 for bounds below the gain (14
+%                of 30 heat equations; 99-100 % below on [5,6], [10,11],
+%                [5,10]); on the unit box every bound within 1e-6 of the
+%                gain (record cleaning/private/domain_scaling_1203). A PIE
+%                on a box within [-1,1]^n is not mapped: no monomial exceeds 1
+%                in modulus there, and the map of the DDE boxes [-1,0] cost
+%                the library certificates of DDE18 and DDE24.
 
 % Default settings, form and fixed gain
 if nargin<2 || isempty(settings),  settings = lpisettings('light'); end
@@ -159,6 +175,10 @@ if ~isa(PIE,'pie_struct')
     error('PIETOOLS_Hinf_gain:pie','The PIE should be a ''pie_struct'' object.');
 end
 PIE = exec_pie(PIE);                        % every operator an 'opvar' or 0
+% The LPI on the unit box: on a domain away from [0,1] its monomials grow   % MMP, 12/06/2026
+% with the domain and the SDP certified false inequalities; the outputs     % MMP, 12/06/2026
+% are mapped back below                                                     % MMP, 12/06/2026
+[PIE,ub] = exec_unitbox(PIE);                                               % MMP, 12/06/2026
 label = ['Hinf_gain ' form];
 
 % Complete the options of the executives and read the tools of the
@@ -254,11 +274,14 @@ try
 catch
     R = Rsol;
 end
+% R on the domain of the PIE, U'*R*U                                        % MMP, 12/06/2026
+[R,Rsol] = exec_unitbox(ub,R,Rsol);                                         % MMP, 12/06/2026
 
 % Output struct: solver status, slack, SDP shape, dual kernel, and this LPI
 info = exec_info(prog,aux,st,label);
 info.form = form;   info.gam = gam;  info.gam_fixed = gfix;   info.nv = nv;
 info.storage = Rsol;    info.K = aux.Km;    info.N = aux.Nm;
+info.unitbox = ub;  % the map; prog, K, N, dual on its PIE (the unit box)   % MMP, 12/06/2026
 
 % Numerical witness (1-D): the gain of the discretized PIE, a lower bound
 info.witness = [];  info.gain_lb = NaN;     info.omega = NaN;   info.gap = NaN;     info.dual_alignment = NaN;

@@ -24,6 +24,9 @@ function [prog,W,gam,R,Q,info] = PIETOOLS_H2_norm(PIE,settings,form)
 %
 % PIEs with an algebraic constraint (K, Kw or Ku with rows, e.g. from
 % periodic boundary conditions) are not supported.
+% On a box with some |s_k| > 1 the LPI is posed for U*PIE*U', U the         % MMP, 12/06/2026
+% unitary change of variables onto the unit box (EXEC_UNITBOX), and W, R    % MMP, 12/06/2026
+% and Q are returned on the domain of the PIE; gam is invariant.            % MMP, 12/06/2026
 %
 % INPUT
 % - PIE:      'pie_struct' object of a PIE in any number of spatial
@@ -73,6 +76,9 @@ function [prog,W,gam,R,Q,info] = PIETOOLS_H2_norm(PIE,settings,form)
 %                          with its 1-norm;
 %               aux        'struct', the operators of the last pass: obj    % MMP, 11/21/2026
 %                          (gam), Rm, Qm, Pm, Zm, Wm, li, form.             % MMP, 11/21/2026
+%               unitbox    [] when not mapped; else the 'struct' of         % MMP, 12/06/2026
+%                          EXEC_UNITBOX, whose field PIE is the PIE of      % MMP, 12/06/2026
+%                          prog, aux and dual (the unit box).               % MMP, 12/06/2026
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 
@@ -120,6 +126,14 @@ function [prog,W,gam,R,Q,info] = PIETOOLS_H2_norm(PIE,settings,form)
 %                4.5e-4 (exact 0.2041, which 'c' certifies), the 2-D heat
 %                'oco' 1.2e-5, all reported as certified. Record
 %                cleaning/private/settings_1116/nd_settings_1130/h2probe.
+% MMP, 12/06/2026: The LPI is posed on the unit box (EXEC_UNITBOX), and W,
+%                R, Q (info.W, R, Q) are mapped back to the domain of the
+%                PIE; info.unitbox. On a domain away from [0,1] the
+%                monomials of the LPI let MOSEK certify false stability and
+%                gain LPIs (record cleaning/private/domain_scaling_1203). A PIE
+%                on a box within [-1,1]^n is not mapped: no monomial exceeds 1
+%                in modulus there, and the map of the DDE boxes [-1,0] cost
+%                the library certificates of DDE18 and DDE24.
 
 % Default settings and form; check the PIE
 if nargin<2 || isempty(settings),  settings = lpisettings('light'); end
@@ -128,6 +142,10 @@ if ~isa(PIE,'pie_struct')
     error('PIETOOLS_H2_norm:pie','The PIE should be a ''pie_struct'' object.');
 end
 PIE = exec_pie(PIE);                        % every operator an 'opvar' or 0
+% The LPI on the unit box: on a domain away from [0,1] its monomials grow   % MMP, 12/06/2026
+% with the domain and the SDP certified false inequalities; the outputs     % MMP, 12/06/2026
+% are mapped back below                                                     % MMP, 12/06/2026
+[PIE,ub] = exec_unitbox(PIE);                                               % MMP, 12/06/2026
 label = ['H2_norm ' form];
 
 % Complete the options of the executives and read the tools of the
@@ -200,12 +218,16 @@ try
 catch ME
     if st.sop.verbose,  fprintf('  [%s] output extraction: %s\n',label,ME.message);  end
 end
+% W, R, Q on the domain of the PIE (U' on the output side of each, U on     % MMP, 12/06/2026
+% the input side)                                                           % MMP, 12/06/2026
+[W,R,Q] = exec_unitbox(ub,W,R,Q);                                           % MMP, 12/06/2026
 
 % Output struct: solver status, slack, SDP shape, dual kernel, and this LPI
 info = exec_info(prog,aux,st,label);
 info.form = form;   info.gam = gam;  info.gam_lpi = gam_lpi;    info.nv = nv;
 info.W = W;     info.R = R;     info.Q = Q;
 info.aux = aux;     % the internals of the last pass, for a posteriori checks % MMP, 11/21/2026
+info.unitbox = ub;  % the map; prog, aux, dual on its PIE (the unit box)    % MMP, 12/06/2026
 
 % Numerical witness (1-D): the H2 norm of the discretized PIE
 info.witness = [];  info.h2_num = NaN;  info.gap = NaN;

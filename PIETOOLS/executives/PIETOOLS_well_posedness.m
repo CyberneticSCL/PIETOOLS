@@ -15,6 +15,9 @@ function [prog,P,R,omega,info] = PIETOOLS_well_posedness(PIE,settings)
 % solver returns UNKNOWN or INFEASIBLE, the program is rebuilt with the
 % degree of both slacks raised by one, up to settings.sop.max_raise_feas
 % (its entry of the dimension; or max_raise) times.                         % MMP, 11/30/2026
+% On a box with some |s_k| > 1 the LPI is posed for U*PIE*U', U the         % MMP, 12/06/2026
+% unitary change of variables onto the unit box (EXEC_UNITBOX), and P and   % MMP, 12/06/2026
+% R are returned on the domain of the PIE; omega is invariant.              % MMP, 12/06/2026
 %
 % INPUT
 % - PIE:      'pie_struct' object of a PIE (any number of variables),       % MMP, 11/30/2026
@@ -58,6 +61,9 @@ function [prog,P,R,omega,info] = PIETOOLS_well_posedness(PIE,settings)
 %                          dissipativity constraint, the size of the SDP,
 %                          and the dual kernel of that constraint with its
 %                          1-norm.
+%               unitbox    [] when not mapped; else the 'struct' of         % MMP, 12/06/2026
+%                          EXEC_UNITBOX, whose field PIE is the PIE of      % MMP, 12/06/2026
+%                          prog, D1, D2 and dual (the unit box).            % MMP, 12/06/2026
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 
@@ -92,6 +98,14 @@ function [prog,P,R,omega,info] = PIETOOLS_well_posedness(PIE,settings)
 %                reduced to the entry of the dimension by EXEC_TOOLS. The
 %                margin of R posed as a scalar: [1;1] was the 1-D layout
 %                (R^k, L2) and errors in two or more variables.
+% MMP, 12/06/2026: The LPI is posed on the unit box (EXEC_UNITBOX), and P,
+%                R are mapped back to the domain of the PIE; info.unitbox.
+%                On a domain away from [0,1] the monomials of the LPI let
+%                MOSEK certify false stability and gain LPIs (record
+%                cleaning/private/domain_scaling_1203). A PIE
+%                on a box within [-1,1]^n is not mapped: no monomial exceeds 1
+%                in modulus there, and the map of the DDE boxes [-1,0] cost
+%                the library certificates of DDE18 and DDE24.
 
 % Default settings; complete the options of the executives; check the PIE
 if nargin<2 || isempty(settings)
@@ -103,6 +117,10 @@ label = 'well_posedness';
 st = exec_sop_settings(settings);
 if ~isa(PIE,'pie_struct'),  error('PIETOOLS_well_posedness:pie','The PIE should be a ''pie_struct''.');  end
 PIE = exec_pie(PIE);                        % every operator an 'opvar' or 0
+% The LPI on the unit box: on a domain away from [0,1] its monomials grow   % MMP, 12/06/2026
+% with the domain and the SDP certified false inequalities; the outputs     % MMP, 12/06/2026
+% are mapped back below                                                     % MMP, 12/06/2026
+[PIE,ub] = exec_unitbox(PIE);                                               % MMP, 12/06/2026
 % if PIE.dim>=2,  error('PIETOOLS_well_posedness:dim','Well-posedness analysis of PDEs in two or more variables is currently not supported.');   end % MMP, 11/30/2026 (was)
 % With a constraint K x = 0 (auxiliary states) the range of T - A is a
 % proper subspace: the surjectivity condition below cannot hold
@@ -138,11 +156,14 @@ try
 catch ME
     if st.sop.verbose,  fprintf('  [%s] solution extraction: %s\n',label,ME.message);  end
 end
+% P, R on the domain of the PIE, U'*P*U and U'*R*U                          % MMP, 12/06/2026
+[P,R] = exec_unitbox(ub,P,R);                                               % MMP, 12/06/2026
 
 % Output struct: solver status, slack, SDP shape, dual kernel, and this LPI
 info = exec_info(prog,aux,st,label);
 info.omega = omega;     info.eppos = eppos;
 info.D1 = aux.Dm1;      info.D2 = aux.Dm2;
+info.unitbox = ub;  % the map; prog, D1, D2, dual on its PIE (the unit box) % MMP, 12/06/2026
 
 % Numerical witness: the spectrum of the discretized pencil (A,T)
 info.witness = [];      info.maxre = NaN;

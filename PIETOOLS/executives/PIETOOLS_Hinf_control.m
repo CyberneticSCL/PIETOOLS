@@ -28,6 +28,9 @@ function [prog,K,gam,P,Z,info] = PIETOOLS_Hinf_control(PIE,settings,form)  % MMP
 % the solver returns UNKNOWN or INFEASIBLE, the program is rebuilt with the
 % degree of the negativity slack raised by one, up to settings.sop.max_raise
 % times.
+% On a box with some |s_k| > 1 the LPI is posed for U*PIE*U', U the         % MMP, 12/06/2026
+% unitary change of variables onto the unit box (EXEC_UNITBOX), and K, P    % MMP, 12/06/2026
+% and Z are returned on the domain of the PIE; gam is invariant.            % MMP, 12/06/2026
 %
 % INPUT
 % - PIE:      'pie_struct' object of a PIE (any number of variables),       % MMP, 11/30/2026
@@ -78,6 +81,9 @@ function [prog,K,gam,P,Z,info] = PIETOOLS_Hinf_control(PIE,settings,form)  % MMP
 %                          mode, its degrees and terms, the size of the SDP,
 %                          and the dual kernel of the negativity constraint
 %                          with its 1-norm.
+%               unitbox    [] when not mapped; else the 'struct' of         % MMP, 12/06/2026
+%                          EXEC_UNITBOX, whose field PIE is the PIE of      % MMP, 12/06/2026
+%                          prog, info.K and dual (the unit box).            % MMP, 12/06/2026
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 
@@ -129,6 +135,15 @@ function [prog,K,gam,P,Z,info] = PIETOOLS_Hinf_control(PIE,settings,form)  % MMP
 %                unknown), residual of K*Q = Z 2e-4, the closed loop
 %                certifies 0.152097 by PIETOOLS_Hinf_gain 'Q'. Record
 %                cleaning/private/settings_1116/nd_settings_1130.
+% MMP, 12/06/2026: The LPI is posed on the unit box (EXEC_UNITBOX), and K,
+%                P, Z (info.P, Z, Psol, Zsol, G) are mapped back to the
+%                domain of the PIE; info.unitbox. On a domain away from
+%                [0,1] the monomials of the LPI let MOSEK certify false
+%                stability and gain LPIs (record
+%                cleaning/private/domain_scaling_1203). A PIE
+%                on a box within [-1,1]^n is not mapped: no monomial exceeds 1
+%                in modulus there, and the map of the DDE boxes [-1,0] cost
+%                the library certificates of DDE18 and DDE24.
 
 % Default settings; check the PIE
 if nargin<2 || isempty(settings),  settings = lpisettings('light'); end
@@ -141,6 +156,10 @@ if ~isa(PIE,'pie_struct')
     error('PIETOOLS_Hinf_control:pie','The PIE should be a ''pie_struct'' object.');
 end
 PIE = exec_pie(PIE);                        % every operator an 'opvar' or 0
+% The LPI on the unit box: on a domain away from [0,1] its monomials grow   % MMP, 12/06/2026
+% with the domain and the SDP certified false inequalities; the outputs     % MMP, 12/06/2026
+% are mapped back below                                                     % MMP, 12/06/2026
+[PIE,ub] = exec_unitbox(PIE);                                               % MMP, 12/06/2026
 label = 'Hinf_control';
 if isQ,     label = [label ' Q'];   end                                     % MMP, 12/01/2026
 
@@ -199,6 +218,9 @@ try
 catch ME
     if st.sop.verbose,  fprintf('  [%s] gain extraction: %s\n',label,ME.message);  end
 end
+% K, P, Z on the domain of the PIE (U' on the output side of each, U on     % MMP, 12/06/2026
+% the input side)                                                           % MMP, 12/06/2026
+[K,P,Z,Psol,Zsol,Gc] = exec_unitbox(ub,K,P,Z,Psol,Zsol,Gc);                 % MMP, 12/06/2026
 
 % Output struct: solver status, slack, SDP shape, dual kernel, and this LPI
 info = exec_info(prog,aux,st,label);
@@ -206,6 +228,7 @@ info.form = 'ctrl';     info.gam = gam;     info.gam_fixed = gfix;  info.nv = nv
 info.storage_form = form;                                                   % MMP, 12/01/2026
 info.P = P;     info.Z = Z;     info.Psol = Psol;   info.Zsol = Zsol;   info.K = aux.Km;
 info.G = Gc;    info.inv = iinv;
+info.unitbox = ub;  % the map; prog, info.K, dual on its PIE (the unit box) % MMP, 12/06/2026
 if st.sop.verbose
     fprintf('  [%s] %s: gamma %.8g (certified: %d); gain class %s\n',label,cl.status,gam,info.certified,class(K));
 end

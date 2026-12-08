@@ -37,6 +37,9 @@ function [prog,P,info] = PIETOOLS_stability(PIE,settings,form)
 % ker K: the condition is imposed on ker K only. 'Pd' and 'Qd' are then
 % errors: they test the PIE without K, which is not sufficient for stability. % MMP, 11/21/2026
 % No form is ever replaced by another.                                      % MMP, 11/21/2026
+% On a box with some |s_k| > 1 the LPI is posed for U*PIE*U', U the         % MMP, 12/06/2026
+% unitary change of variables onto the unit box (EXEC_UNITBOX), and P is    % MMP, 12/06/2026
+% returned on the domain of the PIE.                                        % MMP, 12/06/2026
 %
 % INPUT
 % - PIE:      'pie_struct' object of a PIE in any number of spatial
@@ -90,6 +93,9 @@ function [prog,P,info] = PIETOOLS_stability(PIE,settings,form)
 %                          Dm, Nm, li (the slack degrees and terms), form;  % MMP, 11/21/2026
 %                          Npm, lip: the slack of the margin of P and its   % MMP, 11/21/2026
 %                          info in the direct forms, [] in the others.      % MMP, 11/21/2026
+%               unitbox    [] when not mapped; else the 'struct' of         % MMP, 12/06/2026
+%                          EXEC_UNITBOX, whose field PIE is the PIE of      % MMP, 12/06/2026
+%                          prog, D, N, aux and dual (the unit box).         % MMP, 12/06/2026
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 
@@ -140,6 +146,16 @@ function [prog,P,info] = PIETOOLS_stability(PIE,settings,form)
 %                direct forms (Npm, lip): sized from the numeric P instead,
 %                the check built a different slack and failed a solve whose
 %                -D passed (PIETOOLS_PDE_Ex_Heat_Eq_w_Delayed_Boundary_Input).
+% MMP, 12/06/2026: The LPI is posed on the unit box (EXEC_UNITBOX) and P is
+%                mapped back to the domain of the PIE; info.unitbox. Posed
+%                on a domain away from [0,1], its monomials let MOSEK return
+%                'optimal' with eta <= 1e-7 for unstable heat equations (36
+%                of 61 false 1-D cases, from max|s| = 3; [2,3]x[3,5] in
+%                2-D); on the unit box no false case and every true one
+%                (record cleaning/private/domain_scaling_1203). A PIE
+%                on a box within [-1,1]^n is not mapped: no monomial exceeds 1
+%                in modulus there, and the map of the DDE boxes [-1,0] cost
+%                the library certificates of DDE18 and DDE24.
 
 % Default settings and form, by the dimension of the PIE
 if nargin<3 || isempty(form),   form = 'P';     end
@@ -147,6 +163,10 @@ if ~isa(PIE,'pie_struct')
     error('PIETOOLS_stability:pie','The PIE should be a ''pie_struct'' object.');
 end
 PIE = exec_pie(PIE);                        % every operator an 'opvar' or 0
+% The LPI on the unit box: on a domain away from [0,1] its monomials grow   % MMP, 12/06/2026
+% with the domain and the SDP certified false inequalities; the outputs     % MMP, 12/06/2026
+% are mapped back below                                                     % MMP, 12/06/2026
+[PIE,ub] = exec_unitbox(PIE);                                               % MMP, 12/06/2026
 fe = any(strcmp(form,{'FP','FQ'}));         % finite-energy forms
 if nargin<2 || isempty(settings)
     if PIE.dim>=2                           % the 2-D defaults in N-D too
@@ -238,12 +258,15 @@ try
 catch
     P = Psol;
 end
+% P on the domain of the PIE, U'*P*U                                        % MMP, 12/06/2026
+[P,Psol] = exec_unitbox(ub,P,Psol);                                         % MMP, 12/06/2026
 
 % Output struct: solver status, slack, SDP shape, dual kernel, and this LPI
 info = exec_info(prog,aux,st,label);
 info.form = form;   info.epneg = epneg;     info.eppos = eppos;     info.nv = nv;
 info.storage = Psol;    info.D = aux.Dm;    info.N = aux.Nm;
 info.aux = aux;     % the internals of the last pass, for a posteriori checks % MMP, 11/21/2026
+info.unitbox = ub;  % the map; prog, D, N, aux on its PIE (on the unit box) % MMP, 12/06/2026
 
 % Numerical witness (1-D): the spectrum of the discretized pencil (A,T)
 info.witness = [];  info.maxre = NaN;
