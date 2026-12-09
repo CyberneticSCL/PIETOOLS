@@ -739,7 +739,7 @@ for i=1:ntrms
             for k=1:N3
                 % Check which parameters are nonzero along direction k in 
                 % EVERY term
-                rtn_idcs = ~all(is_zero_shared_j,setdiff(1:N3,k));
+                rtn_idcs = ~all(is_zero_shared_j,[setdiff(1:N3,k),N3+1]);
                 sz_param = size(params_ij.C,1:N3);
                 params_ij.C = params_ij.C(rtn_idcs & true([sz_param,1]));
                 sz_param(k) = nnz(rtn_idcs);
