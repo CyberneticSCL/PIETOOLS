@@ -130,6 +130,9 @@ function [prog,Kc,gam,info] = PIETOOLS_Hinf_OFcontrol(PIE,settings)
 %                on a box within [-1,1]^n is not mapped: no monomial exceeds 1
 %                in modulus there, and the map of the DDE boxes [-1,0] cost
 %                the library certificates of DDE18 and DDE24.
+% DB 12/08/2026: The result message gives the upper bound for the closed-loop
+%   H_inf norm with the controller (EXEC_REPORT), with a warning if the
+%   solver is 'inaccurate' or eta > 1e-6.
 
 % Default settings; check the PIE
 if nargin<2 || isempty(settings),  settings = lpisettings('light'); end
@@ -214,9 +217,7 @@ info.form = 'OF';   info.gam = gam;     info.gam_fixed = gfix;  info.nv = nv;
 info.sol = sol;
 info.K = aux.Km;
 info.unitbox = ub;  % the map; prog, info.K, dual on its PIE (the unit box) % MMP, 12/06/2026
-if st.sop.verbose
-    fprintf('  [%s] %s: gamma %.8g (certified: %d); controller %s\n',label,cl.status,gam,info.certified,class(Kc));
-end
+exec_report(info,st,'hinf_cl_control',gam);   % DB, 12/08/2026
 
     function [prog,aux] = assemble(dw)
         % [PROG,AUX] = ASSEMBLE(DW) builds the synthesis LPI with the slack

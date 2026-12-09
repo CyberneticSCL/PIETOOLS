@@ -134,6 +134,10 @@ function [prog,W,gam,R,Q,info] = PIETOOLS_H2_norm(PIE,settings,form)
 %                on a box within [-1,1]^n is not mapped: no monomial exceeds 1
 %                in modulus there, and the map of the DDE boxes [-1,0] cost
 %                the library certificates of DDE18 and DDE24.
+% DB 12/08/2026: The result message gives the upper bound for the H_2 norm
+%   (EXEC_REPORT); the numerical H2 norm and gap are no longer printed, only
+%   returned in info, and a warning is issued if the gap is below -1e-3, the
+%   solver is 'inaccurate' or eta > 1e-6.
 
 % Default settings and form; check the PIE
 if nargin<2 || isempty(settings),  settings = lpisettings('light'); end
@@ -239,10 +243,9 @@ if st.sop.witness && nv==1
         if ~isnan(gam) && Wt.h2>0,  info.gap = gam/Wt.h2 - 1;   end
     end
 end
-if st.sop.verbose
-    fprintf('  [%s] %s: value %.8g (LPI objective %.8g); numerical H2 norm %.8g; gap %.2e\n', ...
-            label,cl.status,gam,gam_lpi,info.h2_num,info.gap);
-end
+% Result message; the witness only enters as a warning when the numerical % DB, 12/08/2026
+% H2 norm exceeds the certified bound                                       % DB, 12/08/2026
+exec_report(info,st,'h2',gam,~isnan(info.gap) && info.gap<-1e-3);           % DB, 12/08/2026
 
     function [prog,aux] = assemble(dw)
         % [PROG,AUX] = ASSEMBLE(DW) builds the H2 LPI of FORM with the slack

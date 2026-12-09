@@ -166,6 +166,10 @@ function [prog,R,gam,info] = PIETOOLS_Hinf_gain(PIE,settings,form,gain)
 %                on a box within [-1,1]^n is not mapped: no monomial exceeds 1
 %                in modulus there, and the map of the DDE boxes [-1,0] cost
 %                the library certificates of DDE18 and DDE24.
+% DB 12/08/2026: The result message gives the upper bound for the H_inf norm
+%   (EXEC_REPORT); the numerical lower bound, frequency, gap and dual
+%   alignment are no longer printed, only returned in info, and a warning is
+%   issued if the gap is below -1e-3, the solver is 'inaccurate' or eta > 1e-6.
 
 % Default settings, form and fixed gain
 if nargin<2 || isempty(settings),  settings = lpisettings('light'); end
@@ -297,10 +301,9 @@ if st.sop.witness && nv==1
         if ~isnan(gam) && Wt.gain>0,    info.gap = gam/Wt.gain - 1;     end
     end
 end
-if st.sop.verbose
-    fprintf('  [%s] %s: gamma %.8g (certified upper bound: %d); numerical lower bound %.8g at omega %.4g; gap %.2e; dual alignment %.3f\n', ...
-            label,cl.status,gam,info.certified,info.gain_lb,info.omega,info.gap,info.dual_alignment);
-end
+% Result message; the witness only enters as a warning when the numerical % DB, 12/08/2026
+% gain exceeds the certified bound                                          % DB, 12/08/2026
+exec_report(info,st,'hinf',gam,~isnan(info.gap) && info.gap<-1e-3);         % DB, 12/08/2026
 
     function [prog,aux] = assemble(dw)
         % [PROG,AUX] = ASSEMBLE(DW) builds the KYP LPI of FORM with the

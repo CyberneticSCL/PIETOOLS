@@ -115,6 +115,9 @@ function [prog,L,gam,P,Z,W,info] = PIETOOLS_H2_estimator(PIE,settings)
 %                on a box within [-1,1]^n is not mapped: no monomial exceeds 1
 %                in modulus there, and the map of the DDE boxes [-1,0] cost
 %                the library certificates of DDE18 and DDE24.
+% DB 12/08/2026: The result message gives the upper bound for the closed-loop
+%   H_2 norm with the estimator (EXEC_REPORT), with a warning if the solver
+%   is 'inaccurate' or eta > 1e-6.
 
 % Default settings; check the PIE
 if nargin<2 || isempty(settings),  settings = lpisettings('light'); end
@@ -185,9 +188,7 @@ info = exec_info(prog,aux,st,label);
 info.form = 'est';      info.gam = gam;     info.gam_lpi = gam;     info.nv = nv;
 info.P = P;     info.Z = Z;     info.W = W;     info.G = Gc;    info.inv = iinv;
 info.unitbox = ub;  % the map; prog and dual on its PIE (the unit box)      % MMP, 12/06/2026
-if st.sop.verbose
-    fprintf('  [%s] %s: value %.8g\n',label,cl.status,gam);
-end
+exec_report(info,st,'h2_cl_estimator',gam);   % DB, 12/08/2026
 
     function [prog,aux] = assemble(dw)
         % [PROG,AUX] = ASSEMBLE(DW) builds the H2 estimator LPI with the

@@ -106,6 +106,11 @@ function [prog,P,R,omega,info] = PIETOOLS_well_posedness(PIE,settings)
 %                on a box within [-1,1]^n is not mapped: no monomial exceeds 1
 %                in modulus there, and the map of the DDE boxes [-1,0] cost
 %                the library certificates of DDE18 and DDE24.
+% DB 12/08/2026: The result message is "A well-posedness certificate was
+%   successfully computed." (EXEC_REPORT); the numerical spectrum max Re is
+%   no longer printed, only returned in info.maxre, and a warning is issued
+%   if it is above omega by more than 1e-3, the solver is 'inaccurate' or
+%   eta > 1e-6.
 
 % Default settings; complete the options of the executives; check the PIE
 if nargin<2 || isempty(settings)
@@ -172,10 +177,8 @@ if st.sop.witness
     info.witness = Wt;
     if Wt.ok,   info.maxre = Wt.maxre;  end
 end
-if st.sop.verbose
-    fprintf('  [%s] %s: certificate at omega %g: %d; numerical spectrum max Re %.6g\n', ...
-            label,cl.status,omega,info.certified,info.maxre);
-end
+% Result message; the witness only enters as a warning on a mismatch      % DB, 12/08/2026
+exec_report(info,st,'wellposedness',NaN,~isnan(info.maxre) && info.maxre>omega+1e-3);  % DB, 12/08/2026
 
     function [prog,aux] = assemble(dw)
         % [PROG,AUX] = ASSEMBLE(DW) builds the well-posedness LPI with both

@@ -47,8 +47,10 @@ function st = exec_sop_settings(st)
 %             keepdual    logical (default true), record the equality rows
 %                         of the program (prog.sopeq) and assemble the dual
 %                         kernel of the negativity constraint;
-%             verbose     logical (default true), print each pass and the
-%                         result;
+%             verbose     logical (default false): print each pass of the
+%                         degree loop and the diagnostics of the
+%                         executive; the result message of the executive
+%                         is always printed;
 %             dw_feas     double, a scalar or one entry per dimension
 %                         ([1-D, 2-D, ...], the last entry serving every
 %                         higher dimension), the weight raise of the
@@ -121,10 +123,12 @@ function st = exec_sop_settings(st)
 % authorship, and a brief description of modifications
 %
 % Initial coding MMP, 10/08/2026
+% DB 12/08/2026: the default of verbose is false: each pass of the degree loop
+%   is no longer printed unless asked for.
 
 % Defaults of the fields of ST.sop
 d = struct('slack','like','dw_Q',1,'dw_P',2,'max_raise',2,'margin',0,'witness',true, ...
-           'N_cheb',24,'nfreq',240,'keepdual',true,'verbose',true, ...
+           'N_cheb',24,'nfreq',240,'keepdual',true,'verbose',false, ...
            'dw_feas',[],'max_raise_feas',[],'eppos_stab',[],'cap_delta',[], ...
            'deg_Q',[],'max_raise_Q',[],'raise_Q','slack');
 % Check ST

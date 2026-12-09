@@ -70,6 +70,8 @@ function [prog,aux,hist] = lpi_solve_loop(build,st,label)
 % authorship, and a brief description of modifications
 %
 % Initial coding MMP, 10/08/2026
+% DB 12/08/2026: The line of each pass is unchanged; it is printed only when
+%   settings.sop.verbose is true, whose default is now false (EXEC_SOP_SETTINGS).
 
 % Default label; complete the options of the executives
 if nargin<3,    label = '';     end
