@@ -1,0 +1,136 @@
+WARNING: package sun.awt.X11 not in java.desktop
+WARNING: package sun.awt.X11 not in java.desktop
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you
+rename the function to avoid a potential name conflict.] 
+ - lpi_ineq: 1076 decision variables in the certificate (Gram blocks [26 20], sized from opts.like); 1116 in the program.
+Size: 1117    71
+ 
+
+MOSEK Version 10.2.10 (Build date: 2024-11-25 14:22:09)
+Copyright (c) MOSEK ApS, Denmark WWW: mosek.com
+Platform: MACOSX/aarch64
+
+Problem
+  Name                   :                 
+  Objective sense        : minimize        
+  Type                   : CONIC (conic optimization problem)
+  Constraints            : 71              
+  Affine conic cons.     : 0               
+  Disjunctive cons.      : 0               
+  Cones                  : 0               
+  Scalar variables       : 4               
+  Matrix variables       : 4 (scalarized: 583)
+  Integer variables      : 0               
+
+Optimizer started.
+Presolve started.
+Linear dependency checker started.
+Linear dependency checker terminated.
+Eliminator started.
+Freed constraints in eliminator : 0
+Eliminator terminated.
+Eliminator - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - primal attempts        : 1                 successes              : 1               
+Lin. dep.  - dual attempts          : 0                 successes              : 0               
+Lin. dep.  - primal deps.           : 0                 dual deps.             : 0               
+Presolve terminated. Time: 0.00    
+Optimizer  - threads                : 10              
+Optimizer  - solved problem         : the primal      
+Optimizer  - Constraints            : 71              
+Optimizer  - Cones                  : 1               
+Optimizer  - Scalar variables       : 6                 conic                  : 5               
+Optimizer  - Semi-definite variables: 3                 scalarized             : 582             
+Factor     - setup time             : 0.00            
+Factor     - dense det. time        : 0.00              GP order time          : 0.00            
+Factor     - nonzeros before factor : 2495              after factor           : 2495            
+Factor     - dense dim.             : 0                 flops                  : 8.56e+05        
+ITE PFEAS    DFEAS    GFEAS    PRSTATUS   POBJ              DOBJ              MU       TIME  
+0   2.1e+00  1.0e+00  1.0e+00  0.00e+00   0.000000000e+00   0.000000000e+00   1.0e+00  0.01  
+1   4.8e-01  2.2e-01  8.3e-02  9.82e-01   4.558153310e-01   3.812158689e-01   2.2e-01  0.01  
+2   1.3e-01  6.2e-02  1.3e-02  1.32e+00   2.460507812e-01   2.368619222e-01   6.2e-02  0.01  
+3   4.2e-02  2.0e-02  2.7e-03  8.92e-01   1.897755283e-01   1.900579538e-01   2.0e-02  0.01  
+4   1.8e-02  8.5e-03  1.1e-03  5.09e-01   1.268485328e-01   1.315019793e-01   8.5e-03  0.01  
+5   5.5e-03  2.6e-03  2.2e-04  7.25e-01   9.962720468e-02   1.025990049e-01   2.6e-03  0.01  
+6   1.9e-03  8.8e-04  7.1e-05  3.41e-01   6.580675804e-02   6.998368086e-02   8.8e-04  0.01  
+7   5.3e-04  2.5e-04  1.4e-05  6.07e-01   5.038625111e-02   5.253181227e-02   2.5e-04  0.01  
+8   1.8e-04  8.3e-05  4.4e-06  3.05e-01   3.277169356e-02   3.509324699e-02   8.3e-05  0.01  
+9   5.3e-05  2.5e-05  8.9e-07  6.34e-01   2.535596277e-02   2.646678674e-02   2.5e-05  0.02  
+10  1.7e-05  8.0e-06  2.9e-07  2.80e-01   1.636264921e-02   1.758351560e-02   8.0e-06  0.02  
+11  4.7e-06  2.2e-06  5.3e-08  6.40e-01   1.266050124e-02   1.320179307e-02   2.2e-06  0.02  
+12  1.5e-06  6.9e-07  1.6e-08  3.12e-01   8.497877403e-03   9.028817321e-03   6.9e-07  0.02  
+13  4.4e-07  2.1e-07  3.3e-09  6.35e-01   6.610832994e-03   6.858223515e-03   2.1e-07  0.02  
+14  1.4e-07  6.3e-08  9.4e-10  3.33e-01   4.540040354e-03   4.754598612e-03   6.3e-08  0.02  
+15  4.4e-08  2.1e-08  2.1e-10  6.48e-01   3.680210917e-03   3.782732170e-03   2.1e-08  0.02  
+16  2.1e-08  9.7e-09  9.8e-11  3.58e-01   3.139885696e-03   3.240012249e-03   9.7e-09  0.02  
+17  7.2e-09  3.4e-09  2.3e-11  6.00e-01   2.592812572e-03   2.638813048e-03   3.4e-09  0.02  
+18  2.6e-09  1.2e-09  8.6e-12  2.86e-01   2.130458399e-03   2.178631728e-03   1.2e-09  0.02  
+19  8.3e-10  3.9e-10  1.8e-12  6.19e-01   1.809518057e-03   1.831234999e-03   3.9e-10  0.02  
+20  2.8e-10  1.3e-10  6.3e-13  3.15e-01   1.526623824e-03   1.549203033e-03   1.3e-10  0.03  
+21  8.9e-11  4.2e-11  1.4e-13  5.89e-01   1.344178884e-03   1.355635593e-03   4.2e-11  0.03  
+22  3.1e-11  1.4e-11  5.3e-14  2.45e-01   1.163075439e-03   1.176537800e-03   1.4e-11  0.03  
+23  9.3e-12  4.4e-12  1.2e-14  5.31e-01   1.035646564e-03   1.042826447e-03   4.4e-12  0.03  
+24  3.1e-12  1.4e-12  4.1e-15  2.32e-01   9.105246936e-04   9.184334196e-04   1.4e-12  0.03  
+25  1.1e-11  1.4e-12  4.0e-15  4.73e-01   9.100174390e-04   9.179065657e-04   1.4e-12  0.03  
+26  3.9e-12  4.5e-13  9.5e-16  4.67e-01   8.222079644e-04   8.267855043e-04   4.4e-13  0.04  
+27  9.8e-12  3.8e-13  8.0e-16  2.13e-01   8.098306525e-04   8.145105509e-04   3.7e-13  0.04  
+28  1.0e-11  3.8e-13  8.0e-16  8.82e-01   8.098291049e-04   8.145089409e-04   3.7e-13  0.04  
+29  8.2e-12  3.8e-13  7.9e-16  8.81e-01   8.077485708e-04   8.124308208e-04   3.7e-13  0.04  
+30  6.6e-12  3.8e-13  7.8e-16  1.93e-01   8.069482247e-04   8.116268368e-04   3.6e-13  0.05  
+31  9.4e-12  3.8e-13  7.8e-16  1.14e+00   8.069343232e-04   8.116123846e-04   3.6e-13  0.05  
+32  1.0e-11  3.7e-13  7.8e-16  2.88e-01   8.069313226e-04   8.116093431e-04   3.6e-13  0.05  
+33  8.7e-12  3.7e-13  7.4e-16  1.81e-01   8.036517046e-04   8.083153704e-04   3.5e-13  0.06  
+34  9.7e-12  3.7e-13  7.4e-16  2.28e-01   8.036019233e-04   8.082651241e-04   3.5e-13  0.06  
+35  9.8e-12  3.8e-13  7.4e-16  2.13e-01   8.036004602e-04   8.082636355e-04   3.5e-13  0.06  
+36  9.8e-12  3.8e-13  7.4e-16  2.10e-01   8.035996555e-04   8.082628272e-04   3.5e-13  0.07  
+37  9.9e-12  3.6e-13  7.4e-16  8.68e-01   8.035955070e-04   8.082586673e-04   3.5e-13  0.07  
+38  9.9e-12  3.8e-13  7.4e-16  1.83e-01   8.035891783e-04   8.082523052e-04   3.5e-13  0.07  
+39  9.9e-12  3.5e-13  7.4e-16  8.03e-01   8.035881656e-04   8.082512896e-04   3.5e-13  0.08  
+40  9.9e-12  3.5e-13  7.4e-16  8.03e-01   8.035881656e-04   8.082512896e-04   3.5e-13  0.08  
+41  9.9e-12  3.5e-13  7.4e-16  8.03e-01   8.035881656e-04   8.082512896e-04   3.5e-13  0.09  
+Optimizer terminated. Time: 0.09    
+
+
+Interior-point solution summary
+  Problem status  : PRIMAL_AND_DUAL_FEASIBLE
+  Solution status : OPTIMAL
+  Primal.  obj: 8.0358816564e-04    nrm: 2e+04    Viol.  con: 4e-08    var: 0e+00    barvar: 0e+00  
+  Dual.    obj: 8.0825128958e-04    nrm: 1e+04    Viol.  con: 0e+00    var: 1e-09    barvar: 1e-09  
+Optimizer summary
+  Optimizer                 -                        time: 0.09    
+    Interior-point          - iterations : 42        time: 0.09    
+      Basis identification  -                        time: 0.00    
+        Primal              - iterations : 0         time: 0.00    
+        Dual                - iterations : 0         time: 0.00    
+        Clean primal        - iterations : 0         time: 0.00    
+        Clean dual          - iterations : 0         time: 0.00    
+    Simplex                 -                        time: 0.00    
+      Primal simplex        - iterations : 0         time: 0.00    
+      Dual simplex          - iterations : 0         time: 0.00    
+    Mixed integer           - relaxations: 0         time: 0.00    
+
+ 
+Residual norm: 6.1798e-08
+ 
+       cpusec: 0.0921
+         iter: 42
+    feasratio: 0.8034
+         dinf: 0
+         pinf: 0
+       numerr: 0
+       relres: 5.5274e-08
+          eta: 1.5961e-12
+
+An upper bound for the closed-loop H_inf norm with the estimator was successfully computed as: 0.0009.
+IB_SYNTH ch5_pie3_est: status optimal, gam 0.000898439, t_syn 3.9 s 
+WARNING: package sun.awt.X11 not in java.desktop
+WARNING: package sun.awt.X11 not in java.desktop
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you
+rename the function to avoid a potential name conflict.] 
+IB_GAIN ch5_pie3_est inv              ok 1 t     0.39 relres 8.762e-07 dist NaN deg 16 maxre -11.59 gain 0.0003593 (gam 0.0008984) 
+IB_GAIN ch5_pie3_est inv_gk           ok 1 t     3.45 relres 7.782e-07 dist NaN deg 31 maxre -11.59 gain 0.0003593 (gam 0.0008984) 
+IB_GAIN ch5_pie3_est inv_d8           ok 1 t     0.07 relres 4.967e-04 dist NaN deg 10 maxre -11.59 gain 0.0003593 (gam 0.0008984) 
+IB_GAIN ch5_pie3_est qp_default       ok 1 t     0.29 relres 2.117e-01 dist NaN deg 4 maxre -11.59 gain 0.0003676 (gam 0.0008984)  degs 4
+IB_GAIN ch5_pie3_est qp_auto          ok 1 t     0.59 relres 4.617e-04 dist NaN deg 8 maxre -11.59 gain 0.0003593 (gam 0.0008984)  degs 8
+IB_GAIN ch5_pie3_est qp_leg8_cont     ok 1 t     0.24 relres 4.617e-04 dist NaN deg 8 maxre -11.59 gain 0.0003593 (gam 0.0008984)  degs 8
+IB_GAIN ch5_pie3_est qp_leg10_cont    ok 1 t     0.28 relres 1.682e-04 dist NaN deg 10 maxre -11.59 gain 0.0003593 (gam 0.0008984)  degs 10

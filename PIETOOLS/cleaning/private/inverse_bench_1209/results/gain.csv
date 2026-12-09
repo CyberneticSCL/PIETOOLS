@@ -1,0 +1,441 @@
+case,dim,kind,exec,config,ok,t,relres,dist,degG,nnzG,maxre,gain_cl,gam,status,err
+demo6_ctrl,1,ctrl,Hinf,inv_ref,1,63.37,1.3704e-01,NaN,43,44,-10.4275,1.43447,1.45445,optimal,
+demo6_ctrl,1,ctrl,Hinf,inv,1,51.81,8.4428e-05,7.3415e-03,35,36,-10.448,1.43428,1.45445,optimal,
+demo6_ctrl,1,ctrl,Hinf,inv_d4,1,0.4303,5.0114e-02,2.5720e-02,11,12,-10.4365,1.43423,1.45445,optimal,
+demo6_ctrl,1,ctrl,Hinf,inv_d8,1,1.913,3.1147e-03,5.3476e-03,19,20,-10.448,1.43428,1.45445,optimal,
+demo6_ctrl,1,ctrl,Hinf,qp_default,1,0.7652,5.6280e-02,2.5952e-02,4,5,-10.5104,1.43425,1.45445,optimal,
+demo6_ctrl,1,ctrl,Hinf,qp_leg2_cont,1,0.5728,1.6620e-01,1.0643e-01,2,3,-10.4761,1.4356,1.45445,optimal,
+demo6_ctrl,1,ctrl,Hinf,qp_leg2_apply,1,1.865,1.6620e-01,1.0643e-01,2,3,-10.4761,1.4356,1.45445,optimal,
+demo6_ctrl,1,ctrl,Hinf,qp_leg4_cont,1,0.3967,5.6280e-02,2.5952e-02,4,5,-10.5104,1.43425,1.45445,optimal,
+demo6_ctrl,1,ctrl,Hinf,qp_leg4_apply,1,0.8311,5.6280e-02,2.5952e-02,4,5,-10.5104,1.43425,1.45445,optimal,
+demo6_ctrl,1,ctrl,Hinf,qp_leg6_cont,1,0.6913,1.6665e-02,1.0629e-02,6,7,-10.4514,1.43429,1.45445,optimal,
+demo6_ctrl,1,ctrl,Hinf,qp_leg6_apply,1,2.355,1.6665e-02,1.0629e-02,6,7,-10.4514,1.43429,1.45445,optimal,
+demo6_ctrl,1,ctrl,Hinf,qp_leg8_cont,1,0.6979,2.9198e-03,5.4581e-03,8,9,-10.4478,1.43428,1.45445,optimal,
+demo6_ctrl,1,ctrl,Hinf,qp_leg8_apply,1,1.783,2.9198e-03,5.4581e-03,8,9,-10.4478,1.43428,1.45445,optimal,
+demo6_ctrl,1,ctrl,Hinf,qp_leg10_cont,1,0.855,3.2518e-04,5.4105e-03,10,11,-10.4478,1.43428,1.45445,optimal,
+demo6_ctrl,1,ctrl,Hinf,qp_leg10_apply,1,2.104,3.2442e-04,5.4097e-03,10,11,-10.4478,1.43428,1.45445,optimal,
+demo6_ctrl,1,ctrl,Hinf,qp_leg12_cont,1,0.5987,NaN,NaN,NaN,NaN,NaN,NaN,1.45445,optimal,For single input  argument must be a polynomial  real double  or cell array of strings
+demo6_ctrl,1,ctrl,Hinf,qp_leg12_apply,1,1.402,1.0441e-04,5.4020e-03,12,13,-10.4478,1.43428,1.45445,optimal,
+demo5_est,1,est,Hinf,inv_ref,1,113.2,1.2506e+00,NaN,43,44,-34.4862,1.00005,1.00226,optimal,
+demo5_est,1,est,Hinf,inv,1,59.96,6.7866e-06,2.2078e-03,35,36,-36.599,1.00005,1.00226,optimal,
+demo5_est,1,est,Hinf,inv_d4,1,0.4195,2.4421e+00,5.8699e-03,11,12,-36.7378,1.00005,1.00226,optimal,
+demo5_est,1,est,Hinf,inv_d8,1,1.913,2.1406e-02,2.2422e-03,19,20,-36.5991,1.00005,1.00226,optimal,
+demo5_est,1,est,Hinf,qp_default,1,0.7825,3.6701e-01,8.4382e-01,4,5,-35.6113,1.00029,1.00226,optimal,
+demo5_est,1,est,Hinf,qp_leg2_cont,1,0.7417,4.1730e-01,9.8335e-01,2,3,-30.0094,1.00166,1.00226,optimal,
+demo5_est,1,est,Hinf,qp_leg2_apply,1,1.726,4.1730e-01,9.8335e-01,2,3,-30.0094,1.00166,1.00226,optimal,
+demo5_est,1,est,Hinf,qp_leg4_cont,1,0.6562,3.6701e-01,8.4382e-01,4,5,-35.6113,1.00029,1.00226,optimal,
+demo5_est,1,est,Hinf,qp_leg4_apply,1,1.416,3.6701e-01,8.4382e-01,4,5,-35.6113,1.00029,1.00226,optimal,
+demo5_est,1,est,Hinf,qp_leg6_cont,1,0.3823,8.3438e-02,4.7961e-02,6,7,-36.5864,1.00005,1.00226,optimal,
+demo5_est,1,est,Hinf,qp_leg6_apply,1,1.993,8.3438e-02,4.7961e-02,6,7,-36.5864,1.00005,1.00226,optimal,
+demo5_est,1,est,Hinf,qp_leg8_cont,1,0.3806,9.0844e-03,2.5165e-03,8,9,-36.5989,1.00005,1.00226,optimal,
+demo5_est,1,est,Hinf,qp_leg8_apply,1,1.658,9.0844e-03,2.5165e-03,8,9,-36.5989,1.00005,1.00226,optimal,
+demo5_est,1,est,Hinf,qp_leg10_cont,1,0.7066,1.0611e-03,2.2475e-03,10,11,-36.599,1.00005,1.00226,optimal,
+demo5_est,1,est,Hinf,qp_leg10_apply,1,2.252,1.0610e-03,2.2477e-03,10,11,-36.599,1.00005,1.00226,optimal,
+demo5_est,1,est,Hinf,qp_leg12_cont,1,0.5285,2.8549e-04,2.2434e-03,12,13,-36.599,1.00005,1.00226,optimal,
+demo5_est,1,est,Hinf,qp_leg12_apply,1,1.361,1.2693e-04,2.2447e-03,12,13,-36.599,1.00005,1.00226,optimal,
+demo7_ctrl,1,ctrl,Hinf,inv_ref,1,25.36,1.5090e-07,NaN,29,30,-17.2042,1.00013,1.00013,optimal,
+demo7_ctrl,1,ctrl,Hinf,inv,1,5.412,2.4233e-06,2.2855e-06,25,26,-17.2042,1.00013,1.00013,optimal,
+demo7_ctrl,1,ctrl,Hinf,inv_d4,1,0.1683,9.7367e-02,6.3889e-05,13,14,-17.2042,1.00013,1.00013,optimal,
+demo7_ctrl,1,ctrl,Hinf,inv_d8,1,1.699,7.4841e-06,2.2854e-06,21,22,-17.2042,1.00013,1.00013,optimal,
+demo7_ctrl,1,ctrl,Hinf,qp_default,1,0.5739,9.5184e-02,9.3275e-03,4,5,-17.2042,1.00013,1.00013,optimal,
+demo7_ctrl,1,ctrl,Hinf,qp_leg2_cont,1,0.4985,9.8461e-01,9.9639e-01,2,3,-16.8318,1.03651,1.00013,optimal,
+demo7_ctrl,1,ctrl,Hinf,qp_leg2_apply,1,0.7917,9.8461e-01,9.9639e-01,2,3,-16.8318,1.03651,1.00013,optimal,
+demo7_ctrl,1,ctrl,Hinf,qp_leg4_cont,1,0.2502,9.5184e-02,9.3275e-03,4,5,-17.2042,1.00013,1.00013,optimal,
+demo7_ctrl,1,ctrl,Hinf,qp_leg4_apply,1,0.8708,9.5184e-02,9.3275e-03,4,5,-17.2042,1.00013,1.00013,optimal,
+demo7_ctrl,1,ctrl,Hinf,qp_leg6_cont,1,0.207,5.9048e-04,4.6079e-07,6,7,-17.2042,1.00013,1.00013,optimal,
+demo7_ctrl,1,ctrl,Hinf,qp_leg6_apply,1,0.7753,5.9048e-04,4.6077e-07,6,7,-17.2042,1.00013,1.00013,optimal,
+demo7_ctrl,1,ctrl,Hinf,qp_leg8_cont,1,0.4472,6.8989e-06,1.5229e-07,8,9,-17.2042,1.00013,1.00013,optimal,
+demo7_ctrl,1,ctrl,Hinf,qp_leg8_apply,1,0.5295,6.8989e-06,1.5238e-07,8,9,-17.2042,1.00013,1.00013,optimal,
+demo7_ctrl,1,ctrl,Hinf,qp_leg10_cont,1,0.2397,2.7663e-07,1.5230e-07,10,11,-17.2042,1.00013,1.00013,optimal,
+demo7_ctrl,1,ctrl,Hinf,qp_leg10_apply,1,1.088,2.4339e-07,1.5248e-07,10,11,-17.2042,1.00013,1.00013,optimal,
+demo7_ctrl,1,ctrl,Hinf,qp_leg12_cont,1,0.1406,3.2242e-06,1.5234e-07,12,13,-17.2042,1.00013,1.00013,optimal,
+demo7_ctrl,1,ctrl,Hinf,qp_leg12_apply,1,0.6521,8.7932e-09,1.5237e-07,12,13,-17.2042,1.00013,1.00013,optimal,
+demo7_est,1,est,Hinf,inv_ref,1,206.9,3.3365e-05,NaN,41,42,-15.2026,6.40127e-05,0.000186463,unknown,
+demo7_est,1,est,Hinf,inv,1,10.37,1.8982e-07,2.3847e-07,33,34,-15.2026,6.40128e-05,0.000186463,unknown,
+demo7_est,1,est,Hinf,inv_d4,1,0.317,1.0651e-02,1.2900e-05,13,14,-15.2026,6.40201e-05,0.000186463,unknown,
+demo7_est,1,est,Hinf,inv_d8,1,1.26,6.5697e-05,2.5664e-07,21,22,-15.2026,6.40128e-05,0.000186463,unknown,
+demo7_est,1,est,Hinf,qp_default,1,0.5762,7.0481e-03,6.7101e-05,4,5,-15.2026,6.40329e-05,0.000186463,unknown,
+demo7_est,1,est,Hinf,qp_leg2_cont,1,0.2397,1.1741e-01,1.6836e-02,2,3,-15.2026,6.56362e-05,0.000186463,unknown,
+demo7_est,1,est,Hinf,qp_leg2_apply,1,1.008,1.1741e-01,1.6836e-02,2,3,-15.2026,6.56362e-05,0.000186463,unknown,
+demo7_est,1,est,Hinf,qp_leg4_cont,1,0.388,7.0481e-03,6.7101e-05,4,5,-15.2026,6.40329e-05,0.000186463,unknown,
+demo7_est,1,est,Hinf,qp_leg4_apply,1,0.507,7.0481e-03,6.7101e-05,4,5,-15.2026,6.40329e-05,0.000186463,unknown,
+demo7_est,1,est,Hinf,qp_leg6_cont,1,0.2485,2.0799e-04,3.2700e-07,6,7,-15.2026,6.40128e-05,0.000186463,unknown,
+demo7_est,1,est,Hinf,qp_leg6_apply,1,0.79,2.0799e-04,3.2698e-07,6,7,-15.2026,6.40128e-05,0.000186463,unknown,
+demo7_est,1,est,Hinf,qp_leg8_cont,1,0.1774,4.6963e-05,8.6587e-08,8,9,-15.2026,6.40128e-05,0.000186463,unknown,
+demo7_est,1,est,Hinf,qp_leg8_apply,1,0.658,4.6963e-05,8.6624e-08,8,9,-15.2026,6.40128e-05,0.000186463,unknown,
+demo7_est,1,est,Hinf,qp_leg10_cont,1,0.209,1.6112e-06,5.8033e-08,10,11,-15.2026,6.40128e-05,0.000186463,unknown,
+demo7_est,1,est,Hinf,qp_leg10_apply,1,1.008,1.6068e-06,5.8104e-08,10,11,-15.2026,6.40128e-05,0.000186463,unknown,
+demo7_est,1,est,Hinf,qp_leg12_cont,1,0.1378,2.1607e-06,5.8063e-08,12,13,-15.2026,6.40128e-05,0.000186463,unknown,
+demo7_est,1,est,Hinf,qp_leg12_apply,1,0.6354,2.0240e-07,5.8064e-08,12,13,-15.2026,6.40128e-05,0.000186463,unknown,
+ch5_pie3_ctrl,1,ctrl,Hinf,inv_ref,1,4.115,1.8727e-12,NaN,23,24,-1.75072,1.87774e-06,0.000245756,unknown,
+ch5_pie3_ctrl,1,ctrl,Hinf,inv,1,0.863,1.5604e-10,2.4600e-10,19,20,-1.75072,1.87773e-06,0.000245756,unknown,
+ch5_pie3_ctrl,1,ctrl,Hinf,inv_d4,1,0.1375,7.6415e-06,1.1418e-05,11,12,-1.75072,1.81334e-06,0.000245756,unknown,
+ch5_pie3_ctrl,1,ctrl,Hinf,inv_d8,1,0.4132,1.5604e-10,2.4600e-10,19,20,-1.75072,1.87773e-06,0.000245756,unknown,
+ch5_pie3_ctrl,1,ctrl,Hinf,qp_default,1,0.2993,4.0737e-06,6.4971e-06,4,5,-1.75072,1.87779e-06,0.000245756,unknown,
+ch5_pie3_ctrl,1,ctrl,Hinf,qp_leg2_cont,1,0.1941,2.0349e-05,3.1347e-05,2,3,-1.75072,1.8333e-06,0.000245756,unknown,
+ch5_pie3_ctrl,1,ctrl,Hinf,qp_leg2_apply,1,0.5439,2.0349e-05,3.1347e-05,2,3,-1.75072,1.8333e-06,0.000245756,unknown,
+ch5_pie3_ctrl,1,ctrl,Hinf,qp_leg4_cont,1,0.1386,4.0737e-06,6.4971e-06,4,5,-1.75072,1.87779e-06,0.000245756,unknown,
+ch5_pie3_ctrl,1,ctrl,Hinf,qp_leg4_apply,1,0.375,4.0737e-06,6.4971e-06,4,5,-1.75072,1.87779e-06,0.000245756,unknown,
+ch5_pie3_ctrl,1,ctrl,Hinf,qp_leg6_cont,1,0.1424,2.5809e-08,3.9849e-08,6,7,-1.75072,1.87774e-06,0.000245756,unknown,
+ch5_pie3_ctrl,1,ctrl,Hinf,qp_leg6_apply,1,0.4943,2.5809e-08,3.9849e-08,6,7,-1.75072,1.87774e-06,0.000245756,unknown,
+ch5_pie3_ctrl,1,ctrl,Hinf,qp_leg8_cont,1,0.1385,2.9562e-10,4.6098e-10,8,9,-1.75072,1.87774e-06,0.000245756,unknown,
+ch5_pie3_ctrl,1,ctrl,Hinf,qp_leg8_apply,1,0.4122,2.9557e-10,4.6168e-10,8,9,-1.75072,1.87774e-06,0.000245756,unknown,
+ch5_pie3_ctrl,1,ctrl,Hinf,qp_leg10_cont,1,0.1488,1.1116e-10,1.7420e-10,10,11,-1.75072,1.87774e-06,0.000245756,unknown,
+ch5_pie3_ctrl,1,ctrl,Hinf,qp_leg10_apply,1,0.4277,2.6331e-12,5.7281e-12,10,11,-1.75072,1.87774e-06,0.000245756,unknown,
+ch5_pie3_ctrl,1,ctrl,Hinf,qp_leg12_cont,1,0.1453,NaN,NaN,NaN,NaN,NaN,NaN,0.000245756,unknown,For single input  argument must be a polynomial  real double  or cell array of strings
+ch5_pie3_ctrl,1,ctrl,Hinf,qp_leg12_apply,1,0.2537,1.7535e-14,2.2259e-12,12,13,-1.75072,1.87774e-06,0.000245756,unknown,
+ch5_pie3_est,1,est,Hinf,inv_ref,1,3.339,4.9162e-08,NaN,23,24,-11.49,8.82498e-05,0.000222732,unknown,
+ch5_pie3_est,1,est,Hinf,inv,1,0.1655,3.3899e-06,7.0442e-07,19,20,-11.49,8.82499e-05,0.000222732,unknown,
+ch5_pie3_est,1,est,Hinf,inv_d4,1,0.08801,3.6185e-02,2.3097e-05,11,12,-11.49,8.82036e-05,0.000222732,unknown,
+ch5_pie3_est,1,est,Hinf,inv_d8,1,0.4214,3.3899e-06,7.0442e-07,19,20,-11.49,8.82499e-05,0.000222732,unknown,
+ch5_pie3_est,1,est,Hinf,qp_default,1,0.2728,3.5955e-02,1.4170e-03,4,5,-11.4901,8.83278e-05,0.000222732,unknown,
+ch5_pie3_est,1,est,Hinf,qp_leg2_cont,1,0.1826,4.1733e-01,1.9141e-01,2,3,-11.4894,0.000107419,0.000222732,unknown,
+ch5_pie3_est,1,est,Hinf,qp_leg2_apply,1,0.624,4.1733e-01,1.9141e-01,2,3,-11.4894,0.000107419,0.000222732,unknown,
+ch5_pie3_est,1,est,Hinf,qp_leg4_cont,1,0.2221,3.5955e-02,1.4170e-03,4,5,-11.4901,8.83278e-05,0.000222732,unknown,
+ch5_pie3_est,1,est,Hinf,qp_leg4_apply,1,0.4148,3.5955e-02,1.4170e-03,4,5,-11.4901,8.83278e-05,0.000222732,unknown,
+ch5_pie3_est,1,est,Hinf,qp_leg6_cont,1,0.1263,4.2878e-04,3.1597e-07,6,7,-11.49,8.82498e-05,0.000222732,unknown,
+ch5_pie3_est,1,est,Hinf,qp_leg6_apply,1,0.4973,4.2878e-04,3.1602e-07,6,7,-11.49,8.82498e-05,0.000222732,unknown,
+ch5_pie3_est,1,est,Hinf,qp_leg8_cont,1,0.1274,3.2274e-06,4.7054e-08,8,9,-11.49,8.82498e-05,0.000222732,unknown,
+ch5_pie3_est,1,est,Hinf,qp_leg8_apply,1,0.5231,3.2274e-06,4.7020e-08,8,9,-11.49,8.82498e-05,0.000222732,unknown,
+ch5_pie3_est,1,est,Hinf,qp_leg10_cont,1,0.1282,1.4373e-07,4.7019e-08,10,11,-11.49,8.82498e-05,0.000222732,unknown,
+ch5_pie3_est,1,est,Hinf,qp_leg10_apply,1,0.4573,1.9784e-08,4.6768e-08,10,11,-11.49,8.82498e-05,0.000222732,unknown,
+ch5_pie3_est,1,est,Hinf,qp_leg12_cont,1,0.1341,1.2945e-05,4.7908e-08,12,13,-11.49,8.82498e-05,0.000222732,unknown,
+ch5_pie3_est,1,est,Hinf,qp_leg12_apply,1,0.2297,1.4194e-10,4.7093e-08,12,13,-11.49,8.82498e-05,0.000222732,unknown,
+ch2_odepde,1,ctrl,Hinf,inv_ref,1,10.55,4.3702e-04,NaN,33,69,-0.0593905,0.803304,0.803455,optimal,
+ch2_odepde,1,ctrl,Hinf,inv,1,1.472,2.1309e-05,2.0000e-05,25,53,-0.0593905,0.803304,0.803455,optimal,
+ch2_odepde,1,ctrl,Hinf,inv_d4,1,0.4805,1.9733e+00,3.4007e-02,13,29,-0.0593957,0.803305,0.803455,optimal,
+ch2_odepde,1,ctrl,Hinf,inv_d8,1,0.8452,3.2631e-03,3.1067e-05,21,45,-0.0593905,0.803304,0.803455,optimal,
+ch2_odepde,1,ctrl,Hinf,qp_default,1,0.5195,2.9796e-01,7.3354e-01,4,11,-0.0593414,0.803477,0.803455,optimal,
+ch2_odepde,1,ctrl,Hinf,qp_leg2_cont,1,0.5085,3.5493e-01,1.0002e+00,2,7,0.00937846,7.09434,0.803455,optimal,
+ch2_odepde,1,ctrl,Hinf,qp_leg2_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.803455,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+ch2_odepde,1,ctrl,Hinf,qp_leg4_cont,1,0.3356,2.9796e-01,7.3354e-01,4,11,-0.0593414,0.803477,0.803455,optimal,
+ch2_odepde,1,ctrl,Hinf,qp_leg4_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.803455,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+ch2_odepde,1,ctrl,Hinf,qp_leg6_cont,1,0.1414,1.7228e-01,2.4578e-01,6,15,-0.0593843,0.803318,0.803455,optimal,
+ch2_odepde,1,ctrl,Hinf,qp_leg6_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.803455,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+ch2_odepde,1,ctrl,Hinf,qp_leg8_cont,1,0.1066,2.7778e-03,6.2386e-05,8,19,-0.0593905,0.803304,0.803455,optimal,
+ch2_odepde,1,ctrl,Hinf,qp_leg8_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.803455,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+ch2_odepde,1,ctrl,Hinf,qp_leg10_cont,1,0.1742,7.8444e-06,1.5215e-06,10,23,-0.0593905,0.803304,0.803455,optimal,
+ch2_odepde,1,ctrl,Hinf,qp_leg10_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.803455,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+ch2_odepde,1,ctrl,Hinf,qp_leg12_cont,1,0.1092,NaN,NaN,NaN,NaN,NaN,NaN,0.803455,optimal,For single input  argument must be a polynomial  real double  or cell array of strings
+ch2_odepde,1,ctrl,Hinf,qp_leg12_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.803455,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+ch6_dde_B3,1,ctrl,Hinf,inv_ref,1,5.155,2.7106e-10,NaN,28,60,-1.6315,0.610433,0.610434,optimal,
+ch6_dde_B3,1,ctrl,Hinf,inv,1,1.172,1.2432e-08,2.2353e-09,24,52,-1.6315,0.610433,0.610434,optimal,
+ch6_dde_B3,1,ctrl,Hinf,inv_d4,1,0.3534,4.0302e-03,3.5077e-05,12,28,-1.63151,0.610433,0.610434,optimal,
+ch6_dde_B3,1,ctrl,Hinf,inv_d8,1,0.3652,1.0814e-06,4.5373e-08,20,44,-1.6315,0.610433,0.610434,optimal,
+ch6_dde_B3,1,ctrl,Hinf,qp_default,1,0.4305,9.0014e-04,1.1781e-05,4,12,-1.6315,0.610433,0.610434,optimal,
+ch6_dde_B3,1,ctrl,Hinf,qp_leg2_cont,1,0.4251,4.3356e-02,2.2569e-02,2,8,-1.6314,0.610434,0.610434,optimal,
+ch6_dde_B3,1,ctrl,Hinf,qp_leg2_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.610434,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+ch6_dde_B3,1,ctrl,Hinf,qp_leg4_cont,1,0.221,9.0014e-04,1.1781e-05,4,12,-1.6315,0.610433,0.610434,optimal,
+ch6_dde_B3,1,ctrl,Hinf,qp_leg4_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.610434,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+ch6_dde_B3,1,ctrl,Hinf,qp_leg6_cont,1,0.1109,9.2527e-05,6.7296e-07,6,16,-1.6315,0.610433,0.610434,optimal,
+ch6_dde_B3,1,ctrl,Hinf,qp_leg6_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.610434,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+ch6_dde_B3,1,ctrl,Hinf,qp_leg8_cont,1,0.1116,2.1163e-07,1.1052e-09,8,20,-1.6315,0.610433,0.610434,optimal,
+ch6_dde_B3,1,ctrl,Hinf,qp_leg8_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.610434,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+ch6_dde_B3,1,ctrl,Hinf,qp_leg10_cont,1,0.08825,1.5801e-08,2.3363e-10,10,24,-1.6315,0.610433,0.610434,optimal,
+ch6_dde_B3,1,ctrl,Hinf,qp_leg10_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.610434,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+ch6_dde_B3,1,ctrl,Hinf,qp_leg12_cont,1,0.1171,3.0839e-06,2.2232e-08,12,28,-1.6315,0.610433,0.610434,optimal,
+ch6_dde_B3,1,ctrl,Hinf,qp_leg12_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.610434,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+pde27_est,1,est,Hinf,inv_ref,1,0.3471,6.3669e-16,NaN,4,5,-2.08879,1.00003,1.00007,optimal,
+pde27_est,1,est,Hinf,inv,1,0.07505,4.6818e-16,1.9584e-16,4,5,-2.08879,1.00003,1.00007,optimal,
+pde27_est,1,est,Hinf,inv_d4,1,0.07156,4.6818e-16,1.9584e-16,4,5,-2.08879,1.00003,1.00007,optimal,
+pde27_est,1,est,Hinf,inv_d8,1,0.0474,5.1051e-16,2.7548e-16,8,9,-2.08879,1.00003,1.00007,optimal,
+pde27_est,1,est,Hinf,qp_default,1,0.3633,1.7036e-15,1.8295e-15,4,5,-2.08879,1.00003,1.00007,optimal,
+pde27_est,1,est,Hinf,qp_leg2_cont,1,0.2724,0.0000e+00,5.7207e-16,0,1,-2.08879,1.00003,1.00007,optimal,
+pde27_est,1,est,Hinf,qp_leg2_apply,1,0.4205,3.3463e-17,5.5364e-16,2,3,-2.08879,1.00003,1.00007,optimal,
+pde27_est,1,est,Hinf,qp_leg4_cont,1,0.1761,1.8656e-15,2.1343e-15,4,5,-2.08879,1.00003,1.00007,optimal,
+pde27_est,1,est,Hinf,qp_leg4_apply,1,0.4463,1.7230e-16,5.7382e-16,4,5,-2.08879,1.00003,1.00007,optimal,
+pde27_est,1,est,Hinf,qp_leg6_cont,1,0.1156,1.0355e-13,1.0355e-13,6,7,-2.08879,1.00003,1.00007,optimal,
+pde27_est,1,est,Hinf,qp_leg6_apply,1,0.7125,2.8137e-16,8.5603e-16,6,7,-2.08879,1.00003,1.00007,optimal,
+pde27_est,1,est,Hinf,qp_leg8_cont,1,0.3288,2.9308e-12,2.9308e-12,8,9,-2.08879,1.00003,1.00007,optimal,
+pde27_est,1,est,Hinf,qp_leg8_apply,1,0.6279,1.9591e-16,4.0218e-16,8,9,-2.08879,1.00003,1.00007,optimal,
+pde27_est,1,est,Hinf,qp_leg10_cont,1,0.1008,1.3667e-10,1.3667e-10,10,11,-2.08879,1.00003,1.00007,optimal,
+pde27_est,1,est,Hinf,qp_leg10_apply,1,0.4226,2.3399e-16,7.4201e-16,10,11,-2.08879,1.00003,1.00007,optimal,
+pde27_est,1,est,Hinf,qp_leg12_cont,1,0.1854,NaN,NaN,NaN,NaN,NaN,NaN,1.00007,optimal,For single input  argument must be a polynomial  real double  or cell array of strings
+pde27_est,1,est,Hinf,qp_leg12_apply,1,0.2617,1.0995e-16,6.0538e-16,12,13,-2.08879,1.00003,1.00007,optimal,
+pde28_est,1,est,Hinf,inv_ref,1,16.57,2.0893e+12,NaN,42,43,-11.1143,1.06966,1.00018,optimal,
+pde28_est,1,est,Hinf,inv,1,2.37,1.0518e+06,1.0000e+00,34,35,6.1798e+09,1.0349,1.00018,optimal,
+pde28_est,1,est,Hinf,inv_d4,1,0.1628,5.1170e+03,1.0000e+00,10,11,2.03839e+07,1.00514,1.00018,optimal,
+pde28_est,1,est,Hinf,inv_d8,1,0.3501,3.2929e+03,1.0000e+00,18,19,1.11633e+07,1.00416,1.00018,optimal,
+pde28_est,1,est,Hinf,qp_default,1,0.2691,2.9582e-01,1.0000e+00,4,5,-38.3179,1.00007,1.00018,optimal,
+pde28_est,1,est,Hinf,qp_leg2_cont,1,0.2081,4.2215e-01,1.0000e+00,2,3,-38.5396,1.00006,1.00018,optimal,
+pde28_est,1,est,Hinf,qp_leg2_apply,1,0.6031,4.2215e-01,1.0000e+00,2,3,-38.5396,1.00006,1.00018,optimal,
+pde28_est,1,est,Hinf,qp_leg4_cont,1,0.1959,2.9582e-01,1.0000e+00,4,5,-38.3179,1.00007,1.00018,optimal,
+pde28_est,1,est,Hinf,qp_leg4_apply,1,0.3794,2.9582e-01,1.0000e+00,4,5,-38.3179,1.00007,1.00018,optimal,
+pde28_est,1,est,Hinf,qp_leg6_cont,1,0.1036,2.2644e-01,1.0000e+00,6,7,-38.2464,1.00007,1.00018,optimal,
+pde28_est,1,est,Hinf,qp_leg6_apply,1,0.5096,2.2644e-01,1.0000e+00,6,7,-38.2464,1.00007,1.00018,optimal,
+pde28_est,1,est,Hinf,qp_leg8_cont,1,0.1183,1.8009e-01,1.0000e+00,8,9,-38.2143,1.00007,1.00018,optimal,
+pde28_est,1,est,Hinf,qp_leg8_apply,1,0.3919,1.8009e-01,1.0000e+00,8,9,-38.2143,1.00007,1.00018,optimal,
+pde28_est,1,est,Hinf,qp_leg10_cont,1,0.1395,1.4462e-01,1.0000e+00,10,11,-38.1974,1.00007,1.00018,optimal,
+pde28_est,1,est,Hinf,qp_leg10_apply,1,0.4607,1.4434e-01,1.0000e+00,10,11,-38.1982,1.00007,1.00018,optimal,
+pde28_est,1,est,Hinf,qp_leg12_cont,1,0.09716,NaN,NaN,NaN,NaN,NaN,NaN,1.00018,optimal,For single input  argument must be a polynomial  real double  or cell array of strings
+pde28_est,1,est,Hinf,qp_leg12_apply,1,0.2807,1.1352e-01,1.0000e+00,12,13,-38.1903,1.00007,1.00018,optimal,
+pde29_ctrl,1,ctrl,Hinf,inv_ref,1,1.142,1.1313e-15,NaN,17,18,-29.4784,1,1.00002,optimal,
+pde29_ctrl,1,ctrl,Hinf,inv,1,0.3609,2.2127e-13,2.2108e-13,13,14,-29.4784,1,1.00002,optimal,
+pde29_ctrl,1,ctrl,Hinf,inv_d4,1,0.1839,9.9016e-12,9.9031e-12,9,10,-29.4784,1,1.00002,optimal,
+pde29_ctrl,1,ctrl,Hinf,inv_d8,1,0.7142,8.4133e-16,3.3802e-16,17,18,-29.4784,1,1.00002,optimal,
+pde29_ctrl,1,ctrl,Hinf,qp_default,1,0.4709,3.8062e-08,3.8067e-08,4,5,-29.4784,1,1.00002,optimal,
+pde29_ctrl,1,ctrl,Hinf,qp_leg2_cont,1,0.3479,2.8582e-06,2.8586e-06,2,3,-29.4784,1,1.00002,optimal,
+pde29_ctrl,1,ctrl,Hinf,qp_leg2_apply,1,0.6055,2.8582e-06,2.8586e-06,2,3,-29.4784,1,1.00002,optimal,
+pde29_ctrl,1,ctrl,Hinf,qp_leg4_cont,1,0.2579,3.8062e-08,3.8067e-08,4,5,-29.4784,1,1.00002,optimal,
+pde29_ctrl,1,ctrl,Hinf,qp_leg4_apply,1,0.5077,3.8062e-08,3.8067e-08,4,5,-29.4784,1,1.00002,optimal,
+pde29_ctrl,1,ctrl,Hinf,qp_leg6_cont,1,0.1977,5.3046e-13,5.3041e-13,6,7,-29.4784,1,1.00002,optimal,
+pde29_ctrl,1,ctrl,Hinf,qp_leg6_apply,1,0.5589,5.1031e-13,5.1020e-13,6,7,-29.4784,1,1.00002,optimal,
+pde29_ctrl,1,ctrl,Hinf,qp_leg8_cont,1,0.1384,1.0702e-11,1.0703e-11,8,9,-29.4784,1,1.00002,optimal,
+pde29_ctrl,1,ctrl,Hinf,qp_leg8_apply,1,0.3916,5.1673e-15,4.6767e-15,8,9,-29.4784,1,1.00002,optimal,
+pde29_ctrl,1,ctrl,Hinf,qp_leg10_cont,1,0.1212,1.9297e-10,1.9300e-10,10,11,-29.4784,1,1.00002,optimal,
+pde29_ctrl,1,ctrl,Hinf,qp_leg10_apply,1,0.6303,5.7453e-16,1.2531e-15,10,11,-29.4784,1,1.00002,optimal,
+pde29_ctrl,1,ctrl,Hinf,qp_leg12_cont,1,0.1314,1.0945e-09,1.0947e-09,12,13,-29.4784,1,1.00002,optimal,
+pde29_ctrl,1,ctrl,Hinf,qp_leg12_apply,1,0.3557,2.5772e-16,1.3079e-15,12,13,-29.4784,1,1.00002,optimal,
+pde30_ctrl,1,ctrl,Hinf,inv_ref,1,6.611,1.0269e-06,NaN,31,33,-15.2397,0.586361,0.626123,optimal,
+pde30_ctrl,1,ctrl,Hinf,inv,1,1.357,1.8573e-06,1.2044e-05,27,29,-15.2397,0.586361,0.626123,optimal,
+pde30_ctrl,1,ctrl,Hinf,inv_d4,1,0.3833,8.1785e-01,1.2327e-01,11,13,-15.2304,0.586575,0.626123,optimal,
+pde30_ctrl,1,ctrl,Hinf,inv_d8,1,1.094,7.9058e-04,1.8307e-04,19,21,-15.2397,0.586361,0.626123,optimal,
+pde30_ctrl,1,ctrl,Hinf,qp_default,1,0.5406,5.0788e-02,9.7258e-01,4,6,-12.464,0.645638,0.626123,optimal,
+pde30_ctrl,1,ctrl,Hinf,qp_leg2_cont,1,0.3992,5.1454e-02,9.9631e-01,2,4,-0.0849272,20.6469,0.626123,optimal,
+pde30_ctrl,1,ctrl,Hinf,qp_leg2_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.626123,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+pde30_ctrl,1,ctrl,Hinf,qp_leg4_cont,1,0.3273,5.0788e-02,9.7258e-01,4,6,-12.464,0.645638,0.626123,optimal,
+pde30_ctrl,1,ctrl,Hinf,qp_leg4_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.626123,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+pde30_ctrl,1,ctrl,Hinf,qp_leg6_cont,1,0.1834,1.3660e-02,7.0384e-02,6,8,-15.2316,0.58647,0.626123,optimal,
+pde30_ctrl,1,ctrl,Hinf,qp_leg6_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.626123,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+pde30_ctrl,1,ctrl,Hinf,qp_leg8_cont,1,0.1135,4.2141e-04,6.6203e-05,8,10,-15.2397,0.586361,0.626123,optimal,
+pde30_ctrl,1,ctrl,Hinf,qp_leg8_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.626123,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+pde30_ctrl,1,ctrl,Hinf,qp_leg10_cont,1,0.08488,5.2584e-06,8.2295e-07,10,12,-15.2397,0.586361,0.626123,optimal,
+pde30_ctrl,1,ctrl,Hinf,qp_leg10_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.626123,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+pde30_ctrl,1,ctrl,Hinf,qp_leg12_cont,1,0.154,6.9866e-06,8.5839e-07,12,14,-15.2397,0.586361,0.626123,optimal,
+pde30_ctrl,1,ctrl,Hinf,qp_leg12_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.626123,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+pde31_ctrl,1,ctrl,Hinf,inv_ref,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.000245973,optimal,At most one R^k and one L2[s] space are supported; the grid is 2 x 2.
+pde31_ctrl,1,ctrl,Hinf,inv,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.000245973,optimal,At most one R^k and one L2[s] space are supported; the grid is 2 x 2.
+pde31_ctrl,1,ctrl,Hinf,inv_d4,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.000245973,optimal,At most one R^k and one L2[s] space are supported; the grid is 2 x 2.
+pde31_ctrl,1,ctrl,Hinf,inv_d8,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.000245973,optimal,At most one R^k and one L2[s] space are supported; the grid is 2 x 2.
+pde31_ctrl,1,ctrl,Hinf,qp_default,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.000245973,optimal,The input spaces of A are not the output spaces of B.
+pde31_ctrl,1,ctrl,Hinf,qp_leg2_cont,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.000245973,optimal,The input spaces of A are not the output spaces of B.
+pde31_ctrl,1,ctrl,Hinf,qp_leg2_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.000245973,optimal,The input spaces of A are not the output spaces of B.
+pde31_ctrl,1,ctrl,Hinf,qp_leg4_cont,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.000245973,optimal,The input spaces of A are not the output spaces of B.
+pde31_ctrl,1,ctrl,Hinf,qp_leg4_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.000245973,optimal,The input spaces of A are not the output spaces of B.
+pde31_ctrl,1,ctrl,Hinf,qp_leg6_cont,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.000245973,optimal,The input spaces of A are not the output spaces of B.
+pde31_ctrl,1,ctrl,Hinf,qp_leg6_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.000245973,optimal,The input spaces of A are not the output spaces of B.
+pde31_ctrl,1,ctrl,Hinf,qp_leg8_cont,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.000245973,optimal,The input spaces of A are not the output spaces of B.
+pde31_ctrl,1,ctrl,Hinf,qp_leg8_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.000245973,optimal,The input spaces of A are not the output spaces of B.
+pde31_ctrl,1,ctrl,Hinf,qp_leg10_cont,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.000245973,optimal,The input spaces of A are not the output spaces of B.
+pde31_ctrl,1,ctrl,Hinf,qp_leg10_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.000245973,optimal,The input spaces of A are not the output spaces of B.
+pde31_ctrl,1,ctrl,Hinf,qp_leg12_cont,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.000245973,optimal,The input spaces of A are not the output spaces of B.
+pde31_ctrl,1,ctrl,Hinf,qp_leg12_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.000245973,optimal,The input spaces of A are not the output spaces of B.
+pde32_ctrl,1,ctrl,Hinf,inv_ref,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.518146,optimal,At most one R^k and one L2[s] space are supported; the grid is 3 x 3.
+pde32_ctrl,1,ctrl,Hinf,inv,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.518146,optimal,At most one R^k and one L2[s] space are supported; the grid is 3 x 3.
+pde32_ctrl,1,ctrl,Hinf,inv_d4,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.518146,optimal,At most one R^k and one L2[s] space are supported; the grid is 3 x 3.
+pde32_ctrl,1,ctrl,Hinf,inv_d8,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.518146,optimal,At most one R^k and one L2[s] space are supported; the grid is 3 x 3.
+pde32_ctrl,1,ctrl,Hinf,qp_default,1,1.899,5.3096e-02,NaN,4,11,0.244328,1.46738,0.518146,optimal,
+pde32_ctrl,1,ctrl,Hinf,qp_leg2_cont,1,0.8616,5.6027e-02,NaN,2,7,0.000170022,0.787045,0.518146,optimal,
+pde32_ctrl,1,ctrl,Hinf,qp_leg2_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.518146,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+pde32_ctrl,1,ctrl,Hinf,qp_leg4_cont,1,0.7505,5.3096e-02,NaN,4,11,0.244328,1.46738,0.518146,optimal,
+pde32_ctrl,1,ctrl,Hinf,qp_leg4_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.518146,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+pde32_ctrl,1,ctrl,Hinf,qp_leg6_cont,1,0.4145,1.8818e-02,NaN,6,15,0.53753,0.518076,0.518146,optimal,
+pde32_ctrl,1,ctrl,Hinf,qp_leg6_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.518146,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+pde32_ctrl,1,ctrl,Hinf,qp_leg8_cont,1,0.3306,1.9480e-03,NaN,8,19,0.545581,0.518072,0.518146,optimal,
+pde32_ctrl,1,ctrl,Hinf,qp_leg8_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.518146,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+pde32_ctrl,1,ctrl,Hinf,qp_leg10_cont,1,0.2037,2.3821e-04,NaN,10,23,0.545636,0.518072,0.518146,optimal,
+pde32_ctrl,1,ctrl,Hinf,qp_leg10_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.518146,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+pde32_ctrl,1,ctrl,Hinf,qp_leg12_cont,1,0.1489,1.6142e-04,NaN,12,27,0.545632,0.518072,0.518146,optimal,
+pde32_ctrl,1,ctrl,Hinf,qp_leg12_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.518146,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+pde51_est,1,est,H2,inv_ref,1,7.825,3.9435e-08,NaN,35,36,-1.7422,1.35896,1.26957,optimal,
+pde51_est,1,est,H2,inv,1,0.7974,3.5662e-08,9.2993e-08,27,28,-1.7422,1.35896,1.26957,optimal,
+pde51_est,1,est,H2,inv_d4,1,0.1088,1.5766e-02,8.3290e-04,11,12,-1.7424,1.35888,1.26957,optimal,
+pde51_est,1,est,H2,inv_d8,1,0.6492,2.6157e-05,1.4054e-06,19,20,-1.7422,1.35896,1.26957,optimal,
+pde51_est,1,est,H2,qp_default,1,0.2484,1.5923e-02,3.3246e-03,4,5,-1.73231,1.36287,1.26957,optimal,
+pde51_est,1,est,H2,qp_leg2_cont,1,0.1773,7.6026e-02,4.6946e-02,2,3,-1.59466,1.42199,1.26957,optimal,
+pde51_est,1,est,H2,qp_leg2_apply,1,0.5027,7.6026e-02,4.6946e-02,2,3,-1.59466,1.42199,1.26957,optimal,
+pde51_est,1,est,H2,qp_leg4_cont,1,0.1527,1.5923e-02,3.3246e-03,4,5,-1.73231,1.36287,1.26957,optimal,
+pde51_est,1,est,H2,qp_leg4_apply,1,0.4488,1.5923e-02,3.3246e-03,4,5,-1.73231,1.36287,1.26957,optimal,
+pde51_est,1,est,H2,qp_leg6_cont,1,0.1403,2.5923e-04,1.3568e-05,6,7,-1.7422,1.35896,1.26957,optimal,
+pde51_est,1,est,H2,qp_leg6_apply,1,0.5679,2.5923e-04,1.3568e-05,6,7,-1.7422,1.35896,1.26957,optimal,
+pde51_est,1,est,H2,qp_leg8_cont,1,0.1536,2.1133e-05,1.2159e-06,8,9,-1.7422,1.35896,1.26957,optimal,
+pde51_est,1,est,H2,qp_leg8_apply,1,0.3815,2.1133e-05,1.2159e-06,8,9,-1.7422,1.35896,1.26957,optimal,
+pde51_est,1,est,H2,qp_leg10_cont,1,0.1124,1.0821e-06,5.9868e-08,10,11,-1.7422,1.35896,1.26957,optimal,
+pde51_est,1,est,H2,qp_leg10_apply,1,0.4453,1.0820e-06,6.0028e-08,10,11,-1.7422,1.35896,1.26957,optimal,
+pde51_est,1,est,H2,qp_leg12_cont,1,0.1321,NaN,NaN,NaN,NaN,NaN,NaN,1.26957,optimal,For single input  argument must be a polynomial  real double  or cell array of strings
+pde51_est,1,est,H2,qp_leg12_apply,1,0.268,1.1224e-08,6.1289e-09,12,13,-1.7422,1.35896,1.26957,optimal,
+pde52_ctrl,1,ctrl,H2,inv_ref,1,9.384,5.1531e-08,NaN,34,35,-1.58857,1.22368,1.09079,optimal,
+pde52_ctrl,1,ctrl,H2,inv,1,1.022,2.1011e-07,6.2853e-08,26,27,-1.58857,1.22368,1.09079,optimal,
+pde52_ctrl,1,ctrl,H2,inv_d4,1,0.09138,2.7129e-02,6.3454e-04,10,11,-1.58843,1.22373,1.09079,optimal,
+pde52_ctrl,1,ctrl,H2,inv_d8,1,0.3557,1.7299e-05,3.5951e-07,18,19,-1.58857,1.22368,1.09079,optimal,
+pde52_ctrl,1,ctrl,H2,qp_default,1,0.2595,2.5510e-02,1.0573e-03,4,5,-1.5861,1.22468,1.09079,optimal,
+pde52_ctrl,1,ctrl,H2,qp_leg2_cont,1,0.1931,3.5993e-01,1.7044e-01,2,3,-1.04325,1.53543,1.09079,optimal,
+pde52_ctrl,1,ctrl,H2,qp_leg2_apply,1,0.594,3.5993e-01,1.7044e-01,2,3,-1.04325,1.53543,1.09079,optimal,
+pde52_ctrl,1,ctrl,H2,qp_leg4_cont,1,0.1751,2.5510e-02,1.0573e-03,4,5,-1.5861,1.22468,1.09079,optimal,
+pde52_ctrl,1,ctrl,H2,qp_leg4_apply,1,0.4391,2.5510e-02,1.0573e-03,4,5,-1.5861,1.22468,1.09079,optimal,
+pde52_ctrl,1,ctrl,H2,qp_leg6_cont,1,0.1377,1.5910e-03,3.9540e-05,6,7,-1.58855,1.22368,1.09079,optimal,
+pde52_ctrl,1,ctrl,H2,qp_leg6_apply,1,0.5418,1.5910e-03,3.9540e-05,6,7,-1.58855,1.22368,1.09079,optimal,
+pde52_ctrl,1,ctrl,H2,qp_leg8_cont,1,0.1531,1.8875e-05,4.0578e-07,8,9,-1.58857,1.22368,1.09079,optimal,
+pde52_ctrl,1,ctrl,H2,qp_leg8_apply,1,0.3443,1.8875e-05,4.0577e-07,8,9,-1.58857,1.22368,1.09079,optimal,
+pde52_ctrl,1,ctrl,H2,qp_leg10_cont,1,0.1537,2.9547e-06,7.6228e-08,10,11,-1.58857,1.22368,1.09079,optimal,
+pde52_ctrl,1,ctrl,H2,qp_leg10_apply,1,0.411,2.9547e-06,7.6121e-08,10,11,-1.58857,1.22368,1.09079,optimal,
+pde52_ctrl,1,ctrl,H2,qp_leg12_cont,1,0.1234,NaN,NaN,NaN,NaN,NaN,NaN,1.09079,optimal,For single input  argument must be a polynomial  real double  or cell array of strings
+pde52_ctrl,1,ctrl,H2,qp_leg12_apply,1,0.2697,1.8749e-07,6.7438e-09,12,13,-1.58857,1.22368,1.09079,optimal,
+dde_B2_ctrl,1,ctrl,Hinf,inv_ref,1,3.942,6.8094e-08,NaN,23,50,-1.34182,0.395285,0.395307,optimal,
+dde_B2_ctrl,1,ctrl,Hinf,inv,1,0.5085,2.6406e-06,9.7272e-09,19,42,-1.34182,0.395285,0.395307,optimal,
+dde_B2_ctrl,1,ctrl,Hinf,inv_d4,1,0.302,3.1537e-02,1.2412e-04,11,26,-1.34182,0.395285,0.395307,optimal,
+dde_B2_ctrl,1,ctrl,Hinf,inv_d8,1,0.3425,2.6406e-06,9.7272e-09,19,42,-1.34182,0.395285,0.395307,optimal,
+dde_B2_ctrl,1,ctrl,Hinf,qp_default,1,0.5099,8.1019e-03,2.5835e-04,4,12,-1.34182,0.395285,0.395307,optimal,
+dde_B2_ctrl,1,ctrl,Hinf,qp_leg2_cont,1,0.5111,4.6413e-01,8.4752e-01,2,8,-1.34403,0.395299,0.395307,optimal,
+dde_B2_ctrl,1,ctrl,Hinf,qp_leg2_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.395307,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+dde_B2_ctrl,1,ctrl,Hinf,qp_leg4_cont,1,0.2599,8.1019e-03,2.5835e-04,4,12,-1.34182,0.395285,0.395307,optimal,
+dde_B2_ctrl,1,ctrl,Hinf,qp_leg4_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.395307,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+dde_B2_ctrl,1,ctrl,Hinf,qp_leg6_cont,1,0.1101,1.1171e-04,7.6232e-08,6,16,-1.34182,0.395285,0.395307,optimal,
+dde_B2_ctrl,1,ctrl,Hinf,qp_leg6_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.395307,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+dde_B2_ctrl,1,ctrl,Hinf,qp_leg8_cont,1,0.1025,6.5748e-07,3.0751e-09,8,20,-1.34182,0.395285,0.395307,optimal,
+dde_B2_ctrl,1,ctrl,Hinf,qp_leg8_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.395307,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+dde_B2_ctrl,1,ctrl,Hinf,qp_leg10_cont,1,0.08492,7.1007e-08,3.3539e-09,10,24,-1.34182,0.395285,0.395307,optimal,
+dde_B2_ctrl,1,ctrl,Hinf,qp_leg10_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.395307,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+dde_B2_ctrl,1,ctrl,Hinf,qp_leg12_cont,1,0.2106,1.4017e-05,4.3963e-08,12,28,-1.34182,0.395285,0.395307,optimal,
+dde_B2_ctrl,1,ctrl,Hinf,qp_leg12_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.395307,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+dde_ex3_ctrl,1,ctrl,Hinf,inv_ref,1,9.488,6.7353e+02,NaN,38,80,42.9722,11.5725,1.34176,optimal,
+dde_ex3_ctrl,1,ctrl,Hinf,inv,1,1.111,1.7693e-03,1.3108e-02,30,64,-0.68641,1.34142,1.34176,optimal,
+dde_ex3_ctrl,1,ctrl,Hinf,inv_d4,1,0.4313,1.1491e+00,9.5438e-01,14,32,-0.692495,1.36174,1.34176,optimal,
+dde_ex3_ctrl,1,ctrl,Hinf,inv_d8,1,0.5475,8.8466e-02,3.3442e-02,22,48,-0.686409,1.34143,1.34176,optimal,
+dde_ex3_ctrl,1,ctrl,Hinf,qp_default,1,0.4229,1.5070e-02,1.0031e+00,4,12,1.42853,1.32478,1.34176,optimal,
+dde_ex3_ctrl,1,ctrl,Hinf,qp_leg2_cont,1,0.44,4.5474e-02,9.9969e-01,2,8,-0.0718362,3.87934,1.34176,optimal,
+dde_ex3_ctrl,1,ctrl,Hinf,qp_leg2_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,1.34176,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+dde_ex3_ctrl,1,ctrl,Hinf,qp_leg4_cont,1,0.2521,1.5070e-02,1.0031e+00,4,12,1.42853,1.32478,1.34176,optimal,
+dde_ex3_ctrl,1,ctrl,Hinf,qp_leg4_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,1.34176,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+dde_ex3_ctrl,1,ctrl,Hinf,qp_leg6_cont,1,0.1291,1.0522e-02,9.6058e-01,6,16,-0.691872,1.34748,1.34176,optimal,
+dde_ex3_ctrl,1,ctrl,Hinf,qp_leg6_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,1.34176,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+dde_ex3_ctrl,1,ctrl,Hinf,qp_leg8_cont,1,0.09267,1.8772e-03,3.4217e-02,8,20,-0.686419,1.34143,1.34176,optimal,
+dde_ex3_ctrl,1,ctrl,Hinf,qp_leg8_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,1.34176,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+dde_ex3_ctrl,1,ctrl,Hinf,qp_leg10_cont,1,0.1249,7.7688e-04,1.4913e-02,10,24,-0.686412,1.34143,1.34176,optimal,
+dde_ex3_ctrl,1,ctrl,Hinf,qp_leg10_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,1.34176,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+dde_ex3_ctrl,1,ctrl,Hinf,qp_leg12_cont,1,0.1163,3.6621e-03,1.7649e-02,12,28,-0.686413,1.34143,1.34176,optimal,
+dde_ex3_ctrl,1,ctrl,Hinf,qp_leg12_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,1.34176,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+dde_est1_12,1,est,Hinf,inv_ref,1,15.57,2.4026e+09,NaN,43,46,-3,0.333333,0.235702,optimal,
+dde_est1_12,1,est,Hinf,inv,1,1.919,2.4086e-03,1.0000e+00,35,38,-9.22794,0.235702,0.235702,optimal,
+dde_est1_12,1,est,Hinf,inv_d4,1,0.307,7.3546e-02,1.0000e+00,11,14,-9.2255,0.235702,0.235702,optimal,
+dde_est1_12,1,est,Hinf,inv_d8,1,0.9405,5.6517e-04,1.0000e+00,19,22,-9.22759,0.235702,0.235702,optimal,
+dde_est1_12,1,est,Hinf,qp_default,1,0.4115,2.6275e-03,1.0000e+00,4,7,-9.22757,0.235702,0.235702,optimal,
+dde_est1_12,1,est,Hinf,qp_leg2_cont,1,0.3075,1.4367e-01,1.0000e+00,2,5,-9.24679,0.235703,0.235702,optimal,
+dde_est1_12,1,est,Hinf,qp_leg2_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.235702,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+dde_est1_12,1,est,Hinf,qp_leg4_cont,1,0.2566,2.6275e-03,1.0000e+00,4,7,-9.22757,0.235702,0.235702,optimal,
+dde_est1_12,1,est,Hinf,qp_leg4_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.235702,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+dde_est1_12,1,est,Hinf,qp_leg6_cont,1,0.1893,9.3585e-04,1.0000e+00,6,9,-9.22757,0.235702,0.235702,optimal,
+dde_est1_12,1,est,Hinf,qp_leg6_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.235702,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+dde_est1_12,1,est,Hinf,qp_leg8_cont,1,0.1415,1.6858e-05,1.0000e+00,8,11,-9.22757,0.235702,0.235702,optimal,
+dde_est1_12,1,est,Hinf,qp_leg8_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.235702,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+dde_est1_12,1,est,Hinf,qp_leg10_cont,1,0.1004,6.5232e-06,1.0000e+00,10,13,-9.22757,0.235702,0.235702,optimal,
+dde_est1_12,1,est,Hinf,qp_leg10_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.235702,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+dde_est1_12,1,est,Hinf,qp_leg12_cont,1,0.1081,NaN,NaN,NaN,NaN,NaN,NaN,0.235702,optimal,For single input  argument must be a polynomial  real double  or cell array of strings
+dde_est1_12,1,est,Hinf,qp_leg12_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.235702,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+dde_est2_12,1,est,Hinf,inv_ref,1,6.82,3.4770e-12,NaN,28,60,-0.318132,2.327,2.32816,optimal,
+dde_est2_12,1,est,Hinf,inv,1,2.65,5.4421e-10,1.3669e-10,24,52,-0.318132,2.327,2.32816,optimal,
+dde_est2_12,1,est,Hinf,inv_d4,1,0.6557,6.4085e-05,1.9289e-05,12,28,-0.318132,2.327,2.32816,optimal,
+dde_est2_12,1,est,Hinf,inv_d8,1,0.2814,1.7513e-08,9.9198e-09,20,44,-0.318132,2.327,2.32816,optimal,
+dde_est2_12,1,est,Hinf,qp_default,1,0.3522,1.5259e-04,1.0572e-04,4,12,-0.318132,2.327,2.32816,optimal,
+dde_est2_12,1,est,Hinf,qp_leg2_cont,1,0.2917,2.8913e-03,6.0596e-03,2,8,-0.318132,2.327,2.32816,optimal,
+dde_est2_12,1,est,Hinf,qp_leg2_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,2.32816,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+dde_est2_12,1,est,Hinf,qp_leg4_cont,1,0.1767,1.5259e-04,1.0572e-04,4,12,-0.318132,2.327,2.32816,optimal,
+dde_est2_12,1,est,Hinf,qp_leg4_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,2.32816,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+dde_est2_12,1,est,Hinf,qp_leg6_cont,1,0.1745,9.0307e-07,1.9507e-06,6,16,-0.318132,2.327,2.32816,optimal,
+dde_est2_12,1,est,Hinf,qp_leg6_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,2.32816,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+dde_est2_12,1,est,Hinf,qp_leg8_cont,1,0.1701,1.9516e-08,3.4737e-08,8,20,-0.318132,2.327,2.32816,optimal,
+dde_est2_12,1,est,Hinf,qp_leg8_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,2.32816,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+dde_est2_12,1,est,Hinf,qp_leg10_cont,1,0.1334,1.5711e-09,1.9795e-09,10,24,-0.318132,2.327,2.32816,optimal,
+dde_est2_12,1,est,Hinf,qp_leg10_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,2.32816,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+dde_est2_12,1,est,Hinf,qp_leg12_cont,1,0.1388,NaN,NaN,NaN,NaN,NaN,NaN,2.32816,optimal,For single input  argument must be a polynomial  real double  or cell array of strings
+dde_est2_12,1,est,Hinf,qp_leg12_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,2.32816,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+dde_est3_12,1,est,Hinf,inv_ref,1,18.9,6.4690e+11,NaN,44,182,-0.671165,12.4461,1.35012,optimal,
+dde_est3_12,1,est,Hinf,inv,1,3.886,4.3225e+00,1.0000e+00,36,150,-0.671176,1.45359,1.35012,optimal,
+dde_est3_12,1,est,Hinf,inv_d4,1,0.5264,2.2379e-01,1.0000e+00,12,54,-0.671176,1.3501,1.35012,optimal,
+dde_est3_12,1,est,Hinf,inv_d8,1,0.5795,7.3059e-04,1.0000e+00,20,86,-0.671176,1.35009,1.35012,optimal,
+dde_est3_12,1,est,Hinf,qp_default,1,0.4871,1.9908e-03,1.0000e+00,4,22,-0.671176,1.35009,1.35012,optimal,
+dde_est3_12,1,est,Hinf,qp_leg2_cont,1,0.3588,1.3723e-02,1.0000e+00,2,14,-0.671176,1.3501,1.35012,optimal,
+dde_est3_12,1,est,Hinf,qp_leg2_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,1.35012,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+dde_est3_12,1,est,Hinf,qp_leg4_cont,1,0.1307,1.9908e-03,1.0000e+00,4,22,-0.671176,1.35009,1.35012,optimal,
+dde_est3_12,1,est,Hinf,qp_leg4_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,1.35012,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+dde_est3_12,1,est,Hinf,qp_leg6_cont,1,0.2669,1.7884e-04,1.0000e+00,6,30,-0.671176,1.35009,1.35012,optimal,
+dde_est3_12,1,est,Hinf,qp_leg6_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,1.35012,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+dde_est3_12,1,est,Hinf,qp_leg8_cont,1,0.2863,8.0186e-06,1.0000e+00,8,38,-0.671176,1.35009,1.35012,optimal,
+dde_est3_12,1,est,Hinf,qp_leg8_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,1.35012,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+dde_est3_12,1,est,Hinf,qp_leg10_cont,1,0.212,6.5056e-07,1.0000e+00,10,46,-0.671176,1.35009,1.35012,optimal,
+dde_est3_12,1,est,Hinf,qp_leg10_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,1.35012,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+dde_est3_12,1,est,Hinf,qp_leg12_cont,1,0.129,NaN,NaN,NaN,NaN,NaN,NaN,1.35012,optimal,For single input  argument must be a polynomial  real double  or cell array of strings
+dde_est3_12,1,est,Hinf,qp_leg12_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,1.35012,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+dde_est2_10,1,est,Hinf,inv_ref,1,17.53,8.3710e+13,NaN,44,182,2.603e+15,42.067,1.04569,optimal,
+dde_est2_10,1,est,Hinf,inv,1,3.113,1.7009e+02,1.0000e+00,36,150,5739.52,931.384,1.04569,optimal,
+dde_est2_10,1,est,Hinf,inv_d4,1,0.3648,2.6707e-01,1.0000e+00,12,54,-2.12224,1.04575,1.04569,optimal,
+dde_est2_10,1,est,Hinf,inv_d8,1,0.3751,4.5448e-03,1.0000e+00,20,86,-2.80256,1.04394,1.04569,optimal,
+dde_est2_10,1,est,Hinf,qp_default,1,0.4236,7.4646e-03,1.0000e+00,4,22,-2.79378,1.04394,1.04569,optimal,
+dde_est2_10,1,est,Hinf,qp_leg2_cont,1,0.2741,3.9596e-02,1.0000e+00,2,14,-3.31726,1.05222,1.04569,optimal,
+dde_est2_10,1,est,Hinf,qp_leg2_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,1.04569,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+dde_est2_10,1,est,Hinf,qp_leg4_cont,1,0.1249,7.4646e-03,1.0000e+00,4,22,-2.79378,1.04394,1.04569,optimal,
+dde_est2_10,1,est,Hinf,qp_leg4_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,1.04569,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+dde_est2_10,1,est,Hinf,qp_leg6_cont,1,0.1596,1.2203e-03,1.0000e+00,6,30,-2.82645,1.04394,1.04569,optimal,
+dde_est2_10,1,est,Hinf,qp_leg6_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,1.04569,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+dde_est2_10,1,est,Hinf,qp_leg8_cont,1,0.1955,1.2440e-04,1.0000e+00,8,38,-2.82496,1.04394,1.04569,optimal,
+dde_est2_10,1,est,Hinf,qp_leg8_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,1.04569,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+dde_est2_10,1,est,Hinf,qp_leg10_cont,1,0.1797,1.1547e-05,1.0000e+00,10,46,-2.82496,1.04394,1.04569,optimal,
+dde_est2_10,1,est,Hinf,qp_leg10_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,1.04569,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+dde_est2_10,1,est,Hinf,qp_leg12_cont,1,0.1331,NaN,NaN,NaN,NaN,NaN,NaN,1.04569,optimal,For single input  argument must be a polynomial  real double  or cell array of strings
+dde_est2_10,1,est,Hinf,qp_leg12_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,1.04569,optimal,assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+ch7_2d_est_int,2,est,Hinf,inv_ref,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,1.00066,optimal,Block (1 1) multiplies in one variable and integrates in another: P is not separable.
+ch7_2d_est_int,2,est,Hinf,inv,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,1.00066,optimal,Block (1 1) multiplies in one variable and integrates in another: P is not separable.
+ch7_2d_est_int,2,est,Hinf,inv_d4,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,1.00066,optimal,Block (1 1) multiplies in one variable and integrates in another: P is not separable.
+ch7_2d_est_int,2,est,Hinf,qp_default,1,0.4913,6.5164e-14,NaN,4,25,NaN,NaN,1.00066,optimal,
+ch7_2d_est_int,2,est,Hinf,qp_leg2_cont,1,0.2995,1.9024e-15,NaN,2,9,NaN,NaN,1.00066,optimal,
+ch7_2d_est_int,2,est,Hinf,qp_leg4_cont,1,0.2444,8.2086e-14,NaN,4,25,NaN,NaN,1.00066,optimal,
+ch7_2d_est_int,2,est,Hinf,qp_leg6_cont,1,0.4628,5.0934e-12,NaN,6,49,NaN,NaN,1.00066,optimal,
+ch7_2d_est_int,2,est,Hinf,qp_leg8_cont,1,0.3304,1.3933e-10,NaN,8,81,NaN,NaN,1.00066,optimal,
+ch7_2d_est_int,2,est,Hinf,qp_leg2_apply,1,2.722,3.7399e-16,NaN,2,9,NaN,NaN,1.00066,optimal,
+ch7_2d_est_int,2,est,Hinf,qp_leg4_apply,1,2.289,5.0071e-16,NaN,4,25,NaN,NaN,1.00066,optimal,
+ch7_2d_est_int,2,est,Hinf,qp_leg6_apply,1,3.201,4.4486e-16,NaN,6,49,NaN,NaN,1.00066,optimal,
+ch7_2d_est_L2,2,est,Hinf,inv_ref,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,1.08532,optimal,Block (1 1) multiplies in one variable and integrates in another: P is not separable.
+ch7_2d_est_L2,2,est,Hinf,inv,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,1.08532,optimal,Block (1 1) multiplies in one variable and integrates in another: P is not separable.
+ch7_2d_est_L2,2,est,Hinf,inv_d4,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,1.08532,optimal,Block (1 1) multiplies in one variable and integrates in another: P is not separable.
+ch7_2d_est_L2,2,est,Hinf,qp_default,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,1.08532,optimal,The input spaces of A are not the output spaces of B.
+ch7_2d_est_L2,2,est,Hinf,qp_leg2_cont,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,1.08532,optimal,The input spaces of A are not the output spaces of B.
+ch7_2d_est_L2,2,est,Hinf,qp_leg4_cont,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,1.08532,optimal,The input spaces of A are not the output spaces of B.
+ch7_2d_est_L2,2,est,Hinf,qp_leg6_cont,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,1.08532,optimal,The input spaces of A are not the output spaces of B.
+ch7_2d_est_L2,2,est,Hinf,qp_leg8_cont,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,1.08532,optimal,The input spaces of A are not the output spaces of B.
+ch7_2d_est_L2,2,est,Hinf,qp_leg2_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,1.08532,optimal,The input spaces of A are not the output spaces of B.
+ch7_2d_est_L2,2,est,Hinf,qp_leg4_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,1.08532,optimal,The input spaces of A are not the output spaces of B.
+ch7_2d_est_L2,2,est,Hinf,qp_leg6_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,1.08532,optimal,The input spaces of A are not the output spaces of B.
+demo12_2d_ctrl,2,ctrl,Hinf,inv_ref,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,1,optimal,Block (1 1) multiplies in one variable and integrates in another: P is not separable.
+demo12_2d_ctrl,2,ctrl,Hinf,inv,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,1,optimal,Block (1 1) multiplies in one variable and integrates in another: P is not separable.
+demo12_2d_ctrl,2,ctrl,Hinf,inv_d4,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,1,optimal,Block (1 1) multiplies in one variable and integrates in another: P is not separable.
+demo12_2d_ctrl,2,ctrl,Hinf,qp_default,1,0.3994,2.1505e-12,NaN,4,25,NaN,NaN,1,optimal,
+demo12_2d_ctrl,2,ctrl,Hinf,qp_leg2_cont,1,0.2123,5.9364e-15,NaN,2,9,NaN,NaN,1,optimal,
+demo12_2d_ctrl,2,ctrl,Hinf,qp_leg4_cont,1,0.2649,4.8120e-13,NaN,4,25,NaN,NaN,1,optimal,
+demo12_2d_ctrl,2,ctrl,Hinf,qp_leg6_cont,1,0.3512,1.9510e-10,NaN,6,49,NaN,NaN,1,optimal,
+demo12_2d_ctrl,2,ctrl,Hinf,qp_leg8_cont,1,0.2823,NaN,NaN,NaN,NaN,NaN,NaN,1,optimal,For single input  argument must be a polynomial  real double  or cell array of strings
+demo12_2d_ctrl,2,ctrl,Hinf,qp_leg2_apply,1,2.58,8.2728e-17,NaN,2,9,NaN,NaN,1,optimal,
+demo12_2d_ctrl,2,ctrl,Hinf,qp_leg4_apply,1,2.013,3.1112e-16,NaN,4,25,NaN,NaN,1,optimal,
+demo12_2d_ctrl,2,ctrl,Hinf,qp_leg6_apply,1,2.857,5.3357e-16,NaN,6,49,NaN,NaN,1,optimal,
+pde48_2d_est,2,est,Hinf,inv_ref,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.00498298,optimal,Block (1 1) multiplies in one variable and integrates in another: P is not separable.
+pde48_2d_est,2,est,Hinf,inv,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.00498298,optimal,Block (1 1) multiplies in one variable and integrates in another: P is not separable.
+pde48_2d_est,2,est,Hinf,inv_d4,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.00498298,optimal,Block (1 1) multiplies in one variable and integrates in another: P is not separable.
+pde48_2d_est,2,est,Hinf,qp_default,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.00498298,optimal,Inner block dimensions differ: A is 1x2  B is 1x1.
+pde48_2d_est,2,est,Hinf,qp_leg2_cont,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.00498298,optimal,Inner block dimensions differ: A is 1x2  B is 1x1.
+pde48_2d_est,2,est,Hinf,qp_leg4_cont,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.00498298,optimal,Inner block dimensions differ: A is 1x2  B is 1x1.
+pde48_2d_est,2,est,Hinf,qp_leg6_cont,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.00498298,optimal,Inner block dimensions differ: A is 1x2  B is 1x1.
+pde48_2d_est,2,est,Hinf,qp_leg8_cont,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.00498298,optimal,Inner block dimensions differ: A is 1x2  B is 1x1.
+pde48_2d_est,2,est,Hinf,qp_leg2_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.00498298,optimal,Inner block dimensions differ: A is 1x2  B is 1x1.
+pde48_2d_est,2,est,Hinf,qp_leg4_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.00498298,optimal,Inner block dimensions differ: A is 1x2  B is 1x1.
+pde48_2d_est,2,est,Hinf,qp_leg6_apply,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.00498298,optimal,Inner block dimensions differ: A is 1x2  B is 1x1.
+pde78_2d_est,2,est,Hinf,inv_ref,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.0061985,unknown,Block (1 1) multiplies in one variable and integrates in another: P is not separable.
+pde78_2d_est,2,est,Hinf,inv,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.0061985,unknown,Block (1 1) multiplies in one variable and integrates in another: P is not separable.
+pde78_2d_est,2,est,Hinf,inv_d4,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.0061985,unknown,Block (1 1) multiplies in one variable and integrates in another: P is not separable.
+pde78_2d_est,2,est,Hinf,qp_default,1,0.9132,8.0969e-12,NaN,4,50,NaN,NaN,0.0061985,unknown,
+pde78_2d_est,2,est,Hinf,qp_leg2_cont,1,0.595,6.3826e-15,NaN,2,18,NaN,NaN,0.0061985,unknown,
+pde78_2d_est,2,est,Hinf,qp_leg4_cont,1,0.519,8.2557e-13,NaN,4,50,NaN,NaN,0.0061985,unknown,
+pde78_2d_est,2,est,Hinf,qp_leg6_cont,1,0.5417,9.9484e-10,NaN,6,98,NaN,NaN,0.0061985,unknown,
+pde78_2d_est,2,est,Hinf,qp_leg8_cont,1,0.5496,NaN,NaN,NaN,NaN,NaN,NaN,0.0061985,unknown,For single input  argument must be a polynomial  real double  or cell array of strings
+pde78_2d_est,2,est,Hinf,qp_leg2_apply,1,3.902,8.9968e-16,NaN,2,18,NaN,NaN,0.0061985,unknown,
+pde78_2d_est,2,est,Hinf,qp_leg4_apply,1,4.987,5.0382e-16,NaN,4,50,NaN,NaN,0.0061985,unknown,
+pde78_2d_est,2,est,Hinf,qp_leg6_apply,1,8.731,8.2181e-16,NaN,6,98,NaN,NaN,0.0061985,unknown,
+pde79_2d_ctrl,2,ctrl,Hinf,inv_ref,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.0107213,unknown,Block (1 1) multiplies in one variable and integrates in another: P is not separable.
+pde79_2d_ctrl,2,ctrl,Hinf,inv,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.0107213,unknown,Block (1 1) multiplies in one variable and integrates in another: P is not separable.
+pde79_2d_ctrl,2,ctrl,Hinf,inv_d4,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.0107213,unknown,Block (1 1) multiplies in one variable and integrates in another: P is not separable.
+pde79_2d_ctrl,2,ctrl,Hinf,qp_default,1,0.7962,3.5436e-12,NaN,4,50,NaN,NaN,0.0107213,unknown,
+pde79_2d_ctrl,2,ctrl,Hinf,qp_leg2_cont,1,0.5974,1.6135e-15,NaN,2,18,NaN,NaN,0.0107213,unknown,
+pde79_2d_ctrl,2,ctrl,Hinf,qp_leg4_cont,1,0.5014,1.0495e-12,NaN,4,50,NaN,NaN,0.0107213,unknown,
+pde79_2d_ctrl,2,ctrl,Hinf,qp_leg6_cont,1,0.5655,2.7308e-10,NaN,6,98,NaN,NaN,0.0107213,unknown,
+pde79_2d_ctrl,2,ctrl,Hinf,qp_leg8_cont,1,0.4547,NaN,NaN,NaN,NaN,NaN,NaN,0.0107213,unknown,For single input  argument must be a polynomial  real double  or cell array of strings
+pde79_2d_ctrl,2,ctrl,Hinf,qp_leg2_apply,1,3.762,3.8541e-16,NaN,2,18,NaN,NaN,0.0107213,unknown,
+pde79_2d_ctrl,2,ctrl,Hinf,qp_leg4_apply,1,4.687,4.0477e-16,NaN,4,50,NaN,NaN,0.0107213,unknown,
+pde79_2d_ctrl,2,ctrl,Hinf,qp_leg6_apply,1,8.095,2.9528e-16,NaN,6,98,NaN,NaN,0.0107213,unknown,

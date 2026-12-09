@@ -1,0 +1,6 @@
+WARNING: package sun.awt.X11 not in java.desktop
+WARNING: package sun.awt.X11 not in java.desktop
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you
+rename the function to avoid a potential name conflict.] 
+IB_GAIN pde31_ctrl qp_default       ok 0 t      NaN relres NaN dist NaN deg NaN maxre NaN gain NaN (gam 0.000246)  The input spaces of A are not the output spaces of B.
+IB_GAIN pde31_ctrl qp_auto          ok 0 t      NaN relres NaN dist NaN deg NaN maxre NaN gain NaN (gam 0.000246)  The input spaces of A are not the output spaces of B.

@@ -1,0 +1,227 @@
+WARNING: package sun.awt.X11 not in java.desktop
+WARNING: package sun.awt.X11 not in java.desktop
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you
+rename the function to avoid a potential name conflict.] 
+
+Encountered 1 state component: 
+ x(t,s),    of size 1, differentiable up to order (2) in variables (s);
+
+Encountered 1 actuator input: 
+ u(t),    of size 1;
+
+Encountered 1 exogenous input: 
+ w(t),    of size 1;
+
+Encountered 1 regulated output: 
+ z(t),    of size 2;
+
+Encountered 2 boundary conditions: 
+ F₁(t) = 0, of size 1;
+ F₂(t) = 0, of size 1;
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s)    <--  (∂/∂s)²  x(t,s)
+
+ --- Conversion to PIE was successful --- 
+ - lpi_ineq: 986 decision variables in the certificate (Gram blocks [25 19], sized from opts.like); 1042 in the program.
+ - lpi_ineq: 1429 decision variables in the certificate (Gram blocks [30 23], sized from opts.like); 2471 in the program.
+Size: 2473   142
+ 
+
+MOSEK Version 10.2.10 (Build date: 2024-11-25 14:22:09)
+Copyright (c) MOSEK ApS, Denmark WWW: mosek.com
+Platform: MACOSX/aarch64
+
+Problem
+  Name                   :                 
+  Objective sense        : minimize        
+  Type                   : CONIC (conic optimization problem)
+  Constraints            : 142             
+  Affine conic cons.     : 0               
+  Disjunctive cons.      : 0               
+  Cones                  : 0               
+  Scalar variables       : 7               
+  Matrix variables       : 7 (scalarized: 1286)
+  Integer variables      : 0               
+
+Optimizer started.
+Presolve started.
+Linear dependency checker started.
+Linear dependency checker terminated.
+Eliminator started.
+Freed constraints in eliminator : 0
+Eliminator terminated.
+Eliminator - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - primal attempts        : 1                 successes              : 1               
+Lin. dep.  - dual attempts          : 0                 successes              : 0               
+Lin. dep.  - primal deps.           : 0                 dual deps.             : 0               
+Presolve terminated. Time: 0.00    
+Optimizer  - threads                : 10              
+Optimizer  - solved problem         : the primal      
+Optimizer  - Constraints            : 142             
+Optimizer  - Cones                  : 1               
+Optimizer  - Scalar variables       : 10                conic                  : 8               
+Optimizer  - Semi-definite variables: 5                 scalarized             : 1284            
+Factor     - setup time             : 0.00            
+Factor     - dense det. time        : 0.00              GP order time          : 0.00            
+Factor     - nonzeros before factor : 5609              after factor           : 5633            
+Factor     - dense dim.             : 0                 flops                  : 2.03e+06        
+ITE PFEAS    DFEAS    GFEAS    PRSTATUS   POBJ              DOBJ              MU       TIME  
+0   2.0e+00  1.0e+00  1.0e+00  0.00e+00   0.000000000e+00   0.000000000e+00   1.0e+00  0.00  
+1   5.3e-01  2.6e-01  1.6e-01  9.33e-01   6.721776503e-01   7.636065949e-01   2.6e-01  0.01  
+2   2.0e-01  9.9e-02  5.0e-02  6.26e-01   1.213005220e+00   1.319167784e+00   9.9e-02  0.01  
+3   6.1e-02  3.0e-02  1.1e-02  5.58e-01   1.534868748e+00   1.604537721e+00   3.0e-02  0.01  
+4   3.1e-02  1.6e-02  4.0e-03  6.80e-01   1.342555985e+00   1.376162423e+00   1.6e-02  0.01  
+5   9.2e-03  4.6e-03  7.3e-04  7.64e-01   1.297178322e+00   1.311521515e+00   4.6e-03  0.01  
+6   3.0e-03  1.5e-03  1.6e-04  6.83e-01   1.223919884e+00   1.231576016e+00   1.5e-03  0.01  
+7   8.5e-04  4.2e-04  2.5e-05  9.12e-01   1.149960735e+00   1.152163483e+00   4.2e-04  0.02  
+8   2.0e-04  9.8e-05  3.3e-06  8.70e-01   1.123204972e+00   1.123980454e+00   9.8e-05  0.02  
+9   6.9e-05  3.4e-05  8.6e-07  6.42e-01   1.111857129e+00   1.112339906e+00   3.4e-05  0.02  
+10  3.2e-05  1.6e-05  3.5e-07  5.27e-01   1.106351210e+00   1.106739345e+00   1.6e-05  0.02  
+11  1.0e-05  5.1e-06  7.7e-08  6.50e-01   1.101045808e+00   1.101235168e+00   5.1e-06  0.02  
+12  4.7e-06  2.3e-06  3.1e-08  4.45e-01   1.098468310e+00   1.098628128e+00   2.3e-06  0.03  
+13  1.3e-06  6.6e-07  6.1e-09  5.79e-01   1.095718936e+00   1.095797511e+00   6.6e-07  0.03  
+14  6.0e-07  3.0e-07  2.5e-09  4.34e-01   1.094465674e+00   1.094530741e+00   3.0e-07  0.03  
+15  2.1e-07  1.0e-07  6.3e-10  5.82e-01   1.093325381e+00   1.093360050e+00   1.0e-07  0.03  
+16  1.1e-07  5.5e-08  3.2e-10  4.33e-01   1.092746228e+00   1.092777963e+00   5.5e-08  0.03  
+17  3.4e-08  1.7e-08  6.8e-11  5.76e-01   1.092047745e+00   1.092063238e+00   1.7e-08  0.03  
+18  1.5e-08  7.8e-09  2.8e-11  4.89e-01   1.091689868e+00   1.091702689e+00   7.8e-09  0.04  
+19  4.9e-09  2.5e-09  6.1e-12  6.33e-01   1.091376703e+00   1.091382821e+00   2.4e-09  0.04  
+20  2.4e-09  1.2e-09  2.7e-12  5.02e-01   1.091224933e+00   1.091230018e+00   1.2e-09  0.04  
+21  8.9e-10  4.7e-10  7.5e-13  6.15e-01   1.091091162e+00   1.091093979e+00   4.4e-10  0.05  
+22  5.1e-10  4.3e-10  4.1e-13  4.64e-01   1.091037855e+00   1.091040360e+00   2.6e-10  0.05  
+23  1.7e-10  2.1e-10  1.0e-13  5.57e-01   1.090957410e+00   1.090958813e+00   8.6e-11  0.05  
+24  1.8e-10  1.8e-10  8.9e-14  3.62e-01   1.090950447e+00   1.090951844e+00   7.5e-11  0.06  
+25  1.2e-10  1.9e-10  3.3e-14  3.31e-01   1.090902606e+00   1.090903819e+00   3.0e-11  0.06  
+26  4.6e-11  7.2e-10  9.9e-15  4.21e-01   1.090860285e+00   1.090861106e+00   1.1e-11  0.06  
+27  1.3e-10  6.7e-10  9.8e-15  2.88e-01   1.090859979e+00   1.090860800e+00   1.1e-11  0.07  
+28  1.3e-10  6.6e-10  9.7e-15  2.56e-01   1.090859668e+00   1.090860488e+00   1.1e-11  0.07  
+29  8.8e-11  7.0e-10  9.6e-15  2.82e-01   1.090859509e+00   1.090860329e+00   1.1e-11  0.08  
+30  1.1e-10  6.9e-10  9.5e-15  2.62e-01   1.090859188e+00   1.090860008e+00   1.1e-11  0.08  
+31  4.7e-11  3.1e-10  3.6e-15  2.60e-01   1.090827176e+00   1.090827935e+00   4.1e-12  0.08  
+32  5.6e-11  2.9e-10  3.5e-15  4.88e-01   1.090826502e+00   1.090827254e+00   4.0e-12  0.09  
+33  6.0e-11  2.9e-10  3.5e-15  4.52e-01   1.090826170e+00   1.090826918e+00   4.0e-12  0.09  
+34  7.4e-11  2.9e-10  3.5e-15  4.83e-01   1.090826128e+00   1.090826876e+00   4.0e-12  0.10  
+35  6.0e-11  3.4e-10  3.5e-15  9.89e-01   1.090826076e+00   1.090826823e+00   4.0e-12  0.10  
+36  7.5e-11  2.8e-10  3.4e-15  5.38e-01   1.090825904e+00   1.090826649e+00   4.0e-12  0.11  
+37  8.2e-11  4.2e-10  3.4e-15  9.91e-01   1.090825891e+00   1.090826636e+00   4.0e-12  0.11  
+38  8.0e-11  2.8e-10  3.4e-15  9.83e-01   1.090825788e+00   1.090826531e+00   4.0e-12  0.11  
+39  7.9e-11  2.8e-10  3.4e-15  5.51e-01   1.090825745e+00   1.090826488e+00   4.0e-12  0.12  
+40  7.7e-11  3.6e-10  3.4e-15  6.83e-01   1.090825740e+00   1.090826483e+00   4.0e-12  0.12  
+41  7.5e-11  4.3e-10  3.3e-15  4.00e-01   1.090825103e+00   1.090825838e+00   3.9e-12  0.13  
+42  8.2e-11  5.1e-10  3.3e-15  7.43e-01   1.090825014e+00   1.090825747e+00   3.9e-12  0.13  
+43  8.0e-11  4.1e-10  3.3e-15  4.33e-01   1.090824972e+00   1.090825705e+00   3.9e-12  0.14  
+44  8.2e-11  4.5e-10  3.3e-15  4.51e-01   1.090824961e+00   1.090825695e+00   3.9e-12  0.14  
+45  7.7e-11  5.8e-10  3.2e-15  5.35e-01   1.090824266e+00   1.090824992e+00   3.8e-12  0.15  
+46  8.1e-11  6.1e-10  3.2e-15  9.92e-01   1.090824240e+00   1.090824966e+00   3.8e-12  0.15  
+47  8.2e-11  6.8e-10  3.2e-15  4.39e-01   1.090824159e+00   1.090824883e+00   3.8e-12  0.16  
+48  8.2e-11  6.8e-10  3.2e-15  5.16e-01   1.090824159e+00   1.090824883e+00   3.8e-12  0.16  
+49  8.2e-11  7.7e-10  3.2e-15  8.57e-01   1.090824159e+00   1.090824883e+00   3.8e-12  0.17  
+50  7.7e-11  7.7e-10  3.2e-15  4.77e-01   1.090824075e+00   1.090824798e+00   3.8e-12  0.18  
+51  7.9e-11  7.1e-10  3.2e-15  9.82e-01   1.090824049e+00   1.090824772e+00   3.8e-12  0.18  
+52  8.1e-11  6.6e-10  3.2e-15  7.34e-01   1.090824048e+00   1.090824771e+00   3.8e-12  0.19  
+53  8.2e-11  7.7e-10  3.2e-15  4.97e-01   1.090824027e+00   1.090824750e+00   3.8e-12  0.19  
+54  7.9e-11  8.0e-10  3.1e-15  4.80e-01   1.090823354e+00   1.090824070e+00   3.7e-12  0.20  
+55  7.5e-11  7.6e-10  3.1e-15  1.01e+00   1.090823302e+00   1.090824017e+00   3.7e-12  0.20  
+56  8.1e-11  9.2e-10  3.1e-15  5.43e-01   1.090823282e+00   1.090823996e+00   3.7e-12  0.21  
+57  8.1e-11  8.4e-10  3.1e-15  5.24e-01   1.090823261e+00   1.090823975e+00   3.7e-12  0.22  
+58  8.1e-11  9.1e-10  3.1e-15  5.75e-01   1.090823260e+00   1.090823975e+00   3.7e-12  0.23  
+59  7.8e-11  9.3e-10  3.1e-15  1.02e+00   1.090823234e+00   1.090823948e+00   3.7e-12  0.24  
+60  7.9e-11  1.0e-09  3.1e-15  1.01e+00   1.090823221e+00   1.090823935e+00   3.7e-12  0.25  
+61  8.0e-11  9.6e-10  3.1e-15  5.29e-01   1.090823219e+00   1.090823933e+00   3.7e-12  0.25  
+62  8.1e-11  8.9e-10  3.1e-15  1.01e+00   1.090823216e+00   1.090823930e+00   3.7e-12  0.26  
+63  8.1e-11  8.4e-10  3.1e-15  1.01e+00   1.090823215e+00   1.090823930e+00   3.7e-12  0.27  
+64  7.9e-11  6.3e-10  3.1e-15  1.01e+00   1.090823190e+00   1.090823903e+00   3.7e-12  0.28  
+65  7.9e-11  5.3e-10  3.1e-15  4.76e-01   1.090823148e+00   1.090823861e+00   3.7e-12  0.28  
+66  2.5e-11  2.1e-09  7.3e-16  4.79e-01   1.090794713e+00   1.090795127e+00   1.1e-12  0.29  
+67  5.5e-11  2.3e-09  7.3e-16  1.00e+00   1.090794689e+00   1.090795102e+00   1.1e-12  0.29  
+68  5.9e-11  2.5e-09  7.3e-16  4.11e-01   1.090794642e+00   1.090795055e+00   1.1e-12  0.30  
+69  5.8e-11  2.5e-09  7.3e-16  9.94e-01   1.090794629e+00   1.090795042e+00   1.1e-12  0.31  
+70  5.9e-11  2.4e-09  7.3e-16  1.00e+00   1.090794617e+00   1.090795030e+00   1.1e-12  0.31  
+71  6.0e-11  2.2e-09  7.3e-16  4.56e-01   1.090794616e+00   1.090795029e+00   1.1e-12  0.33  
+72  5.2e-11  5.3e-10  6.7e-16  5.25e-01   1.090793054e+00   1.090793459e+00   1.1e-12  0.34  
+73  5.6e-11  3.1e-10  6.7e-16  8.88e-01   1.090793042e+00   1.090793447e+00   1.1e-12  0.34  
+74  5.8e-11  3.1e-10  6.7e-16  1.10e+00   1.090793036e+00   1.090793441e+00   1.1e-12  0.35  
+75  5.9e-11  6.3e-10  6.7e-16  1.00e+00   1.090793035e+00   1.090793440e+00   1.1e-12  0.36  
+76  5.7e-11  4.6e-10  6.7e-16  1.00e+00   1.090792985e+00   1.090793390e+00   1.1e-12  0.36  
+77  5.8e-11  7.8e-10  6.7e-16  9.87e-01   1.090792979e+00   1.090793383e+00   1.1e-12  0.37  
+78  5.8e-11  3.1e-10  6.7e-16  1.00e+00   1.090792978e+00   1.090793382e+00   1.1e-12  0.38  
+79  5.9e-11  3.1e-10  6.7e-16  9.98e-01   1.090792978e+00   1.090793382e+00   1.1e-12  0.39  
+80  5.9e-11  3.1e-10  6.7e-16  9.98e-01   1.090792978e+00   1.090793382e+00   1.1e-12  0.39  
+81  5.9e-11  3.1e-10  6.7e-16  1.00e+00   1.090792977e+00   1.090793382e+00   1.1e-12  0.40  
+82  5.9e-11  3.1e-10  6.7e-16  1.00e+00   1.090792977e+00   1.090793382e+00   1.1e-12  0.41  
+83  5.6e-11  6.9e-10  6.7e-16  5.36e-01   1.090792971e+00   1.090793376e+00   1.1e-12  0.42  
+84  5.7e-11  8.6e-10  6.7e-16  1.01e+00   1.090792970e+00   1.090793374e+00   1.1e-12  0.42  
+85  5.8e-11  7.5e-10  6.7e-16  9.97e-01   1.090792967e+00   1.090793371e+00   1.1e-12  0.43  
+86  5.9e-11  6.5e-10  6.7e-16  1.00e+00   1.090792963e+00   1.090793368e+00   1.1e-12  0.44  
+87  5.9e-11  6.5e-10  6.7e-16  1.00e+00   1.090792963e+00   1.090793368e+00   1.1e-12  0.44  
+88  5.9e-11  5.9e-10  6.7e-16  4.19e-01   1.090792963e+00   1.090793368e+00   1.1e-12  0.45  
+89  5.8e-11  4.3e-10  6.7e-16  1.01e+00   1.090792962e+00   1.090793366e+00   1.1e-12  0.46  
+90  5.7e-11  8.2e-10  6.7e-16  9.96e-01   1.090792956e+00   1.090793360e+00   1.1e-12  0.46  
+91  5.8e-11  1.3e-09  6.7e-16  9.97e-01   1.090792955e+00   1.090793359e+00   1.1e-12  0.47  
+92  5.8e-11  1.2e-09  6.7e-16  9.97e-01   1.090792953e+00   1.090793357e+00   1.1e-12  0.47  
+93  5.8e-11  1.2e-09  6.7e-16  1.00e+00   1.090792947e+00   1.090793351e+00   1.1e-12  0.48  
+94  5.9e-11  8.7e-10  6.7e-16  1.01e+00   1.090792947e+00   1.090793351e+00   1.1e-12  0.49  
+95  5.9e-11  1.0e-09  6.7e-16  9.97e-01   1.090792947e+00   1.090793351e+00   1.1e-12  0.49  
+96  5.9e-11  1.2e-09  6.7e-16  1.00e+00   1.090792947e+00   1.090793351e+00   1.1e-12  0.50  
+97  5.9e-11  1.2e-09  6.7e-16  1.00e+00   1.090792947e+00   1.090793351e+00   1.1e-12  0.51  
+98  5.9e-11  1.2e-09  6.7e-16  1.00e+00   1.090792947e+00   1.090793351e+00   1.1e-12  0.52  
+Optimizer terminated. Time: 0.53    
+
+
+Interior-point solution summary
+  Problem status  : PRIMAL_AND_DUAL_FEASIBLE
+  Solution status : OPTIMAL
+  Primal.  obj: 1.0907929468e+00    nrm: 5e+03    Viol.  con: 4e-08    var: 0e+00    barvar: 0e+00  
+  Dual.    obj: 1.0907933507e+00    nrm: 3e+03    Viol.  con: 0e+00    var: 7e-10    barvar: 8e-07  
+Optimizer summary
+  Optimizer                 -                        time: 0.53    
+    Interior-point          - iterations : 99        time: 0.53    
+      Basis identification  -                        time: 0.00    
+        Primal              - iterations : 0         time: 0.00    
+        Dual                - iterations : 0         time: 0.00    
+        Clean primal        - iterations : 0         time: 0.00    
+        Clean dual          - iterations : 0         time: 0.00    
+    Simplex                 -                        time: 0.00    
+      Primal simplex        - iterations : 0         time: 0.00    
+      Dual simplex          - iterations : 0         time: 0.00    
+    Mixed integer           - relaxations: 0         time: 0.00    
+
+ 
+Residual norm: 7.375e-08
+ 
+       cpusec: 0.5264
+         iter: 99
+    feasratio: 1.0046
+         dinf: 0
+         pinf: 0
+       numerr: 0
+       relres: 7.3750e-08
+          eta: 2.0442e-12
+
+An upper bound for the closed-loop H_2 norm with the controller was successfully computed as: 1.0908.
+IB_SYNTH pde52_ctrl: status optimal, gam 1.09079, t_syn 4.0 s 
+WARNING: package sun.awt.X11 not in java.desktop
+WARNING: package sun.awt.X11 not in java.desktop
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you
+rename the function to avoid a potential name conflict.] 
+IB_GAIN pde52_ctrl inv_ref          ok 1 t     9.38 relres 5.153e-08 dist NaN deg 34 maxre -1.589 gain 1.224 (gam 1.091) 
+IB_GAIN pde52_ctrl inv              ok 1 t     1.02 relres 2.101e-07 dist 6.285e-08 deg 26 maxre -1.589 gain 1.224 (gam 1.091) 
+IB_GAIN pde52_ctrl inv_d4           ok 1 t     0.09 relres 2.713e-02 dist 6.345e-04 deg 10 maxre -1.588 gain 1.224 (gam 1.091) 
+IB_GAIN pde52_ctrl inv_d8           ok 1 t     0.36 relres 1.730e-05 dist 3.595e-07 deg 18 maxre -1.589 gain 1.224 (gam 1.091) 
+IB_GAIN pde52_ctrl qp_default       ok 1 t     0.26 relres 2.551e-02 dist 1.057e-03 deg 4 maxre -1.586 gain 1.225 (gam 1.091) 
+IB_GAIN pde52_ctrl qp_leg2_cont     ok 1 t     0.19 relres 3.599e-01 dist 1.704e-01 deg 2 maxre -1.043 gain 1.535 (gam 1.091) 
+IB_GAIN pde52_ctrl qp_leg2_apply    ok 1 t     0.59 relres 3.599e-01 dist 1.704e-01 deg 2 maxre -1.043 gain 1.535 (gam 1.091) 
+IB_GAIN pde52_ctrl qp_leg4_cont     ok 1 t     0.18 relres 2.551e-02 dist 1.057e-03 deg 4 maxre -1.586 gain 1.225 (gam 1.091) 
+IB_GAIN pde52_ctrl qp_leg4_apply    ok 1 t     0.44 relres 2.551e-02 dist 1.057e-03 deg 4 maxre -1.586 gain 1.225 (gam 1.091) 
+IB_GAIN pde52_ctrl qp_leg6_cont     ok 1 t     0.14 relres 1.591e-03 dist 3.954e-05 deg 6 maxre -1.589 gain 1.224 (gam 1.091) 
+IB_GAIN pde52_ctrl qp_leg6_apply    ok 1 t     0.54 relres 1.591e-03 dist 3.954e-05 deg 6 maxre -1.589 gain 1.224 (gam 1.091) 
+IB_GAIN pde52_ctrl qp_leg8_cont     ok 1 t     0.15 relres 1.887e-05 dist 4.058e-07 deg 8 maxre -1.589 gain 1.224 (gam 1.091) 
+IB_GAIN pde52_ctrl qp_leg8_apply    ok 1 t     0.34 relres 1.887e-05 dist 4.058e-07 deg 8 maxre -1.589 gain 1.224 (gam 1.091) 
+IB_GAIN pde52_ctrl qp_leg10_cont    ok 1 t     0.15 relres 2.955e-06 dist 7.623e-08 deg 10 maxre -1.589 gain 1.224 (gam 1.091) 
+IB_GAIN pde52_ctrl qp_leg10_apply   ok 1 t     0.41 relres 2.955e-06 dist 7.612e-08 deg 10 maxre -1.589 gain 1.224 (gam 1.091) 
+IB_GAIN pde52_ctrl qp_leg12_cont    ok 1 t     0.12 relres NaN dist NaN deg NaN maxre NaN gain NaN (gam 1.091) For single input  argument must be a polynomial  real double  or cell array of strings
+IB_GAIN pde52_ctrl qp_leg12_apply   ok 1 t     0.27 relres 1.875e-07 dist 6.744e-09 deg 12 maxre -1.589 gain 1.224 (gam 1.091) 

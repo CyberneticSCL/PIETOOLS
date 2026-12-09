@@ -1,0 +1,6 @@
+WARNING: package sun.awt.X11 not in java.desktop
+WARNING: package sun.awt.X11 not in java.desktop
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you
+rename the function to avoid a potential name conflict.] 
+IB_GAIN pde48_2d_est qp_default       ok 0 t      NaN relres NaN dist NaN deg NaN maxre NaN gain NaN (gam 0.004983)  Inner block dimensions differ: A is 1x2  B is 1x1.
+IB_GAIN pde48_2d_est qp_auto          ok 0 t      NaN relres NaN dist NaN deg NaN maxre NaN gain NaN (gam 0.004983)  Inner block dimensions differ: A is 1x2  B is 1x1.

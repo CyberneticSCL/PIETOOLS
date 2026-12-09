@@ -17,7 +17,18 @@ function [Pinv,info] = inv(P,opts)
 % at degree d per variable, raised from deg0 by 2 until the relative RMS
 % residual is below tol or d = degmax.
 %
-% One spatial variable: P over the spaces R^k and L2^m[s] (either may be
+% One spatial variable, separable P (equal lower and upper kernels in every
+% block, R1 = R2): the same Woodbury inverse as in several variables, the
+% formula of Peet, SIAM J. Control Optim. 2019 (multiple delays), Theorem 9,
+% for any number of R^k and L2[s] spaces (option inv1d, below).
+%
+% Constant multipliers M (any number of variables): M^{-1} [I, L] and
+% R M^{-1} are then polynomials of the degree of L and R, so they are fitted
+% at exactly that degree, the fit is exact, and K (Gauss-Legendre, nq nodes)
+% is exact for factor degrees up to nq-1: the inverse is exact up to
+% rounding (info.exact = true).
+%
+% One spatial variable, otherwise: P over the spaces R^k and L2^m[s] (either may be
 % absent). With the grid written as
 %   P = [Pm  Q1;  Q2  R],   Pm: R^k -> R^k,  Q1: L2 -> R^k,  Q2: R^k -> L2,
 % R: L2 -> L2, the L2 block is inverted by the Gohberg-Krein formula and
@@ -39,7 +50,10 @@ function [Pinv,info] = inv(P,opts)
 %           cut of the kernel rank, 1e-13); in several, tol (1e-8),
 %           deg0 (4), degmax (14), deg (one fixed degree), nq (Gauss nodes
 %           per variable for K, 40) and septol (relative tolerance of the
-%           separability test, 1e-10).
+%           separability test, 1e-10). In one variable also inv1d:
+%           'auto' (default; the separable inverse if every block has R1 =
+%           R2 to septol, else Gohberg-Krein), 'sep' (the separable inverse,
+%           an error if P is not separable) or 'gk' (Gohberg-Krein).
 % OUTPUTS
 % - Pinv:   'opvar' over the same spaces in the same order as P;
 % - info:   one variable: the 'struct' of the inverse of the L2 block,
@@ -50,7 +64,9 @@ function [Pinv,info] = inv(P,opts)
 %           'struct' with fields method ('separable'), d (fit degree),
 %           relrms (largest relative RMS residual of the fits), condIKH
 %           (condition number of I + K H), Kdiff (relative change of K from
-%           nq to nq + 10 nodes), nF (number of integral blocks) and note.
+%           nq to nq + 10 nodes), nF (number of integral blocks), exact
+%           (true for constant multipliers) and note; the same 'struct' in
+%           one variable when the separable inverse is used.
 %
 % NOTES
 % A structurally zero block ([]) of P is respected: a zero Q1 or Q2 leaves
@@ -89,6 +105,10 @@ function [Pinv,info] = inv(P,opts)
 % authorship, and a brief description of modifications
 %
 % Initial coding MMP, 10/09/2026.
+% DB 12/09/2026: One variable: the separable (Woodbury, Peet 2019 Thm. 9)
+%   inverse for a P with R1 = R2 in every block (option inv1d: 'auto',
+%   'sep', 'gk'); constant multipliers: the factors fitted at their exact
+%   degree, so the separable inverse is exact (info.exact).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 % Default options; check that P is a square container
@@ -100,6 +120,19 @@ if M~=Nc || ~isequal(P.space_out,P.space_in) || ~isequal(P.dim_out(:),P.dim_in(:
 end
 % Two or more variables: the separable inverse (Woodbury)
 if numel(P.vars)>1
+    [Pinv,info] = inv_sep(P,opts);
+    return
+end
+% One variable, separable P (R1 = R2 in every block): the Woodbury inverse
+% of Peet 2019, Thm. 9, for any spaces (DB, 12/09/2026)
+mode1 = 'auto';
+if isfield(opts,'inv1d') && ~isempty(opts.inv1d),   mode1 = lower(opts.inv1d);  end
+if ~any(strcmp(mode1,{'auto','sep','gk'}))
+    error('opvar:inv:inv1d','opts.inv1d must be ''auto'', ''sep'' or ''gk''.');
+end
+septol = 1e-10;
+if isfield(opts,'septol') && ~isempty(opts.septol),  septol = opts.septol;  end
+if strcmp(mode1,'sep') || (strcmp(mode1,'auto') && is_sep1d(P,septol))
     [Pinv,info] = inv_sep(P,opts);
     return
 end
@@ -238,6 +271,22 @@ for i = 1:nsp
         error('opvar:inv:multiplier','Block (%d,%d) has no multiplier: the separable inverse needs an invertible M.',i,i);
     end
 end
+% Constant multipliers (DB, 12/09/2026): M^{-1} [I, L] and R M^{-1} are
+% polynomials of the degree of the factors, so fit them at that degree
+% (exact); a degree set by the user is kept
+constM = true;   dF = 0;
+for i = 1:nsp
+    if isempty(V{i}),   continue,   end
+    rdeg = kron(ones(q(i),1),totdeg(Mb{i}.ZL));     cdeg = kron(ones(q(i),1),totdeg(Mb{i}.ZR));
+    nz = abs(Mb{i}.C)>0;
+    if any(rdeg(any(nz,2))>0) || any(cdeg(any(nz,1)')>0),   constM = false;     end
+end
+for b = 1:numel(F)
+    dF = max([dF,cellfun(@(z) max([z(:);0]),F(b).ZL),cellfun(@(z) max([z(:);0]),F(b).ZR)]);
+end
+if constM && ~(isfield(opts,'deg') && ~isempty(opts.deg))
+    o.deg0 = dF;    o.degmax = dF;
+end
 % H = blkdiag of the integral coefficients; row and column offsets of each
 % term (rows: L factors, columns: R factors)
 nF = numel(F);  nb = zeros(nF,1);   mb = zeros(nF,1);
@@ -278,7 +327,7 @@ for i = 1:nsp
     end
 end
 Pinv = opvar(C);
-info = struct('method','separable','d',d,'relrms',rr,'condIKH',cond(IKH),'Kdiff',Kdiff,'nF',nF, ...
+info = struct('method','separable','d',d,'relrms',rr,'condIKH',cond(IKH),'Kdiff',Kdiff,'nF',nF,'exact',constM && d>=dF && 2*dF<2*o.nq, ...
               'note','Woodbury identity on M + L H R; M^{-1} [I, L] and R M^{-1} by tensor Chebyshev least squares');
 if rr>o.tol
     info.note = sprintf('%s; fit tolerance %.1e NOT met at degmax %d (relrms %.2e)',info.note,o.tol,d,rr);
@@ -451,6 +500,32 @@ end
     end
 end
 
+
+function tf = is_sep1d(P,septol)
+% TF = IS_SEP1D(P,SEPTOL) true if every block of the one-variable 'opvar' P
+% that integrates in its variable has equal lower and upper kernels,
+% params{2} = params{3} to SEPTOL relative to the block (DB, 12/09/2026).
+% INPUT  P: 'opvar' in one variable; septol: 'double'.
+% OUTPUT tf: logical.
+tf = true;
+for n = 1:numel(P.C)
+    B = P.C{n};
+    if isempty(B) || numel(B.params)<3,  continue,   end
+    scale = max(cellfun(@(c) full(max([abs(c(:));0])),B.params(:)));
+    if scale==0,    continue,   end
+    if full(max(abs(B.params{2}(:)-B.params{3}(:))))>septol*scale,  tf = false;  return,   end
+end
+end
+
+function dg = totdeg(Zc)
+% DG = TOTDEG(ZC) the total degree of each monomial of kron_v x_v.^ZC{v}
+% (the order of ZEVAL), a column; 0 for no variable (DB, 12/09/2026).
+% INPUT  Zc: 'cell' of exponent columns. OUTPUT dg: column 'double'.
+dg = 0;
+for v = 1:numel(Zc)
+    e = Zc{v}(:);   dg = kron(dg,ones(numel(e),1)) + repmat(e,numel(dg),1);
+end
+end
 
 function s = blk(C,B)
 % S = BLK(C,B) the multiplier parameter C of the 'sopvar' block B, with

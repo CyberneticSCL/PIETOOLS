@@ -1,0 +1,6 @@
+WARNING: package sun.awt.X11 not in java.desktop
+WARNING: package sun.awt.X11 not in java.desktop
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you
+rename the function to avoid a potential name conflict.] 
+IB_GAIN demo12_2d_ctrl qp_default       ok 1 t     0.33 relres 2.151e-12 dist NaN deg 4 maxre NaN gain NaN (gam 1)  degs 4
+IB_GAIN demo12_2d_ctrl qp_auto          ok 1 t     0.30 relres 5.936e-15 dist NaN deg 2 maxre NaN gain NaN (gam 1)  degs 2

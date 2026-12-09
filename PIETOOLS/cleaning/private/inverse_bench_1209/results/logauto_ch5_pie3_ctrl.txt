@@ -1,0 +1,17 @@
+WARNING: package sun.awt.X11 not in java.desktop
+WARNING: package sun.awt.X11 not in java.desktop
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you
+rename the function to avoid a potential name conflict.] 
+IB_GAIN ch5_pie3_ctrl qp_default       ok 1 t     0.30 relres 4.074e-06 dist NaN deg 4 maxre -1.751 gain 1.878e-06 (gam 0.0002458)  degs 4
+IB_GAIN ch5_pie3_ctrl qp_auto          ok 1 t     0.19 relres 2.035e-05 dist NaN deg 2 maxre -1.751 gain 1.833e-06 (gam 0.0002458)  degs 2
+WARNING: package sun.awt.X11 not in java.desktop
+WARNING: package sun.awt.X11 not in java.desktop
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you
+rename the function to avoid a potential name conflict.] 
+IB_CONSTR0 ch5_pie3_ctrl inv_ref         ok 1 t    2.82 relres 1.362e-12 deg 23 invd 10 rms 8.67e-13 
+IB_CONSTR0 ch5_pie3_ctrl inv             ok 1 t    0.65 relres 1.448e-10 deg 19 invd 8 rms 4.17e-10 
+IB_CONSTR0 ch5_pie3_ctrl inv_d4          ok 1 t    0.11 relres 1.365e-05 deg 11 invd 4 rms 3.94e-05 
+IB_CONSTR0 ch5_pie3_ctrl inv_d8          ok 1 t    0.31 relres 1.448e-10 deg 19 invd 8 rms 4.17e-10 
+IB_CONSTR0 ch5_pie3_ctrl qp_auto         ok 1 t    0.35 relres 1.423e-05 deg 4 invd NaN rms NaN  degs 4
+IB_CONSTR0 ch5_pie3_ctrl qp_leg10_cont   ok 1 t    0.17 relres 3.507e-10 deg 10 invd NaN rms NaN  degs 10
+IB_CONSTR0 ch5_pie3_ctrl qp_leg10_apply  ok 1 t    1.35 relres 1.031e-13 deg 10 invd NaN rms NaN  degs 10

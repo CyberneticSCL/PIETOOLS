@@ -1,0 +1,17 @@
+WARNING: package sun.awt.X11 not in java.desktop
+WARNING: package sun.awt.X11 not in java.desktop
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you
+rename the function to avoid a potential name conflict.] 
+IB_GAIN demo7_est qp_default       ok 1 t     0.58 relres 7.048e-03 dist NaN deg 4 maxre -15.2 gain 6.403e-05 (gam 0.0001865)  degs 4
+IB_GAIN demo7_est qp_auto          ok 1 t     0.45 relres 2.080e-04 dist NaN deg 6 maxre -15.2 gain 6.401e-05 (gam 0.0001865)  degs 6
+WARNING: package sun.awt.X11 not in java.desktop
+WARNING: package sun.awt.X11 not in java.desktop
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you
+rename the function to avoid a potential name conflict.] 
+IB_CONSTR0 demo7_est inv_ref         ok 1 t    4.16 relres 6.311e-11 deg 29 invd 12 rms 2.51e-11 
+IB_CONSTR0 demo7_est inv             ok 1 t    0.65 relres 8.005e-09 deg 25 invd 10 rms 4.32e-09 
+IB_CONSTR0 demo7_est inv_d4          ok 1 t    0.10 relres 1.113e-03 deg 13 invd 4 rms 5.21e-04 
+IB_CONSTR0 demo7_est inv_d8          ok 1 t    0.36 relres 1.476e-07 deg 21 invd 8 rms 7.27e-08 
+IB_CONSTR0 demo7_est qp_auto         ok 1 t    0.39 relres 9.879e-04 deg 4 invd NaN rms NaN  degs 4
+IB_CONSTR0 demo7_est qp_leg10_cont   ok 1 t    0.15 relres 1.256e-08 deg 10 invd NaN rms NaN  degs 10
+IB_CONSTR0 demo7_est qp_leg10_apply  ok 1 t    1.34 relres 1.250e-08 deg 10 invd NaN rms NaN  degs 10

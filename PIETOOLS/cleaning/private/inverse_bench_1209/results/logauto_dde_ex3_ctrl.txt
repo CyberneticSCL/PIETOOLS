@@ -1,0 +1,17 @@
+WARNING: package sun.awt.X11 not in java.desktop
+WARNING: package sun.awt.X11 not in java.desktop
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you
+rename the function to avoid a potential name conflict.] 
+IB_GAIN dde_ex3_ctrl qp_default       ok 1 t     0.88 relres 1.507e-02 dist NaN deg 4 maxre 1.429 gain 1.325 (gam 1.342)  degs 4
+IB_GAIN dde_ex3_ctrl qp_auto          ok 1 t     1.33 relres 7.769e-04 dist NaN deg 10 maxre -0.6864 gain 1.341 (gam 1.342)  degs 10
+WARNING: package sun.awt.X11 not in java.desktop
+WARNING: package sun.awt.X11 not in java.desktop
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you
+rename the function to avoid a potential name conflict.] 
+IB_CONSTR0 dde_ex3_ctrl inv_ref         ok 1 t   10.13 relres 1.843e+03 deg 42 invd 18 rms 9.13e-11 
+IB_CONSTR0 dde_ex3_ctrl inv             ok 1 t    2.09 relres 3.646e-02 deg 38 invd 16 rms 1.82e-09 
+IB_CONSTR0 dde_ex3_ctrl inv_d4          ok 1 t    0.38 relres 5.100e-02 deg 14 invd 4 rms 1.29e-02 
+IB_CONSTR0 dde_ex3_ctrl inv_d8          ok 1 t    1.00 relres 4.872e-04 deg 22 invd 8 rms 1.14e-04 
+IB_CONSTR0 dde_ex3_ctrl qp_auto         ok 1 t    0.78 relres 5.470e-04 deg 6 invd NaN rms NaN  degs 6
+IB_CONSTR0 dde_ex3_ctrl qp_leg10_cont   ok 1 t    0.28 relres 5.407e-06 deg 10 invd NaN rms NaN  degs 10
+IB_CONSTR0 dde_ex3_ctrl qp_leg10_apply  ok 0 t     NaN relres NaN deg NaN invd NaN rms NaN  assembly 'apply' needs L2 input spaces (an R^p space has no variables).

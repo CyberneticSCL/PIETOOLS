@@ -1,0 +1,159 @@
+WARNING: package sun.awt.X11 not in java.desktop
+WARNING: package sun.awt.X11 not in java.desktop
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you
+rename the function to avoid a potential name conflict.] 
+
+Encountered 2 state components: 
+ x₁(t,s),    of size 1, differentiable up to order (2) in variables (s);
+ x₂(t,s),    of size 1, differentiable up to order (2) in variables (s);
+
+Encountered 1 actuator input: 
+ u(t,s),    of size 1;
+
+Encountered 1 exogenous input: 
+ w(t),    of size 1;
+
+Encountered 1 regulated output: 
+ z(t),    of size 1;
+
+Encountered 4 boundary conditions: 
+ F₁(t) = 0, of size 1;
+ F₂(t) = 0, of size 1;
+ F₃(t) = 0, of size 1;
+ F₄(t) = 0, of size 1;
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf₁(t,s)   <--  (∂/∂s)²  x₁(t,s)
+   xf₂(t,s)   <--  (∂/∂s)²  x₂(t,s)
+
+ --- Conversion to PIE was successful --- 
+ - lpi_ineq: 3944 decision variables in the certificate (Gram blocks [50 38], sized from opts.like); 5969 in the program.
+Size: 5970   366
+ 
+
+MOSEK Version 10.2.10 (Build date: 2024-11-25 14:22:09)
+Copyright (c) MOSEK ApS, Denmark WWW: mosek.com
+Platform: MACOSX/aarch64
+
+Problem
+  Name                   :                 
+  Objective sense        : minimize        
+  Type                   : CONIC (conic optimization problem)
+  Constraints            : 366             
+  Affine conic cons.     : 0               
+  Disjunctive cons.      : 0               
+  Cones                  : 0               
+  Scalar variables       : 89              
+  Matrix variables       : 4 (scalarized: 3007)
+  Integer variables      : 0               
+
+Optimizer started.
+Presolve started.
+Linear dependency checker started.
+Linear dependency checker terminated.
+Eliminator started.
+Freed constraints in eliminator : 0
+Eliminator terminated.
+Eliminator started.
+Freed constraints in eliminator : 0
+Eliminator terminated.
+Eliminator - tries                  : 2                 time                   : 0.00            
+Lin. dep.  - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - primal attempts        : 1                 successes              : 1               
+Lin. dep.  - dual attempts          : 0                 successes              : 0               
+Lin. dep.  - primal deps.           : 0                 dual deps.             : 0               
+Presolve terminated. Time: 0.00    
+GP based matrix reordering started.
+GP based matrix reordering terminated.
+Optimizer  - threads                : 10              
+Optimizer  - solved problem         : the primal      
+Optimizer  - Constraints            : 362             
+Optimizer  - Cones                  : 1               
+Optimizer  - Scalar variables       : 85                conic                  : 84              
+Optimizer  - Semi-definite variables: 3                 scalarized             : 3006            
+Factor     - setup time             : 0.01            
+Factor     - dense det. time        : 0.00              GP order time          : 0.00            
+Factor     - nonzeros before factor : 6.23e+04          after factor           : 6.27e+04        
+Factor     - dense dim.             : 0                 flops                  : 3.89e+07        
+Factor     - GP saved nzs           : 2758              GP saved flops         : 1.34e+06        
+ITE PFEAS    DFEAS    GFEAS    PRSTATUS   POBJ              DOBJ              MU       TIME  
+0   2.0e+00  1.0e+00  1.0e+00  0.00e+00   0.000000000e+00   0.000000000e+00   1.0e+00  0.01  
+1   7.1e-01  3.6e-01  2.6e-01  8.71e-01   5.073140207e-01   6.221579379e-01   3.6e-01  0.02  
+2   1.3e-01  6.4e-02  1.4e-02  1.15e+00   3.810218318e-01   3.641688213e-01   6.4e-02  0.02  
+3   3.0e-02  1.5e-02  2.0e-03  8.57e-01   2.259574488e-01   2.265184918e-01   1.5e-02  0.03  
+4   5.9e-03  2.9e-03  2.9e-04  5.14e-01   1.169416812e-01   1.212350115e-01   2.9e-03  0.04  
+5   1.6e-03  8.2e-04  6.1e-05  5.63e-01   7.560806243e-02   7.916932315e-02   8.2e-04  0.04  
+6   2.8e-04  1.4e-04  7.3e-06  4.36e-01   4.054465161e-02   4.275723662e-02   1.4e-04  0.05  
+7   9.1e-05  4.6e-05  1.8e-06  5.39e-01   2.804514593e-02   2.943110753e-02   4.6e-05  0.05  
+8   2.6e-05  1.3e-05  4.7e-07  2.05e-01   1.596603197e-02   1.713368237e-02   1.3e-05  0.06  
+9   6.9e-06  3.5e-06  7.9e-08  6.65e-01   1.140421383e-02   1.188721377e-02   3.5e-06  0.07  
+10  1.3e-06  6.3e-07  1.2e-08  3.32e-01   5.873233906e-03   6.213965707e-03   6.3e-07  0.07  
+11  3.9e-07  2.0e-07  2.9e-09  5.58e-01   4.262469036e-03   4.472277066e-03   2.0e-07  0.08  
+12  1.1e-07  5.3e-08  6.8e-10  1.83e-01   2.464595583e-03   2.623103414e-03   5.3e-08  0.09  
+13  3.0e-08  1.5e-08  1.3e-10  6.44e-01   1.766113656e-03   1.837566270e-03   1.5e-08  0.09  
+14  6.6e-09  3.4e-09  2.4e-11  2.71e-01   9.594873754e-04   1.012798145e-03   3.3e-09  0.10  
+15  5.1e-09  2.4e-09  1.4e-11  5.98e-01   8.572953440e-04   8.995761628e-04   2.2e-09  0.11  
+16  4.3e-09  7.6e-10  3.2e-12  5.26e-01   6.104130353e-04   6.339993185e-04   6.5e-10  0.12  
+17  3.0e-09  2.4e-09  1.2e-12  2.27e-01   3.912785622e-04   4.160645398e-04   2.3e-10  0.13  
+18  1.2e-09  2.9e-09  2.3e-13  6.72e-01   2.878248322e-04   2.980528594e-04   7.0e-11  0.14  
+19  9.3e-10  2.0e-08  1.4e-13  3.64e-01   2.459732699e-04   2.556074966e-04   4.6e-11  0.15  
+20  9.3e-10  2.0e-08  1.4e-13  3.64e-01   2.459732699e-04   2.556074966e-04   4.6e-11  0.16  
+21  9.3e-10  2.0e-08  1.4e-13  3.64e-01   2.459732699e-04   2.556074966e-04   4.6e-11  0.18  
+Optimizer terminated. Time: 0.20    
+
+
+Interior-point solution summary
+  Problem status  : PRIMAL_AND_DUAL_FEASIBLE
+  Solution status : OPTIMAL
+  Primal.  obj: 2.4597326991e-04    nrm: 3e+03    Viol.  con: 4e-07    var: 0e+00    barvar: 0e+00  
+  Dual.    obj: 2.5560749656e-04    nrm: 2e+07    Viol.  con: 0e+00    var: 2e-08    barvar: 9e-06  
+Optimizer summary
+  Optimizer                 -                        time: 0.20    
+    Interior-point          - iterations : 22        time: 0.20    
+      Basis identification  -                        time: 0.00    
+        Primal              - iterations : 0         time: 0.00    
+        Dual                - iterations : 0         time: 0.00    
+        Clean primal        - iterations : 0         time: 0.00    
+        Clean dual          - iterations : 0         time: 0.00    
+    Simplex                 -                        time: 0.00    
+      Primal simplex        - iterations : 0         time: 0.00    
+      Dual simplex          - iterations : 0         time: 0.00    
+    Mixed integer           - relaxations: 0         time: 0.00    
+
+ 
+Residual norm: 5.6642e-07
+ 
+       cpusec: 0.2018
+         iter: 22
+    feasratio: 0.3638
+         dinf: 0
+         pinf: 0
+       numerr: 0
+       relres: 5.6642e-07
+          eta: 1.0610e-10
+
+An upper bound for the closed-loop H_inf norm with the controller was successfully computed as: 0.0002.
+IB_SYNTH pde31_ctrl: status optimal, gam 0.000245973, t_syn 5.2 s 
+WARNING: package sun.awt.X11 not in java.desktop
+WARNING: package sun.awt.X11 not in java.desktop
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you
+rename the function to avoid a potential name conflict.] 
+IB_GAIN pde31_ctrl inv_ref          ok 0 t      NaN relres NaN dist NaN deg NaN maxre NaN gain NaN (gam 0.000246) At most one R^k and one L2[s] space are supported; the grid is 2 x 2.
+IB_GAIN pde31_ctrl inv              ok 0 t      NaN relres NaN dist NaN deg NaN maxre NaN gain NaN (gam 0.000246) At most one R^k and one L2[s] space are supported; the grid is 2 x 2.
+IB_GAIN pde31_ctrl inv_d4           ok 0 t      NaN relres NaN dist NaN deg NaN maxre NaN gain NaN (gam 0.000246) At most one R^k and one L2[s] space are supported; the grid is 2 x 2.
+IB_GAIN pde31_ctrl inv_d8           ok 0 t      NaN relres NaN dist NaN deg NaN maxre NaN gain NaN (gam 0.000246) At most one R^k and one L2[s] space are supported; the grid is 2 x 2.
+IB_GAIN pde31_ctrl qp_default       ok 0 t      NaN relres NaN dist NaN deg NaN maxre NaN gain NaN (gam 0.000246) The input spaces of A are not the output spaces of B.
+IB_GAIN pde31_ctrl qp_leg2_cont     ok 0 t      NaN relres NaN dist NaN deg NaN maxre NaN gain NaN (gam 0.000246) The input spaces of A are not the output spaces of B.
+IB_GAIN pde31_ctrl qp_leg2_apply    ok 0 t      NaN relres NaN dist NaN deg NaN maxre NaN gain NaN (gam 0.000246) The input spaces of A are not the output spaces of B.
+IB_GAIN pde31_ctrl qp_leg4_cont     ok 0 t      NaN relres NaN dist NaN deg NaN maxre NaN gain NaN (gam 0.000246) The input spaces of A are not the output spaces of B.
+IB_GAIN pde31_ctrl qp_leg4_apply    ok 0 t      NaN relres NaN dist NaN deg NaN maxre NaN gain NaN (gam 0.000246) The input spaces of A are not the output spaces of B.
+IB_GAIN pde31_ctrl qp_leg6_cont     ok 0 t      NaN relres NaN dist NaN deg NaN maxre NaN gain NaN (gam 0.000246) The input spaces of A are not the output spaces of B.
+IB_GAIN pde31_ctrl qp_leg6_apply    ok 0 t      NaN relres NaN dist NaN deg NaN maxre NaN gain NaN (gam 0.000246) The input spaces of A are not the output spaces of B.
+IB_GAIN pde31_ctrl qp_leg8_cont     ok 0 t      NaN relres NaN dist NaN deg NaN maxre NaN gain NaN (gam 0.000246) The input spaces of A are not the output spaces of B.
+IB_GAIN pde31_ctrl qp_leg8_apply    ok 0 t      NaN relres NaN dist NaN deg NaN maxre NaN gain NaN (gam 0.000246) The input spaces of A are not the output spaces of B.
+IB_GAIN pde31_ctrl qp_leg10_cont    ok 0 t      NaN relres NaN dist NaN deg NaN maxre NaN gain NaN (gam 0.000246) The input spaces of A are not the output spaces of B.
+IB_GAIN pde31_ctrl qp_leg10_apply   ok 0 t      NaN relres NaN dist NaN deg NaN maxre NaN gain NaN (gam 0.000246) The input spaces of A are not the output spaces of B.
+IB_GAIN pde31_ctrl qp_leg12_cont    ok 0 t      NaN relres NaN dist NaN deg NaN maxre NaN gain NaN (gam 0.000246) The input spaces of A are not the output spaces of B.
+IB_GAIN pde31_ctrl qp_leg12_apply   ok 0 t      NaN relres NaN dist NaN deg NaN maxre NaN gain NaN (gam 0.000246) The input spaces of A are not the output spaces of B.

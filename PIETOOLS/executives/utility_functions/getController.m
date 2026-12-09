@@ -36,8 +36,13 @@ function [K,Kop,info] = getController(P,Z,opts)
 %                        several; or 'inv', the gain K = Z*P^{-1} above (in
 %                        several variables an error for a non-separable P).
 %                        The options of the 'qp' method: qp_deg (maximal
-%                        degree of K in the spatial variable), qp_basis
-%                        ('monomial', 'legendre' or 'chebyshev'), qp_assembly
+%                        degree of K in the spatial variable; default
+%                        adaptive: degrees qp_deg0 (2), qp_deg0+2, ...,
+%                        qp_degmax (10 in 1-D, 6 in N-D) until the relative
+%                        residual of the column is <= qp_tol (1e-3), with
+%                        the warning qp_opvar:tol if no degree reaches it),
+%                        qp_basis ('legendre' (default), 'monomial' or
+%                        'chebyshev'), qp_assembly
 %                        ('container' or 'apply'), qp_solver ('quadprog' or
 %                        'backslash'), qp_lambda (>= 0, Tikhonov term),
 %                        qp_verbose; each unset one at the default of the
@@ -88,6 +93,8 @@ function [K,Kop,info] = getController(P,Z,opts)
 % authorship, and a brief description of modifications
 %
 % Initial coding MMP, 10/09/2026
+% DB 12/09/2026: The 'qp' method passes qp_tol, qp_deg0, qp_degmax to
+%   QP_OPVAR, whose default is now the adaptive degree (Legendre basis).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 % A number is the TOL of the PIETOOLS 2025 call getController(P,Z,tol), which
@@ -114,7 +121,7 @@ if strcmpi(method,'qp')
     % inverse of P is formed. The degree of K is bounded by opts.qp_deg; the
     % true K is not a polynomial, which limits the accuracy.
     qo = struct();
-    for f = {'deg','basis','assembly','solver','lambda','verbose'}
+    for f = {'deg','tol','deg0','degmax','basis','assembly','solver','lambda','verbose'}   % DB, 12/09/2026: tol, deg0, degmax
         if isfield(opts,['qp_' f{1}]),  qo.(f{1}) = opts.(['qp_' f{1}]);    end
     end
     nu = Z.dim_out(1);

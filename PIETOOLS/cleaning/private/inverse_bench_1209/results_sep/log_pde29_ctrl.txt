@@ -1,0 +1,35 @@
+WARNING: package sun.awt.X11 not in java.desktop
+WARNING: package sun.awt.X11 not in java.desktop
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you
+rename the function to avoid a potential name conflict.] 
+
+Encountered 1 state component: 
+ x(t,s),    of size 1, differentiable up to order (2) in variables (s);
+
+Encountered 1 actuator input: 
+ u(t),    of size 1;
+
+Encountered 1 exogenous input: 
+ w(t),    of size 1;
+
+Encountered 2 regulated outputs: 
+ z₁(t),    of size 1;
+ z₂(t),    of size 1;
+
+Encountered 2 boundary conditions: 
+ F₁(t) = 0, of size 1;
+ F₂(t) = 0, of size 1;
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s)    <--  (∂/∂s)²  x(t,s)
+
+ --- Conversion to PIE was successful --- 
+IB_SYNTH pde29_ctrl: status , gam NaN, t_syn NaN s Error using poslpivar_direct (line 312)
+A cell degree specification for space 1 should have one entry per basis
+operator of that space.
+WARNING: package sun.awt.X11 not in java.desktop
+WARNING: package sun.awt.X11 not in java.desktop
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you
+rename the function to avoid a potential name conflict.] 

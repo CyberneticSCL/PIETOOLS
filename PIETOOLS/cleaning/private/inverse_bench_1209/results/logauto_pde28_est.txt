@@ -1,0 +1,24 @@
+WARNING: package sun.awt.X11 not in java.desktop
+WARNING: package sun.awt.X11 not in java.desktop
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you
+rename the function to avoid a potential name conflict.] 
+IB_GAIN pde28_est qp_default       ok 1 t     0.32 relres 2.958e-01 dist NaN deg 4 maxre -38.32 gain 1 (gam 1)  degs 4
+[Warning: No degree up to 10 reached the relative residual 1.0e-03 (smallest
+1.42e-01 at degree 10); that solution is returned. Raise 'degmax', or use the
+assembly 'apply' or the method 'inv'.] 
+[> In qp_opvar (line 192)
+In getObserver (line 132)
+In ib_gain>@(o)getObserver(P,Z,o) (line 37)
+In ib_gain (line 75)] 
+IB_GAIN pde28_est qp_auto          ok 1 t     0.68 relres 1.446e-01 dist NaN deg 10 maxre -38.2 gain 1 (gam 1) warn qp_opvar:tol degs 10
+WARNING: package sun.awt.X11 not in java.desktop
+WARNING: package sun.awt.X11 not in java.desktop
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you
+rename the function to avoid a potential name conflict.] 
+IB_CONSTR0 pde28_est inv_ref         ok 1 t    3.32 relres 2.366e-11 deg 22 invd 10 rms 9.43e-13 
+IB_CONSTR0 pde28_est inv             ok 1 t    0.42 relres 6.856e-10 deg 18 invd 8 rms 8.38e-10 
+IB_CONSTR0 pde28_est inv_d4          ok 1 t    0.18 relres 1.051e-04 deg 10 invd 4 rms 1.53e-04 
+IB_CONSTR0 pde28_est inv_d8          ok 1 t    0.32 relres 6.856e-10 deg 18 invd 8 rms 8.38e-10 
+IB_CONSTR0 pde28_est qp_auto         ok 1 t    0.35 relres 1.643e-04 deg 4 invd NaN rms NaN  degs 4
+IB_CONSTR0 pde28_est qp_leg10_cont   ok 1 t    0.16 relres 1.523e-10 deg 10 invd NaN rms NaN  degs 10
+IB_CONSTR0 pde28_est qp_leg10_apply  ok 1 t    1.36 relres 1.000e-12 deg 10 invd NaN rms NaN  degs 10

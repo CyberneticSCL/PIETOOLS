@@ -1,0 +1,30 @@
+Wed Dec  9 09:19:27 MST 2026 start
+09:19:27 demo6_ctrl
+09:20:03 demo5_est
+09:20:36 demo7_ctrl
+09:21:13 demo7_est
+09:21:48 ch5_pie3_ctrl
+09:22:21 ch5_pie3_est
+09:22:54 ch2_odepde
+09:23:31 ch6_dde_B3
+09:24:09 pde27_est
+09:24:38 pde28_est
+09:25:11 pde29_ctrl
+09:25:42 pde30_ctrl
+09:26:22 pde31_ctrl
+09:26:35 pde32_ctrl
+09:26:55 pde51_est
+09:27:29 pde52_ctrl
+09:28:03 dde_B2_ctrl
+09:28:38 dde_ex3_ctrl
+09:29:24 dde_est1_12
+09:29:57 dde_est2_12
+09:30:32 dde_est3_12
+09:31:08 dde_est2_10
+09:31:49 ch7_2d_est_int
+09:32:02 ch7_2d_est_L2
+09:32:14 demo12_2d_ctrl
+09:32:26 pde48_2d_est
+09:32:38 pde78_2d_est
+09:32:51 pde79_2d_ctrl
+Wed Dec  9 09:33:05 MST 2026 done

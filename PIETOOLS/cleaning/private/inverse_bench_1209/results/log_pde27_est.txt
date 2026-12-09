@@ -1,0 +1,162 @@
+WARNING: package sun.awt.X11 not in java.desktop
+WARNING: package sun.awt.X11 not in java.desktop
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you
+rename the function to avoid a potential name conflict.] 
+
+Encountered 1 state component: 
+ x(t,s),    of size 1, differentiable up to order (1) in variables (s);
+
+Encountered 1 exogenous input: 
+ w(t),    of size 1;
+
+Encountered 1 observed output: 
+ y(t),    of size 1;
+
+Encountered 1 regulated output: 
+ z(t),    of size 1;
+
+Encountered 1 boundary condition: 
+ F(t) = 0, of size 1;
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf(t,s)    <--  (∂/∂s)  x(t,s)
+
+ --- Conversion to PIE was successful --- 
+ - lpi_ineq: 72 decision variables in the certificate (Gram blocks [6 6], sized from opts.like); 75 in the program.
+Size: 76  30
+ 
+
+MOSEK Version 10.2.10 (Build date: 2024-11-25 14:22:09)
+Copyright (c) MOSEK ApS, Denmark WWW: mosek.com
+Platform: MACOSX/aarch64
+
+Problem
+  Name                   :                 
+  Objective sense        : minimize        
+  Type                   : CONIC (conic optimization problem)
+  Constraints            : 30              
+  Affine conic cons.     : 0               
+  Disjunctive cons.      : 0               
+  Cones                  : 0               
+  Scalar variables       : 2               
+  Matrix variables       : 4 (scalarized: 44)
+  Integer variables      : 0               
+
+Optimizer started.
+Presolve started.
+Linear dependency checker started.
+Linear dependency checker terminated.
+Eliminator started.
+Freed constraints in eliminator : 0
+Eliminator terminated.
+Eliminator - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - primal attempts        : 1                 successes              : 1               
+Lin. dep.  - dual attempts          : 0                 successes              : 0               
+Lin. dep.  - primal deps.           : 0                 dual deps.             : 0               
+Presolve terminated. Time: 0.00    
+Optimizer  - threads                : 10              
+Optimizer  - solved problem         : the primal      
+Optimizer  - Constraints            : 30              
+Optimizer  - Cones                  : 1               
+Optimizer  - Scalar variables       : 5                 conic                  : 3               
+Optimizer  - Semi-definite variables: 2                 scalarized             : 42              
+Factor     - setup time             : 0.00            
+Factor     - dense det. time        : 0.00              GP order time          : 0.00            
+Factor     - nonzeros before factor : 439               after factor           : 439             
+Factor     - dense dim.             : 0                 flops                  : 1.50e+04        
+ITE PFEAS    DFEAS    GFEAS    PRSTATUS   POBJ              DOBJ              MU       TIME  
+0   1.4e+00  1.0e+00  1.0e+00  0.00e+00   0.000000000e+00   0.000000000e+00   1.0e+00  0.00  
+1   3.4e-01  2.4e-01  2.1e-01  2.70e-01   1.121884756e+00   1.481111574e+00   2.4e-01  0.00  
+2   7.8e-02  5.5e-02  1.6e-02  1.16e+00   1.068835100e+00   1.073914077e+00   5.5e-02  0.00  
+3   3.1e-02  2.2e-02  5.0e-03  8.61e-01   8.908784056e-01   9.050516672e-01   2.2e-02  0.00  
+4   8.8e-03  6.2e-03  7.8e-04  1.02e+00   8.377873379e-01   8.431462854e-01   6.2e-03  0.00  
+5   3.6e-03  2.5e-03  3.0e-04  5.61e-01   7.844310830e-01   7.923890852e-01   2.5e-03  0.00  
+6   1.0e-03  7.4e-04  5.1e-05  9.00e-01   7.625166242e-01   7.654038214e-01   7.4e-04  0.00  
+7   4.2e-04  2.9e-04  2.1e-05  4.41e-01   7.416221608e-01   7.454925797e-01   2.9e-04  0.00  
+8   1.2e-04  8.4e-05  3.5e-06  8.34e-01   7.317643592e-01   7.331674411e-01   8.4e-05  0.00  
+9   4.4e-05  3.1e-05  1.4e-06  3.89e-01   7.226099397e-01   7.243285852e-01   3.1e-05  0.01  
+10  1.3e-05  8.9e-06  2.4e-07  7.76e-01   7.182218962e-01   7.188835237e-01   8.9e-06  0.01  
+11  4.7e-06  3.3e-06  9.7e-08  3.48e-01   7.142027075e-01   7.149931895e-01   3.3e-06  0.01  
+12  1.3e-06  9.2e-07  1.7e-08  7.37e-01   7.121743764e-01   7.124816652e-01   9.2e-07  0.01  
+13  4.7e-07  3.4e-07  6.4e-09  3.37e-01   7.103661899e-01   7.107193866e-01   3.4e-07  0.01  
+14  1.3e-07  9.4e-08  1.1e-09  7.01e-01   7.094358961e-01   7.095799380e-01   9.4e-08  0.01  
+15  4.9e-08  3.5e-08  4.5e-10  3.15e-01   7.086271307e-01   7.087929011e-01   3.5e-08  0.01  
+16  1.3e-08  9.5e-09  7.8e-11  6.78e-01   7.081842116e-01   7.082516324e-01   9.5e-09  0.01  
+17  4.9e-09  3.5e-09  3.0e-11  3.21e-01   7.078131261e-01   7.078881992e-01   3.5e-09  0.01  
+18  1.4e-09  1.3e-09  5.5e-12  6.58e-01   7.076092079e-01   7.076409804e-01   9.7e-10  0.01  
+19  1.2e-09  9.6e-09  2.2e-12  3.02e-01   7.074405271e-01   7.074765775e-01   3.7e-10  0.01  
+20  6.0e-10  1.6e-09  3.8e-13  6.48e-01   7.073416639e-01   7.073565854e-01   9.9e-11  0.01  
+21  2.2e-10  1.5e-07  1.5e-13  3.17e-01   7.072622863e-01   7.072786279e-01   3.7e-11  0.01  
+22  6.1e-11  9.1e-09  2.7e-14  6.38e-01   7.072170292e-01   7.072241008e-01   1.0e-11  0.01  
+23  2.4e-11  3.0e-06  1.1e-14  2.94e-01   7.071805413e-01   7.071885483e-01   3.9e-12  0.01  
+24  6.4e-12  8.4e-07  1.9e-15  6.39e-01   7.071585275e-01   7.071618486e-01   1.1e-12  0.01  
+25  1.6e-11  8.4e-07  1.9e-15  9.96e-01   7.071585091e-01   7.071618279e-01   1.1e-12  0.01  
+26  1.8e-11  8.4e-07  1.9e-15  9.96e-01   7.071585045e-01   7.071618228e-01   1.1e-12  0.01  
+27  1.9e-11  8.4e-07  1.9e-15  9.96e-01   7.071585022e-01   7.071618202e-01   1.1e-12  0.01  
+28  1.9e-11  8.4e-07  1.9e-15  9.96e-01   7.071585021e-01   7.071618200e-01   1.1e-12  0.01  
+29  1.9e-11  8.4e-07  1.9e-15  9.96e-01   7.071585020e-01   7.071618199e-01   1.1e-12  0.01  
+30  1.9e-11  8.4e-07  1.9e-15  9.96e-01   7.071585014e-01   7.071618193e-01   1.1e-12  0.02  
+31  1.9e-11  8.4e-07  1.9e-15  9.95e-01   7.071585012e-01   7.071618189e-01   1.1e-12  0.02  
+32  1.9e-11  8.4e-07  1.9e-15  9.96e-01   7.071585011e-01   7.071618189e-01   1.1e-12  0.02  
+33  1.9e-11  8.4e-07  1.9e-15  9.96e-01   7.071585011e-01   7.071618188e-01   1.1e-12  0.02  
+34  1.9e-11  8.4e-07  1.9e-15  9.95e-01   7.071585011e-01   7.071618188e-01   1.1e-12  0.02  
+35  1.9e-11  8.4e-07  1.9e-15  9.95e-01   7.071585011e-01   7.071618188e-01   1.1e-12  0.02  
+Optimizer terminated. Time: 0.02    
+
+
+Interior-point solution summary
+  Problem status  : PRIMAL_AND_DUAL_FEASIBLE
+  Solution status : OPTIMAL
+  Primal.  obj: 7.0715850105e-01    nrm: 7e+03    Viol.  con: 2e-08    var: 0e+00    barvar: 0e+00  
+  Dual.    obj: 7.0716181883e-01    nrm: 4e+03    Viol.  con: 0e+00    var: 2e-09    barvar: 9e-10  
+Optimizer summary
+  Optimizer                 -                        time: 0.02    
+    Interior-point          - iterations : 36        time: 0.02    
+      Basis identification  -                        time: 0.00    
+        Primal              - iterations : 0         time: 0.00    
+        Dual                - iterations : 0         time: 0.00    
+        Clean primal        - iterations : 0         time: 0.00    
+        Clean dual          - iterations : 0         time: 0.00    
+    Simplex                 -                        time: 0.00    
+      Primal simplex        - iterations : 0         time: 0.00    
+      Dual simplex          - iterations : 0         time: 0.00    
+    Mixed integer           - relaxations: 0         time: 0.00    
+
+ 
+Residual norm: 5.2504e-08
+ 
+       cpusec: 0.0220
+         iter: 36
+    feasratio: 0.9954
+         dinf: 0
+         pinf: 0
+       numerr: 0
+       relres: 3.7126e-08
+          eta: 2.4286e-12
+
+An upper bound for the closed-loop H_inf norm with the estimator was successfully computed as: 1.0001.
+IB_SYNTH pde27_est: status optimal, gam 1.00007, t_syn 2.5 s 
+WARNING: package sun.awt.X11 not in java.desktop
+WARNING: package sun.awt.X11 not in java.desktop
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you
+rename the function to avoid a potential name conflict.] 
+IB_GAIN pde27_est inv_ref          ok 1 t     0.35 relres 6.367e-16 dist NaN deg 4 maxre -2.089 gain 1 (gam 1) 
+IB_GAIN pde27_est inv              ok 1 t     0.08 relres 4.682e-16 dist 1.958e-16 deg 4 maxre -2.089 gain 1 (gam 1) 
+IB_GAIN pde27_est inv_d4           ok 1 t     0.07 relres 4.682e-16 dist 1.958e-16 deg 4 maxre -2.089 gain 1 (gam 1) 
+IB_GAIN pde27_est inv_d8           ok 1 t     0.05 relres 5.105e-16 dist 2.755e-16 deg 8 maxre -2.089 gain 1 (gam 1) 
+IB_GAIN pde27_est qp_default       ok 1 t     0.36 relres 1.704e-15 dist 1.830e-15 deg 4 maxre -2.089 gain 1 (gam 1) 
+IB_GAIN pde27_est qp_leg2_cont     ok 1 t     0.27 relres 0.000e+00 dist 5.721e-16 deg 0 maxre -2.089 gain 1 (gam 1) 
+IB_GAIN pde27_est qp_leg2_apply    ok 1 t     0.42 relres 3.346e-17 dist 5.536e-16 deg 2 maxre -2.089 gain 1 (gam 1) 
+IB_GAIN pde27_est qp_leg4_cont     ok 1 t     0.18 relres 1.866e-15 dist 2.134e-15 deg 4 maxre -2.089 gain 1 (gam 1) 
+IB_GAIN pde27_est qp_leg4_apply    ok 1 t     0.45 relres 1.723e-16 dist 5.738e-16 deg 4 maxre -2.089 gain 1 (gam 1) 
+IB_GAIN pde27_est qp_leg6_cont     ok 1 t     0.12 relres 1.035e-13 dist 1.036e-13 deg 6 maxre -2.089 gain 1 (gam 1) 
+IB_GAIN pde27_est qp_leg6_apply    ok 1 t     0.71 relres 2.814e-16 dist 8.560e-16 deg 6 maxre -2.089 gain 1 (gam 1) 
+IB_GAIN pde27_est qp_leg8_cont     ok 1 t     0.33 relres 2.931e-12 dist 2.931e-12 deg 8 maxre -2.089 gain 1 (gam 1) 
+IB_GAIN pde27_est qp_leg8_apply    ok 1 t     0.63 relres 1.959e-16 dist 4.022e-16 deg 8 maxre -2.089 gain 1 (gam 1) 
+IB_GAIN pde27_est qp_leg10_cont    ok 1 t     0.10 relres 1.367e-10 dist 1.367e-10 deg 10 maxre -2.089 gain 1 (gam 1) 
+IB_GAIN pde27_est qp_leg10_apply   ok 1 t     0.42 relres 2.340e-16 dist 7.420e-16 deg 10 maxre -2.089 gain 1 (gam 1) 
+IB_GAIN pde27_est qp_leg12_cont    ok 1 t     0.19 relres NaN dist NaN deg NaN maxre NaN gain NaN (gam 1) For single input  argument must be a polynomial  real double  or cell array of strings
+IB_GAIN pde27_est qp_leg12_apply   ok 1 t     0.26 relres 1.100e-16 dist 6.054e-16 deg 12 maxre -2.089 gain 1 (gam 1) 

@@ -1,0 +1,17 @@
+WARNING: package sun.awt.X11 not in java.desktop
+WARNING: package sun.awt.X11 not in java.desktop
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you
+rename the function to avoid a potential name conflict.] 
+IB_GAIN pde52_ctrl qp_default       ok 1 t     0.32 relres 2.551e-02 dist NaN deg 4 maxre -1.586 gain 1.225 (gam 1.091)  degs 4
+IB_GAIN pde52_ctrl qp_auto          ok 1 t     0.49 relres 1.887e-05 dist NaN deg 8 maxre -1.589 gain 1.224 (gam 1.091)  degs 8
+WARNING: package sun.awt.X11 not in java.desktop
+WARNING: package sun.awt.X11 not in java.desktop
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you
+rename the function to avoid a potential name conflict.] 
+IB_CONSTR0 pde52_ctrl inv_ref         ok 1 t    3.70 relres 5.568e-10 deg 26 invd 12 rms 1.53e-11 
+IB_CONSTR0 pde52_ctrl inv             ok 1 t    0.73 relres 1.519e-08 deg 22 invd 10 rms 1.98e-09 
+IB_CONSTR0 pde52_ctrl inv_d4          ok 1 t    0.12 relres 5.973e-03 deg 10 invd 4 rms 9.58e-04 
+IB_CONSTR0 pde52_ctrl inv_d8          ok 1 t    0.43 relres 1.253e-06 deg 18 invd 8 rms 2.02e-07 
+IB_CONSTR0 pde52_ctrl qp_auto         ok 1 t    0.43 relres 1.101e-04 deg 6 invd NaN rms NaN  degs 6
+IB_CONSTR0 pde52_ctrl qp_leg10_cont   ok 1 t    0.16 relres 1.326e-08 deg 10 invd NaN rms NaN  degs 10
+IB_CONSTR0 pde52_ctrl qp_leg10_apply  ok 1 t    1.34 relres 1.323e-08 deg 10 invd NaN rms NaN  degs 10

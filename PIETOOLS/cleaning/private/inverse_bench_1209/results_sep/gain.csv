@@ -1,0 +1,138 @@
+case,dim,kind,exec,config,ok,t,relres,dist,degG,nnzG,maxre,gain_cl,gam,status,err
+demo6_ctrl,1,ctrl,Hinf,inv,1,0.2048,2.4241e-11,NaN,12,13,-6.57563,1.47013,1.47186,optimal,
+demo6_ctrl,1,ctrl,Hinf,inv_gk,1,0.9623,2.7972e-11,NaN,23,24,-6.57563,1.47013,1.47186,optimal,
+demo6_ctrl,1,ctrl,Hinf,inv_d8,1,0.0644,4.8509e-10,NaN,10,11,-6.57563,1.47013,1.47186,optimal,
+demo6_ctrl,1,ctrl,Hinf,qp_default,1,0.2343,9.4239e-04,NaN,4,5,-6.57569,1.47013,1.47186,optimal, degs 4
+demo6_ctrl,1,ctrl,Hinf,qp_auto,1,0.2502,9.4239e-04,NaN,4,5,-6.57569,1.47013,1.47186,optimal, degs 4
+demo6_ctrl,1,ctrl,Hinf,qp_leg8_cont,1,0.1384,1.0537e-07,NaN,8,9,-6.57563,1.47013,1.47186,optimal, degs 8
+demo6_ctrl,1,ctrl,Hinf,qp_leg10_cont,1,0.1381,1.8037e-09,NaN,10,11,-6.57563,1.47013,1.47186,optimal, degs 10
+demo5_est,1,est,Hinf,inv,1,0.2124,2.8958e-12,NaN,8,9,-6.98737,1.11325,1.1393,optimal,
+demo5_est,1,est,Hinf,inv_gk,1,0.2121,3.2072e-12,NaN,15,16,-6.98737,1.11325,1.1393,optimal,
+demo5_est,1,est,Hinf,inv_d8,1,0.07751,3.7365e-15,NaN,10,11,-6.98737,1.11325,1.1393,optimal,
+demo5_est,1,est,Hinf,qp_default,1,0.2169,1.3094e-06,NaN,4,5,-6.98737,1.11325,1.1393,optimal, degs 4
+demo5_est,1,est,Hinf,qp_auto,1,0.2501,1.3094e-06,NaN,4,5,-6.98737,1.11325,1.1393,optimal, degs 4
+demo5_est,1,est,Hinf,qp_leg8_cont,1,0.1339,1.4659e-11,NaN,8,9,-6.98737,1.11325,1.1393,optimal, degs 8
+demo5_est,1,est,Hinf,qp_leg10_cont,1,0.1631,3.9254e-10,NaN,10,11,-6.98737,1.11325,1.1393,optimal, degs 10
+demo7_ctrl,1,ctrl,Hinf,inv,1,0.3075,7.6486e-09,NaN,18,19,-6.8087,1.04733,1.04867,unknown,
+demo7_ctrl,1,ctrl,Hinf,inv_gk,1,3.259,1.7147e-09,NaN,37,38,-6.8087,1.04733,1.04867,unknown,
+demo7_ctrl,1,ctrl,Hinf,inv_d8,1,0.06077,1.3103e-05,NaN,12,13,-6.80869,1.04733,1.04867,unknown,
+demo7_ctrl,1,ctrl,Hinf,qp_default,1,0.2367,2.6619e-02,NaN,4,5,-6.8115,1.04732,1.04867,unknown, degs 4
+demo7_ctrl,1,ctrl,Hinf,qp_auto,1,0.4671,3.9676e-04,NaN,8,9,-6.80869,1.04733,1.04867,unknown, degs 8
+demo7_ctrl,1,ctrl,Hinf,qp_leg8_cont,1,0.1391,3.9676e-04,NaN,8,9,-6.80869,1.04733,1.04867,unknown, degs 8
+demo7_ctrl,1,ctrl,Hinf,qp_leg10_cont,1,0.1205,2.5086e-05,NaN,10,11,-6.8087,1.04733,1.04867,unknown, degs 10
+demo7_est,1,est,Hinf,inv,1,0.2519,5.6151e-09,NaN,16,17,-5.4669,0.0707646,0.0836101,optimal,
+demo7_est,1,est,Hinf,inv_gk,1,2.438,2.4728e-11,NaN,33,34,-5.4669,0.0707646,0.0836101,optimal,
+demo7_est,1,est,Hinf,inv_d8,1,0.0655,1.9442e-06,NaN,12,13,-5.4669,0.0707646,0.0836101,optimal,
+demo7_est,1,est,Hinf,qp_default,1,0.2471,9.7559e-03,NaN,4,5,-5.46653,0.0707656,0.0836101,optimal, degs 4
+demo7_est,1,est,Hinf,qp_auto,1,0.4302,6.0782e-05,NaN,8,9,-5.4669,0.0707646,0.0836101,optimal, degs 8
+demo7_est,1,est,Hinf,qp_leg8_cont,1,0.1454,6.0782e-05,NaN,8,9,-5.4669,0.0707646,0.0836101,optimal, degs 8
+demo7_est,1,est,Hinf,qp_leg10_cont,1,0.2663,2.7434e-06,NaN,10,11,-5.4669,0.0707646,0.0836101,optimal, degs 10
+ch5_pie3_ctrl,1,ctrl,Hinf,inv,1,0.2866,4.2041e-12,NaN,8,9,-1.75071,6.53036e-06,0.000292694,unknown,
+ch5_pie3_ctrl,1,ctrl,Hinf,inv_gk,1,0.236,3.7067e-12,NaN,15,16,-1.75071,6.53036e-06,0.000292694,unknown,
+ch5_pie3_ctrl,1,ctrl,Hinf,inv_d8,1,0.06492,1.4196e-15,NaN,10,11,-1.75071,6.53036e-06,0.000292694,unknown,
+ch5_pie3_ctrl,1,ctrl,Hinf,qp_default,1,0.261,1.3219e-07,NaN,4,5,-1.75071,6.53036e-06,0.000292694,unknown, degs 4
+ch5_pie3_ctrl,1,ctrl,Hinf,qp_auto,1,0.1745,1.3760e-04,NaN,2,3,-1.75071,6.57614e-06,0.000292694,unknown, degs 2
+ch5_pie3_ctrl,1,ctrl,Hinf,qp_leg8_cont,1,0.183,4.3857e-12,NaN,8,9,-1.75071,6.53036e-06,0.000292694,unknown, degs 8
+ch5_pie3_ctrl,1,ctrl,Hinf,qp_leg10_cont,1,0.1631,1.4856e-10,NaN,10,11,-1.75071,6.53036e-06,0.000292694,unknown, degs 10
+ch5_pie3_est,1,est,Hinf,inv,1,0.3935,8.7616e-07,NaN,16,17,-11.5877,0.000359292,0.000898439,optimal,
+ch5_pie3_est,1,est,Hinf,inv_gk,1,3.447,7.7822e-07,NaN,31,32,-11.5877,0.000359292,0.000898439,optimal,
+ch5_pie3_est,1,est,Hinf,inv_d8,1,0.07144,4.9669e-04,NaN,10,11,-11.5877,0.000359292,0.000898439,optimal,
+ch5_pie3_est,1,est,Hinf,qp_default,1,0.2905,2.1174e-01,NaN,4,5,-11.5882,0.000367556,0.000898439,optimal, degs 4
+ch5_pie3_est,1,est,Hinf,qp_auto,1,0.5883,4.6166e-04,NaN,8,9,-11.5877,0.000359292,0.000898439,optimal, degs 8
+ch5_pie3_est,1,est,Hinf,qp_leg8_cont,1,0.2402,4.6166e-04,NaN,8,9,-11.5877,0.000359292,0.000898439,optimal, degs 8
+ch5_pie3_est,1,est,Hinf,qp_leg10_cont,1,0.2792,1.6816e-04,NaN,10,11,-11.5877,0.000359292,0.000898439,optimal, degs 10
+ch2_odepde,1,ctrl,Hinf,inv,1,0.7536,8.0961e-12,NaN,12,27,-0.0921031,0.993046,1.30543,unknown,
+ch2_odepde,1,ctrl,Hinf,inv_gk,1,0.9713,3.8295e-09,NaN,17,37,-0.0921031,0.993046,1.30543,unknown,
+ch2_odepde,1,ctrl,Hinf,inv_d8,1,0.2508,8.0961e-12,NaN,12,27,-0.0921031,0.993046,1.30543,unknown,
+ch2_odepde,1,ctrl,Hinf,qp_default,1,0.7081,2.9310e-06,NaN,4,11,-0.0921031,0.993046,1.30543,unknown, degs 4
+ch2_odepde,1,ctrl,Hinf,qp_auto,1,0.8672,2.9310e-06,NaN,4,11,-0.0921031,0.993046,1.30543,unknown, degs 4
+ch2_odepde,1,ctrl,Hinf,qp_leg8_cont,1,0.5037,1.3790e-10,NaN,8,19,-0.0921031,0.993046,1.30543,unknown, degs 8
+ch2_odepde,1,ctrl,Hinf,qp_leg10_cont,1,0.2525,1.2497e-09,NaN,10,23,-0.0921031,0.993046,1.30543,unknown, degs 10
+ch6_dde_B3,1,ctrl,Hinf,inv,1,0.6312,4.2667e-10,NaN,8,20,-1.59566,0.610434,0.610443,optimal,
+ch6_dde_B3,1,ctrl,Hinf,inv_gk,1,0.7395,9.4385e-11,NaN,15,34,-1.59566,0.610434,0.610443,optimal,
+ch6_dde_B3,1,ctrl,Hinf,inv_d8,1,0.166,8.2348e-13,NaN,10,24,-1.59566,0.610434,0.610443,optimal,
+ch6_dde_B3,1,ctrl,Hinf,qp_default,1,0.545,3.9628e-07,NaN,4,12,-1.59566,0.610434,0.610443,optimal, degs 4
+ch6_dde_B3,1,ctrl,Hinf,qp_auto,1,0.5242,3.9628e-07,NaN,4,12,-1.59566,0.610434,0.610443,optimal, degs 4
+ch6_dde_B3,1,ctrl,Hinf,qp_leg8_cont,1,0.3852,2.7481e-11,NaN,8,20,-1.59566,0.610434,0.610443,optimal, degs 8
+ch6_dde_B3,1,ctrl,Hinf,qp_leg10_cont,1,0.3716,4.2269e-10,NaN,10,24,-1.59566,0.610434,0.610443,optimal, degs 10
+pde27_est,1,est,Hinf,inv,1,0.1893,5.4369e-16,NaN,0,1,-2.08879,1.00003,1.00007,optimal,
+pde27_est,1,est,Hinf,inv_gk,1,0.1601,4.6818e-16,NaN,4,5,-2.08879,1.00003,1.00007,optimal,
+pde27_est,1,est,Hinf,inv_d8,1,0.06035,2.5491e-17,NaN,8,9,-2.08879,1.00003,1.00007,optimal,
+pde27_est,1,est,Hinf,qp_default,1,0.239,1.7036e-15,NaN,4,5,-2.08879,1.00003,1.00007,optimal, degs 4
+pde27_est,1,est,Hinf,qp_auto,1,0.1502,0.0000e+00,NaN,0,1,-2.08879,1.00003,1.00007,optimal, degs 2
+pde27_est,1,est,Hinf,qp_leg8_cont,1,0.1571,2.9308e-12,NaN,8,9,-2.08879,1.00003,1.00007,optimal, degs 8
+pde27_est,1,est,Hinf,qp_leg10_cont,1,0.18,1.3667e-10,NaN,10,11,-2.08879,1.00003,1.00007,optimal, degs 10
+pde28_est,1,est,Hinf,inv,1,0.4246,4.7185e-15,NaN,5,6,-9.87189,1.08331,1.24995,optimal,
+pde28_est,1,est,Hinf,inv_gk,1,0.1973,4.2574e-15,NaN,10,11,-9.87189,1.08331,1.24995,optimal,
+pde28_est,1,est,Hinf,inv_d8,1,0.07397,2.6720e-16,NaN,9,10,-9.87189,1.08331,1.24995,optimal,
+pde28_est,1,est,Hinf,qp_default,1,0.3323,3.9210e-12,NaN,4,5,-9.87189,1.08331,1.24995,optimal, degs 4
+pde28_est,1,est,Hinf,qp_auto,1,0.1636,1.0728e-06,NaN,2,3,-9.87189,1.08331,1.24995,optimal, degs 2
+pde28_est,1,est,Hinf,qp_leg8_cont,1,0.1686,4.3025e-12,NaN,8,9,-9.87189,1.08331,1.24995,optimal, degs 8
+pde28_est,1,est,Hinf,qp_leg10_cont,1,0.1574,6.1566e-11,NaN,10,11,-9.87189,1.08331,1.24995,optimal, degs 10
+pde29_ctrl,1,ctrl,Hinf,synthesis,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,,Error using poslpivar_direct (line 312) A cell degree specification for space 1 should have one entry per basis operator of that space.
+pde30_ctrl,1,ctrl,Hinf,inv,1,0.5585,1.5682e-16,NaN,4,6,2.5326,0.258933,0.000957292,infeasible,
+pde30_ctrl,1,ctrl,Hinf,inv_gk,1,0.5547,3.4986e-16,NaN,11,13,2.5326,0.258933,0.000957292,infeasible,
+pde30_ctrl,1,ctrl,Hinf,inv_d8,1,0.1747,2.8835e-17,NaN,8,10,2.5326,0.258933,0.000957292,infeasible,
+pde30_ctrl,1,ctrl,Hinf,qp_default,1,0.4704,1.2130e-14,NaN,4,6,2.5326,0.258933,0.000957292,infeasible, degs 4
+pde30_ctrl,1,ctrl,Hinf,qp_auto,1,0.3281,4.5025e-16,NaN,2,4,2.5326,0.258933,0.000957292,infeasible, degs 2
+pde30_ctrl,1,ctrl,Hinf,qp_leg8_cont,1,0.354,1.7768e-12,NaN,8,10,2.5326,0.258933,0.000957292,infeasible, degs 8
+pde30_ctrl,1,ctrl,Hinf,qp_leg10_cont,1,0.2981,2.6316e-11,NaN,10,12,2.5326,0.258933,0.000957292,infeasible, degs 10
+pde31_ctrl,1,ctrl,Hinf,inv,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.000216088,unknown, Block (1 2) multiplies between two spaces: P is not separable.
+pde31_ctrl,1,ctrl,Hinf,inv_gk,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.000216088,unknown, At most one R^k and one L2[s] space are supported; the grid is 2 x 2.
+pde31_ctrl,1,ctrl,Hinf,inv_d8,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.000216088,unknown, Block (1 2) multiplies between two spaces: P is not separable.
+pde31_ctrl,1,ctrl,Hinf,qp_default,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.000216088,unknown, The input spaces of A are not the output spaces of B.
+pde31_ctrl,1,ctrl,Hinf,qp_auto,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.000216088,unknown, The input spaces of A are not the output spaces of B.
+pde31_ctrl,1,ctrl,Hinf,qp_leg8_cont,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.000216088,unknown, The input spaces of A are not the output spaces of B.
+pde31_ctrl,1,ctrl,Hinf,qp_leg10_cont,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.000216088,unknown, The input spaces of A are not the output spaces of B.
+pde32_ctrl,1,ctrl,Hinf,inv,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,3.64458,unknown, Block (2 3) multiplies between two spaces: P is not separable.
+pde32_ctrl,1,ctrl,Hinf,inv_gk,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,3.64458,unknown, At most one R^k and one L2[s] space are supported; the grid is 3 x 3.
+pde32_ctrl,1,ctrl,Hinf,inv_d8,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,3.64458,unknown, Block (2 3) multiplies between two spaces: P is not separable.
+pde32_ctrl,1,ctrl,Hinf,qp_default,1,1.398,1.5198e-03,NaN,4,11,-0.000103067,0.889782,3.64458,unknown, degs 4
+pde32_ctrl,1,ctrl,Hinf,qp_auto,1,1.795,2.4737e-06,NaN,6,15,-0.000279754,0.889781,3.64458,unknown, degs 6
+pde32_ctrl,1,ctrl,Hinf,qp_leg8_cont,1,0.5025,3.0220e-07,NaN,8,19,-0.000280145,0.889781,3.64458,unknown, degs 8
+pde32_ctrl,1,ctrl,Hinf,qp_leg10_cont,1,0.2464,7.3107e-10,NaN,10,23,-0.000280115,0.889781,3.64458,unknown, degs 10
+pde51_est,1,est,H2,inv,1,0.3827,7.4528e-08,NaN,16,17,-0.752849,1.73892,3453.52,unknown,
+pde51_est,1,est,H2,inv_gk,1,3.901,4.1068e-08,NaN,35,36,-0.752849,1.73892,3453.52,unknown,
+pde51_est,1,est,H2,inv_d8,1,0.06867,8.6592e-05,NaN,10,11,-0.752849,1.73892,3453.52,unknown,
+pde51_est,1,est,H2,qp_default,1,0.2431,2.3304e-02,NaN,4,5,-0.752603,1.7387,3453.52,unknown, degs 4
+pde51_est,1,est,H2,qp_auto,1,0.4347,3.2510e-04,NaN,8,9,-0.752848,1.73892,3453.52,unknown, degs 8
+pde51_est,1,est,H2,qp_leg8_cont,1,0.1193,3.2510e-04,NaN,8,9,-0.752848,1.73892,3453.52,unknown, degs 8
+pde51_est,1,est,H2,qp_leg10_cont,1,0.1834,4.9268e-05,NaN,10,11,-0.752849,1.73892,3453.52,unknown, degs 10
+pde52_ctrl,1,ctrl,H2,inv,1,0.2096,4.9057e-06,NaN,15,16,-1.13255,1.26068,9246.48,unknown,
+pde52_ctrl,1,ctrl,H2,inv_gk,1,3.244,1.5100e-06,NaN,34,35,-1.13255,1.26068,9246.48,unknown,
+pde52_ctrl,1,ctrl,H2,inv_d8,1,0.07542,3.6518e-04,NaN,9,10,-1.13255,1.26068,9246.48,unknown,
+pde52_ctrl,1,ctrl,H2,qp_default,1,0.2092,3.5149e-02,NaN,4,5,-1.13521,1.2594,9246.48,unknown, degs 4
+pde52_ctrl,1,ctrl,H2,qp_auto,1,0.5169,2.9634e-04,NaN,10,11,-1.13255,1.26068,9246.48,unknown, degs 10
+pde52_ctrl,1,ctrl,H2,qp_leg8_cont,1,0.1517,1.0399e-03,NaN,8,9,-1.13255,1.26068,9246.48,unknown, degs 8
+pde52_ctrl,1,ctrl,H2,qp_leg10_cont,1,0.1234,2.9634e-04,NaN,10,11,-1.13255,1.26068,9246.48,unknown, degs 10
+dde_B2_ctrl,1,ctrl,Hinf,inv,1,0.8546,1.0010e-07,NaN,10,24,-1.3285,0.39531,0.395793,optimal,
+dde_B2_ctrl,1,ctrl,Hinf,inv_gk,1,1.564,9.6167e-08,NaN,22,48,-1.3285,0.39531,0.395793,optimal,
+dde_B2_ctrl,1,ctrl,Hinf,inv_d8,1,0.2114,2.2166e-05,NaN,8,20,-1.3285,0.39531,0.395793,optimal,
+dde_B2_ctrl,1,ctrl,Hinf,qp_default,1,0.4241,5.0432e-03,NaN,4,12,-1.3285,0.39531,0.395793,optimal, degs 4
+dde_B2_ctrl,1,ctrl,Hinf,qp_auto,1,0.7111,7.0335e-04,NaN,6,16,-1.3285,0.39531,0.395793,optimal, degs 6
+dde_B2_ctrl,1,ctrl,Hinf,qp_leg8_cont,1,0.3508,1.8554e-05,NaN,8,20,-1.3285,0.39531,0.395793,optimal, degs 8
+dde_B2_ctrl,1,ctrl,Hinf,qp_leg10_cont,1,0.3424,9.4371e-08,NaN,10,24,-1.3285,0.39531,0.395793,optimal, degs 10
+dde_ex3_ctrl,1,ctrl,Hinf,inv,1,0.5872,2.2808e-09,NaN,10,24,-0.487692,1.40689,1.41918,optimal,
+dde_ex3_ctrl,1,ctrl,Hinf,inv_gk,1,1.502,4.5147e-09,NaN,23,50,-0.487692,1.40689,1.41918,optimal,
+dde_ex3_ctrl,1,ctrl,Hinf,inv_d8,1,0.2032,1.4131e-07,NaN,8,20,-0.487692,1.40689,1.41918,optimal,
+dde_ex3_ctrl,1,ctrl,Hinf,qp_default,1,0.4122,1.5829e-04,NaN,4,12,-0.487716,1.40689,1.41918,optimal, degs 4
+dde_ex3_ctrl,1,ctrl,Hinf,qp_auto,1,0.5112,1.5829e-04,NaN,4,12,-0.487716,1.40689,1.41918,optimal, degs 4
+dde_ex3_ctrl,1,ctrl,Hinf,qp_leg8_cont,1,0.3123,1.2296e-07,NaN,8,20,-0.487692,1.40689,1.41918,optimal, degs 8
+dde_ex3_ctrl,1,ctrl,Hinf,qp_leg10_cont,1,0.2981,2.2837e-09,NaN,10,24,-0.487692,1.40689,1.41918,optimal, degs 10
+dde_est1_12,1,est,Hinf,inv,1,0.6135,6.2689e-12,NaN,10,13,-6.08586,0.236136,0.237572,optimal,
+dde_est1_12,1,est,Hinf,inv_gk,1,1.361,8.4097e-12,NaN,22,25,-6.08586,0.236136,0.237572,optimal,
+dde_est1_12,1,est,Hinf,inv_d8,1,0.1841,6.7407e-10,NaN,8,11,-6.08586,0.236136,0.237572,optimal,
+dde_est1_12,1,est,Hinf,qp_default,1,0.4221,4.2657e-06,NaN,4,7,-6.08583,0.236136,0.237572,optimal, degs 4
+dde_est1_12,1,est,Hinf,qp_auto,1,0.355,2.9983e-04,NaN,2,5,-6.11233,0.236137,0.237572,optimal, degs 2
+dde_est1_12,1,est,Hinf,qp_leg8_cont,1,0.2883,5.4670e-10,NaN,8,11,-6.08586,0.236136,0.237572,optimal, degs 8
+dde_est1_12,1,est,Hinf,qp_leg10_cont,1,0.3614,5.8109e-11,NaN,10,13,-6.08586,0.236136,0.237572,optimal, degs 10
+dde_est2_12,1,est,Hinf,inv,1,0.6554,1.1428e-11,NaN,12,28,-0.318132,2.34275,4.58014,optimal,
+dde_est2_12,1,est,Hinf,inv_gk,1,1.708,7.8384e-10,NaN,22,48,-0.318132,2.34275,4.58014,optimal,
+dde_est2_12,1,est,Hinf,inv_d8,1,0.2089,3.0548e-08,NaN,8,20,-0.318132,2.34275,4.58014,optimal,
+dde_est2_12,1,est,Hinf,qp_default,1,0.4222,3.2555e-05,NaN,4,12,-0.318132,2.34275,4.58014,optimal, degs 4
+dde_est2_12,1,est,Hinf,qp_auto,1,0.5015,3.2555e-05,NaN,4,12,-0.318132,2.34275,4.58014,optimal, degs 4
+dde_est2_12,1,est,Hinf,qp_leg8_cont,1,0.3772,2.3405e-08,NaN,8,20,-0.318132,2.34275,4.58014,optimal, degs 8
+dde_est2_12,1,est,Hinf,qp_leg10_cont,1,0.2309,1.3522e-09,NaN,10,24,-0.318132,2.34275,4.58014,optimal, degs 10
+dde_est3_12,1,est,Hinf,inv,1,1.627,4.7246e-11,NaN,12,54,-0.671176,1.35661,1.94266,optimal,
+dde_est3_12,1,est,Hinf,inv_gk,1,3.748,6.8502e-11,NaN,26,110,-0.671176,1.35661,1.94266,optimal,
+dde_est3_12,1,est,Hinf,inv_d8,1,0.4031,6.7570e-08,NaN,8,38,-0.671176,1.35661,1.94266,optimal,

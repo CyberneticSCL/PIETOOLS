@@ -1,0 +1,162 @@
+WARNING: package sun.awt.X11 not in java.desktop
+WARNING: package sun.awt.X11 not in java.desktop
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you
+rename the function to avoid a potential name conflict.] 
+
+Encountered 2 state components: 
+ x₁(t),      of size 1, finite-dimensional;
+ x₂(t,s),    of size 1, differentiable up to order (2) in variables (s);
+
+Encountered 1 actuator input: 
+ u(t),    of size 1;
+
+Encountered 1 exogenous input: 
+ w(t),    of size 1;
+
+Encountered 2 regulated outputs: 
+ z₁(t),    of size 1;
+ z₂(t),    of size 1;
+
+Encountered 2 boundary conditions: 
+ F₁(t) = 0, of size 1;
+ F₂(t) = 0, of size 1;
+
+ --- Converting the PDE to an equivalent PIE --- 
+
+The following fundamental state components have been introduced:
+   xf₁(t)      <--            x₁(t)
+   xf₂(t,s)   <--  (∂/∂s)²  x₂(t,s)
+
+ --- Conversion to PIE was successful --- 
+ - lpi_ineq: 512 decision variables in the certificate (Gram blocks [16 16], sized from opts.like); 579 in the program.
+Size: 580   73
+ 
+
+MOSEK Version 10.2.10 (Build date: 2024-11-25 14:22:09)
+Copyright (c) MOSEK ApS, Denmark WWW: mosek.com
+Platform: MACOSX/aarch64
+
+Problem
+  Name                   :                 
+  Objective sense        : minimize        
+  Type                   : CONIC (conic optimization problem)
+  Constraints            : 73              
+  Affine conic cons.     : 0               
+  Disjunctive cons.      : 0               
+  Cones                  : 0               
+  Scalar variables       : 3               
+  Matrix variables       : 4 (scalarized: 309)
+  Integer variables      : 0               
+
+Optimizer started.
+Presolve started.
+Linear dependency checker started.
+Linear dependency checker terminated.
+Eliminator started.
+Freed constraints in eliminator : 0
+Eliminator terminated.
+Eliminator - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - primal attempts        : 1                 successes              : 1               
+Lin. dep.  - dual attempts          : 0                 successes              : 0               
+Lin. dep.  - primal deps.           : 0                 dual deps.             : 0               
+Presolve terminated. Time: 0.00    
+Optimizer  - threads                : 10              
+Optimizer  - solved problem         : the primal      
+Optimizer  - Constraints            : 73              
+Optimizer  - Cones                  : 1               
+Optimizer  - Scalar variables       : 5                 conic                  : 4               
+Optimizer  - Semi-definite variables: 3                 scalarized             : 308             
+Factor     - setup time             : 0.00            
+Factor     - dense det. time        : 0.00              GP order time          : 0.00            
+Factor     - nonzeros before factor : 2515              after factor           : 2635            
+Factor     - dense dim.             : 0                 flops                  : 3.38e+05        
+ITE PFEAS    DFEAS    GFEAS    PRSTATUS   POBJ              DOBJ              MU       TIME  
+0   2.7e+00  1.0e+00  1.0e+00  0.00e+00   0.000000000e+00   0.000000000e+00   1.0e+00  0.00  
+1   6.0e-01  2.3e-01  7.9e-02  1.06e+00   4.662782085e-01   3.856871127e-01   2.3e-01  0.00  
+2   2.1e-01  7.9e-02  2.1e-02  9.49e-01   4.500626331e-01   4.384807830e-01   7.9e-02  0.00  
+3   8.0e-02  3.0e-02  9.1e-03  1.22e-01   7.506008777e-01   7.839355694e-01   3.0e-02  0.01  
+4   2.1e-02  7.9e-03  2.6e-03  -1.34e-02  1.111957726e+00   1.191464065e+00   7.9e-03  0.01  
+5   5.9e-03  2.2e-03  6.2e-04  6.91e-02   1.143081849e+00   1.208893120e+00   2.2e-03  0.01  
+6   2.0e-03  7.4e-04  1.5e-04  4.70e-01   8.513580921e-01   8.863962107e-01   7.4e-04  0.01  
+7   7.7e-04  2.9e-04  4.8e-05  4.86e-01   6.664566547e-01   6.906124606e-01   2.9e-04  0.01  
+8   3.1e-04  1.2e-04  1.4e-05  7.43e-01   5.847581323e-01   5.974250123e-01   1.2e-04  0.01  
+9   1.6e-04  6.1e-05  7.2e-06  3.72e-01   5.032032987e-01   5.162333565e-01   6.1e-05  0.01  
+10  4.5e-05  1.7e-05  1.2e-06  7.29e-01   4.323143946e-01   4.371508833e-01   1.7e-05  0.01  
+11  1.5e-05  5.4e-06  3.6e-07  4.38e-01   3.789144632e-01   3.830497088e-01   5.4e-06  0.01  
+12  4.6e-06  1.7e-06  7.8e-08  6.49e-01   3.472596069e-01   3.492635934e-01   1.7e-06  0.01  
+13  1.7e-06  6.4e-07  2.7e-08  4.02e-01   3.228249815e-01   3.246194681e-01   6.4e-07  0.02  
+14  5.1e-07  1.9e-07  5.6e-09  6.34e-01   3.043850642e-01   3.052372301e-01   1.9e-07  0.02  
+15  1.8e-07  6.7e-08  1.6e-09  5.27e-01   2.933358618e-01   2.938869303e-01   6.7e-08  0.02  
+16  7.1e-08  2.7e-08  5.0e-10  5.41e-01   2.868601654e-01   2.872101528e-01   2.7e-08  0.02  
+17  1.8e-08  6.8e-09  6.8e-11  8.57e-01   2.823123212e-01   2.824127247e-01   6.8e-09  0.02  
+18  3.3e-09  1.3e-09  6.2e-12  8.14e-01   2.804836870e-01   2.805083280e-01   1.2e-09  0.02  
+19  5.1e-10  4.4e-10  4.0e-13  9.33e-01   2.800763618e-01   2.800807095e-01   1.9e-10  0.02  
+20  1.3e-10  1.4e-09  3.7e-14  8.21e-01   2.800141454e-01   2.800153367e-01   3.8e-11  0.02  
+21  7.2e-11  3.0e-09  1.4e-14  5.37e-01   2.800108908e-01   2.800117154e-01   1.7e-11  0.02  
+22  1.3e-10  1.3e-08  5.4e-15  6.61e-01   2.800092895e-01   2.800097787e-01   8.1e-12  0.03  
+23  8.2e-11  3.3e-07  2.2e-15  3.84e-01   2.800104447e-01   2.800108712e-01   3.5e-12  0.03  
+24  3.4e-11  1.4e-07  5.9e-16  6.49e-01   2.800107749e-01   2.800109732e-01   1.3e-12  0.03  
+25  9.1e-11  1.4e-07  5.6e-16  9.87e-01   2.800107852e-01   2.800109784e-01   1.3e-12  0.03  
+26  9.4e-11  1.4e-07  5.6e-16  9.81e-01   2.800107856e-01   2.800109786e-01   1.3e-12  0.03  
+27  9.5e-11  1.4e-07  5.6e-16  9.86e-01   2.800107856e-01   2.800109786e-01   1.3e-12  0.04  
+28  9.5e-11  1.4e-07  5.6e-16  9.86e-01   2.800107856e-01   2.800109786e-01   1.3e-12  0.04  
+29  9.5e-11  1.4e-07  5.6e-16  5.16e-01   2.800107856e-01   2.800109786e-01   1.3e-12  0.04  
+30  9.5e-11  1.4e-07  5.6e-16  5.16e-01   2.800107856e-01   2.800109786e-01   1.3e-12  0.05  
+31  9.5e-11  1.4e-07  5.6e-16  5.16e-01   2.800107856e-01   2.800109786e-01   1.3e-12  0.05  
+Optimizer terminated. Time: 0.05    
+
+
+Interior-point solution summary
+  Problem status  : PRIMAL_AND_DUAL_FEASIBLE
+  Solution status : OPTIMAL
+  Primal.  obj: 2.8001078561e-01    nrm: 6e+02    Viol.  con: 6e-07    var: 0e+00    barvar: 0e+00  
+  Dual.    obj: 2.8001097858e-01    nrm: 2e+03    Viol.  con: 0e+00    var: 5e-10    barvar: 2e-10  
+Optimizer summary
+  Optimizer                 -                        time: 0.05    
+    Interior-point          - iterations : 32        time: 0.05    
+      Basis identification  -                        time: 0.00    
+        Primal              - iterations : 0         time: 0.00    
+        Dual                - iterations : 0         time: 0.00    
+        Clean primal        - iterations : 0         time: 0.00    
+        Clean dual          - iterations : 0         time: 0.00    
+    Simplex                 -                        time: 0.00    
+      Primal simplex        - iterations : 0         time: 0.00    
+      Dual simplex          - iterations : 0         time: 0.00    
+    Mixed integer           - relaxations: 0         time: 0.00    
+
+ 
+Residual norm: 1.4086e-06
+ 
+       cpusec: 0.0540
+         iter: 32
+    feasratio: 0.5165
+         dinf: 0
+         pinf: 0
+       numerr: 0
+       relres: 6.2996e-07
+          eta: 3.8792e-11
+
+An upper bound for the closed-loop H_inf norm with the controller was successfully computed as: 0.6261.
+IB_SYNTH pde30_ctrl: status optimal, gam 0.626123, t_syn 5.8 s 
+WARNING: package sun.awt.X11 not in java.desktop
+WARNING: package sun.awt.X11 not in java.desktop
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you
+rename the function to avoid a potential name conflict.] 
+IB_GAIN pde30_ctrl inv_ref          ok 1 t     6.61 relres 1.027e-06 dist NaN deg 31 maxre -15.24 gain 0.5864 (gam 0.6261) 
+IB_GAIN pde30_ctrl inv              ok 1 t     1.36 relres 1.857e-06 dist 1.204e-05 deg 27 maxre -15.24 gain 0.5864 (gam 0.6261) 
+IB_GAIN pde30_ctrl inv_d4           ok 1 t     0.38 relres 8.178e-01 dist 1.233e-01 deg 11 maxre -15.23 gain 0.5866 (gam 0.6261) 
+IB_GAIN pde30_ctrl inv_d8           ok 1 t     1.09 relres 7.906e-04 dist 1.831e-04 deg 19 maxre -15.24 gain 0.5864 (gam 0.6261) 
+IB_GAIN pde30_ctrl qp_default       ok 1 t     0.54 relres 5.079e-02 dist 9.726e-01 deg 4 maxre -12.46 gain 0.6456 (gam 0.6261) 
+IB_GAIN pde30_ctrl qp_leg2_cont     ok 1 t     0.40 relres 5.145e-02 dist 9.963e-01 deg 2 maxre -0.08493 gain 20.65 (gam 0.6261) 
+IB_GAIN pde30_ctrl qp_leg2_apply    ok 0 t      NaN relres NaN dist NaN deg NaN maxre NaN gain NaN (gam 0.6261) assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+IB_GAIN pde30_ctrl qp_leg4_cont     ok 1 t     0.33 relres 5.079e-02 dist 9.726e-01 deg 4 maxre -12.46 gain 0.6456 (gam 0.6261) 
+IB_GAIN pde30_ctrl qp_leg4_apply    ok 0 t      NaN relres NaN dist NaN deg NaN maxre NaN gain NaN (gam 0.6261) assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+IB_GAIN pde30_ctrl qp_leg6_cont     ok 1 t     0.18 relres 1.366e-02 dist 7.038e-02 deg 6 maxre -15.23 gain 0.5865 (gam 0.6261) 
+IB_GAIN pde30_ctrl qp_leg6_apply    ok 0 t      NaN relres NaN dist NaN deg NaN maxre NaN gain NaN (gam 0.6261) assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+IB_GAIN pde30_ctrl qp_leg8_cont     ok 1 t     0.11 relres 4.214e-04 dist 6.620e-05 deg 8 maxre -15.24 gain 0.5864 (gam 0.6261) 
+IB_GAIN pde30_ctrl qp_leg8_apply    ok 0 t      NaN relres NaN dist NaN deg NaN maxre NaN gain NaN (gam 0.6261) assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+IB_GAIN pde30_ctrl qp_leg10_cont    ok 1 t     0.08 relres 5.258e-06 dist 8.230e-07 deg 10 maxre -15.24 gain 0.5864 (gam 0.6261) 
+IB_GAIN pde30_ctrl qp_leg10_apply   ok 0 t      NaN relres NaN dist NaN deg NaN maxre NaN gain NaN (gam 0.6261) assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+IB_GAIN pde30_ctrl qp_leg12_cont    ok 1 t     0.15 relres 6.987e-06 dist 8.584e-07 deg 12 maxre -15.24 gain 0.5864 (gam 0.6261) 
+IB_GAIN pde30_ctrl qp_leg12_apply   ok 0 t      NaN relres NaN dist NaN deg NaN maxre NaN gain NaN (gam 0.6261) assembly 'apply' needs L2 input spaces (an R^p space has no variables).

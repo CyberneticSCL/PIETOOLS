@@ -26,9 +26,21 @@ function [X,info] = qp_opvar(A,B,opts)
 % - B:     'opvar', M x 1, no input variables (blocks R -> L2^{q_i}[s^i]);
 % - opts:  (optional) struct with any of the fields
 %   .deg      maximal degree in each spatial variable of X: a scalar (all
-%             variables) or a vector with one entry per variable of A.vars.
-%             Default 4;
-%   .basis    'monomial' (default), 'legendre' or 'chebyshev': the polynomials
+%             variables) or a vector with one entry per variable of A.vars;
+%             or [] / 'auto' (default), the adaptive degree: the QP is solved
+%             for deg = deg0, deg0+2, ..., degmax (same degree in every
+%             variable) and stops at the first degree whose relative residual
+%             ||A X - B||/||B|| is <= tol; if none reaches tol, the X of the
+%             smallest residual is returned with the warning qp_opvar:tol;
+%   .tol      target relative residual of the adaptive degree. Default 1e-3
+%             (in the benchmark of getController/getObserver, 20 1-D cases,
+%             a residual below 1e-3 always gave the closed-loop gain of the
+%             exact gain; 1.5e-2 once gave an unstable closed loop);
+%   .deg0     first degree of the adaptive degree. Default 2;
+%   .degmax   last degree of the adaptive degree. Default 10 in one spatial
+%             variable, 6 in several (the 'container' H loses accuracy
+%             beyond these, see .assembly);
+%   .basis    'legendre' (default), 'monomial' or 'chebyshev': the polynomials
 %             whose coefficients are the unknowns, per variable and
 %             degree 0..deg on the domain of the variable (Legendre
 %             orthonormal in L2, Chebyshev of the first kind T_k). The
@@ -102,7 +114,10 @@ function [X,info] = qp_opvar(A,B,opts)
 %             stores them as monomial coefficients, is then numerically useless
 %             even when x is right: judge the fit by .resq;
 %   .solver   the solver used,  .exitflag  its exit flag,
-%   .cond     condition number of H (n <= 2000 only, else NaN).
+%   .cond     condition number of H (n <= 2000 only, else NaN);
+%   .deg      the degree of the returned X; and, for the adaptive degree,
+%   .degs, .relres_hist   the degrees tried and their residuals (.resq for
+%             the assembly 'apply', else .relres).
 %
 % NOTES
 % H is the Gram matrix of the monomials under A'A, Hilbert-like, so it is
@@ -139,15 +154,48 @@ function [X,info] = qp_opvar(A,B,opts)
 % If you modify this code, document all changes carefully and include date
 % authorship, and a brief description of modifications
 %
-% Initial coding AT - 10/26/2026 
+% Initial coding AT - 10/26/2026
+% DB 12/09/2026: Adaptive degree, the new default (deg [] or 'auto'): the
+%   degrees deg0:2:degmax are tried until ||A X - B||/||B|| <= tol (options
+%   tol, deg0, degmax); default basis 'legendre' (was 'monomial', deg 4);
+%   info.deg, info.degs, info.relres_hist.
 
 % Options: the defaults, then the given fields; an unknown field is an error
 if nargin<3 || isempty(opts),  opts = struct();  end
-o = struct('deg',4,'basis','monomial','assembly','container','solver','backslash','lambda',0,'verbose',false);
+o = struct('deg',[],'tol',1e-3,'deg0',2,'degmax',[],'basis','legendre','assembly','container','solver','backslash','lambda',0,'verbose',false);
 for f = fieldnames(opts)'
     if ~isfield(o,f{1}),  error('qp_opvar:opts','Unknown option ''%s''.',f{1});  end
     if ~isempty(opts.(f{1})),  o.(f{1}) = opts.(f{1});  end
 end
+% The adaptive degree: solve at deg0, deg0+2, ..., degmax (one degree in every
+% variable) and stop at the first residual <= tol, else keep the smallest
+if isempty(o.deg) || (ischar(o.deg) && strcmpi(o.deg,'auto'))
+    if ~isa(A,'opvar'),  error('A and B should be opvar objects.');  end
+    degmax = o.degmax;
+    if isempty(degmax),  if numel(A.vars)<=1,  degmax = 10;  else,  degmax = 6;  end,  end
+    if o.deg0<0 || degmax<o.deg0,  error('qp_opvar:deg','Need 0 <= deg0 <= degmax.');  end
+    degs = o.deg0:2:degmax;
+    if degs(end)~=degmax,  degs(end+1) = degmax;  end
+    oj = o;   oj.verbose = false;
+    rr = nan(size(degs));   best = Inf;
+    for k = 1:numel(degs)
+        oj.deg = degs(k);
+        [Xk,ik] = qp_opvar(A,B,oj);
+        r = ik.resq;   if isnan(r),  r = ik.relres;  end
+        rr(k) = r;
+        if o.verbose,  fprintf('qp_opvar: deg %d, %d coefficients, ||AX-B||/||B|| = %.3e\n',degs(k),ik.n,r);  end
+        if r<best,  best = r;   X = Xk;   info = ik;  end
+        if r<=o.tol,  break;  end
+    end
+    info.degs = degs(1:k);   info.relres_hist = rr(1:k);
+    if best>o.tol
+        warning('qp_opvar:tol',['No degree up to %d reached the relative residual %.1e ' ...
+            '(smallest %.2e at degree %d); that solution is returned. Raise ''degmax'', ' ...
+            'or use the assembly ''apply'' or the method ''inv''.'],degmax,o.tol,best,info.deg);
+    end
+    return
+end
+if ~isnumeric(o.deg),  error('qp_opvar:deg','deg must be numeric, [] or ''auto''.');  end
 % A and B: 'opvar' objects, B with one block column and the block rows of A
 if ~isa(A,'opvar') || ~isa(B,'opvar')
     error('A and B should be opvar objects.')
@@ -282,6 +330,7 @@ x = y./s;
 obj = x'*H*x - 2*f'*x + c;
 info = struct('n',n,'obj',obj,'relres',sqrt(max(obj,0)/max(c,eps)),'solver',solver,'exitflag',exitflag,'cond',NaN,'rank',NaN,'mineig',NaN,'nneg',NaN,'H',[],'f',[]);
 if n<=2000,  info.H = Hraw;   info.f = f;  end      % Hraw: H before the lambda term
+info.deg = max(deg);                                % the degree of X (DB, 12/09/2026)
 info.x = x;                                         % the coefficients in the chosen basis (blocks at off, sizes nj)
 info.resq = NaN;                                    % ||A X - B||/||B|| from the quadrature samples (assembly 'apply'):
 if strcmp(assembly,'apply')                         % sum_i |W_i x - b_i|_w^2, no cancellation in x'Hx - 2f'x + c

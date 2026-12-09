@@ -1,0 +1,57 @@
+case,dim,kind,exec,config,ok,t,relres,dist,degG,nnzG,maxre,gain_cl,gam,status,err
+demo6_ctrl,1,ctrl,Hinf,qp_default,1,0.3313,5.6280e-02,NaN,4,5,-10.5104,1.43425,1.45445,optimal, degs 4
+demo6_ctrl,1,ctrl,Hinf,qp_auto,1,0.6964,3.2518e-04,NaN,10,11,-10.4478,1.43428,1.45445,optimal, degs 10
+demo5_est,1,est,Hinf,qp_default,1,0.3324,3.6701e-01,NaN,4,5,-35.6113,1.00029,1.00226,optimal, degs 4
+demo5_est,1,est,Hinf,qp_auto,1,0.6599,1.0611e-03,NaN,10,11,-36.599,1.00005,1.00226,optimal,warn qp_opvar:tol degs 10
+demo7_ctrl,1,ctrl,Hinf,qp_default,1,0.3027,9.5184e-02,NaN,4,5,-17.2042,1.00013,1.00013,optimal, degs 4
+demo7_ctrl,1,ctrl,Hinf,qp_auto,1,0.453,5.9048e-04,NaN,6,7,-17.2042,1.00013,1.00013,optimal, degs 6
+demo7_est,1,est,Hinf,qp_default,1,0.5755,7.0481e-03,NaN,4,5,-15.2026,6.40329e-05,0.000186463,unknown, degs 4
+demo7_est,1,est,Hinf,qp_auto,1,0.4539,2.0799e-04,NaN,6,7,-15.2026,6.40128e-05,0.000186463,unknown, degs 6
+ch5_pie3_ctrl,1,ctrl,Hinf,qp_default,1,0.2955,4.0737e-06,NaN,4,5,-1.75072,1.87779e-06,0.000245756,unknown, degs 4
+ch5_pie3_ctrl,1,ctrl,Hinf,qp_auto,1,0.1861,2.0349e-05,NaN,2,3,-1.75072,1.8333e-06,0.000245756,unknown, degs 2
+ch5_pie3_est,1,est,Hinf,qp_default,1,0.3208,3.5955e-02,NaN,4,5,-11.4901,8.83278e-05,0.000222732,unknown, degs 4
+ch5_pie3_est,1,est,Hinf,qp_auto,1,0.4192,4.2878e-04,NaN,6,7,-11.49,8.82498e-05,0.000222732,unknown, degs 6
+ch2_odepde,1,ctrl,Hinf,qp_default,1,0.7461,2.9796e-01,NaN,4,11,-0.0593414,0.803477,0.803455,optimal, degs 4
+ch2_odepde,1,ctrl,Hinf,qp_auto,1,1.428,7.8444e-06,NaN,10,23,-0.0593905,0.803304,0.803455,optimal, degs 10
+ch6_dde_B3,1,ctrl,Hinf,qp_default,1,0.9505,9.0014e-04,NaN,4,12,-1.6315,0.610433,0.610434,optimal, degs 4
+ch6_dde_B3,1,ctrl,Hinf,qp_auto,1,0.6036,9.0014e-04,NaN,4,12,-1.6315,0.610433,0.610434,optimal, degs 4
+pde27_est,1,est,Hinf,qp_default,1,0.3387,1.7036e-15,NaN,4,5,-2.08879,1.00003,1.00007,optimal, degs 4
+pde27_est,1,est,Hinf,qp_auto,1,0.1804,0.0000e+00,NaN,0,1,-2.08879,1.00003,1.00007,optimal, degs 2
+pde28_est,1,est,Hinf,qp_default,1,0.3171,2.9582e-01,NaN,4,5,-38.3179,1.00007,1.00018,optimal, degs 4
+pde28_est,1,est,Hinf,qp_auto,1,0.6759,1.4462e-01,NaN,10,11,-38.1974,1.00007,1.00018,optimal,warn qp_opvar:tol degs 10
+pde29_ctrl,1,ctrl,Hinf,qp_default,1,0.3155,3.8062e-08,NaN,4,5,-29.4784,1,1.00002,optimal, degs 4
+pde29_ctrl,1,ctrl,Hinf,qp_auto,1,0.2,2.8582e-06,NaN,2,3,-29.4784,1,1.00002,optimal, degs 2
+pde30_ctrl,1,ctrl,Hinf,qp_default,1,0.7223,5.0788e-02,NaN,4,6,-12.464,0.645638,0.626123,optimal, degs 4
+pde30_ctrl,1,ctrl,Hinf,qp_auto,1,1.185,4.2141e-04,NaN,8,10,-15.2397,0.586361,0.626123,optimal, degs 8
+pde31_ctrl,1,ctrl,Hinf,qp_default,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.000245973,optimal, The input spaces of A are not the output spaces of B.
+pde31_ctrl,1,ctrl,Hinf,qp_auto,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.000245973,optimal, The input spaces of A are not the output spaces of B.
+pde32_ctrl,1,ctrl,Hinf,qp_default,1,1.376,5.3096e-02,NaN,4,11,0.244328,1.46738,0.518146,optimal, degs 4
+pde32_ctrl,1,ctrl,Hinf,qp_auto,1,2.689,2.3821e-04,NaN,10,23,0.545636,0.518072,0.518146,optimal, degs 10
+pde51_est,1,est,H2,qp_default,1,0.3303,1.5923e-02,NaN,4,5,-1.73231,1.36287,1.26957,optimal, degs 4
+pde51_est,1,est,H2,qp_auto,1,0.4156,2.5923e-04,NaN,6,7,-1.7422,1.35896,1.26957,optimal, degs 6
+pde52_ctrl,1,ctrl,H2,qp_default,1,0.3229,2.5510e-02,NaN,4,5,-1.5861,1.22468,1.09079,optimal, degs 4
+pde52_ctrl,1,ctrl,H2,qp_auto,1,0.4925,1.8875e-05,NaN,8,9,-1.58857,1.22368,1.09079,optimal, degs 8
+dde_B2_ctrl,1,ctrl,Hinf,qp_default,1,0.8707,8.1019e-03,NaN,4,12,-1.34182,0.395285,0.395307,optimal, degs 4
+dde_B2_ctrl,1,ctrl,Hinf,qp_auto,1,0.9184,1.1171e-04,NaN,6,16,-1.34182,0.395285,0.395307,optimal, degs 6
+dde_ex3_ctrl,1,ctrl,Hinf,qp_default,1,0.8801,1.5070e-02,NaN,4,12,1.42853,1.32478,1.34176,optimal, degs 4
+dde_ex3_ctrl,1,ctrl,Hinf,qp_auto,1,1.335,7.7688e-04,NaN,10,24,-0.686412,1.34143,1.34176,optimal, degs 10
+dde_est1_12,1,est,Hinf,qp_default,1,0.9954,2.6275e-03,NaN,4,7,-9.22757,0.235702,0.235702,optimal, degs 4
+dde_est1_12,1,est,Hinf,qp_auto,1,0.9587,9.3585e-04,NaN,6,9,-9.22757,0.235702,0.235702,optimal, degs 6
+dde_est2_12,1,est,Hinf,qp_default,1,0.7369,1.5259e-04,NaN,4,12,-0.318132,2.327,2.32816,optimal, degs 4
+dde_est2_12,1,est,Hinf,qp_auto,1,0.6235,1.5259e-04,NaN,4,12,-0.318132,2.327,2.32816,optimal, degs 4
+dde_est3_12,1,est,Hinf,qp_default,1,0.7218,1.9908e-03,NaN,4,22,-0.671176,1.35009,1.35012,optimal, degs 4
+dde_est3_12,1,est,Hinf,qp_auto,1,0.8515,1.7884e-04,NaN,6,30,-0.671176,1.35009,1.35012,optimal, degs 6
+dde_est2_10,1,est,Hinf,qp_default,1,0.7118,7.4646e-03,NaN,4,22,-2.79378,1.04394,1.04569,optimal, degs 4
+dde_est2_10,1,est,Hinf,qp_auto,1,1.185,1.2440e-04,NaN,8,38,-2.82496,1.04394,1.04569,optimal, degs 8
+ch7_2d_est_int,2,est,Hinf,qp_default,1,0.455,6.5164e-14,NaN,4,25,NaN,NaN,1.00066,optimal, degs 4
+ch7_2d_est_int,2,est,Hinf,qp_auto,1,0.29,1.9024e-15,NaN,2,9,NaN,NaN,1.00066,optimal, degs 2
+ch7_2d_est_L2,2,est,Hinf,qp_default,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,1.08532,optimal, The input spaces of A are not the output spaces of B.
+ch7_2d_est_L2,2,est,Hinf,qp_auto,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,1.08532,optimal, The input spaces of A are not the output spaces of B.
+demo12_2d_ctrl,2,ctrl,Hinf,qp_default,1,0.3316,2.1505e-12,NaN,4,25,NaN,NaN,1,optimal, degs 4
+demo12_2d_ctrl,2,ctrl,Hinf,qp_auto,1,0.3028,5.9364e-15,NaN,2,9,NaN,NaN,1,optimal, degs 2
+pde48_2d_est,2,est,Hinf,qp_default,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.00498298,optimal, Inner block dimensions differ: A is 1x2  B is 1x1.
+pde48_2d_est,2,est,Hinf,qp_auto,0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0.00498298,optimal, Inner block dimensions differ: A is 1x2  B is 1x1.
+pde78_2d_est,2,est,Hinf,qp_default,1,0.902,8.0969e-12,NaN,4,50,NaN,NaN,0.0061985,unknown, degs 4
+pde78_2d_est,2,est,Hinf,qp_auto,1,0.5217,6.3826e-15,NaN,2,18,NaN,NaN,0.0061985,unknown, degs 2
+pde79_2d_ctrl,2,ctrl,Hinf,qp_default,1,0.9167,3.5436e-12,NaN,4,50,NaN,NaN,0.0107213,unknown, degs 4
+pde79_2d_ctrl,2,ctrl,Hinf,qp_auto,1,0.5778,1.6135e-15,NaN,2,18,NaN,NaN,0.0107213,unknown, degs 2

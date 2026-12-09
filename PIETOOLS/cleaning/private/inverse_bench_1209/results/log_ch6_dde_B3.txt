@@ -1,0 +1,140 @@
+WARNING: package sun.awt.X11 not in java.desktop
+WARNING: package sun.awt.X11 not in java.desktop
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you
+rename the function to avoid a potential name conflict.] 
+Adi undefined, defaulting to 0
+B1i undefined, defaulting to 0
+B1di undefined, defaulting to 0
+B2i undefined, defaulting to 0
+B2di undefined, defaulting to 0
+C1i undefined, defaulting to 0
+C1di undefined, defaulting to 0
+D11 undefined, defaulting to 0
+D11i undefined, defaulting to 0
+D11di undefined, defaulting to 0
+D12i undefined, defaulting to 0
+D12di undefined, defaulting to 0
+C2 undefined, defaulting to 0
+C2i undefined, defaulting to 0
+C2di undefined, defaulting to 0
+D21 undefined, defaulting to 0
+D21i undefined, defaulting to 0
+D21di undefined, defaulting to 0
+22 undefined, defaulting to 0
+D22i undefined, defaulting to 0
+D22di undefined, defaulting to 0
+ - lpi_ineq: 4680 decision variables in the certificate (Gram blocks [54 42], sized from opts.like); 5173 in the program.
+Size: 5174   322
+ 
+
+MOSEK Version 10.2.10 (Build date: 2024-11-25 14:22:09)
+Copyright (c) MOSEK ApS, Denmark WWW: mosek.com
+Platform: MACOSX/aarch64
+
+Problem
+  Name                   :                 
+  Objective sense        : minimize        
+  Type                   : CONIC (conic optimization problem)
+  Constraints            : 322             
+  Affine conic cons.     : 0               
+  Disjunctive cons.      : 0               
+  Cones                  : 0               
+  Scalar variables       : 9               
+  Matrix variables       : 4 (scalarized: 2642)
+  Integer variables      : 0               
+
+Optimizer started.
+Presolve started.
+Linear dependency checker started.
+Linear dependency checker terminated.
+Eliminator started.
+Freed constraints in eliminator : 0
+Eliminator terminated.
+Eliminator - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - primal attempts        : 1                 successes              : 1               
+Lin. dep.  - dual attempts          : 0                 successes              : 0               
+Lin. dep.  - primal deps.           : 0                 dual deps.             : 0               
+Presolve terminated. Time: 0.00    
+GP based matrix reordering started.
+GP based matrix reordering terminated.
+Optimizer  - threads                : 10              
+Optimizer  - solved problem         : the primal      
+Optimizer  - Constraints            : 322             
+Optimizer  - Cones                  : 1               
+Optimizer  - Scalar variables       : 11                conic                  : 10              
+Optimizer  - Semi-definite variables: 3                 scalarized             : 2641            
+Factor     - setup time             : 0.00            
+Factor     - dense det. time        : 0.00              GP order time          : 0.00            
+Factor     - nonzeros before factor : 5.17e+04          after factor           : 5.17e+04        
+Factor     - dense dim.             : 0                 flops                  : 2.49e+07        
+ITE PFEAS    DFEAS    GFEAS    PRSTATUS   POBJ              DOBJ              MU       TIME  
+0   4.0e+00  1.0e+00  1.0e+00  0.00e+00   0.000000000e+00   0.000000000e+00   1.0e+00  0.01  
+1   1.0e+00  2.6e-01  1.7e-01  2.45e-01   8.835492279e-01   9.456507697e-01   2.6e-01  0.01  
+2   2.9e-01  7.3e-02  1.6e-02  1.23e+00   7.260195863e-01   6.992082884e-01   7.3e-02  0.02  
+3   4.9e-02  1.2e-02  1.3e-03  1.07e+00   5.323086296e-01   5.302785999e-01   1.2e-02  0.02  
+4   9.0e-03  2.2e-03  1.3e-04  7.95e-01   4.635499637e-01   4.641004127e-01   2.2e-03  0.03  
+5   2.1e-03  5.3e-04  1.9e-05  6.99e-01   4.436536594e-01   4.441057077e-01   5.3e-04  0.03  
+6   4.2e-04  1.1e-04  2.1e-06  6.65e-01   4.346350297e-01   4.348398640e-01   1.1e-04  0.04  
+7   9.0e-05  2.2e-05  2.3e-07  7.96e-01   4.323605565e-01   4.324137659e-01   2.2e-05  0.04  
+8   1.1e-05  2.7e-06  9.4e-09  8.83e-01   4.317303263e-01   4.317367413e-01   2.7e-06  0.05  
+9   1.7e-06  4.3e-07  5.8e-10  1.04e+00   4.316594642e-01   4.316603573e-01   4.3e-07  0.05  
+10  3.9e-07  9.8e-08  6.4e-11  1.00e+00   4.316458343e-01   4.316460433e-01   9.8e-08  0.06  
+11  7.5e-08  1.9e-08  5.1e-12  1.03e+00   4.316425333e-01   4.316425684e-01   1.9e-08  0.06  
+12  9.4e-09  2.3e-09  2.2e-13  1.03e+00   4.316417468e-01   4.316417511e-01   2.3e-09  0.07  
+Optimizer terminated. Time: 0.07    
+
+
+Interior-point solution summary
+  Problem status  : PRIMAL_AND_DUAL_FEASIBLE
+  Solution status : OPTIMAL
+  Primal.  obj: 4.3164174678e-01    nrm: 1e+01    Viol.  con: 1e-08    var: 0e+00    barvar: 0e+00  
+  Dual.    obj: 4.3164175113e-01    nrm: 1e+00    Viol.  con: 0e+00    var: 4e-09    barvar: 5e-09  
+Optimizer summary
+  Optimizer                 -                        time: 0.07    
+    Interior-point          - iterations : 12        time: 0.07    
+      Basis identification  -                        time: 0.00    
+        Primal              - iterations : 0         time: 0.00    
+        Dual                - iterations : 0         time: 0.00    
+        Clean primal        - iterations : 0         time: 0.00    
+        Clean dual          - iterations : 0         time: 0.00    
+    Simplex                 -                        time: 0.00    
+      Primal simplex        - iterations : 0         time: 0.00    
+      Dual simplex          - iterations : 0         time: 0.00    
+    Mixed integer           - relaxations: 0         time: 0.00    
+
+ 
+Residual norm: 5.2089e-08
+ 
+       cpusec: 0.0691
+         iter: 12
+    feasratio: 1.0345
+         dinf: 0
+         pinf: 0
+       numerr: 0
+       relres: 3.6832e-08
+          eta: 2.7565e-10
+
+An upper bound for the closed-loop H_inf norm with the controller was successfully computed as: 0.6104.
+IB_SYNTH ch6_dde_B3: status optimal, gam 0.610434, t_syn 5.1 s 
+WARNING: package sun.awt.X11 not in java.desktop
+WARNING: package sun.awt.X11 not in java.desktop
+[Warning: Function inv has the same name as a MATLAB built-in. We suggest you
+rename the function to avoid a potential name conflict.] 
+IB_GAIN ch6_dde_B3 inv_ref          ok 1 t     5.16 relres 2.711e-10 dist NaN deg 28 maxre -1.632 gain 0.6104 (gam 0.6104) 
+IB_GAIN ch6_dde_B3 inv              ok 1 t     1.17 relres 1.243e-08 dist 2.235e-09 deg 24 maxre -1.632 gain 0.6104 (gam 0.6104) 
+IB_GAIN ch6_dde_B3 inv_d4           ok 1 t     0.35 relres 4.030e-03 dist 3.508e-05 deg 12 maxre -1.632 gain 0.6104 (gam 0.6104) 
+IB_GAIN ch6_dde_B3 inv_d8           ok 1 t     0.37 relres 1.081e-06 dist 4.537e-08 deg 20 maxre -1.632 gain 0.6104 (gam 0.6104) 
+IB_GAIN ch6_dde_B3 qp_default       ok 1 t     0.43 relres 9.001e-04 dist 1.178e-05 deg 4 maxre -1.632 gain 0.6104 (gam 0.6104) 
+IB_GAIN ch6_dde_B3 qp_leg2_cont     ok 1 t     0.43 relres 4.336e-02 dist 2.257e-02 deg 2 maxre -1.631 gain 0.6104 (gam 0.6104) 
+IB_GAIN ch6_dde_B3 qp_leg2_apply    ok 0 t      NaN relres NaN dist NaN deg NaN maxre NaN gain NaN (gam 0.6104) assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+IB_GAIN ch6_dde_B3 qp_leg4_cont     ok 1 t     0.22 relres 9.001e-04 dist 1.178e-05 deg 4 maxre -1.632 gain 0.6104 (gam 0.6104) 
+IB_GAIN ch6_dde_B3 qp_leg4_apply    ok 0 t      NaN relres NaN dist NaN deg NaN maxre NaN gain NaN (gam 0.6104) assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+IB_GAIN ch6_dde_B3 qp_leg6_cont     ok 1 t     0.11 relres 9.253e-05 dist 6.730e-07 deg 6 maxre -1.632 gain 0.6104 (gam 0.6104) 
+IB_GAIN ch6_dde_B3 qp_leg6_apply    ok 0 t      NaN relres NaN dist NaN deg NaN maxre NaN gain NaN (gam 0.6104) assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+IB_GAIN ch6_dde_B3 qp_leg8_cont     ok 1 t     0.11 relres 2.116e-07 dist 1.105e-09 deg 8 maxre -1.632 gain 0.6104 (gam 0.6104) 
+IB_GAIN ch6_dde_B3 qp_leg8_apply    ok 0 t      NaN relres NaN dist NaN deg NaN maxre NaN gain NaN (gam 0.6104) assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+IB_GAIN ch6_dde_B3 qp_leg10_cont    ok 1 t     0.09 relres 1.580e-08 dist 2.336e-10 deg 10 maxre -1.632 gain 0.6104 (gam 0.6104) 
+IB_GAIN ch6_dde_B3 qp_leg10_apply   ok 0 t      NaN relres NaN dist NaN deg NaN maxre NaN gain NaN (gam 0.6104) assembly 'apply' needs L2 input spaces (an R^p space has no variables).
+IB_GAIN ch6_dde_B3 qp_leg12_cont    ok 1 t     0.12 relres 3.084e-06 dist 2.223e-08 deg 12 maxre -1.632 gain 0.6104 (gam 0.6104) 
+IB_GAIN ch6_dde_B3 qp_leg12_apply   ok 0 t      NaN relres NaN dist NaN deg NaN maxre NaN gain NaN (gam 0.6104) assembly 'apply' needs L2 input spaces (an R^p space has no variables).
