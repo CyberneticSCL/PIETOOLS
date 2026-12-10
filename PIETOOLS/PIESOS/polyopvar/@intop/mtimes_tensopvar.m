@@ -74,8 +74,6 @@ elseif ~isequal(Aop.vars.in(:),Bop.vars.out(:)) || ~isequal(Aop.dom.in,Bop.dom.o
 end
 
 % Composition with an identity operator leaves the functional unchanged
-% (Aop maps from Bop's output space, so for identity Bop, Cop = Aop, which
-% also maps from Bop's input space; compared explicitly rather than assumed)
 if isequal(Bop.vars.in,Aop.vars.in) && isequal(Bop.dom.in,Aop.dom.in) && isequal(Bop.deps.in,Aop.depmat.in) && is_id_op(Bop)
     Cop = Aop;
     return
@@ -409,6 +407,12 @@ for i=1:N3
     full_idcsA{i} = 1:ntrms_new;
     tmp_idcsA = full_idcsA;
     Acoeffs_new = num2cell(zeros([sz_Aparams,1]));
+    % For each term j, the factor Ck_trms{j} expressing its integrated
+    % monomials in the basis Z_inner. This is the product of Ccell_trms{j}
+    % (the monomials of term j in the basis of its order of integration o)
+    % and Ccell_ords{o} (that basis in Z_inner). Terms with the same order
+    % share the factor Ccell_ords{o}, and are multiplied with it together.
+    Ck_trms = mtimes_terms(Ccell_trms,Ccell_ords,var_orderA_idx);
     for j=1:ntrms_old             % can be parallelized
         % Get coefficients for A associated with term j
         idxA = param_idcsA_i(j);
@@ -417,7 +421,7 @@ for i=1:N3
         % Multiply with the appropriate factor
         tmp_idcsA{i} = idcs2(j);
         Aparams_new = Acoeffs_new(tmp_idcsA{:});
-        Ck = mtimes_spstruct(Ccell_trms{j},Ccell_ords{var_orderA_idx(j)});
+        Ck = Ck_trms{j};
         for k=1:numel(Aparams_new)
             Aparams_new{k} = plus_spstruct(Aparams_new{k},mtimes_kronR(Aparams_old{k},Ck));
         end
@@ -474,16 +478,57 @@ for k=1:numel(Acoeffs)      % can be parallelized
     end
     Csum{t} = plus_spstruct(Csum{t},AB);
 end
-% Declare the coefficient matrices of the integrals as sparse matrices, with
-% the monomials of the dummy variables of Cop given by ZR
+% Express the coefficients of each term in the monomials of the dummy
+% variables of Cop. ZR.C holds the coefficients of ZR (above) in the grid
+% of these monomials.
 [ridcs,cidcs,vals] = find(ZR.C);
 B_C = struct('i',ridcs(:),'j',cidcs(:),'v',vals(:),'m',size(ZR.C,1),'n',size(ZR.C,2));
+% B_C is the same for all terms, so the map that mtimes_kronR uses for it
+% is built once here
+B_C = kronR_colmap(B_C);
+% The grid of monomials along each variable, in the order of Bop.vars.in.
+% ZR.Zt specifies the degrees of the monomials in each dummy variable.
+cs = [0,cumsum(deps2)];
+ZinB = cell(1,N);
+for i=1:N
+    ZinB{i} = cartesian_grid(ZR.Zt(cs(i)+1:cs(i+1)));
+end
+% Coefficients of each term in the grid of monomials, kept as structs
+% until the unused monomials are removed below. Each term in Csum is
+% cleared once multiplied.
 Cparams = cell(sz_new);
 for t=1:numel(Csum)
-    C_C = mtimes_kronR(Csum{t},B_C);
-    Cparams{t} = sparse(C_C.i,C_C.j,C_C.v,C_C.m,C_C.n);
+    Cparams{t} = mtimes_kronR(Csum{t},B_C);
+    Csum{t} = [];
 end
 clear Csum
+if ~isempty(Cparams)
+    % Mark the columns (monomials of the grid) used by any term
+    ncols = Cparams{1}.n;
+    is_used = false(ncols,1);
+    for t=1:numel(Cparams)
+        is_used(Cparams{t}.j) = true;
+    end
+    cidcs_used = find(is_used);
+    % Remove the unused monomials with prune_basis, by passing a struct
+    % mimicking an intop, with basis ZinB and as only parameter a row that
+    % holds the index of each used column. In the pruned row, the value in
+    % each column is the index of that column in the full grid.
+    S = struct('Z',struct('in',{ZinB}),'params',{{sparse(1,cidcs_used,cidcs_used,1,ncols)}});
+    S = prune_basis(S);
+    ZinB = S.Z.in;
+    [~,cidcs_new,cidcs_old] = find(S.params{1});
+    colmap = zeros(ncols,1);
+    colmap(cidcs_old) = cidcs_new;
+    ncols_new = size(S.params{1},2);
+    clear S is_used cidcs_used
+    % Declare each term as a sparse matrix in the pruned basis
+    for t=1:numel(Cparams)
+        C_C = Cparams{t};
+        Cparams{t} = sparse(C_C.i,colmap(C_C.j),C_C.v,C_C.m,ncols_new);
+    end
+    clear C_C colmap
+end
 
 % Reorder the variables
 vars_in = [Bvars.out(idcs_S3_out),Bvars.in(idcs_S1)];
@@ -496,15 +541,8 @@ Cparams = permute(Cparams,[new_order,numel(new_order)+1:ndims(Cparams)]);
 intmatC = [intmat_S3,intmat_S1];
 intmatC = intmatC(new_order);
 
-% Declare the functional
 % Monomials of Cop along each variable, ordered as the variables of Cop.
-% ZR.Zt specifies the degrees of the monomials in each dummy variable,
-% for the variables in the order of Bop.vars.in
-cs = [0,cumsum(deps2)];
-ZinB = cell(1,N);
-for i=1:N
-    ZinB{i} = cartesian_grid(ZR.Zt(cs(i)+1:cs(i+1)));
-end
+% ZinB, built and pruned above, follows the order of Bop.vars.in.
 [~,idxB] = ismember(vars_in,Bvars.in);
 Zin_C = ZinB(idxB);
 if ~isequal(idxB,1:N)
@@ -989,12 +1027,16 @@ if round(m)~=m
     error("Dimensions don't match.")
 end
 
-% At most one nonzero in each row of C (e.g. the map from the monomials of the
-% parameters of B to the unified basis): the product only relabels the columns
-% of A, so the join below is skipped
-if ~isempty(C.i) && max(accumarray(C.i(:),1,[n,1]))<=1
-    colC = zeros(n,1);      valC = zeros(n,1);
-    colC(C.i) = C.j;        valC(C.i) = C.v;
+% If each row of C has at most one nonzero (e.g. the map from the
+% monomials of the parameters of B to the unified basis), the product only
+% relabels and scales the columns of A, and the join below is skipped.
+% The column and value of the nonzero in each row of C (colC, valC) are
+% added by kronR_colmap, unless the caller already added them.
+if ~isfield(C,'colC')
+    C = kronR_colmap(C);
+end
+if ~isempty(C.colC)
+    colC = C.colC;          valC = C.valC;
     cidcs = A.j(:);         blk_idcs = ceil(cidcs/n);
     zidcs = cidcs - (blk_idcs-1)*n;
     is_rtn = colC(zidcs)>0;         % rows of C without nonzeros give 0
@@ -1043,6 +1085,38 @@ end
 
 
 
+%% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %%
+function C = kronR_colmap(C)
+% Add to the sparse matrix C (struct) the column and value of the nonzero
+% in each of its rows, if no row has more than one. With these,
+% mtimes_kronR computes A*(I o C) by relabeling and scaling the columns of
+% A. Called before mtimes_kronR for a C shared by many products, so that
+% the map is built only once.
+%
+% INPUTS
+% - C:      'struct' of a sparse matrix (fields i, j, v, m, n);
+%
+% OUTPUTS
+% - C:      the same 'struct', with added fields colC and valC, C.m x 1
+%           arrays of the column and value of the nonzero in each row (0
+%           for a row without nonzeros). Both are empty if a row has more
+%           than one nonzero, or if C has no nonzeros.
+
+n = C.m;
+% Count the nonzeros in each row of C
+if ~isempty(C.i) && max(accumarray(C.i(:),1,[n,1]))<=1
+    C.colC = zeros(n,1);    C.valC = zeros(n,1);
+    C.colC(C.i) = C.j;      C.valC(C.i) = C.v;
+else
+    C.colC = [];            C.valC = [];
+end
+
+end
+% % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % %
+
+
+
+%% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %%
 function C = mtimes_kronL(A,B,n)
 % Compute the product C = A*(B o I_n) of sparse matrices given as structs
 % with fields i, j, v, m, n, for o the Kronecker product.
@@ -1135,6 +1209,65 @@ C.j = cidcs(:);
 C.v = vals(:);
 C.m = A.m;
 C.n = B.n;
+
+end
+% % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % %
+
+
+
+%% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %%
+function Ccell = mtimes_terms(Acell,Bcell,ord_idcs)
+% Compute the products C{j} = A{j}*B{ord_idcs(j)} of sparse matrices given
+% as structs. Many small matrices A{j} (one per region of integration)
+% share the same factor B, so all A{j} with the same factor are multiplied
+% with it in a single sparse product, rather than one product per term.
+%
+% INPUTS
+% - Acell:      ntrms x 1 cell of 'struct' of sparse matrices (fields i,
+%               j, v, m, n), or of the 'double' 1 (then C{j} = B);
+% - Bcell:      nB x 1 cell of 'struct' of sparse matrices, with B{o}.m
+%               the number of columns of each A{j} with ord_idcs(j) = o;
+% - ord_idcs:   ntrms x 1 array of integers in {1,...,nB}, the index of
+%               the factor B of each A{j};
+%
+% OUTPUTS
+% - Ccell:      ntrms x 1 cell of 'struct' (fields i, j, v, m, n), the
+%               products C{j}.
+
+Ccell = cell(size(Acell));
+for o=1:numel(Bcell)
+    B = Bcell{o};
+    % Indices j of the terms with factor B{o}
+    idcs_o = find(ord_idcs(:)==o);
+    % A factor 1, the initial value of a product, gives B (as in
+    % mtimes_spstruct)
+    is_one = cellfun(@(A) isequal(A,1),Acell(idcs_o));
+    Ccell(idcs_o(is_one)) = {B};
+    idcs_o = idcs_o(~is_one);
+    if isempty(idcs_o)
+        continue
+    end
+    % Place the transposes A{j}' side by side, the columns of the k-th in
+    % col_offs(k)+1:col_offs(k+1), so that B'*[A{1}',A{2}',...] gives the
+    % transposes C{j}' side by side. Each C{j} is then extracted as a block
+    % of columns, which is cheap for a sparse matrix, unlike a block of
+    % rows.
+    Acell_o = reshape(Acell(idcs_o),[],1);
+    ms = cellfun(@(A) A.m,Acell_o);
+    col_offs = [0;cumsum(ms)];
+    % Rows of A{j} become columns of A{j}', shifted by its offset
+    cidcs = cellfun(@(A,c) A.i(:)+c,Acell_o,num2cell(col_offs(1:end-1)),'UniformOutput',false);
+    ridcs = cellfun(@(A) A.j(:),Acell_o,'UniformOutput',false);
+    vals = cellfun(@(A) A.v(:),Acell_o,'UniformOutput',false);
+    CT = sparse(B.j,B.i,B.v,B.n,B.m)*sparse(vertcat(ridcs{:}),vertcat(cidcs{:}),vertcat(vals{:}),B.m,col_offs(end));
+    for k=1:numel(idcs_o)
+        % Extract C{j}' and swap its row and column indices to get C{j}.
+        % Indices as columns, since find returns rows for a slice with a
+        % single row (B.n = 1).
+        [cidcs_k,ridcs_k,vals_k] = find(CT(:,col_offs(k)+1:col_offs(k+1)));
+        Ccell{idcs_o(k)} = struct('i',ridcs_k(:),'j',cidcs_k(:),'v',vals_k(:),'m',ms(k),'n',B.n);
+    end
+end
 
 end
 % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % %

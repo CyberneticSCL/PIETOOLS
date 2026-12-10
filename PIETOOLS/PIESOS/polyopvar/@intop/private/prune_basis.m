@@ -64,7 +64,8 @@ lin = (0:nZ-1)';
 zi_all = cell(1,N);
 for i=1:N
     zi_all{i} = mod(floor(lin/strides(i)),nmons(i))+1;
-    keep{i} = accumarray(zi_all{i},used,[nmons(i),1],@any);
+    keep{i} = false(nmons(i),1);
+    keep{i}(zi_all{i}(used)) = true;
     if ~any(keep{i})
         keep{i}(1) = true;
     end
