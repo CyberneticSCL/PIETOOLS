@@ -70,7 +70,7 @@ max_terms = 6;          % maximal number of terms of an operator displayed expli
 max_chars = 100;        % maximal number of characters of each such term
 
 N = numel(Kop.vars.in);
-params_size = [size(Kop.params,1:N),1];       % trailing 1 for ind2sub, if N=1
+params_size = [size_dims(Kop.params,1:N),1];       % trailing 1 for ind2sub, if N=1
 
 if nargin<2 || isempty(xname)
     xname = 'x';

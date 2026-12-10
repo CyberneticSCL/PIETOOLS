@@ -293,7 +293,7 @@ elseif islogical(opts.psatz)
     if N==1 && isvector(opts.psatz)
         opts.psatz = opts.psatz(:);
     end
-    npsatz = size(opts.psatz,1:N);
+    npsatz = size_dims(opts.psatz,1:N);
     if numel(opts.psatz)~=prod(npsatz)
         error("'opts.psatz' must be specified as 1 x N array of integers or ND logical array.")
     end

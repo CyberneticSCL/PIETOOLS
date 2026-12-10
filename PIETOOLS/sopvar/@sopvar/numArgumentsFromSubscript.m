@@ -96,7 +96,7 @@ if strcmp(s(1).type,'.')
             n = builtin('numArgumentsFromSubscript',obj,s,ctx);  return
         end
     end
-elseif ctx==matlab.indexing.IndexingContext.Assignment
+elseif ctx==matlab.mixin.util.IndexingContext.Assignment
     % Assignment: the builtin count
     n = builtin('numArgumentsFromSubscript',obj,s,ctx);
 else

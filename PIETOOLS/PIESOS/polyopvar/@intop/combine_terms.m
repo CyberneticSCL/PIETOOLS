@@ -500,7 +500,7 @@ for i=1:N
         chg(:,iq) = any(Zi(:,is_new)>0,2);
     end
     used = false(nmon(i),nm);
-    sz = size(Kop.params,1:N);
+    sz = size_dims(Kop.params,1:N);
     zi = mod(floor((0:nZ-1)'/st(i)),nmon(i))+1;
     % Row of intmat{i} of each cell (the first variable changes fastest)
     row_cell = mod(floor((0:numel(Kop.params)-1)/prod(sz(1:i-1))),sz(i))+1;
@@ -588,7 +588,7 @@ if has_m && any(dims_full>1)
     % digs(c,j): element of factor j in column c of the parameters
     digs = mod(floor((0:nc-1)'./stc),dims_full);
     [~,~,nZ] = Zdims(Kop.Z.in);
-    sz = size(Kop.params,1:N);      sb = cell(1,N);
+    sz = size_dims(Kop.params,1:N);      sb = cell(1,N);
     for lin=1:numel(Kop.params)
         [sb{:}] = ind2sub([sz,1],lin);
         % Variable that each factor is equal to, in each spatial variable

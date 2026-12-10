@@ -119,7 +119,7 @@ for i=1:m
 
     % Loop over the derivatives with nonzero weight, k(j) the order in svars{j}
     for idx=find(A(:))'
-        sz = [size(A,1:N),1,1]; % ind2sub needs at least two dimensions
+        sz = [size_dims(A,1:N),1,1]; % ind2sub needs at least two dimensions
         k = cell(1,numel(sz));
         [k{:}] = ind2sub(sz,idx);
         k = [k{1:N}] - 1;

@@ -473,7 +473,7 @@ if isfield(opts,'psatz')
         if isscalar(zvidx) && isvector(ps)
             ps = ps(:);
         end
-        qz = size(ps,1:numel(zvidx))-1;
+        qz = size_dims(ps,1:numel(zvidx))-1;
     elseif isscalar(ps)
         qz(:) = ps;
     elseif numel(ps)==numel(zvidx)

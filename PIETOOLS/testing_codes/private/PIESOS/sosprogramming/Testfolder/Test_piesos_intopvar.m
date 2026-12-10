@@ -58,6 +58,8 @@ function Test_piesos_intopvar()
 % authorship, and a brief description of modifications
 %
 % DJ (CC), 10/15/2026: Initial coding;
+% DJ (CC), 12/09/2026: size_dims instead of size for a range of
+%   dimensions that can be empty (size errors on it before R2023a);
 
 % NOTES
 % - intop.params are sparse coefficients, not kernels: kernels are read
@@ -469,7 +471,8 @@ if nargin<4
 end
 N = numel(K.vars.in);
 [dnames,~] = names_of(K);
-sz = [size(K.params,1:N),1];
+% sz = [size(K.params,1:N),1];                                              % DJ (CC), 12/09/2026 (was)
+sz = [size_dims(K.params,1:N),1];                                           % DJ (CC), 12/09/2026
 idx = cell(1,numel(sz));
 for k=1:numel(K.params)
     [idx{:}] = ind2sub(sz,k);

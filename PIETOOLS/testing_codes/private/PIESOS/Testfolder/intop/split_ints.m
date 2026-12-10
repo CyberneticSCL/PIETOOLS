@@ -28,6 +28,8 @@ function [intmat,params] = split_ints(intrvals,params,opts)
 %               the same integral as the input;
 
 % DJ (CC), 10/15/2026: Initial coding;
+% DJ (CC), 12/09/2026: size_dims instead of size for a range of
+%   dimensions that can be empty (size errors on it before R2023a);
 
 intmat = intrvals;
 int_order = intmat2int_order(intmat);
@@ -36,7 +38,8 @@ N = numel(intmat);
 % full_idcs{k}: index range along direction k when slicing params in another
 % direction's pass; updated at the end of each outer iteration, since the
 % split grows direction i
-sz_params = [size(params,1:N),1];
+% sz_params = [size(params,1:N),1];                                         % DJ (CC), 12/09/2026 (was)
+sz_params = [size_dims(params,1:N),1];                                      % DJ (CC), 12/09/2026
 full_idcs = [cellfun(@(a)1:a,num2cell(sz_params),'UniformOutput',false)];
 
 if nargin>=3 && strcmp(opts,'full')

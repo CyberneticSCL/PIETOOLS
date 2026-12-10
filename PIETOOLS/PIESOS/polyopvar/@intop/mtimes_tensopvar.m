@@ -135,7 +135,7 @@ varnames_Z_full = struct('in',{hcat_cellstr(varnames_B.out)},'out',{cell(1,0)});
 % order as [vars_S2, vars_S3]
 intmat_A = Aop.intmat;
 Aparams = permute(Aop.params,[idcs_S2,idcs_S3_out(:)',M+1,M+2]);
-sz_Aparams = size(Aparams,1:N1+N2+N3);
+sz_Aparams = size_dims(Aparams,1:N1+N2+N3);
 full_idcsA = cellfun(@(a) 1:a,num2cell(sz_Aparams),'UniformOutput',false);
 
 % Get intervals of integration and associated parameters defining Bop,
@@ -659,7 +659,7 @@ for j=1:nfctrs
         vars_ij_S3_pp = ops{i,j}.vars_S3;                       
         [~,~,idcs_S3_pp] = intersect(vars_ij_S3_pp,vars.S3,'stable');   
         params_tmp_pp = ops{i,j}.params;                             
-        sz_params_pp = size(params_tmp_pp,1:numel(idcs_S3_pp));       
+        sz_params_pp = size_dims(params_tmp_pp,1:numel(idcs_S3_pp));       
         sz_full_pp = ones(1,max(N3,1));                             
         sz_full_pp(idcs_S3_pp) = sz_params_pp;                   
         params_tmp_pp = reshape(params_tmp_pp,[sz_full_pp,1]); 
@@ -753,7 +753,7 @@ for i=1:ntrms
 
             % Reshape the parameters into a cell of expected dimensions
             params_tmp = ops{i,j}.params;
-            sz_params = size(params_tmp,1:numel(idcs_S3));
+            sz_params = size_dims(params_tmp,1:numel(idcs_S3));
             sz_full = ones(1,max(N3,1));
             sz_full(idcs_S3) = sz_params;
             
@@ -778,7 +778,7 @@ for i=1:ntrms
                 % Check which parameters are nonzero along direction k in 
                 % EVERY term
                 rtn_idcs = ~all(is_zero_shared_j,[setdiff(1:N3,k),N3+1]);
-                sz_param = size(params_ij.C,1:N3);
+                sz_param = size_dims(params_ij.C,1:N3);
                 params_ij.C = params_ij.C(rtn_idcs & true([sz_param,1]));
                 sz_param(k) = nnz(rtn_idcs);
                 params_ij.C = reshape(params_ij.C,[sz_param,1]);

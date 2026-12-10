@@ -204,12 +204,13 @@ sgtitle('PDE state $\mathbf{x}(t,s)$ at various times','Interpreter','latex','Fo
 ax1 = subplot(1,2,1);       ax1.TickLabelInterpreter = 'latex';
 box on
 title('Open-loop','Interpreter','latex','FontSize',13);
-legend('Interpreter','latex','Location','northwest','FontSize',10.5,'Direction','reverse');
+% Latest line first: the children of the axes, newest first
+legend(ax1.Children,'Interpreter','latex','Location','northwest','FontSize',10.5);
 xlabel('$s$','FontSize',15,'Interpreter','latex');  ylabel('$\mathbf{x}_{ol}$','FontSize',15,'Interpreter','latex');
 ax2 = subplot(1,2,2);       ax2.TickLabelInterpreter = 'latex';
 box on
 title('Closed-loop','Interpreter','latex','FontSize',13);
-legend('Interpreter','latex','Location','northwest','FontSize',10.5,'Direction','reverse');
+legend(ax2.Children,'Interpreter','latex','Location','northwest','FontSize',10.5);
 xlabel('$s$','FontSize',15,'Interpreter','latex');    ylabel('$\mathbf{x}_{cl}$','FontSize',15,'Interpreter','latex');
 
 % % Plot the regulated output versus time

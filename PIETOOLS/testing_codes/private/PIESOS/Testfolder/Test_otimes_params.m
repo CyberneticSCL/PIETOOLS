@@ -9,6 +9,8 @@
 % pass/fail check is made.
 %
 % DJ (CC), 10/15/2026: Initial coding;
+% DJ (CC), 12/09/2026: size_dims instead of size for a range of
+%   dimensions that can be empty (size errors on it before R2023a);
 
 % Declare the type of product to compute
 otype = [1,2];
@@ -142,12 +144,14 @@ if otype(2)==2
         Cv = 0;
         Cv_true = 0;
         K = ndims(A);
-        szB = size(B,1:K);
+%       szB = size(B,1:K);                                                  % DJ (CC), 12/09/2026 (was)
+        szB = size_dims(B,1:K);                                             % DJ (CC), 12/09/2026
         for k=1:numel(vC)
             % Determine which parameters in A and B correspond to parameter
             % k in C
             idcsC = cell(1,K);
-            [idcsC{:}] = ind2sub(size(C,1:K),k);
+%           [idcsC{:}] = ind2sub(size(C,1:K),k);                            % DJ (CC), 12/09/2026 (was)
+            [idcsC{:}] = ind2sub(size_dims(C,1:K),k);                       % DJ (CC), 12/09/2026
             idcsC = cell2mat(idcsC);
             idcsA = ceil(idcsC./szB);
             idcsB = idcsC - (idcsA-1).*szB;

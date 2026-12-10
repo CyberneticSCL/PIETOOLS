@@ -11,6 +11,8 @@
 % Kronecker basis).
 %
 % DJ (CC), 10/15/2026: Initial coding;
+% DJ (CC), 12/09/2026: size_dims instead of size for a range of
+%   dimensions that can be empty (size errors on it before R2023a);
 
 tol = 1e-8;
 
@@ -38,7 +40,8 @@ for trial = 1:10
     dom_shuffled = Aop.dom.in(perm,:);
     intmat_shuffled = Aop.intmat(perm);
     Akernels = kernels(Aop);
-    params_shuffled = permute(reshape(Akernels,[size(Aop.params,1:N),1]),[perm,N+1]);
+%   params_shuffled = permute(reshape(Akernels,[size(Aop.params,1:N),1]),[perm,N+1]);  % DJ (CC), 12/09/2026 (was)
+    params_shuffled = permute(reshape(Akernels,[size_dims(Aop.params,1:N),1]),[perm,N+1]);  % DJ (CC), 12/09/2026
 
     Bop = intop(params_shuffled,intmat_shuffled,vars_shuffled,dom_shuffled);
 
@@ -63,7 +66,8 @@ for trial = 1:10
         jb = ceil(jj/nZ);   zz = jj-(jb-1)*nZ;
         coeffs_shuffled{k} = sparse(ii,(jb-1)*nZ+znew(zz),vv,size(Aop.params{k},1),size(Aop.params{k},2));
     end
-    coeffs_shuffled = permute(reshape(coeffs_shuffled,[size(Aop.params,1:N),1]),[perm,N+1]);
+%   coeffs_shuffled = permute(reshape(coeffs_shuffled,[size(Aop.params,1:N),1]),[perm,N+1]);  % DJ (CC), 12/09/2026 (was)
+    coeffs_shuffled = permute(reshape(coeffs_shuffled,[size_dims(Aop.params,1:N),1]),[perm,N+1]);  % DJ (CC), 12/09/2026
     Bop_c = intop(coeffs_shuffled,intmat_shuffled,vars_shuffled,dom_shuffled,Aop.Z.in(perm),Aop.Zd);
 
     % Bop.params is not compared with isequal: isequal of matrix-valued polynomials is

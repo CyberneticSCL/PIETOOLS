@@ -129,8 +129,8 @@ if N==0
 end
 orderA = zeros(1,N+1);   orderA(idcs1) = 1:NA;   orderA(orderA==0) = (NA+1):(N+1);
 orderB = zeros(1,N+1);   orderB(idcs2) = 1:NB;   orderB(orderB==0) = (NB+1):(N+1);
-paramsA = permute(reshape(paramsA,[size(paramsA,1:NA),ones(1,N+1-NA)]),orderA);
-paramsB = permute(reshape(paramsB,[size(paramsB,1:NB),ones(1,N+1-NB)]),orderB);
+paramsA = permute(reshape(paramsA,[size_dims(paramsA,1:NA),ones(1,N+1-NA)]),orderA);
+paramsB = permute(reshape(paramsB,[size_dims(paramsB,1:NB),ones(1,N+1-NB)]),orderB);
 
 % Update variables in B to match full variable list
 intmatA = repmat({zeros(1,0)},1,N+1);      intmatA(idcs1) = A.intmat;           

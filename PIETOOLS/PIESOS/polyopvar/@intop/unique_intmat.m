@@ -47,7 +47,7 @@ end
 params = Kop.params;
 intmat = Kop.intmat;
 N = numel(Kop.intmat);
-sz_K = size(params,1:N);
+sz_K = size_dims(params,1:N);
 full_idcs = cellfun(@(a) 1:a,num2cell(sz_K),'UniformOutput',false);
 for i=1:N
     % Determine unique intervals of integration

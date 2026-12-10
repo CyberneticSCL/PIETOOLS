@@ -32,6 +32,8 @@ function Test_intop_combine_terms()
 %   Test_intop_combine_terms_idempotent,
 %   Test_intop_combine_terms_ND_random, Test_intop_combine_terms_sum_blocks
 %   into this test, as cases;
+% DJ (CC), 12/09/2026: size_dims instead of size for a range of
+%   dimensions that can be empty (size errors on it before R2023a);
 
 cases = {@case_basic, @case_2D_twisted, @case_canonical, @case_idempotent, @case_ND_random, @case_sum_blocks};
 nfail = 0;
@@ -462,7 +464,8 @@ function case_canonical()
             for lin=1:numel(kk)
                 kc = cleanpoly(kk{lin},1e-12);      % a zero kernel keeps the names of its variables
                 sb = cell(1,N);
-                [sb{:}] = ind2sub([size(K1.params,1:N),1],lin);
+%               [sb{:}] = ind2sub([size(K1.params,1:N),1],lin);             % DJ (CC), 12/09/2026 (was)
+                [sb{:}] = ind2sub([size_dims(K1.params,1:N),1],lin);        % DJ (CC), 12/09/2026
                 for i=1:N
                     row = K1.intmat{i}(sb{i},:);
                     is_dlt = row(1:2:end)==row(2:2:end);

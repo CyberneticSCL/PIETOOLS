@@ -172,7 +172,7 @@ if ~isempty(sz1) && (mod(sz1(1),nd+1)~=0 || mod(sz1(2),nZ)~=0)
 end
 
 % Check that the domains of integration are properly specified
-nterms = size(Kop.params,1:N);
+nterms = size_dims(Kop.params,1:N);
 for i=1:N
     intmat_i = Kop.intmat{i};
     if all(size(intmat_i)==[1,0])

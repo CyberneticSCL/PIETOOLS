@@ -207,7 +207,7 @@ end
 % coefficients
 % Sparse: Cres has a row per decision variable
 Cres = sparse(m*(nd+1),nF*p);
-sz_params = [size(Kop.params,1:N),1];
+sz_params = [size_dims(Kop.params,1:N),1];
 Cres = apply_regions(Cres,T,dimsT,1,cell(1,0),Kop,A,sz_params,nmons,nZ,n,p,nF);
 
 % Declare the result
