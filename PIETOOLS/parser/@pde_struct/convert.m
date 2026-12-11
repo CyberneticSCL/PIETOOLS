@@ -10,8 +10,9 @@ function PIE = convert(PDE,out_type)
 %               convert PDEs to PIEs.
 %               Alternatively, 'char' or cell of 'char' objects with the
 %               flags 'silent' (suppress the display), 'nonlinear' (return
-%               an 'npie_struct' also for a linear PDE) and/or 'Top'
-%               (return only the operators T, Tw, Tu, K and the spaces);
+%               an 'npie_struct' also for a linear PDE) and/or 'rescale'
+%               or 'normalize' (pose the PIE on [-1,1] in every spatial
+%               variable);
 %
 % OUTPUT:
 % - PIE:        A pie_struct object (or an npie_struct object, if the PDE
@@ -33,6 +34,11 @@ function PIE = convert(PDE,out_type)
 %   direction as its order. A condition reducing to 0=0, such as
 %   x(0)==x(0), is an error: states free along a direction are not
 %   supported.
+% - With 'rescale' or 'normalize', each spatial variable s on [a,b] is
+%   replaced by (a+b)/2+(b-a)/2*s, with s on [-1,1], in every component
+%   and operator of the PIE. Derivatives in the fundamental state remain
+%   those along the original variable. Stability is unchanged; an L2-gain
+%   with a distributed input or output is not.
 %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -65,21 +71,11 @@ function PIE = convert(PDE,out_type)
 % Call combines 1D-2D converter, DJ - 10/17/2024
 % Display successful connversion message DB -12/22/24
 % DJ, 06/01/2025: Move pre-processing of PDE to "convert_PIETOOLS_PDE";
-% DJ, 11/02/2026: Accept the flags 'silent', 'nonlinear', 'Top' of
-%                   "convert_PIETOOLS_PDE" as second input;
-% DJ, 11/11/2026: Convert a PDE without dynamics (a BVP) to a PIE with
-%                   only T and K operators, using "convert_PIETOOLS_BVP";
-% DJ, 11/12/2026: Give an error for a PDE without dynamics that has static
-%                   constraints;
-% DJ (CC), 11/13/2026: Error for states sharing a moment, as in
-%                   convert_PIETOOLS_PDE, and for delays in a PDE without
-%                   dynamics; shorter error messages;
-% MMP, 11/19/2026: Release comment pass (comment-only).
-% DJ, 11/20/2026: Allow static constraints in a BVP (rows of K); set
-%                   pie2pde.X, T, Tw, Tu; print a heading and summary;
-% DJ, 11/25/2026: Order the components of xf of a BVP by their number of
-%                   variables, as for a PDE with dynamics;
-% DJ, 12/05/2026: Support 'nonlinear' flag for BVPs;
+% DJ, DB, MMP, 12/10/2026: Changes since PIETOOLS 2025: the second argument
+%   may also be the flags 'silent' (no messages), 'nonlinear' (return an
+%   'npie_struct') and 'rescale' or 'normalize' (pose the PIE on [-1,1]); a
+%   PDE without dynamics (a BVP) gives a 'pie_struct' with only T, Tw, Tu
+%   and K, Kw, Ku; help and comments revised.
 
 % We support only PDE to PIE conversion. The second argument is 'pie', or
 % flags of the converter, with the 'pie' left out.
@@ -87,9 +83,9 @@ if nargin<2
     out_type = {};
 end
 flag = cellstr(out_type);
-if ~all(ismember(flag,{'pie','silent','nonlinear','Top','return_Top'}))     % DJ, 11/02/2026
+if ~all(ismember(flag,{'pie','silent','nonlinear','rescale','normalize'}))  % DJ, DB, MMP, 12/10/2026
     error(['Only conversion from PDE to PIE is supported. The second argument must be ''pie'', ',...
-        'or flags of convert_PIETOOLS_PDE (''silent'', ''nonlinear'', ''Top''), or be omitted.'])
+        'or the flags ''silent'', ''nonlinear'', ''rescale'' or ''normalize'', or be omitted.'])
 end
 flag = flag(~strcmp(flag,'pie'));
 
@@ -107,15 +103,24 @@ if is_BVP
     % Convert BVP to PIE
     PIE = BVP2pie_struct(PDE,ismember('silent',flag));
     if ismember('nonlinear',flag)
-        PIE = pie2npie_struct(PIE);                                         % DJ, 12/05/2026
+        PIE = pie2npie_struct(PIE);                                         % DJ, DB, MMP, 12/10/2026
     end
 else
     % Convert PDE to PIE
     PIE = convert_PIETOOLS_PDE(PDE,flag);
 end
 
+% Pose the PIE on [-1,1] in each variable, substituting s = offset+scale*s,
+% and list the substitutions unless 'silent' (the summary of the
+% fundamental state above is in the original variables)
+if any(ismember({'rescale','normalize'},flag)) && ismember('silent',flag)
+    PIE = rescalePIE(PIE,[-1,1]);                                           % DJ, DB, MMP, 12/10/2026
+elseif any(ismember({'rescale','normalize'},flag))
+    PIE = rescalePIE(PIE,[-1,1],'verbose');                                 % DJ, DB, MMP, 12/10/2026
+end
+
 % DB 12/22/24
-if ~ismember('silent',flag)                                                 % DJ, 11/02/2026
+if ~ismember('silent',flag)                                                 % DJ, DB, MMP, 12/10/2026
     fprintf('\n --- Conversion to PIE was successful --- \n');
 end
 end
@@ -162,13 +167,13 @@ if any(Dmap.x.idx==0)
 end
 % Static constraints are rows of K, not outputs of the PDE in space_pde
 PDE = static_constraints(PDE,'drop');
-if any(Dmap.x.idx==0)                                                       % DJ (CC), 11/13/2026
+if any(Dmap.x.idx==0)                                                       % DJ, DB, MMP, 12/10/2026
     error("convert_PIETOOLS_PDE:blocks","Rank-deficient (e.g. periodic) boundary conditions that couple states in a shared moment are not supported.")
 end
 % List the components of xf by their number of variables, ascending (ODE
 % states first), stable within each group, as for a PDE with dynamics. The
 % columns of T and K, and the rows of the map to xf, are permuted.
-[~,perm] = sort(sum(info.space.x.depmat,2)','ascend');                      % DJ, 11/25/2026
+[~,perm] = sort(sum(info.space.x.depmat,2)','ascend');                      % DJ, DB, MMP, 12/10/2026
 if ~isequal(perm,1:numel(perm))
     Tops.x = opvar(Tops.x.C(:,perm));
     if size(Kops.x,1)>0

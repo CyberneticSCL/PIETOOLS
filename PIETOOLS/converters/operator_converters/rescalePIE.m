@@ -1,4 +1,4 @@
-function [PIE,var_map] = rescalePIE(PIE,dom_new)
+function [PIE,var_map] = rescalePIE(PIE,dom_new,flag)
 % [PIE_NEW,VAR_MAP] = RESCALEPIE(PIE,DOM_NEW) poses the PIE on the box
 % DOM_NEW, by the change of variables s_k = offset_k + scale_k*sbar_k
 % (get_var_map) that maps DOM_NEW onto PIE.dom. Every function x of the
@@ -13,6 +13,8 @@ function [PIE,var_map] = rescalePIE(PIE,dom_new)
 % same finite-dimensional inputs and outputs. V maps a product of
 % functions to the product of their images, so that the polynomial
 % operators of a nonlinear PIE map in the same way.
+% RESCALEPIE(PIE,DOM_NEW,'verbose'), or RESCALEPIE(PIE,'verbose') on
+% [-1,1], also prints the substitutions.
 %
 % INPUT
 % - PIE:        'pie_struct' or 'npie_struct' object;
@@ -20,7 +22,13 @@ function [PIE,var_map] = rescalePIE(PIE,dom_new)
 %               the variable PIE.space.vars{k}, or 1 x 2 array, the
 %               interval of every variable (see get_var_map). The lower
 %               limit of the current interval maps to c and the upper to
-%               d, so that d<c reverses the variable. Defaults to [-1,1];
+%               d, so that d<c reverses the variable. Defaults to [-1,1],
+%               also when empty;
+% - flag:       (optional) char or cellstr of options. With 'verbose', the
+%               substitution s_k --> offset_k + scale_k*s_k and the new
+%               interval of each rescaled variable are printed. May also be
+%               the second input, with DOM_NEW then [-1,1]. Defaults to
+%               none (nothing printed);
 %
 % OUTPUT
 % - PIE_NEW:    object of the class of PIE, on DOM_NEW: its operators,
@@ -78,8 +86,19 @@ function [PIE,var_map] = rescalePIE(PIE,dom_new)
 if ~isa(PIE,'pie_struct') && ~isa(PIE,'npie_struct')
     error("The PIE must be a 'pie_struct' or 'npie_struct' object.")
 end
-if nargin<2
+if nargin==2 && (ischar(dom_new) || isstring(dom_new) || iscell(dom_new))
+    % RESCALEPIE(PIE,FLAG): options, on the default domain
+    flag = dom_new;
     dom_new = [-1,1];
+elseif nargin<2
+    dom_new = [-1,1];
+end
+if ~exist('flag','var') || isempty(flag)
+    flag = {};
+end
+flag = cellstr(flag);
+if ~all(ismember(flag,{'verbose'}))
+    error("The only option supported is 'verbose'.")
 end
 if ~PIE.is_initialized
     PIE = initialize(PIE);
@@ -144,6 +163,38 @@ if size(dom_pde,1)==numel(vars_pde)
     PIE.space_pde.dom = dom_pde;
 end
 PIE = initialize(PIE);
+
+
+% % % List the substitution s_k --> offset_k + scale_k*s_k, and the new
+% % % interval, of each rescaled variable, in aligned columns
+if ismember('verbose',flag)
+    idcs_mapped = find(var_map.offset~=0 | var_map.scale~=1)';
+    names = cellfun(@varname2display,vnames(idcs_mapped),'UniformOutput',false);
+    subs = cell(size(names));
+    sgn = {' + ',' - '};
+    for j=1:numel(idcs_mapped)
+        k = idcs_mapped(j);
+        % Leave out an offset 0 and a factor 1; a negative scale (reversed
+        % variable) as a minus sign
+        subs{j} = names{j};
+        if abs(var_map.scale(k))~=1
+            subs{j} = [num2str(abs(var_map.scale(k))),'*',subs{j}];
+        end
+        if var_map.offset(k)~=0
+            subs{j} = [num2str(var_map.offset(k)),sgn{1+(var_map.scale(k)<0)},subs{j}];
+        elseif var_map.scale(k)<0
+            subs{j} = ['-',subs{j}];
+        end
+        subs{j} = [subs{j},','];
+    end
+    fprintf('\nThe following spatial variables have been rescaled to exist on a new domain, substituting in the PIE:\n');
+    len_name = max(cellfun(@numel,names));      len_sub = max(cellfun(@numel,subs));
+    for j=1:numel(idcs_mapped)
+        k = idcs_mapped(j);
+        fprintf('  %-*s  -->  %-*s  %s \x2208 [%s,%s]\n',len_name,names{j},len_sub,subs{j},...
+                names{j},num2str(dom_new(k,1)),num2str(dom_new(k,2)));
+    end
+end
 
 end
 % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % %

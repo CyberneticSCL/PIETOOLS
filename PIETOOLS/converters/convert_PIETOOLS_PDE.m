@@ -15,9 +15,8 @@ function PIE = convert_PIETOOLS_PDE(PDE,comp_order,flag)
 %           converters;
 % - flag:   (optional) char or cellstr, with 'silent' to suppress the
 %           summary of how the PIE relates to the PDE (and the warning
-%           for more BCs than the states require), 'Top' to stop
-%           after computing T, Tw, Tu and K, and/or 'nonlinear' to return
-%           an 'npie_struct' also for a linear PDE. For
+%           for more BCs than the states require), and/or 'nonlinear' to
+%           return an 'npie_struct' also for a linear PDE. For
 %           compatibility, FLAG may be the third input, after an empty
 %           (not supported) argument comp_order;
 %
@@ -31,8 +30,7 @@ function PIE = convert_PIETOOLS_PDE(PDE,comp_order,flag)
 %           fundamental inputs of that solution. The fields space,
 %           space_pde, pde2pie and pie2pde describe the function spaces of
 %           the PIE and PDE, how xf, wf and uf are derived from the PDE,
-%           and how the PDE components are obtained from the PIE. With
-%           'Top', PIE only has the fields space, T, Tw, Tu and K;
+%           and how the PDE components are obtained from the PIE;
 %
 % NOTES
 % - Each PDE state has one main block of xf, its highest derivative in
@@ -84,20 +82,15 @@ function PIE = convert_PIETOOLS_PDE(PDE,comp_order,flag)
 % authorship, and a brief description of modifications
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
-% DJ, 11/02/2026: Initial coding (ND version);
-% DJ, 11/06/2026: Display PIE states and inputs with a hat in the summary;
-% DJ, 11/06/2026: Get the names of components and variables in the summary
-%                   from 'varname2display';
-% DJ, 11/08/2026: Drop the zero maps of the inputs by info.input_maps;
-% DJ, 11/11/2026: Rename solve_PIETOOLS_BVP to convert_PIETOOLS_BVP;
-% DJ (CC), 11/13/2026: Constraints and hotd for an 'npie_struct'; summary
-%                   from space, space_pde, pde2pie; Iw, Iu from info; warn
-%                   for surplus BCs; inline permute_cols; shorter errors;
-% DJ, 11/15/2026: Bugfix in case row of f, gz or gy has no terms;
-% DB, 11/18/2026: Move print_convert_summary to its own file;
-% MMP, 11/19/2026: Release comment pass (comment-only).
-% DJ, 11/20/2026: Take all constraints (K, Kw, Ku) from
-%                   convert_PIETOOLS_BVP; new pie2pde fields;
+% Initial coding DJ - 08/09/2022
+% DJ, DB, MMP, 12/10/2026: Changes since PIETOOLS 2025: one converter for
+%   any number of spatial variables; a linear PDE gives a 'pie_struct' with
+%   'opvar' operators, a nonlinear PDE (or the flag 'nonlinear') an
+%   'npie_struct' with 'tensopmat' operators; support rank-deficient (e.g.
+%   periodic) boundary conditions, augmenting the state and adding 
+%   algebraic constraints K*xf + Kw*wf + Ku*uf = 0 to the PIE; space, 
+%   space_pde, pde2pie and pie2pde relate the PIE  to the PDE; comp_order 
+%   and the flag 'Top' are no longer supported; help and comments revised.
 
 % % % Pass PDEs in the legacy formats to the legacy converters, and
 % % % convert other structures to pde_struct
@@ -123,7 +116,6 @@ elseif nargin==3 && ~isempty(comp_order)
 end
 flag = cellstr(flag);
 suppress_summary = ismember('silent',flag);
-return_Top = ismember('Top',flag) || ismember('return_Top',flag);
 % Flag 'nonlinear': return an 'npie_struct' also for a linear PDE
 force_nonlinear = ismember('nonlinear',flag);
 if ~isa(PDE,'pde_struct')
@@ -132,12 +124,13 @@ end
 if ~PDE.is_initialized
     PDE = initialize(PDE,true);
 end
-% DB 11/07/2026: outputs flagged as static constraints 0=E(s)
-% are not outputs of the PIE; their operator is added to K.
-if ~isempty(PDE.constraint_ID)                                              % DJ, 11/20/2026
+% Outputs flagged as static constraints 0=E(s) are not outputs of the PIE;
+% their operator is added to K. They must be linear in the state, without
+% inputs.
+if ~isempty(PDE.constraint_ID)                                              % DJ, DB, MMP, 12/10/2026
     z_IDs = cellfun(@(zi) zi.ID,PDE.z);
     is_con = ismember(z_IDs(:),PDE.constraint_ID(:));
-    if any(cellfun(@(zi) any(cellfun(@numel,zi.term)>1),PDE.z(is_con)))    % DJ (CC), 11/13/2026
+    if any(cellfun(@(zi) any(cellfun(@numel,zi.term)>1),PDE.z(is_con)))     % DJ, DB, MMP, 12/10/2026
         error("convert_PIETOOLS_PDE:nonlinearConstraint","Static constraints 0=F(s) must be linear in the state.")
     elseif any(cellfun(@(zi) any(cellfun(@(tm) any(isfield(tm,{'w','u'})),zi.term)),PDE.z(is_con)))
         error("Constraints 0=F(s) cannot involve the inputs w or u.")
@@ -172,7 +165,7 @@ has_hotd = any(tdiff_pde>1);
 is_nonlinear = PDE.is_nonlinear || force_nonlinear;
 % Algebraic states are not supported in a nonlinear PIE, nor with higher-
 % order temporal derivatives
-if ~isempty(x_noeq) && ~return_Top && (has_hotd || is_nonlinear)
+if ~isempty(x_noeq) && (has_hotd || is_nonlinear)                           % DJ, DB, MMP, 12/10/2026
     error("convert_PIETOOLS_PDE:algebraicStates","States without dynamics are not yet supported in a nonlinear PIE, nor with higher-order temporal derivatives.")
 end
 N = size(PDE.vars,1);
@@ -212,12 +205,9 @@ if is_nonlinear
 end
 % The derivatives of the states needed are those in the terms of the PDE
 diffs = 'terms';
-if return_Top
-    diffs = [];
-end
-[Tops,Kops,Dmap,info] = convert_PIETOOLS_BVP(PDE,diffs,opts);               % DJ, 11/11/2026
+[Tops,Kops,Dmap,info] = convert_PIETOOLS_BVP(PDE,diffs,opts);               % DJ, DB, MMP, 12/10/2026
 % The static constraints are rows of Kops.x, not outputs of the PIE
-PDE = static_constraints(PDE,'drop');                                       % DJ, 11/20/2026
+PDE = static_constraints(PDE,'drop');                                       % DJ, DB, MMP, 12/10/2026
 PDE0 = static_constraints(PDE0,'drop');
 if info.surplus && ~suppress_summary
     fprintf('\n Warning: There are more boundary conditions than the orders of the states require; the PDE may be overdetermined.\n')
@@ -249,17 +239,13 @@ if ~isequal(perm,1:nblocks)
             info.space.x.(fn{1}) = info.space.x.(fn{1})(perm,:);
         end
     end
-    % The block columns of the operators on xf: Tops.x is one operator
-    % for 'Top', and a cell of operators for each state otherwise
+    % The block columns of the operators on xf: Tops.x is a cell of
+    % operators for each state
     perm_cols = @(B) B(:,perm);
     permute_op = @(P) cell2op(perm_cols(get_blocks(P)));
-    if return_Top
-        Tops.x = permute_op(Tops.x);
-    else
-        for k=1:nx
-            for l=find(~cellfun(@isempty,Tops.x{k}(:)))'
-                Tops.x{k}{l} = permute_op(Tops.x{k}{l});
-            end
+    for k=1:nx                                                              % DJ, DB, MMP, 12/10/2026
+        for l=find(~cellfun(@isempty,Tops.x{k}(:)))'
+            Tops.x{k}{l} = permute_op(Tops.x{k}{l});
         end
     end
     if size(Kops.x,1)>0
@@ -278,7 +264,7 @@ for k=1:nx
 end
 is_aux = true(nblocks,1);     is_aux(main_idcs) = false;
 % The rows of T and A: the blocks of the states with dynamics
-dyn_rows = find(~isnan(tdiff_pde(x_idcs(:))))';                             % DJ, 11/20/2026
+dyn_rows = find(~isnan(tdiff_pde(x_idcs(:))))';                             % DJ, DB, MMP, 12/10/2026
 F_blocks = get_blocks(Dmap.x.C);
 F_blocks = F_blocks(perm,:);
 F_cell =arrayfun(@(b) F_blocks{b,x_idcs(b)},1:nblocks,'UniformOutput',false);
@@ -292,21 +278,17 @@ op_blocks = struct('T',struct('x',[],'w',[],'u',[]),'x',struct('x',[],'w',[],'u'
            'z',struct('x',[],'w',[],'u',[]),'y',struct('x',[],'w',[],'u',[]));
 poly_struct = struct('x',{cell(nx,1)},'z',{cell(numel(PDE.z),1)},'y',{cell(numel(PDE.y),1)});
 % The map to x_pde (the derivative of order 0), as a row of blocks for each
-% state if the derivatives were computed
+% state
 for obj_type={'x','w','u'}
     % w, u: no maps if there are no inputs in the BCs
-    if ~strcmp(obj_type{1},'x') && ~info.input_maps.(obj_type{1})           % DJ, 11/08/2026
+    if ~strcmp(obj_type{1},'x') && ~info.input_maps.(obj_type{1})           % DJ, DB, MMP, 12/10/2026
         Tops.(obj_type{1}) = [];
     end
     if isempty(Tops.(obj_type{1}))
         continue
     end
-    if return_Top
-        op_blocks.T.(obj_type{1}) = get_blocks(Tops.(obj_type{1}));
-    else
-        T_rows = cellfun(@(c) get_blocks(c{1}),Tops.(obj_type{1}),'UniformOutput',false);
-        op_blocks.T.(obj_type{1}) = vertcat(T_rows{:});
-    end
+    T_rows = cellfun(@(c) get_blocks(c{1}),Tops.(obj_type{1}),'UniformOutput',false);   % DJ, DB, MMP, 12/10/2026
+    op_blocks.T.(obj_type{1}) = vertcat(T_rows{:});
 end
 % The maps to the derivatives, and from wf to the PDE inputs, for the terms
 Tops_term = Tops;
@@ -314,9 +296,6 @@ Tops_term.Iw = info.Iw;     Tops_term.Iu = info.Iu;
 % Sum the terms of each equation: the contributions of the state of a
 % nonlinear PDE in poly_struct (polyopvar), the others as operators
 for obj={'x','z','y'}
-    if return_Top
-        break
-    end
     obj_tab = PDE.([obj{1},'_tab']);
     for obj_type={'x','w','u'}
         op_blocks.(obj{1}).(obj_type{1}) = cell(numel(PDE.(obj{1})),numel(col_spaces.(obj_type{1})));
@@ -417,7 +396,7 @@ for obj={'T','x','z','y'}
             end
         end
         try
-            PIE.(op_names.(obj{1}){xwu_idx}) = cell2op(blocks_new(rows_kept,:));   % DJ, 11/20/2026
+            PIE.(op_names.(obj{1}){xwu_idx}) = cell2op(blocks_new(rows_kept,:));   % DJ, DB, MMP, 12/10/2026
         catch ME
             error("convert_PIETOOLS_PDE:operator","Could not construct the operator %s: %s",op_names.(obj{1}){xwu_idx},ME.message)
         end
@@ -431,9 +410,6 @@ if size(Kops.x,1)>0
         PIE.Kw = Kops.w;    PIE.Ku = Kops.u;
     end
 end
-if return_Top
-    return
-end
 % Polynomials of a nonlinear PIE, with the F-weighted rows for the
 % auxiliary states of f
 if is_nonlinear
@@ -443,7 +419,7 @@ if is_nonlinear
             poly_struct.(obj{1}){i} = constant2polyopvar(zeros(obj_tab(i,2),1));
             % Make sure the row maps to the correct space
             dep_i = logical(obj_tab(i,3:2+N));
-            if any(dep_i)                                                   % DJ, 11/15/2026
+            if any(dep_i)                                                   % DJ, DB, MMP, 12/10/2026
                 poly_struct.(obj{1}){i} = lift_output(poly_struct.(obj{1}){i},...
                     vars_pde(dep_i),PDE.dom(dep_i,:));
             end
@@ -453,7 +429,7 @@ if is_nonlinear
     for b=find(is_aux)'
         % F*f is not supported for f of degree>1: periodic BCs with a
         % nonlinear right-hand side error with a clear message
-        try                                                                 % DJ (CC), 11/02/2026
+        try                                                                 % DJ, DB, MMP, 12/10/2026
             f_rows{b} = tensopmat(F_cell{b})*poly_struct.x{x_idcs(b)};
         catch
             error("convert_PIETOOLS_PDE:nonlinearAux","Rank-deficient (e.g. periodic) boundary conditions of a state with a nonlinear equation are not supported.")
@@ -563,7 +539,7 @@ PIE.pde2pie = pde2pie_s;
 % % % outputs are the same, and the inputs not in the BCs are PIE inputs
 pie2pde_s = PIE.pie2pde;
 % X: from the rows of T to the PDE states (zero rows for algebraic states)
-pie2pde_s.X = op_matrix(spaces_pde(1:nx0),blocks(dyn_rows),dyn_rows==main_idcs(1:nx0),@(k,b) identity_op(spaces_pde(k)));   % DJ, 11/20/2026
+pie2pde_s.X = op_matrix(spaces_pde(1:nx0),blocks(dyn_rows),dyn_rows==main_idcs(1:nx0),@(k,b) identity_op(spaces_pde(k)));   % DJ, DB, MMP, 12/10/2026
 % T, Tw, Tu: from xf, wf, uf to all PDE states; the empty default is kept
 % where zero
 Tnames = struct('x','T','w','Tw','u','Tu');
@@ -613,9 +589,9 @@ if ~suppress_summary
         if isempty(PIE.space.(obj_summary{1}).dims)
             continue
         elseif strcmp(obj_summary{1},'x') && any(is_aux)
-            % DB 11/07/2026: usual summary, where the auxiliary states are
-            % displayed as the operator F applied to x, and a note on
-            % K*xf=0 (tdiff_tab(:,1): the component each one derives from)
+            % Usual summary, where the auxiliary states are displayed as
+            % the operator F applied to x, and a note on K*xf=0
+            % (tdiff_tab(:,1): the component each one derives from)
             aux_idcs = find(is_aux(tdiff_tab(:,1)))';
             print_convert_summary(PIE,'x',aux_idcs,F_cell(tdiff_tab(aux_idcs,1)));
             fprintf('\nThe PIE state must satisfy PIE.K*xf = 0.\n');
