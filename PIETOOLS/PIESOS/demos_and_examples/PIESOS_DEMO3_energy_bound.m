@@ -14,16 +14,6 @@
 %   E(u*) = -||u*||_4^4/2.
 % The bound from the SOS constraint, for which gam is found by bisection,
 % is printed with this exact minimum for r = 12.
-%
-% INPUTS
-% - none: the reaction rate r and the number of bisection steps are set
-%   in the script;
-%
-% OUTPUTS (workspace)
-% - gam_min:    scalar, the largest lower bound gam verified, so that
-%               E(u) >= gam_min for all u;
-% - prog_sol:   'struct', the solved PIESOS program of the last bisection
-%               step.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % PIETOOLS - PIESOS_DEMO3_energy_bound

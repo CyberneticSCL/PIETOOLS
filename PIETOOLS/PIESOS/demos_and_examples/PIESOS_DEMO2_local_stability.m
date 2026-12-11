@@ -20,17 +20,6 @@
 % with dV the derivative of V along solutions to the PDE. By the second
 % condition, dV <= 0 whenever ||u|| <= R, so that solutions starting in the
 % ball of radius rho = R*sqrt(eppos/gam) remain in the ball of radius R.
-%
-% INPUTS
-% - none: the reaction rate r and the radius R are set in the script;
-%
-% OUTPUTS (workspace)
-% - prog_sol:   'struct', the solved PIESOS program;
-% - V, dV:      'polyopvar' objects, the Lyapunov functional and its
-%               derivative, in terms of the decision variables;
-% - gam_sol:    scalar, the minimized bound gam (if solved);
-% A message states whether local stability was verified, and gives the
-% radius rho.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % PIETOOLS - PIESOS_DEMO2_local_stability
