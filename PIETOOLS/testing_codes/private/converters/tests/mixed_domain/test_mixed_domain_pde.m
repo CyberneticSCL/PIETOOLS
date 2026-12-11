@@ -74,6 +74,8 @@ function R = test_mixed_domain_pde(parts,names)
 % MMP, 11/14/2026: KNOWN_LIMITATIONS is empty: since dbf458a2 (Declan) the
 %   converter converts S19 and its PIE passes every check, so a refusal of
 %   S19 is a FAIL again, and the 'ops' layer now checks S19.
+% DJ (CC), 12/10/2026: piesim_spectrum rescales the pie_struct by
+%   rescalePIE, as PIESIM.m does (rescalePIE_2D deleted).
 
 % Layers and systems to run
 if nargin<1 || isempty(parts), parts = {'convert','ops','exact'}; end
@@ -810,8 +812,11 @@ function lam = piesim_spectrum(PDE,opts,uinput)
 [opts,uinput] = PIESIM_options_check({PDE,opts,uinput});
 [PDE,uinput,opts,psize] = PIESIM_input_check(PDE,uinput,opts);
 PIE = convert_PIETOOLS_PDE(PDE,{'pie','silent'});
-if isa(PIE,'pie_struct'), PIE = pie2piesim(PIE); end
-PIE = rescalePIE_2D(PIE,[-1,1;-1,1]);
+% The PIE on [-1,1]^2 as structs of kernels; PIE.dom stays the domain of
+% the PDE, as in PIESIM.m
+dom = PIE.dom;
+PIE = pie2piesim(rescalePIE(PIE,[-1,1]));
+PIE.dom = dom;
 [uinput,psize] = PIESIM_initial_setup(uinput,psize,PIE,opts.type);
 Dop = PIESIM_discretize_all_2D(PIE,uinput,psize);
 lam = max(real(eig(Dop.Atotal)));

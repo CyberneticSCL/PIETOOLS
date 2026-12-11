@@ -11,6 +11,8 @@ function mx_piesim_eig()
 % none; one line per case and N.
 
 % Initial coding MMP, 11/12/2026: diagnosis of D4 (MIXED_DOMAIN_REPORT.md).
+% DJ (CC), 12/10/2026: the pie_struct rescaled by rescalePIE, as PIESIM.m
+%   does (rescalePIE_2D deleted).
 syms st sx sy real
 pvar s1 s2 t
 cases = {};
@@ -53,8 +55,9 @@ function Dop = setup_dop(PDE,opts,uinput)
 [opts,uinput] = PIESIM_options_check({PDE,opts,uinput});
 [PDE,uinput,opts,psize] = PIESIM_input_check(PDE,uinput,opts);
 PIE = convert_PIETOOLS_PDE(PDE,'pie');
-if isa(PIE,'pie_struct'), PIE = pie2piesim(PIE); end
-PIE = rescalePIE_2D(PIE,[-1,1;-1,1]);
+dom = PIE.dom;
+PIE = pie2piesim(rescalePIE(PIE,[-1,1]));
+PIE.dom = dom;
 [uinput,psize] = PIESIM_initial_setup(uinput,psize,PIE,opts.type);
 [Dop,~,~] = PIESIM_discretize_all_2D(PIE,uinput,psize);
 end

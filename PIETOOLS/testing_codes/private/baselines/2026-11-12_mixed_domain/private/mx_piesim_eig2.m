@@ -8,6 +8,8 @@ function mx_piesim_eig2()
 % none; one line per N.
 
 % Initial coding MMP, 11/12/2026: diagnosis of D3 and D4.
+% DJ (CC), 12/10/2026: the pie_struct rescaled by rescalePIE, as PIESIM.m
+%   does (rescalePIE_2D deleted).
 syms sx sy real
 S = mixed_domain_systems('S6_indomain_1d_2d',struct('g',1));
 PDE = initialize(S.PDE);
@@ -18,8 +20,9 @@ for N=[8 16]
         [opts2,uinput2] = PIESIM_options_check({PDE,opts,uinput});
         [PDE2,uinput2,opts2,psize] = PIESIM_input_check(PDE,uinput2,opts2);
         PIE = convert_PIETOOLS_PDE(PDE2,'pie');
-        PIE = pie2piesim(PIE);
-        PIE = rescalePIE_2D(PIE,[-1,1;-1,1]);
+        dom = PIE.dom;
+        PIE = pie2piesim(rescalePIE(PIE,[-1,1]));
+        PIE.dom = dom;
         [uinput2,psize] = PIESIM_initial_setup(uinput2,psize,PIE,opts2.type);
         [Dop,~,~] = PIESIM_discretize_all_2D(PIE,uinput2,psize);
         lam = eig(Dop.Atotal);  [~,o] = sort(real(lam),'descend');  lam = lam(o);

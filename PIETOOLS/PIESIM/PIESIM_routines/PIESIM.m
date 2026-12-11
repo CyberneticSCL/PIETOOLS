@@ -22,8 +22,8 @@
 % Required:
 % 1) varargin(1): data structure of the problem: PDE, DDE or PIE    
 % --- object_type: mandatory input (PDE, DDE, or PIE structure)
-% ----- PIE structure of the problem specifies PI operators, 
-%       {T,Tu,Tw, A, Bi, Ci, Dij} as fields
+% ----- PIE structure of the problem specifies PI operators,
+%       {T,Tu,Tw, A, Bi, Ci, Dij} as fields (a 'pie_struct' object)
 % ----- For any input structure, opts and uinput are
 %       optional fields (defalut values will be used if not provided)
 %
@@ -172,7 +172,8 @@
 %   are no longer an error; a field uinput.weight = k multiplies T, Tu, Tw
 %   by s^k (new local function weightPIE; error with ODE states; maps in
 %   PIE.misc.Tmap, Tumap, Twmap; was uinput.weighted, with T, Tw, B2 and
-%   PIE.misc.T0, Tu, Tw); in 2D the weight is ignored with a warning.
+%   PIE.misc.T0, Tu, Tw); in 2D the weight is ignored with a warning; work
+%   with the updated rescalePIE function.
 
 function [solution, grid]=PIESIM(varargin)
 
@@ -191,6 +192,7 @@ function [solution, grid]=PIESIM(varargin)
         
         % Convert PDE to PIE
         PIE = convert_PIETOOLS_PDE(PDE,'pie');
+        PIE_s = PIE;    % the pie_struct, rescaled below
         % Convert pie_struct to structs of its kernels, as used below       % YP, DJ, MMP, 11/21/2026
         if isa(PIE,'pie_struct'), PIE = pie2piesim(PIE); end                % YP, DJ, MMP, 11/21/2026
 
@@ -201,6 +203,7 @@ function [solution, grid]=PIESIM(varargin)
         DDE = initialize_PIETOOLS_DDE(DDE); % error checking and preprocessing
         DDF = convert_PIETOOLS_DDE(DDE,'ddf');
         PIE = convert_PIETOOLS_DDF(DDF,'pie');
+        PIE_s = PIE;    % the pie_struct, rescaled below
         % Convert pie_struct to structs of its kernels, as used below       % YP, DJ, MMP, 11/21/2026
         if isa(PIE,'pie_struct'), PIE = pie2piesim(PIE); end                % YP, DJ, MMP, 11/21/2026
 
@@ -209,26 +212,32 @@ function [solution, grid]=PIESIM(varargin)
    
     elseif strcmp(opts.type,'PIE')
         PIE=varargin{1};
+        PIE_s = PIE;    % the pie_struct, rescaled below
         % Convert pie_struct to structs of its kernels, as used below       % YP, DJ, MMP, 11/21/2026
         if isa(PIE,'pie_struct'), PIE = pie2piesim(PIE); end                % YP, DJ, MMP, 11/21/2026
         % Check the inputs and define problem size
         [PIE,uinput,opts,psize]=PIESIM_input_check(PIE,uinput,opts);
     end  
     
-    % Rescale all the PIE operators to be in domain [-1,1]^d
-    if (psize.dim==1)
-
-    % Weighted Formulation for cylindrical PDE examples
-    if isfield(uinput, 'weight') 
-        PIE=weightPIE(PIE,uinput.weight);
+    % Rescale all the PIE operators to be in domain [-1,1]^d. PIE.dom stays 
+    % the domain of the PDE, on which uinput is defined (read by 
+    % PIESIM_initial_setup).
+    if ~isa(PIE_s,'pie_struct')
+        error("The PIE must be specified as a 'pie_struct' object.")
     end
-    
-    PIE = rescalePIE(PIE,[-1,1]);
-    else
-          if isfield(uinput, 'weight') 
+    dom = PIE.dom;
+    [PIE_s,var_map] = rescalePIE(PIE_s,[-1,1]);
+    PIE = pie2piesim(PIE_s);
+    PIE.dom = dom;
+
+    % Weighted Formulation for cylindrical PDE examples, in the variable of
+    % the PDE, s = offset + scale*s1
+    if isfield(uinput, 'weight')
+        if (psize.dim==1)
+            PIE=weightPIE(PIE,uinput.weight,var_map);
+        else
             disp('Warning: weighted formulation in 2D is not supported. Weight will be ignored.');
-          end
-    PIE = rescalePIE_2D(PIE,[-1,1;-1,1]);
+        end
     end
    
 %-------------------------------------------------------------------------
@@ -283,15 +292,17 @@ end
 end
 
 % YP, DJ, MMP, 11/21/2026: BEGIN local function weightPIE
-function PIE = weightPIE(PIE,k)
+function PIE = weightPIE(PIE,k,var_map)
 % Multiplies the left-hand side of the PIE equation by s^k and modifies the
 % corresponding T, Tu, Tw and mapping operators.
 % Inputs:
 % 1) PIE - a PIE structure, whose operators T, Tu, Tw are 'struct' objects
 %    of kernels (fields dim, Q2, R.R0, R.R1, R.R2) in the spatial variable
-%    s = s1, with no ODE state (T.dim(1,1) = 0, else an error is thrown)
+%    s1, with no ODE state (T.dim(1,1) = 0, else an error is thrown)
 % 2) k - weight
-% Both inputs are REQUIRED
+% 3) var_map - struct returned by rescalePIE: the variable of the PDE is
+%    s = var_map.offset + var_map.scale*s1
+% All inputs are REQUIRED
 % Outputs: PIE - a PIE with the left-hand side weighted by s^k, such that
 % s^k T dot(x_f) + s^k Tw dot(w) + s^k Tu dot(u) = A x_f + B1 w + B2 u
 % x = Tumap u + Twmap w + Tmap x
@@ -316,17 +327,18 @@ pvar s1;
         % Modify PIE operators that describe dynamics due to the multiplication
         % of the PDE by r^k (k=weight)
 
-        % W*X for W = s1^k I on L2: Q2, R0, R1, R2 of X times s1^k; X must
+        % W*X for W = s^k I on L2: Q2, R0, R1, R2 of X times s^k; X must
         % have no R^n output, since W has no R^n input
+        w = (var_map.offset(1)+var_map.scale(1)*s1)^k;
         for op = {'T','Tu','Tw'}
             X = PIE.(op{1});
             if X.dim(1,1)~=0
                 error("The weight requires a PIE without ODE states.");
             end
-            X.Q2 = s1^k*X.Q2;
-            X.R.R0 = s1^k*X.R.R0;
-            X.R.R1 = s1^k*X.R.R1;
-            X.R.R2 = s1^k*X.R.R2;
+            X.Q2 = w*X.Q2;
+            X.R.R0 = w*X.R.R0;
+            X.R.R1 = w*X.R.R1;
+            X.R.R2 = w*X.R.R2;
             PIE.(op{1}) = X;
         end
 end
