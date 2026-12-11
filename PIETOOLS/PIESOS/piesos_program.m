@@ -51,6 +51,17 @@ function prog = piesos_program(vartab,decvartab)
 if ~isa(vartab,'polyopvar')
     error("Distributed polynomial variables must be specified as 'polyopvar' object.")
 end
+% Warn if a variable exists outside [-1,1]: the monomials s^d of the
+% operators then span many orders of magnitude, so the SDP is poorly
+% conditioned.
+vnames = [vartab.vars.in,vartab.vars.out];
+dom = [vartab.dom.in; vartab.dom.out];
+is_big = any(abs(dom)>1,2)';
+if any(is_big)
+    warning('piesos_program:domainNotNormalized',['The domain of the spatial variable(s) %s has an endpoint outside [-1,1]. ',...
+        'Normalizing the domain to [-1,1] is recommended, to improve the numerical conditioning of the program. ',...
+        'Use ''rescalePIE'' to normalize a PIE, or ''scale_op'' to normalize individual operators.'],strjoin(unique(vnames(is_big),'stable'),', '));
+end
 % Initialize a program structure in the spatial and decision variables
 pvartab = polynomial(unique([vartab.vars.in,vartab.vars.out]));
 if nargin==1

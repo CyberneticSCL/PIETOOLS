@@ -72,28 +72,29 @@ function prog = lpiprogram(varargin)
 % Initial coding DJ - 10/13/2024
 % DJ, 11/30/2024: Introduce separate input for dummy variables;
 % DJ, 01/23/2025: Allow dummy variables to be specified as empty array;
-% MMP, DJ, 11/21/2026: Changes since PIETOOLS 2025: optional last input
+% MMP, DJ, 12/10/2026: Changes since PIETOOLS 2025: optional last input
 %   SETTINGS (a settings structure or a tier name, default 'light'), stored
 %   in prog.settings, the other inputs declared by the new local function
 %   declare_program; any number of spatial variables, also none; variable
 %   names as cellstr accepted; each dummy variable is checked to be a
-%   polynomial variable; help and comments revised.
+%   polynomial variable; a warning if a domain endpoint is outside [-1,1];
+%   help and comments revised.
 
-% % % SETTINGS: a 'struct' or text as the last input (no other input is     % MMP, DJ, 11/21/2026
-% either), stored in PROG; the inputs before it declare the program.        % MMP, DJ, 11/21/2026
-st = [];                                                                    % MMP, DJ, 11/21/2026
-if nargin>=2,   st = varargin{end};     end                                 % MMP, DJ, 11/21/2026
-if isstruct(st) || ischar(st) || isstring(st),  varargin(end) = [];         % MMP, DJ, 11/21/2026
-else,                                           st = [];                    % MMP, DJ, 11/21/2026
-end                                                                         % MMP, DJ, 11/21/2026
-prog = lpisetsettings(declare_program(varargin{:}),st);                     % MMP, DJ, 11/21/2026
-end                                                                         % MMP, DJ, 11/21/2026
+% % % SETTINGS: a 'struct' or text as the last input (no other input is     % MMP, DJ, 12/10/2026
+% either), stored in PROG; the inputs before it declare the program.        % MMP, DJ, 12/10/2026
+st = [];                                                                    % MMP, DJ, 12/10/2026
+if nargin>=2,   st = varargin{end};     end                                 % MMP, DJ, 12/10/2026
+if isstruct(st) || ischar(st) || isstring(st),  varargin(end) = [];         % MMP, DJ, 12/10/2026
+else,                                           st = [];                    % MMP, DJ, 12/10/2026
+end                                                                         % MMP, DJ, 12/10/2026
+prog = lpisetsettings(declare_program(varargin{:}),st);                     % MMP, DJ, 12/10/2026
+end                                                                         % MMP, DJ, 12/10/2026
 
 
-function prog = declare_program(vartab,dumvartab,dom,decvartab,freevartab)  % MMP, DJ, 11/21/2026
-% PROG = DECLARE_PROGRAM(VARTAB,DUMVARTAB,DOM,DECVARTAB,FREEVARTAB)         % MMP, DJ, 11/21/2026
-% declares the program of LPIPROGRAM from the inputs before SETTINGS.       % MMP, DJ, 11/21/2026
-% INPUT, OUTPUT: as LPIPROGRAM, without SETTINGS and prog.settings.         % MMP, DJ, 11/21/2026
+function prog = declare_program(vartab,dumvartab,dom,decvartab,freevartab)  % MMP, DJ, 12/10/2026
+% PROG = DECLARE_PROGRAM(VARTAB,DUMVARTAB,DOM,DECVARTAB,FREEVARTAB)         % MMP, DJ, 12/10/2026
+% declares the program of LPIPROGRAM from the inputs before SETTINGS.       % MMP, DJ, 12/10/2026
+% INPUT, OUTPUT: as LPIPROGRAM, without SETTINGS and prog.settings.         % MMP, DJ, 12/10/2026
 
 % % % Process the inputs
 % % First, check if the second argument corresponds to dummy variables or a
@@ -119,17 +120,14 @@ elseif nargin>=2 && nargin<=4 && isnumeric(dumvartab)
             freevartab = decvartab;
             decvartab = dom;
             dom = dumvartab;
-%           prog = lpiprogram(vartab,dumvartab_tmp,dom,decvartab,freevartab); % MMP, DJ, 11/21/2026 (was)
-            prog = declare_program(vartab,dumvartab_tmp,dom,decvartab,freevartab); % MMP, DJ, 11/21/2026
+            prog = declare_program(vartab,dumvartab_tmp,dom,decvartab,freevartab); % MMP, DJ, 12/10/2026
         elseif nargin==3
             decvartab = dom;
             dom = dumvartab;
-%           prog = lpiprogram(vartab,dumvartab_tmp,dom,decvartab);          % MMP, DJ, 11/21/2026 (was)
-            prog = declare_program(vartab,dumvartab_tmp,dom,decvartab);     % MMP, DJ, 11/21/2026
+            prog = declare_program(vartab,dumvartab_tmp,dom,decvartab);     % MMP, DJ, 12/10/2026
         else
             dom = dumvartab;
-%           prog = lpiprogram(vartab,dumvartab_tmp,dom);                    % MMP, DJ, 11/21/2026 (was)
-            prog = declare_program(vartab,dumvartab_tmp,dom);               % MMP, DJ, 11/21/2026
+            prog = declare_program(vartab,dumvartab_tmp,dom);               % MMP, DJ, 12/10/2026
         end
         return
     end
@@ -138,21 +136,17 @@ end
 % % Check that the spatial variables are properly specified.
 if isempty(vartab)
     vartab = polynomial(zeros(0,1));
-elseif iscellstr(vartab)                                                    % MMP, DJ, 11/21/2026
+elseif iscellstr(vartab)                                                    % MMP, DJ, 12/10/2026
     vartab = polynomial(vartab);
 elseif ~isa(vartab,'polynomial')
     error("Spatial variables in the LPI optimization program should be specified as nx1 array of type 'polynomial'.")
 elseif ~ispvar(vartab)
     error("Each element of the array of spatial variables should correspond to a single polynomial variable.")
 end
-% if prod(size(vartab))~=max(size(vartab))                                  % MMP, DJ, 11/21/2026 (was)
-if ~isempty(vartab) && prod(size(vartab))~=max(size(vartab))  % 0 x 1 is a column % MMP, DJ, 11/21/2026
+if ~isempty(vartab) && prod(size(vartab))~=max(size(vartab))  % 0 x 1 is a column % MMP, DJ, 12/10/2026
     error("Spatial variables in the LPI optimization program should be specified as nx1 array.")
 end
 vartab = vartab(:);
-% if size(vartab,1)>2                                                       % MMP, DJ, 11/21/2026 (was)
-%     error('LPI programs involving more than 2 spatial variables are currently not supported.') % MMP, DJ, 11/21/2026 (was)
-% end                                                                       % MMP, DJ, 11/21/2026 (was)
 
 % % Check that the dummy varaibles are properly specified.
 if isempty(dumvartab)                                                       % DJ, 01/23/2025
@@ -171,8 +165,7 @@ if isempty(dumvartab)                                                       % DJ
 else
     if ~isa(dumvartab,'polynomial')
         error("Dummy variables in the LPI optimization program should be specified as nx1 array of type 'polynomial'.")
-%   elseif ~ispvar(vartab)                                                  % MMP, DJ, 11/21/2026 (was)
-    elseif ~ispvar(dumvartab)                                               % MMP, DJ, 11/21/2026
+    elseif ~ispvar(dumvartab)                                               % MMP, DJ, 12/10/2026
         error("Each element of the array of dummy variables should correspond to a single polynomial variable.")
     end
     dumvartab = dumvartab(:);
@@ -185,8 +178,7 @@ end
 if nargin<=2
     error("No domain has been specified for the spatial variables.")
 elseif isempty(dom) && isempty(vartab)
-%   dom = zeros(0,1);                                                       % MMP, DJ, 11/21/2026 (was)
-    dom = zeros(0,2);       % n x 2 for n = 0, so dom(:,2) below is valid   % MMP, DJ, 11/21/2026
+    dom = zeros(0,2);       % n x 2 for n = 0, so dom(:,2) below is valid   % MMP, DJ, 12/10/2026
 elseif ~isa(dom,'double') && ~(isa(dom,'polynomial') && isdouble(dom))
     error("Spatial domain should be specified as nx2 array of type 'double'.")
 elseif size(dom,2)~=2
@@ -211,6 +203,16 @@ dom = double(dom);
 % Make sure the domain makes sense.
 if any(dom(:,2)<=dom(:,1))
     error('Upper boundary of domain should be strictly greater than lower boundary.')
+end
+% Warn if a variable exists outside [-1,1]: the monomials s^d of the
+% operators then span many orders of magnitude, so the SDP is poorly
+% conditioned.
+idcs_big = find(any(abs(dom)>1,2))';                                        % MMP, DJ, 12/10/2026
+if ~isempty(idcs_big)
+    vnames = arrayfun(@(k) vartab(k).varname{1},idcs_big,'UniformOutput',false);
+    warning('lpiprogram:domainNotNormalized',['The domain of the spatial variable(s) %s has an endpoint outside [-1,1]. ',...
+        'Normalizing the domain to [-1,1] is recommended, to improve the numerical conditioning of the program. ',...
+        'Use ''rescalePIE'' to normalize a PIE, or ''scale_op'' to normalize individual operators.'],strjoin(vnames,', '));
 end
 
 
