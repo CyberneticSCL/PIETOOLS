@@ -410,6 +410,26 @@ fnew.Z = Z;
 fnew.C = f.C*Rop;
 fnew = combine_terms(fnew);
 
+% A constant term in val (such as the -1 in x.^2-1) gives the degree-0
+% monomial an 'intop' coefficient without input variables, which just
+% multiplies by its kernel Kc{1}. An 'intop' has no output variables, so
+% Kc{1} does not depend on any spatial variable. Store Kc{1} as other
+% constants are stored (see constant2polyopvar), as a 'dpvar' block or a
+% 'tensopvar' multiplier, as only these can be added to a 'dpvar'
+for k=find(~any(fnew.Z,2))'
+    for i=1:size(fnew.C.ops,1)
+        Kop = fnew.C.ops{i,k};
+        if isa(Kop,'intop') && isempty(Kop.vars.in)
+            Kc = Kop.kernels;
+            if isa(Kc{1},'dpvar')
+                fnew.C.ops{i,k} = Kc{1};
+            else
+                fnew.C.ops{i,k} = mat2tensopvar(Kc{1});
+            end
+        end
+    end
+end
+
 end
 % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % %
 
