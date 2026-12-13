@@ -18,16 +18,6 @@
 %  
 % The test below enforces this positivity condition as a distributed sum
 % of squares (SOS) constraint, -dV = W >= 0, using PIESOS.
-%
-% INPUTS
-% - none: the reaction rate r is set in the script;
-%
-% OUTPUTS (workspace)
-% - prog_sol:   'struct', the solved PIESOS program;
-% - W:          'polyopvar' object, the SOS functional with -dV = W, in
-%               terms of the decision variables (its value is
-%               piesos_getsol(prog_sol,W));
-% A message states whether global stability was verified.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % PIETOOLS - PIESOS_DEMO1_global_stability
