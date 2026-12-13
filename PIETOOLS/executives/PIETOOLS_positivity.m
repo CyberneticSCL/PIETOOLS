@@ -13,7 +13,7 @@ function [prog,info] = PIETOOLS_positivity(P,settings,ep)
 %
 % with Z_c columns of multiplier and integral operators whose degrees are
 % read from the support of P, g_c >= 0 weights on the domain and Q_c Gram
-% matrices (LPI_INEQ). The quadratic form of P is that of its self-adjoint
+% matrices. The quadratic form of P is that of its self-adjoint
 % part (P + P')/2, so P need not be self-adjoint. A feasible SDP whose
 % solved Pop matches (P + P')/2 - EP*I (info.res) certifies the
 % inequality; the status of the solver alone does not. An infeasible SDP
@@ -25,7 +25,7 @@ function [prog,info] = PIETOOLS_positivity(P,settings,ep)
 % With settings.sop.witness and P in at most one spatial variable, the
 % executive also computes lam, the smallest eigenvalue of the self-adjoint
 % part of the Galerkin matrix of P in the orthonormal Legendre basis of
-% degree settings.sop.N_cheb (PIE_DISC). lam is the least Rayleigh quotient
+% degree settings.sop.N_cheb. lam is the least Rayleigh quotient
 % <x,Px>/||x||^2 over that subspace of X, so lam < EP shows that the
 % inequality fails; the degree is then not raised.
 %
@@ -43,13 +43,13 @@ function [prog,info] = PIETOOLS_positivity(P,settings,ep)
 % INPUT
 % - P:        'opvar' object with the same spaces on both sides, the
 %             operator to test;
-% - settings: (optional) 'struct' of LPI settings (LPISETTINGS):
+% - settings: (optional) 'struct' of LPI settings:
 %               lpi.ineq  the degrees of Pop;
 %               sos_opts  solver options;
 %               sop       the options of the executives, of which max_raise,
 %                         keepdual, witness, N_cheb and verbose are read.
 %                         sop.margin is not read: it would certify the
-%                         perturbed P + margin*e_D >= 0 (LPI_INEQ).
+%                         perturbed P + margin*e_D >= 0.
 %             Default: the 'light' tier;
 % - ep:       (optional) double >= 0, the margin EP. Default 0 (P >= 0).
 %
@@ -75,10 +75,9 @@ function [prog,info] = PIETOOLS_positivity(P,settings,ep)
 %                            Pe - Pop, plus the rounding of the change of
 %                            variables when P is rescaled, and of
 %                            (P+P')/2 - EP*I (NaN when not computed): in
-%                            at most one variable from the kernels
-%                            (PIE2PIESIM), in more from the parameters of
-%                            the blocks; the sup of a multiplier is taken
-%                            on a grid;
+%                            at most one variable from the kernels, in
+%                            more from the parameters of the blocks; the
+%                            sup of a multiplier is taken on a grid;
 %               margin       double, ep_posed - B: with Pop >= 0, <x,Px>
 %                            >= margin*||x||^2 (NaN when B is NaN);
 %               tight        logical, the LPI solved last used the MOSEK
@@ -93,7 +92,10 @@ function [prog,info] = PIETOOLS_positivity(P,settings,ep)
 %               Pop          'opvar' object, the solved certificate on
 %                            the domain of P ([] when not certified);
 %               dw, hist, slack, degrees, terms, shape, dual, dual_norm1
-%                            as returned by EXEC_INFO.
+%                            the last raise and the loop history, the
+%                            slack mode, the degrees and terms of Pop, the
+%                            size of the SDP, and the dual kernel of the
+%                            constraint with its 1-norm.
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 
@@ -141,11 +143,10 @@ if ~(isnumeric(ep) && isscalar(ep) && isreal(ep) && ep>=0)
 end
 nv = numel(P.vars);
 % The raise count of this dimension: a per-dimension vector (1, 2, 3 or
-% more variables) reduced to its entry, as EXEC_TOOLS does for a PIE
+% more variables) reduced to its entry
 mr = st.sop.max_raise;  st.sop.max_raise = mr(min(max(nv,1),end));
 % The LPI is posed on the unit box: a monomial basis on a box away from
-% the origin is ill-conditioned (multipliers on [2,3]x[3,5]: 7 of 48 true
-% inequalities certified). U*P*U', U unitary (RESCALE_DOM), has the
+% the origin is ill-conditioned. U*P*U', U unitary (RESCALE_DOM), has the
 % quadratic form of P; its certificate is checked there and mapped back
 unit = repmat([0 1],nv,1);
 resc = nv>0 && ~isequal(P.dom,unit);
@@ -187,11 +188,9 @@ tol = 1e-6*max(1,S0);
 tight = false;      % MOSEK tolerances tightened, read by ATTEMPT
 [prog,aux,info] = attempt(ep);
 % A certificate refused for its residual B can owe it to the tolerances of
-% the solver, not to the degrees: I - 0.9 T2'T2/lmax on [0,1]^2 (lam 0.1)
-% at EP 0.099 gave B 5.0e-4 at the MOSEK defaults, 9.2e-4 at two degrees
-% more, 7.5e-6 with the feasibility and gap tolerances at 1e-10. So, with
-% MOSEK, solve once more at 1e-10 (or the tighter tolerance given), unless
-% the witness refutes EP; the solves that follow keep it
+% the solver, not to the degrees: with MOSEK, solve once more with the
+% feasibility and gap tolerances at 1e-10 (or the tighter tolerance
+% given), unless the witness refutes EP; the solves that follow keep it
 slv = '';   if isfield(st.sos_opts,'solver'),  slv = st.sos_opts.solver;  end
 msk = strcmpi(slv,'mosek') || (isempty(slv) && ~isempty(which('mosekopt')));
 if ~info.certified && ~refuted && info.res<=1e-6 && isfinite(info.B) && info.B>0 && msk
@@ -216,6 +215,8 @@ if ~info.certified && info.res<=1e-6 && isfinite(info.B) && info.B>0
         if info2.certified,     prog = prog2;   aux = aux2;     info = info2;   end
     end
 end
+% The output struct: the witness, the margin and self-adjointness; a
+% warning when the SDP certifies an inequality the witness refutes
 cl = aux.classify;
 info.refuted = refuted;     info.lam = lam;
 info.ep = ep;               info.selfadjoint = sa;
@@ -236,22 +237,19 @@ end
         % OUTPUT prog, aux: as LPI_SOLVE_LOOP;
         %        inr:   the output of EXEC_INFO with ep_posed (EPP), res, B,
         %               S (S0), margin (EPP - B), Pop and certified.
-        % The solver status alone is not a certificate: 'optimal' was
-        % measured on a point with SDP residual eta = 1. So:
+        % The solver status alone is not a certificate: the solver can
+        % return 'optimal' at a point with SDP residual eta = 1. So:
         % - res, the largest |coefficient| of Pe - Pop over max(1, that of
-        %   Pe), must be <= 1e-6 (certificates that hold: <= 8.3e-8 in 953
-        %   of 954 runs, 12/02/2026);
-        % - res misses cancellation in an ill-conditioned monomial basis
-        %   (degree 8 on [0.99,2.73]: res 4e-8, operator-norm residual 26%
-        %   of ||Pe||; a multiplier on [2,3]x[3,5]: res 1e-8, residual
-        %   values to 0.64). With B >= ||Pe - Pop||, Pop >= 0 gives
+        %   Pe), must be <= 1e-6;
+        % - res misses cancellation in an ill-conditioned monomial basis.
+        %   With B >= ||Pe - Pop||, Pop >= 0 gives
         %   <x,Px> >= (EPP - B)||x||^2, so the margin EPP - B must reach
-        %   EP - tol (1-D wrong certificates of 12/02/2026: B/S >=
-        %   1.1e-5; correct ones <= 2e-6).
+        %   EP - tol.
         % Both are taken where the SDP was solved: on the unit box when P is
         % rescaled (the binomial map back to a box away from the origin
-        % inflates coefficients: res 1e-4 for SDP residual eta 1e-9), with
-        % Bmap, the rounding of the change of variables, added to B.
+        % inflates coefficients), with Bmap, the rounding of the change of
+        % variables, added to B.
+        % Pe at EPP, on the unit box when rescaled; build and solve
         Pe = Ps;    if epp>0,   Pe = Ps - epp*eye_opvar(P);     end
         Peu = Pe;   Bmap = 0;
         if resc,    [Peu,Bmap] = rescale_dom(Pe,unit);  end
@@ -260,6 +258,7 @@ end
         inr.ep_posed = epp;     inr.res = NaN;  inr.B = NaN;    inr.S = S0;
         inr.margin = NaN;       inr.Pop = [];   inr.tight = tight;
         ok = inr.certified;     Psol = [];
+        % The check of a solved certificate: res, B and the margin
         if ok
             try
                 Psol = getsol_lpivar(prog,aux.Pop);
@@ -309,6 +308,8 @@ end
 function m = coef_max(D)
 % M = COEF_MAX(D) the largest |coefficient| of the 'opvar' object D over
 % the parameters of its 'sopvar' blocks.
+% INPUT  D: 'opvar' object.
+% OUTPUT m: double >= 0.
 m = 0;
 for k = 1:numel(D.C)
     B = D.C{k};
@@ -330,6 +331,9 @@ function B = opnorm_bound(E)
 % its sup (taken on 2001 points), an integral operator at most its
 % Hilbert-Schmidt norm (Gauss-Legendre on 40 nodes per variable, over the
 % whole square: a bound for the triangles of R1 and R2).
+% INPUT  E: 'opvar' object in at most one spatial variable.
+% OUTPUT B: double, the bound.
+% The kernels of E; the matrix block
 K = pie2piesim(piess(E,E));     K = K.T;
 B = norm(full(double(K.P)));
 if K.dim(2,1)==0 && K.dim(2,2)==0,  return,     end
@@ -353,14 +357,19 @@ end
 end
 
 function V = pev(M,nm,X)
-% V(:,:,i) = the polynomial (or double) matrix M at the point X(i,:), the
-% columns of X the values of the variables NM; [] for an empty M.
+% V = PEV(M,NM,X) evaluates a polynomial matrix at points: V(:,:,i) = the
+% polynomial (or double) matrix M at the point X(i,:), the columns of X
+% the values of the variables NM; [] for an empty M.
+% INPUT  M:  'polynomial' or double r x c matrix; nm: 1 x 2 cellstr, the
+%            variable names; X: n x 2 double, the points.
+% OUTPUT V:  r x c x n double, or [].
 if isempty(M),  V = [];     return,     end
 n = size(X,1);
 if isnumeric(M),    V = repmat(full(M),1,1,n);  return,     end
 M = polynomial(M);  r = M.matdim(1);    c = M.matdim(2);
 [tf,loc] = ismember(M.varname,nm);
 if ~all(tf),    error('opnorm_bound:var','A kernel depends on a variable other than %s, %s.',nm{1},nm{2});  end
+% The monomials at the points, times the coefficients
 D = full(M.degmat);     C = full(M.coefficient);
 mon = ones(n,size(D,1));
 for t = 1:size(D,1)
@@ -370,7 +379,12 @@ V = reshape((mon*C).',r,c,n);
 end
 
 function [x,w] = gauss_nodes(n,a,b)
-% Gauss-Legendre nodes and weights on [a,b] (Golub-Welsch), columns
+% [X,W] = GAUSS_NODES(N,A,B) the Gauss-Legendre nodes and weights on
+% [a,b] (Golub-Welsch), columns.
+% INPUT  n: positive integer, the number of nodes; a, b: double, the
+%           interval.
+% OUTPUT x, w: n x 1 double, the nodes and the weights.
+% The eigenvalues of the Jacobi matrix on [-1,1], mapped onto [a,b]
 k = 1:n-1;  be = k./sqrt(4*k.^2-1);
 [Q,D] = eig(diag(be,1)+diag(be,-1));
 [x,i] = sort(diag(D));  w = 2*Q(1,i).^2;
@@ -390,7 +404,9 @@ function B = nd_bound(E)
 % its kernel. The sup over t is taken on a uniform grid of 401, 101^2 or
 % 31^3 points (sampled, as the multiplier of OPNORM_BOUND). The kernel is
 % evaluated from the Kronecker monomial bases ZL, ZR of the block, first
-% variable slowest (DECODE_PARAMS), without forming its polynomial.
+% variable slowest, without forming its polynomial.
+% INPUT  E: 'opvar' object.
+% OUTPUT B: double, the bound.
 B = 0;
 ns = [401 101 31];
 for k = 1:numel(E.C)
@@ -429,6 +445,7 @@ for k = 1:numel(E.C)
                     Kt(:,i,j) = sum(ZLt.*(ZRt*Cij.'),2);
                 end
             end
+            % The largest norm over the points: |K| for a scalar kernel
             if q*p==1
                 m = max(abs(Kt));
             else
@@ -437,14 +454,18 @@ for k = 1:numel(E.C)
             B = B + m;
             continue
         end
-        % With integrals: the Hilbert-Schmidt norm at each t
+        % With integrals: the Hilbert-Schmidt norm at each t, from the
+        % square roots of the tensor quadrature weights of each side
         wo = 1;     for j = 1:numel(wL),    wo = kron(wo,wL{j});    end
         wi = 1;     for j = 1:numel(wR),    wi = kron(wi,wR{j});    end
         so = sqrt(wo(:));   si = sqrt(wi(:)).';
         m = 0;
         for it = 1:max(size(Tg,1),1)
+            % The bases of both sides at the nodes and at the point t
             ZL = 1;     for j = 1:numel(VL),    ZL = kron(ZL,var_factor(VL{j},iL(j),Bk.ZL{j},Tg,it));  end
             ZR = 1;     for j = 1:numel(VR),    ZR = kron(ZR,var_factor(VR{j},iR(j),Bk.ZR{j},Tg,it));  end
+            % The weighted squared kernel entries, summed over the q x p
+            % matrix entries
             hs = 0;
             for i = 1:q
                 for j = 1:p
@@ -460,9 +481,16 @@ end
 end
 
 function [V,w,idx] = side(Z,vars,dom,mlt)
-% Per variable of one side of a block: the Vandermonde matrix V{j} of its
-% exponents Z{j} at Gauss-Legendre nodes (deg+2) with weights w{j}, or,
-% for a multiplier variable, idx(j) its column in the grid of MLT.
+% [V,W,IDX] = SIDE(Z,VARS,DOM,MLT) per variable of one side of a block:
+% the Vandermonde matrix V{j} of its exponents Z{j} at Gauss-Legendre
+% nodes (deg+2) with weights w{j}, or, for a multiplier variable, idx(j)
+% its column in the grid of MLT.
+% INPUT  Z:    1 x n cell of exponent columns (ZL or ZR of the block);
+%        vars: 1 x n cellstr, the variables of that side; dom: n x 2
+%              double, their intervals; mlt: cellstr, the multiplier
+%              variables of the cell.
+% OUTPUT V, w: 1 x n cells (V{j} empty and w{j} = 1 for a multiplier
+%              variable); idx: 1 x n double, 0 for an integral variable.
 n = numel(vars);    V = cell(1,n);  w = cell(1,n);  idx = zeros(1,n);
 for j = 1:n
     d = find(strcmp(mlt,vars{j}),1);
@@ -473,14 +501,23 @@ end
 end
 
 function F = var_factor(V,id,Zj,Tg,it)
-% The factor of one variable at grid point IT: its Vandermonde matrix, or
-% the row of its multiplier variable at the point
+% F = VAR_FACTOR(V,ID,ZJ,TG,IT) the factor of one variable at grid point
+% IT: its Vandermonde matrix, or the row of its multiplier variable at the
+% point.
+% INPUT  V: double, the Vandermonde matrix of SIDE; id: double, the column
+%        of the variable in Tg (0: an integral variable); Zj: double
+%        column, its exponents; Tg: double, the grid; it: the row of Tg.
+% OUTPUT F: double matrix (nodes x exponents) or row (1 x exponents).
 if id==0,   F = V;  else,   F = Tg(it,id).^full(Zj(:).');   end
 end
 
 function Z = rows_kron(Zc,Tg,idx)
-% Row r: the Kronecker monomial basis of exponents Zc (first variable
-% slowest) at the multiplier point Tg(r,:), variable j at column idx(j)
+% Z = ROWS_KRON(ZC,TG,IDX) row r: the Kronecker monomial basis of
+% exponents Zc (first variable slowest) at the multiplier point Tg(r,:),
+% variable j at column idx(j).
+% INPUT  Zc: cell of exponent columns; Tg: double, one point per row; idx:
+%        double, the column of each variable in Tg.
+% OUTPUT Z:  size(Tg,1) x prod(numel(Zc{j})) double.
 Z = ones(size(Tg,1),1);
 for j = 1:numel(Zc)
     Vj = Tg(:,idx(j)).^full(Zc{j}(:).');
@@ -503,18 +540,26 @@ function [E,err] = rescale_dom(E,dnew)
 % bound of a computed product of three matrices with inner dimensions
 % summing to n (64 added for the entries of T), since a kernel is at most
 % the sum of its |coefficients| on the unit box (monomials <= 1).
+% INPUT  E:    'opvar' object; dnew: nv x 2 double, the new intervals.
+% OUTPUT E:    'opvar' object on DNEW; err: double, the rounding bound.
+% The increasing affine map s = a + b xi of DNEW onto E.dom
 vars = E.vars;  dold = E.dom;
 b = (dold(:,2)-dold(:,1))./(dnew(:,2)-dnew(:,1));   a = dold(:,1) - b.*dnew(:,1);
+% Each block with a spatial variable: its bases mapped, its parameter
+% cells scaled, the rounding bound accumulated
 Cn = E.C;   err = 0;
 for k = 1:numel(Cn)
     Bk = Cn{k};
     if ~isa(Bk,'sopvar') || (isempty(Bk.vars.in) && isempty(Bk.vars.out)),     continue,   end
     vin = reshape(Bk.vars.in,1,[]);     vout = reshape(Bk.vars.out,1,[]);
     [~,io] = ismember(vout,vars);       [~,ii] = ismember(vin,vars);
+    % The coefficient maps of the output and input bases; the factor of
+    % the variables of one side only
     [TL,ZL] = mono_map(Bk.ZL,a(io),b(io));
     [TR,ZR] = mono_map(Bk.ZR,a(ii),b(ii));
     S3 = intersect(vin,vout);   n3 = numel(S3);
     f1 = prod(sqrt(b(ismember(vars,setxor(vin,vout)))));
+    % The row sums of |TL| and |TR| per matrix row and column, and gamma_n
     q = Bk.dims(1);     p = Bk.dims(2);
     wL = kron(ones(q,1),sum(abs(TL),2));    wR = kron(ones(p,1),sum(abs(TR),2));
     gn = (size(TL,1) + size(TR,1) + 64)*eps;
@@ -529,19 +574,27 @@ for k = 1:numel(Cn)
         prm{t} = (f1*fi)*(kron(speye(q),TL.')*sparse(C)*kron(speye(p),TR));
         err = err + gn*f1*fi*(wL.'*abs(sparse(C))*wR);
     end
+    % The block on the new intervals
     dom = struct('in',dnew(ii,:),'out',dnew(io,:));
     Cn{k} = sopvar(prm,Bk.vars,ZL,ZR,dom,Bk.dims);
 end
+% The container on DNEW
 meta = metadata(E);     meta.dom = dnew;
 E = opvar(Cn,meta);
 end
 
 function [T,Zn] = mono_map(Z,a,b)
 % [T,ZN] = MONO_MAP(Z,A,B) for the Kronecker monomial basis of exponents Z
-% (cell, one column per variable, first variable slowest; DECODE_PARAMS):
+% (cell, one column per variable, first variable slowest):
 % with s_j = a_j + b_j xi_j, Z(s) = T*ZN(xi), ZN{j} = (0:max(Z{j}))' and
 % T = kron_j T_j, T_j(i,m+1) = nchoosek(e_i,m) a_j^(e_i-m) b_j^m (binomial
 % expansion of s_j^e_i).
+% INPUT  Z:    cell of exponent columns; a, b: double vectors, one entry
+%              per variable.
+% OUTPUT T:    double matrix, the map of the coefficients;
+%        Zn:   cell, the full exponent columns of the new basis.
+% Per variable: the full exponent column 0..max and the binomial map T_j,
+% composed by Kronecker products
 T = 1;  Zn = Z;
 for j = 1:numel(Z)
     e = full(Z{j}(:));  d = max([e;0]);     Zn{j} = (0:d)';

@@ -8,9 +8,11 @@ function varargout = PIETOOLS_Hinf_gain_coercive(varargin) %#ok<STOUT> the call 
 %   this release:
 %     [prog,P,gam,info] = PIETOOLS_Hinf_gain(PIE,settings,'P')
 %
-% The form 'P' poses the LPI of PIETOOLS_Hinf_gain_coercive. See
-% PIETOOLS_Hinf_gain for the forms and the outputs, and LPISETTINGS for
-% SETTINGS.
+% The form 'P' poses the LPI of PIETOOLS_Hinf_gain_coercive.
+%
+% See also PIETOOLS_Hinf_gain, LPISETTINGS.
+%
+% For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 %
 % PIETOOLS - PIETOOLS_Hinf_gain_coercive
 %

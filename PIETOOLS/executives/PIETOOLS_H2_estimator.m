@@ -1,7 +1,7 @@
 function [prog,L,gam,P,Z,W,info] = PIETOOLS_H2_estimator(PIE,settings)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % [PROG,L,GAM,P,Z,W,INFO] = PIETOOLS_H2_ESTIMATOR(PIE,SETTINGS) computes
-% an observer gain L for the PIE                                            % MMP, 11/30/2026
+% an observer gain L for the PIE
 %
 %       T x_t = A x + B1 w,      z = C1 x,      y = C2 x + D21 w
 %
@@ -21,16 +21,19 @@ function [prog,L,gam,P,Z,W,info] = PIETOOLS_H2_estimator(PIE,settings)
 % rebuilt with the degree of the slacks raised by one, up to
 % settings.sop.max_raise times. PIEs with an algebraic constraint (K, Kw or
 % Ku with rows, e.g. from periodic boundary conditions) are not supported.
-% On a box with some |s_k| > 1 the LPI is posed for U*PIE*U', U the         % MMP, 12/06/2026
-% unitary change of variables onto the unit box (EXEC_UNITBOX), and L, P,   % MMP, 12/06/2026
-% Z and W are returned on the domain of the PIE; gam is invariant.          % MMP, 12/06/2026
+% On a box with some |s_k| > 1 the LPI is posed for U*PIE*U', U the
+% unitary change of variables onto the unit box, and L, P, Z and W are
+% returned on the domain of the PIE; gam is invariant. The bound is
+% printed; a certified result comes with the warning PIETOOLS:uncertain
+% when the status is 'inaccurate' or the SDP residual eta of the last pass
+% exceeds 1e-6.
 %
 % INPUT
-% - PIE:      'pie_struct' object of a PIE (any number of variables),       % MMP, 11/30/2026
+% - PIE:      'pie_struct' object of a PIE (any number of variables),
 %             initialized when its T is not yet an 'opvar' object; T, A,
 %             B1, C1, C2 and D21 'opvar' objects; Tw and D11 zero or
 %             absent; K, Kw, Ku empty or without rows; its other
-%             operators are not used; C2 with at least one row              % MMP, 11/30/2026
+%             operators are not used; C2 with at least one row
 %             (a sensed output), else an error;
 % - settings: (optional) 'struct' of LPI settings:
 %               lpi.pos   the storage row of P;
@@ -67,9 +70,9 @@ function [prog,L,gam,P,Z,W,info] = PIETOOLS_H2_estimator(PIE,settings)
 %                          mode, its degrees and terms, the size of the SDP,
 %                          and the dual kernel of the negativity constraint
 %                          with its 1-norm.
-%               unitbox    [] when not mapped; else the 'struct' of         % MMP, 12/06/2026
-%                          EXEC_UNITBOX, whose field PIE is the PIE of      % MMP, 12/06/2026
-%                          prog and dual (the unit box).                    % MMP, 12/06/2026
+%               unitbox    [] when not mapped; else the 'struct' of
+%                          EXEC_UNITBOX, whose field PIE is the PIE of
+%                          prog and dual (the unit box).
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 
@@ -98,26 +101,6 @@ function [prog,L,gam,P,Z,W,info] = PIETOOLS_H2_estimator(PIE,settings)
 % authorship, and a brief description of modifications
 %
 % Initial coding MMP, 10/08/2026
-% DJ, 11/21/2026: Error for a PIE with an algebraic constraint (K, Kw, Ku
-%                with rows);
-% MMP, 11/24/2026: Error for a PIE without sensed output (C2 without rows):
-%                no estimation is possible; the LPI was solved and a bound
-%                returned with no gain. Help: C2 needs a row.
-% MMP, 11/30/2026: The error for a PIE in two or more variables removed
-%                (maintainer, 11/30): the LPI, the storage, the slacks,
-%                TRACE_RN and GETOBSERVER (method 'qp') are N-D, so L is
-%                extracted in every dimension.
-% MMP, 12/06/2026: The LPI is posed on the unit box (EXEC_UNITBOX), and L,
-%                P, Z, W (info.P, Z, W, G) are mapped back to the domain of
-%                the PIE; info.unitbox. On a domain away from [0,1] the
-%                monomials of the LPI let MOSEK certify false stability and
-%                gain LPIs (record cleaning/private/domain_scaling_1203). A PIE
-%                on a box within [-1,1]^n is not mapped: no monomial exceeds 1
-%                in modulus there, and the map of the DDE boxes [-1,0] cost
-%                the library certificates of DDE18 and DDE24.
-% DB 12/08/2026: The result message gives the upper bound for the closed-loop
-%   H_2 norm with the estimator (EXEC_REPORT), with a warning if the solver
-%   is 'inaccurate' or eta > 1e-6.
 
 % Default settings; check the PIE
 if nargin<2 || isempty(settings),  settings = lpisettings('light'); end
@@ -125,20 +108,19 @@ if ~isa(PIE,'pie_struct')
     error('PIETOOLS_H2_estimator:pie','The PIE should be a ''pie_struct'' object.');
 end
 PIE = exec_pie(PIE);                        % every operator an 'opvar' or 0
-% The LPI on the unit box: on a domain away from [0,1] its monomials grow   % MMP, 12/06/2026
-% with the domain and the SDP certified false inequalities; the outputs     % MMP, 12/06/2026
-% are mapped back below                                                     % MMP, 12/06/2026
-[PIE,ub] = exec_unitbox(PIE);                                               % MMP, 12/06/2026
+% The LPI on the unit box: on a domain away from [0,1] its monomials grow
+% with the domain and the SDP certified false inequalities; the outputs
+% are mapped back below
+[PIE,ub] = exec_unitbox(PIE);
 label = 'H2_estimator';
 
 % Complete the options of the executives and read the tools of the
 % dimension of the PIE (storage of P, margins, degrees of Z); boundary
-% disturbances and D11 are errors                                           % MMP, 11/30/2026
+% disturbances and D11 are errors
 st = exec_sop_settings(settings);
 tl = exec_tools(PIE,st);    nv = tl.nv;
 st.sop = tl.sop;    % the options of this dimension
 if ~(PIE.Tw==0),    error('PIETOOLS_H2_estimator:Tw','The H2 LPI cannot be solved with disturbances at the boundary.');  end
-% if nv>=2,           error('PIETOOLS_H2_estimator:dim2','H2 estimation of PIEs in two or more variables is not supported.'); end % MMP, 11/30/2026 (was)
 if ~(PIE.D11==0),   error('PIETOOLS_H2_estimator:D11','Feedthrough D11 is not supported.');          end
 eppos = tl.eppos;
 
@@ -147,7 +129,7 @@ Tm = PIE.T;     Am = PIE.A;
 % The constraint K x = 0 on the state, if any (empty for most PIEs)
 Kcon = PIE.K;   hasK = isa(Kcon,'opvar') && size(Kcon,1)>0;
 % PIEs with an algebraic constraint (K, Kw, Ku with rows) are not supported
-if any(cellfun(@(n) isa(PIE.(n),'opvar') && size(PIE.(n),1)>0,{'K','Kw','Ku'})) % DJ, 11/21/2026
+if any(cellfun(@(n) isa(PIE.(n),'opvar') && size(PIE.(n),1)>0,{'K','Kw','Ku'}))
     error('PIETOOLS_H2_estimator:algebraicConstraint','The H2 estimator synthesis LPI is not supported for PIEs with algebraic constraints.');
 end
 % A constraint involving the input (Kw nonzero) is not supported; u is zero
@@ -156,10 +138,10 @@ if hasK && isa(PIE.Kw,'opvar') && any(cellfun(@(B) ~isempty(B) && any(cellfun(@n
 end
 Bw = PIE.B1;    Cz = PIE.C1;
 C2m = PIE.C2;   D21m = PIE.D21;
-% No sensed output y (C2 without rows): no estimation is possible           % MMP, 11/24/2026
-if size(C2m,1)==0                                                           % MMP, 11/24/2026
-    error('PIETOOLS_H2_estimator:noOutput','The PIE has no sensed outputs (C2 has no rows); estimation is not possible.'); % MMP, 11/24/2026
-end                                                                         % MMP, 11/24/2026
+% No sensed output y (C2 without rows): no estimation is possible
+if size(C2m,1)==0
+    error('PIETOOLS_H2_estimator:noOutput','The PIE has no sensed outputs (C2 has no rows); estimation is not possible.');
+end
 Iz = tl.ident(PIE.C1,1);
 
 % Build and solve, raising the slack degree while the solver returns
@@ -179,25 +161,25 @@ try
 catch ME
     if st.sop.verbose,  fprintf('  [%s] output extraction: %s\n',label,ME.message);  end
 end
-% L, P, Z, W on the domain of the PIE (U' on the output side of each, U     % MMP, 12/06/2026
-% on the input side)                                                        % MMP, 12/06/2026
-[L,P,Z,W,Gc] = exec_unitbox(ub,L,P,Z,W,Gc);                                 % MMP, 12/06/2026
+% L, P, Z, W on the domain of the PIE (U' on the output side of each, U
+% on the input side)
+[L,P,Z,W,Gc] = exec_unitbox(ub,L,P,Z,W,Gc);
 
 % Output struct: solver status, slack, SDP shape, dual kernel, and this LPI
 info = exec_info(prog,aux,st,label);
 info.form = 'est';      info.gam = gam;     info.gam_lpi = gam;     info.nv = nv;
 info.P = P;     info.Z = Z;     info.W = W;     info.G = Gc;    info.inv = iinv;
-info.unitbox = ub;  % the map; prog and dual on its PIE (the unit box)      % MMP, 12/06/2026
-exec_report(info,st,'h2_cl_estimator',gam);   % DB, 12/08/2026
+info.unitbox = ub;  % the map; prog and dual on its PIE (the unit box)
+exec_report(info,st,'h2_cl_estimator',gam);
 
     function [prog,aux] = assemble(dw)
         % [PROG,AUX] = ASSEMBLE(DW) builds the H2 estimator LPI with the
         % slack degrees raised by settings.sop.dw_P + DW.
         % INPUT  dw:    nonnegative integer, the raise of this pass.
         % OUTPUT prog:  'struct', the LPI program;
-        %        aux:   'struct' with fields obj (the 'dpvar' gam), Pm, Zm, Wm
-        %               ('dopvar' P, Z, W), li (the info of the slack of
-        %               the negativity constraint), form.
+        %        aux:   'struct' with fields obj (the 'dpvar' gam), Rm, Qm
+        %               ([]), Pm, Zm, Wm ('dopvar' P, Z, W), li (the info of
+        %               the slack of the negativity constraint), form.
         % New program; record the equality rows when the dual is kept
         prog = lpiprogram(PIE.vars(:,1),PIE.vars(:,2),PIE.dom,st);
         if st.sop.keepdual,     prog.sopeq = {};    end

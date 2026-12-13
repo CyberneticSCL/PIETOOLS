@@ -18,7 +18,8 @@ function [prog_sol, varargout] = lpiscript(PIE,lpi,opts)
 %   'h2-controller'     PIETOOLS_H2_control
 %
 % INPUT
-% - PIE:   'pie_struct' object of a 1-D or 2-D PIE; or a 'pde_struct'
+% - PIE:   'pie_struct' object of a PIE in any number of spatial
+%          variables; or a 'pde_struct'
 %          object, or a 'sys' object of type 'pde' or 'pie', which is
 %          converted to a PIE first;
 % - lpi:   'char' or 'string', one of the names above; or a function handle
@@ -119,6 +120,7 @@ if isa(lpi,'function_handle')
     varargout = reshape(vout,1,[]);
     return
 end
+% A named LPI: its executive, its form and the number of outputs
 switch lpi
     case 'stability',       f = @() PIETOOLS_stability(PIE,opts,'Q');           nout = 3;
     case 'stability-dual',  f = @() PIETOOLS_stability(PIE,opts,'Qd');          nout = 3;

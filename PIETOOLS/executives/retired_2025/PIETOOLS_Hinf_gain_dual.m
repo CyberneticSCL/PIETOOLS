@@ -8,9 +8,11 @@ function varargout = PIETOOLS_Hinf_gain_dual(varargin) %#ok<STOUT> the call only
 %   this release:
 %     [prog,R,gam,info] = PIETOOLS_Hinf_gain(PIE,settings,'Qd')
 %
-% The form 'Qd' poses the LPI of PIETOOLS_Hinf_gain_dual. See
-% PIETOOLS_Hinf_gain for the forms and the outputs, and LPISETTINGS for
-% SETTINGS.
+% The form 'Qd' poses the LPI of PIETOOLS_Hinf_gain_dual.
+%
+% See also PIETOOLS_Hinf_gain, LPISETTINGS.
+%
+% For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 %
 % PIETOOLS - PIETOOLS_Hinf_gain_dual
 %

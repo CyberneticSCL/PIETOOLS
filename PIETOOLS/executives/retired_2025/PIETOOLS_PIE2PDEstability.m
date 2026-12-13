@@ -8,9 +8,11 @@ function varargout = PIETOOLS_PIE2PDEstability(varargin) %#ok<STOUT> the call on
 %   this release:
 %     [prog,P,info] = PIETOOLS_stability(PIE,settings,'Q')
 %
-% The form 'Q' poses the LPI of PIETOOLS_PIE2PDEstability. See
-% PIETOOLS_stability for the forms and the outputs, and LPISETTINGS for
-% SETTINGS.
+% The form 'Q' poses the LPI of PIETOOLS_PIE2PDEstability.
+%
+% See also PIETOOLS_stability, LPISETTINGS.
+%
+% For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 %
 % PIETOOLS - PIETOOLS_PIE2PDEstability
 %

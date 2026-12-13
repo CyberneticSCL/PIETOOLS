@@ -10,8 +10,11 @@ function varargout = PIETOOLS_stability_2D(varargin) %#ok<STOUT> the call only e
 %
 % The form 'P' poses the LPI of PIETOOLS_stability_2D. The executive takes
 % a PIE in any number of spatial variables; the solver status is
-% info.status. See PIETOOLS_stability for the forms and the outputs, and
-% LPISETTINGS for SETTINGS.
+% info.status.
+%
+% See also PIETOOLS_stability, LPISETTINGS.
+%
+% For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 %
 % PIETOOLS - PIETOOLS_stability_2D
 %

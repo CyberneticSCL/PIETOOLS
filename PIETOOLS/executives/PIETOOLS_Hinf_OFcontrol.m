@@ -32,10 +32,12 @@ function [prog,Kc,gam,info] = PIETOOLS_Hinf_OFcontrol(PIE,settings)
 % While the solver returns UNKNOWN or INFEASIBLE, the program is rebuilt with
 % the degree of the negativity slack raised by one, up to settings.sop.max_raise
 % times.
-% On a box with some |s_k| > 1 the LPI is posed for U*PIE*U', U the         % MMP, 12/06/2026
-% unitary change of variables onto the unit box (EXEC_UNITBOX), and the     % MMP, 12/06/2026
-% controller and info.sol are returned on the domain of the PIE; gam is     % MMP, 12/06/2026
-% invariant.                                                                % MMP, 12/06/2026
+% On a box with some |s_k| > 1 the LPI is posed for U*PIE*U', U the
+% unitary change of variables onto the unit box, and the controller and
+% info.sol are returned on the domain of the PIE; gam is invariant. The
+% bound is printed; a certified result comes with the warning
+% PIETOOLS:uncertain when the status is 'inaccurate' or the SDP residual
+% eta of the last pass exceeds 1e-6.
 %
 % INPUT
 % - PIE:      'pie_struct' object, initialized when its T is not yet an
@@ -84,9 +86,9 @@ function [prog,Kc,gam,info] = PIETOOLS_Hinf_OFcontrol(PIE,settings)
 %                          mode, its degrees and terms, the size of the SDP,
 %                          and the dual kernel of the negativity constraint
 %                          with its 1-norm.
-%               unitbox    [] when not mapped; else the 'struct' of         % MMP, 12/06/2026
-%                          EXEC_UNITBOX, whose field PIE is the PIE of      % MMP, 12/06/2026
-%                          prog, info.K and dual (the unit box).            % MMP, 12/06/2026
+%               unitbox    [] when not mapped; else the 'struct' of
+%                          EXEC_UNITBOX, whose field PIE is the PIE of
+%                          prog, info.K and dual (the unit box).
 %
 % NOTES
 % - The closed loop of the PIE and the controller is a PIE with state
@@ -122,17 +124,6 @@ function [prog,Kc,gam,info] = PIETOOLS_Hinf_OFcontrol(PIE,settings)
 % authorship, and a brief description of modifications
 %
 % Initial coding: DB 10/31/2026, based on formulation and code of Jungbae Chun
-% MMP, 12/06/2026: The LPI is posed on the unit box (EXEC_UNITBOX), and the
-%                controller Kc and info.sol are mapped back to the domain of
-%                the PIE; info.unitbox. On a domain away from [0,1] the
-%                monomials of the LPI let MOSEK certify false stability and
-%                gain LPIs (record cleaning/private/domain_scaling_1203). A PIE
-%                on a box within [-1,1]^n is not mapped: no monomial exceeds 1
-%                in modulus there, and the map of the DDE boxes [-1,0] cost
-%                the library certificates of DDE18 and DDE24.
-% DB 12/08/2026: The result message gives the upper bound for the closed-loop
-%   H_inf norm with the controller (EXEC_REPORT), with a warning if the
-%   solver is 'inaccurate' or eta > 1e-6.
 
 % Default settings; check the PIE
 if nargin<2 || isempty(settings),  settings = lpisettings('light'); end
@@ -141,10 +132,10 @@ if ~isa(PIE,'pie_struct')
     error('PIETOOLS_Hinf_OFcontrol:pie','The PIE should be a ''pie_struct'' object.');
 end
 PIE = exec_pie(PIE);                        % every operator an 'opvar' or 0
-% The LPI on the unit box: on a domain away from [0,1] its monomials grow   % MMP, 12/06/2026
-% with the domain and the SDP certified false inequalities; the outputs     % MMP, 12/06/2026
-% are mapped back below                                                     % MMP, 12/06/2026
-[PIE,ub] = exec_unitbox(PIE);                                               % MMP, 12/06/2026
+% The LPI on the unit box: on a domain away from [0,1] its monomials grow
+% with the domain and the SDP certified false inequalities; the outputs
+% are mapped back below
+[PIE,ub] = exec_unitbox(PIE);
 label = 'Hinf_OFcontrol';
 
 % Complete the options of the executives and read the tools of the
@@ -207,17 +198,17 @@ try
 catch ME
     if st.sop.verbose,  fprintf('  [%s] controller recovery: %s\n',label,ME.message);  end
 end
-% The controller and the solved operators on the domain of the PIE (U' on   % MMP, 12/06/2026
-% the output side of each, U on the input side)                             % MMP, 12/06/2026
-[Kc,sol] = exec_unitbox(ub,Kc,sol);                                         % MMP, 12/06/2026
+% The controller and the solved operators on the domain of the PIE (U' on
+% the output side of each, U on the input side)
+[Kc,sol] = exec_unitbox(ub,Kc,sol);
 
 % Output struct: solver status, slack, SDP shape, dual kernel, and this LPI
 info = exec_info(prog,aux,st,label);
 info.form = 'OF';   info.gam = gam;     info.gam_fixed = gfix;  info.nv = nv;
 info.sol = sol;
 info.K = aux.Km;
-info.unitbox = ub;  % the map; prog, info.K, dual on its PIE (the unit box) % MMP, 12/06/2026
-exec_report(info,st,'hinf_cl_control',gam);   % DB, 12/08/2026
+info.unitbox = ub;  % the map; prog, info.K, dual on its PIE (the unit box)
+exec_report(info,st,'hinf_cl_control',gam);
 
     function [prog,aux] = assemble(dw)
         % [PROG,AUX] = ASSEMBLE(DW) builds the synthesis LPI with the slack

@@ -1,7 +1,7 @@
 function [prog,P,R,omega,info] = PIETOOLS_well_posedness(PIE,settings)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % [PROG,P,R,OMEGA,INFO] = PIETOOLS_WELL_POSEDNESS(PIE,SETTINGS) tests
-% well-posedness of the PIE                                                 % MMP, 11/30/2026
+% well-posedness of the PIE
 %
 %       T x_t = A x
 %
@@ -14,17 +14,20 @@ function [prog,P,R,omega,info] = PIETOOLS_well_posedness(PIE,settings)
 % with P and R positive operators and omega = -settings.epneg. While the
 % solver returns UNKNOWN or INFEASIBLE, the program is rebuilt with the
 % degree of both slacks raised by one, up to settings.sop.max_raise_feas
-% (its entry of the dimension; or max_raise) times.                         % MMP, 11/30/2026
-% On a box with some |s_k| > 1 the LPI is posed for U*PIE*U', U the         % MMP, 12/06/2026
-% unitary change of variables onto the unit box (EXEC_UNITBOX), and P and   % MMP, 12/06/2026
-% R are returned on the domain of the PIE; omega is invariant.              % MMP, 12/06/2026
+% (its entry of the dimension; or max_raise) times.
+% On a box with some |s_k| > 1 the LPI is posed for U*PIE*U', U the
+% unitary change of variables onto the unit box, and P and R are returned
+% on the domain of the PIE; omega is invariant. The result is printed; a
+% certified result comes with the warning PIETOOLS:uncertain when
+% info.maxre > omega + 1e-3, the status is 'inaccurate', or the SDP
+% residual eta of the last pass exceeds 1e-6.
 %
 % INPUT
-% - PIE:      'pie_struct' object of a PIE (any number of variables),       % MMP, 11/30/2026
+% - PIE:      'pie_struct' object of a PIE (any number of variables),
 %             initialized when its T is not yet an 'opvar' object; T and An
 %             'opvar' objects; its other operators are not used; K empty
 %             (a constraint K x = 0 on the state, e.g. periodic BCs, is an
-%             error);                                                       % MMP, 11/30/2026
+%             error);
 % - settings: (optional) 'struct' of LPI settings:
 %               lpi.pos   the storage row of P and R;
 %               eppos     the margin of P and of the surjectivity condition
@@ -61,9 +64,9 @@ function [prog,P,R,omega,info] = PIETOOLS_well_posedness(PIE,settings)
 %                          dissipativity constraint, the size of the SDP,
 %                          and the dual kernel of that constraint with its
 %                          1-norm.
-%               unitbox    [] when not mapped; else the 'struct' of         % MMP, 12/06/2026
-%                          EXEC_UNITBOX, whose field PIE is the PIE of      % MMP, 12/06/2026
-%                          prog, D1, D2 and dual (the unit box).            % MMP, 12/06/2026
+%               unitbox    [] when not mapped; else the 'struct' of
+%                          EXEC_UNITBOX, whose field PIE is the PIE of
+%                          prog, D1, D2 and dual (the unit box).
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 
@@ -92,25 +95,6 @@ function [prog,P,R,omega,info] = PIETOOLS_well_posedness(PIE,settings)
 % authorship, and a brief description of modifications
 %
 % Initial coding MMP, 10/08/2026
-% MMP, 11/30/2026: The error for a PIE in two or more variables removed
-%                (maintainer, 11/30): the two LPIs, the storage and the
-%                slacks are N-D; dw_feas and max_raise_feas are already
-%                reduced to the entry of the dimension by EXEC_TOOLS. The
-%                margin of R posed as a scalar: [1;1] was the 1-D layout
-%                (R^k, L2) and errors in two or more variables.
-% MMP, 12/06/2026: The LPI is posed on the unit box (EXEC_UNITBOX), and P,
-%                R are mapped back to the domain of the PIE; info.unitbox.
-%                On a domain away from [0,1] the monomials of the LPI let
-%                MOSEK certify false stability and gain LPIs (record
-%                cleaning/private/domain_scaling_1203). A PIE
-%                on a box within [-1,1]^n is not mapped: no monomial exceeds 1
-%                in modulus there, and the map of the DDE boxes [-1,0] cost
-%                the library certificates of DDE18 and DDE24.
-% DB 12/08/2026: The result message is "A well-posedness certificate was
-%   successfully computed." (EXEC_REPORT); the numerical spectrum max Re is
-%   no longer printed, only returned in info.maxre, and a warning is issued
-%   if it is above omega by more than 1e-3, the solver is 'inaccurate' or
-%   eta > 1e-6.
 
 % Default settings; complete the options of the executives; check the PIE
 if nargin<2 || isempty(settings)
@@ -122,11 +106,10 @@ label = 'well_posedness';
 st = exec_sop_settings(settings);
 if ~isa(PIE,'pie_struct'),  error('PIETOOLS_well_posedness:pie','The PIE should be a ''pie_struct''.');  end
 PIE = exec_pie(PIE);                        % every operator an 'opvar' or 0
-% The LPI on the unit box: on a domain away from [0,1] its monomials grow   % MMP, 12/06/2026
-% with the domain and the SDP certified false inequalities; the outputs     % MMP, 12/06/2026
-% are mapped back below                                                     % MMP, 12/06/2026
-[PIE,ub] = exec_unitbox(PIE);                                               % MMP, 12/06/2026
-% if PIE.dim>=2,  error('PIETOOLS_well_posedness:dim','Well-posedness analysis of PDEs in two or more variables is currently not supported.');   end % MMP, 11/30/2026 (was)
+% The LPI on the unit box: on a domain away from [0,1] its monomials grow
+% with the domain and the SDP certified false inequalities; the outputs
+% are mapped back below
+[PIE,ub] = exec_unitbox(PIE);
 % With a constraint K x = 0 (auxiliary states) the range of T - A is a
 % proper subspace: the surjectivity condition below cannot hold
 if isa(PIE.K,'opvar') && size(PIE.K,1)>0
@@ -142,7 +125,7 @@ if ~isempty(st.sop.eppos_stab),     eppos(:) = st.sop.eppos_stab;   end
 dwbase = st.sop.dw_P;
 if ~isempty(st.sop.dw_feas),    dwbase = st.sop.dw_feas(1);     end
 if ~isempty(st.sop.max_raise_feas)
-    st.sop.max_raise = st.sop.max_raise_feas(1);    % the entry of the dimension (EXEC_TOOLS) % MMP, 11/30/2026
+    st.sop.max_raise = st.sop.max_raise_feas(1);    % the entry of the dimension (EXEC_TOOLS)
 end
 
 % The PIE operators, 'opvar' objects
@@ -161,14 +144,14 @@ try
 catch ME
     if st.sop.verbose,  fprintf('  [%s] solution extraction: %s\n',label,ME.message);  end
 end
-% P, R on the domain of the PIE, U'*P*U and U'*R*U                          % MMP, 12/06/2026
-[P,R] = exec_unitbox(ub,P,R);                                               % MMP, 12/06/2026
+% P, R on the domain of the PIE, U'*P*U and U'*R*U
+[P,R] = exec_unitbox(ub,P,R);
 
 % Output struct: solver status, slack, SDP shape, dual kernel, and this LPI
 info = exec_info(prog,aux,st,label);
 info.omega = omega;     info.eppos = eppos;
 info.D1 = aux.Dm1;      info.D2 = aux.Dm2;
-info.unitbox = ub;  % the map; prog, D1, D2, dual on its PIE (the unit box) % MMP, 12/06/2026
+info.unitbox = ub;  % the map; prog, D1, D2, dual on its PIE (the unit box)
 
 % Numerical witness: the spectrum of the discretized pencil (A,T)
 info.witness = [];      info.maxre = NaN;
@@ -177,8 +160,8 @@ if st.sop.witness
     info.witness = Wt;
     if Wt.ok,   info.maxre = Wt.maxre;  end
 end
-% Result message; the witness only enters as a warning on a mismatch      % DB, 12/08/2026
-exec_report(info,st,'wellposedness',NaN,~isnan(info.maxre) && info.maxre>omega+1e-3);  % DB, 12/08/2026
+% Result message; the witness only enters as a warning on a mismatch
+exec_report(info,st,'wellposedness',NaN,~isnan(info.maxre) && info.maxre>omega+1e-3);
 
     function [prog,aux] = assemble(dw)
         % [PROG,AUX] = ASSEMBLE(DW) builds the well-posedness LPI with both
@@ -197,8 +180,7 @@ exec_report(info,st,'wellposedness',NaN,~isnan(info.maxre) && info.maxre>omega+1
         [prog,Rm] = tl.storage(prog,Tm,'in');
         I1 = tl.eye(1,eppos);
         Pm = Pm + I1;
-%       Rm = Rm + tl.eye(2,[1;1]);                                          % MMP, 11/30/2026 (was)
-        Rm = Rm + tl.eye(2,1);      % margin 1 on every space (N-D)         % MMP, 11/30/2026
+        Rm = Rm + tl.eye(2,1);      % margin 1 on every space (N-D)
         % Dissipativity Dm1 <= 0 and surjectivity Dm2 >= 0
         Dm1 = Tm'*Pm*Am + Am'*Pm*Tm;
         if omega~=0,    Dm1 = Dm1 - 2*omega*(Tm'*Pm*Tm);    end

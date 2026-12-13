@@ -165,12 +165,12 @@ if q>0 && ~(nargin>=4 && dvars_checked)
         known = cellstr(string(prog.decvartable(:)));
     end
     % One unique over [known;dvars]: ic labels each distinct name, and a
-    % dvar is known iff its label also occurs among the table's (exact, as
+    % dvar is known iff its label also occurs among the table labels (exact, as
     % ismember, and about 2x cheaper for large lists). A single name keeps
     % ismember, whose scalar path is one strcmp. On failure ismember runs
     % to name the first missing variable.
     if q==1
-        % The scalar path's loc is the first strcmp match, the lowest row.
+        % On the scalar path loc is the first strcmp match, the lowest row.
         [is_known,pos] = ismember(dvars,known);  is_new = ~is_known;
     else
         nk = numel(known);

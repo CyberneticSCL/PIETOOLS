@@ -20,7 +20,7 @@ function varargout = exec_unitbox(varargin)
 % on R^n), so that P*T for the PIE equals U'*(Pu*Tu)*U.
 %
 % INPUT
-% - PIE:      'pie_struct' object with 'opvar' operators (EXEC_PIE);
+% - PIE:      'pie_struct' object, every operator an 'opvar' object or 0;
 % - UB:       'struct' as returned below, or [] (nothing to map);
 % - X1..XN:   objects to map: an 'opvar' object on the spaces of the PIE is
 %             mapped; a 'struct' or 'cell' is mapped entry by entry; any
@@ -65,19 +65,7 @@ function varargout = exec_unitbox(varargin)
 % If you modify this code, document all changes carefully and include date
 % authorship, and a brief description of modifications
 %
-% Initial coding MMP, 12/06/2026. The executives posed their LPIs on the
-% domain of the PIE, where the monomial coefficients grow with the domain:
-% on [10,11] the SDP rows reached norm 1.4e9, MOSEK reported 'optimal' at
-% eta 3e-9 for false certificates (unstable heat equations certified
-% stable, L2 gains 100 % below the truth), and on the unit box no false
-% case was certified (record cleaning/private/domain_scaling_1203). The
-% map is RESCALE_DOM and MONO_MAP of PIETOOLS_positivity (12/02/2026).
-% Boxes within [-1,1]^nv are not mapped (maintainer, 12/06/2026): no
-% monomial exceeds 1 in modulus there, and the map of the DDE boxes
-% [-1,0] cost the library certificates of DDE18 and DDE24. The target is
-% [0,1]^nv, not [-1,1]^nv: both certified the same cases, but on [0,1]^nv
-% U is the identity, and operators mapped back from [0,1] keep smaller
-% coefficient residuals (record cleaning/private/target_box_1206).
+% Initial coding MMP, 12/06/2026
 
 if isa(varargin{1},'pie_struct')
     % The PIE on the unit box: every operator with a spatial variable, when
@@ -150,18 +138,23 @@ function [E,err] = rescale_box(E,dnew)
 %               dimensions summing to n (64 added for the entries of T),
 %               since a kernel is at most the sum of its |coefficients| on
 %               the unit box.
+% The increasing affine map s = a + b xi of DNEW onto E.dom
 vars = E.vars;  dold = E.dom;
 b = (dold(:,2)-dold(:,1))./(dnew(:,2)-dnew(:,1));   a = dold(:,1) - b.*dnew(:,1);
+% Each block of the container with a spatial variable: its bases mapped,
+% its parameter cells scaled, the rounding bound accumulated
 Cn = E.C;   err = 0;
 for k = 1:numel(Cn)
     Bk = Cn{k};
     if ~isa(Bk,'sopvar') || (isempty(Bk.vars.in) && isempty(Bk.vars.out)),     continue,   end
     vin = reshape(Bk.vars.in,1,[]);     vout = reshape(Bk.vars.out,1,[]);
     [~,io] = ismember(vout,vars);       [~,ii] = ismember(vin,vars);
+    % The coefficient maps of the output and input bases
     [TL,ZL] = mono_map(Bk.ZL,a(io),b(io));
     [TR,ZR] = mono_map(Bk.ZR,a(ii),b(ii));
     S3 = intersect(vin,vout);   n3 = numel(S3);
     f1 = prod(sqrt(b(ismember(vars,setxor(vin,vout)))));     % one side only
+    % The row sums of |TL| and |TR| per matrix row and column, and gamma_n
     q = Bk.dims(1);     p = Bk.dims(2);
     wL = kron(ones(q,1),sum(abs(TL),2));    wR = kron(ones(p,1),sum(abs(TR),2));
     gn = (size(TL,1) + size(TR,1) + 64)*eps;
@@ -176,9 +169,11 @@ for k = 1:numel(Cn)
         prm{t} = (f1*fi)*(kron(speye(q),TL.')*sparse(C)*kron(speye(p),TR));
         err = err + gn*f1*fi*(wL.'*abs(sparse(C))*wR);
     end
+    % The block on the new intervals
     dom = struct('in',dnew(ii,:),'out',dnew(io,:));
     Cn{k} = sopvar(prm,Bk.vars,ZL,ZR,dom,Bk.dims);
 end
+% The container on DNEW
 meta = metadata(E);     meta.dom = dnew;
 E = opvar(Cn,meta);
 end
@@ -187,7 +182,7 @@ end
 
 function [T,Zn] = mono_map(Z,a,b)
 % [T,ZN] = MONO_MAP(Z,A,B) for the Kronecker monomial basis of exponents Z
-% (cell, one column per variable, first variable slowest; DECODE_PARAMS):
+% (cell, one column per variable, first variable slowest):
 % with s_j = a_j + b_j xi_j, Z(s) = T*ZN(xi), ZN{j} = (0:max(Z{j}))' and
 % T = kron_j T_j, T_j(i,m+1) = nchoosek(e_i,m) a_j^(e_i-m) b_j^m (binomial
 % expansion of s_j^e_i).
@@ -195,6 +190,8 @@ function [T,Zn] = mono_map(Z,a,b)
 %               per variable.
 % OUTPUT T:     double matrix, the map of the coefficients;
 %        ZN:    cell, the full exponent columns of the new basis.
+% Per variable: the full exponent column 0..max and the binomial map T_j,
+% composed by Kronecker products
 T = 1;  Zn = Z;
 for j = 1:numel(Z)
     e = full(Z{j}(:));  d = max([e;0]);     Zn{j} = (0:d)';

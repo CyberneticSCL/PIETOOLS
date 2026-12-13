@@ -9,9 +9,12 @@ function varargout = PIETOOLS_H2_norm_c_coercive(varargin) %#ok<STOUT> the call 
 %     [prog,Wc,gam,~,~,info] = PIETOOLS_H2_norm(PIE,settings,'cco')
 %
 % The form 'cco' poses the LPI of PIETOOLS_H2_norm_c_coercive. The 2025
-% input OPTIONS.h2, a fixed bound, has no counterpart: PIETOOLS_H2_norm
-% minimizes the bound. See PIETOOLS_H2_norm for the forms and the outputs,
-% and LPISETTINGS for SETTINGS.
+% input OPTIONS.h2, a fixed bound, is not taken: PIETOOLS_H2_norm minimizes
+% the bound.
+%
+% See also PIETOOLS_H2_norm, LPISETTINGS.
+%
+% For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 %
 % PIETOOLS - PIETOOLS_H2_norm_c_coercive
 %

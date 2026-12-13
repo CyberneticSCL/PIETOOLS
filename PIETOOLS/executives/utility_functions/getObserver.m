@@ -28,8 +28,8 @@ function [L,Lop,info] = getObserver(P,Z,opts)
 %           SVD cut of the kernel ranks, 1e-13). And the method:
 %             method     'qp' (default), the gain L of bounded degree
 %                        minimizing ||P*L - Z||^2 by a quadratic program in
-%                        the coefficients of L, with no inverse of P (P must
-%                        be self-adjoint), for any number of spatial
+%                        the coefficients of L, with no inverse of P (P need
+%                        not be self-adjoint), for any number of spatial
 %                        variables and required for a non-separable P in
 %                        several; or 'inv', the gain L = P^{-1}*Z above (in
 %                        several variables an error for a non-separable P).
@@ -91,11 +91,8 @@ function [L,Lop,info] = getObserver(P,Z,opts)
 % authorship, and a brief description of modifications
 %
 % Initial coding MMP, 10/09/2026
-% DB 12/09/2026: The 'qp' method passes qp_tol, qp_deg0, qp_degmax to
-%   QP_OPVAR, whose default is now the adaptive degree (Legendre basis).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-% Default options
 % A number is the TOL of the PIETOOLS 2025 call getObserver(P,Z,tol), which
 % isfield below would ignore: stop with the current call
 if nargin>=3 && isnumeric(opts) && ~isempty(opts)
@@ -105,6 +102,7 @@ if nargin>=3 && isnumeric(opts) && ~isempty(opts)
         'getObserver(P,Z,struct(''method'',''inv'')) for L = P^{-1}*Z; ' ...
         'no coefficient of L is truncated.']);
 end
+% Default options
 if nargin<3,    opts = struct();    end
 % The method: 'qp' (default) or 'inv'
 method = 'qp';
@@ -119,7 +117,7 @@ if strcmpi(method,'qp')
     % by opts.qp_deg; the true L is not a polynomial, which limits the
     % accuracy.
     qo = struct();
-    for f = {'deg','tol','deg0','degmax','basis','assembly','solver','lambda','verbose'}   % DB, 12/09/2026: tol, deg0, degmax
+    for f = {'deg','tol','deg0','degmax','basis','assembly','solver','lambda','verbose'}
         if isfield(opts,['qp_' f{1}]),  qo.(f{1}) = opts.(['qp_' f{1}]);    end
     end
     ny = Z.dim_in(1);

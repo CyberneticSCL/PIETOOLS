@@ -349,7 +349,7 @@ function [alpha_sp,nb,base,basis_list,bsp,bix] = basis_operators(S,incl)
 %                    row in alpha_sp.
 M = S.M;    nv = S.nv;  own = S.own;    sep = S.sep;
 
-% % % Basis operators of each space. The multi-index runs over the space's
+% % % Basis operators of each space. The multi-index of a space runs over its
 % OWN variables only: a variable the space does not have carries no
 % indicator, so there is nothing to choose in that direction.
 alpha_sp = cell(1,M);   nb = zeros(1,M);
@@ -997,8 +997,8 @@ function [Zo,W] = onesided_int(P,side,idx,lim)
 %   side 1   the variable is the OUTPUT s_d, indicator I_idx(s_d-theta_d)
 %   side 2   the variable is the INPUT s'_d, indicator I_idx(theta_d-s'_d)
 %
-% so the limit carrying the variable depends on both, since the indicator's
-% argument is negated between the two sides:
+% so the limit carrying the variable depends on both, since the argument
+% of the indicator is negated between the two sides:
 %
 %   side 1, idx 2   I_1(s-th)=1 for th<=s    ->  int_a^s
 %   side 1, idx 3   I_-1(s-th)=1 for th>=s   ->  int_s^b

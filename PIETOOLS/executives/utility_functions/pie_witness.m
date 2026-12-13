@@ -106,10 +106,6 @@ function W = pie_witness(PIE,mode,opts,Y,wblk)
 % authorship, and a brief description of modifications
 %
 % Initial coding MMP, 10/08/2026
-% MMP, 11/29/2026: 'h2' solves the Lyapunov equation with sylvester (core
-%   MATLAB), not lyap (Control System Toolbox; without it h2 was NaN with
-%   no warning); a solution with NaN entries (no unique solution, where
-%   lyap errors) is an error, so ok stays false as before; help revised.
 
 % Output with every quantity not computed
 W = struct('ok',false,'note','','N',NaN,'gain',NaN,'omega',NaN,'wcoef',[],'wgrid',[],'sgrid',[], ...
@@ -174,15 +170,13 @@ switch mode
         % Lyapunov equation of (T\A, T\B), then the trace with C
         try
             At = T\A;   Bt = T\B;
-%           X = lyap(At,Bt*Bt');                                            % MMP, 11/29/2026 (was)
-            % sylvester: core MATLAB; lyap needs the Control System Toolbox % MMP, 11/29/2026
-            X = sylvester(At,At',-Bt*Bt');                                  % MMP, 11/29/2026
-            % sylvester returns NaN where lyap errors (no unique solution)  % MMP, 11/29/2026
-            if ~all(isfinite(X(:))),  error('no unique solution');  end     % MMP, 11/29/2026
+            % sylvester: core MATLAB; lyap needs the Control System Toolbox
+            X = sylvester(At,At',-Bt*Bt');
+            % sylvester returns NaN where lyap errors (no unique solution)
+            if ~all(isfinite(X(:))),  error('no unique solution');  end
             W.h2 = sqrt(abs(trace(C*X*C')));   W.ok = true;
         catch ME
-%           W.note = ['lyap: ' ME.message];                                 % MMP, 11/29/2026 (was)
-            W.note = ['sylvester: ' ME.message];                            % MMP, 11/29/2026
+            W.note = ['sylvester: ' ME.message];
         end
     case 'gain'
         % No disturbance or no regulated output: the response is empty and

@@ -16,7 +16,8 @@ function [prog,aux,hist] = lpi_solve_loop(build,st,label)
 % - st:     'struct' of LPI settings, its missing options of the executives
 %           set to their defaults; read are sos_opts, sop.max_raise and
 %           sop.verbose;
-% - label:  (optional) char, the name printed with each pass (default '').
+% - label:  (optional) char, the name printed with each pass when
+%           st.sop.verbose is true (default '').
 %
 % OUTPUT
 % - prog:   'struct', the LPI program of the last pass, solved;
@@ -70,8 +71,6 @@ function [prog,aux,hist] = lpi_solve_loop(build,st,label)
 % authorship, and a brief description of modifications
 %
 % Initial coding MMP, 10/08/2026
-% DB 12/08/2026: The line of each pass is unchanged; it is printed only when
-%   settings.sop.verbose is true, whose default is now false (EXEC_SOP_SETTINGS).
 
 % Default label; complete the options of the executives
 if nargin<3,    label = '';     end

@@ -9,9 +9,12 @@ function varargout = PIETOOLS_H2_norm_c(varargin) %#ok<STOUT> the call only erro
 %     [prog,W,gam,R,Q,info] = PIETOOLS_H2_norm(PIE,settings,'c')
 %
 % The form 'c' poses the LPI of PIETOOLS_H2_norm_c. The 2025 input
-% OPTIONS.h2, a fixed bound, has no counterpart: PIETOOLS_H2_norm minimizes
-% the bound. See PIETOOLS_H2_norm for the forms and the outputs, and
-% LPISETTINGS for SETTINGS.
+% OPTIONS.h2, a fixed bound, is not taken: PIETOOLS_H2_norm minimizes the
+% bound.
+%
+% See also PIETOOLS_H2_norm, LPISETTINGS.
+%
+% For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 %
 % PIETOOLS - PIETOOLS_H2_norm_c
 %

@@ -123,8 +123,6 @@ function st = exec_sop_settings(st)
 % authorship, and a brief description of modifications
 %
 % Initial coding MMP, 10/08/2026
-% DB 12/08/2026: the default of verbose is false: each pass of the degree loop
-%   is no longer printed unless asked for.
 
 % Defaults of the fields of ST.sop
 d = struct('slack','like','dw_Q',1,'dw_P',2,'max_raise',2,'margin',0,'witness',true, ...

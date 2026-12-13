@@ -32,10 +32,7 @@ function [X,info] = qp_opvar(A,B,opts)
 %             variable) and stops at the first degree whose relative residual
 %             ||A X - B||/||B|| is <= tol; if none reaches tol, the X of the
 %             smallest residual is returned with the warning qp_opvar:tol;
-%   .tol      target relative residual of the adaptive degree. Default 1e-3
-%             (in the benchmark of getController/getObserver, 20 1-D cases,
-%             a residual below 1e-3 always gave the closed-loop gain of the
-%             exact gain; 1.5e-2 once gave an unstable closed loop);
+%   .tol      target relative residual of the adaptive degree. Default 1e-3;
 %   .deg0     first degree of the adaptive degree. Default 2;
 %   .degmax   last degree of the adaptive degree. Default 10 in one spatial
 %             variable, 6 in several (the 'container' H loses accuracy
@@ -155,10 +152,6 @@ function [X,info] = qp_opvar(A,B,opts)
 % authorship, and a brief description of modifications
 %
 % Initial coding AT - 10/26/2026
-% DB 12/09/2026: Adaptive degree, the new default (deg [] or 'auto'): the
-%   degrees deg0:2:degmax are tried until ||A X - B||/||B|| <= tol (options
-%   tol, deg0, degmax); default basis 'legendre' (was 'monomial', deg 4);
-%   info.deg, info.degs, info.relres_hist.
 
 % Options: the defaults, then the given fields; an unknown field is an error
 if nargin<3 || isempty(opts),  opts = struct();  end
@@ -171,11 +164,14 @@ end
 % variable) and stop at the first residual <= tol, else keep the smallest
 if isempty(o.deg) || (ischar(o.deg) && strcmpi(o.deg,'auto'))
     if ~isa(A,'opvar'),  error('A and B should be opvar objects.');  end
+    % The degrees tried: deg0, deg0+2, ..., and degmax (default 10 in one
+    % variable, 6 in several)
     degmax = o.degmax;
     if isempty(degmax),  if numel(A.vars)<=1,  degmax = 10;  else,  degmax = 6;  end,  end
     if o.deg0<0 || degmax<o.deg0,  error('qp_opvar:deg','Need 0 <= deg0 <= degmax.');  end
     degs = o.deg0:2:degmax;
     if degs(end)~=degmax,  degs(end+1) = degmax;  end
+    % The QP at each degree; keep the smallest residual, stop at tol
     oj = o;   oj.verbose = false;
     rr = nan(size(degs));   best = Inf;
     for k = 1:numel(degs)
@@ -187,6 +183,7 @@ if isempty(o.deg) || (ischar(o.deg) && strcmpi(o.deg,'auto'))
         if r<best,  best = r;   X = Xk;   info = ik;  end
         if r<=o.tol,  break;  end
     end
+    % The degrees tried and their residuals; a warning when none reached tol
     info.degs = degs(1:k);   info.relres_hist = rr(1:k);
     if best>o.tol
         warning('qp_opvar:tol',['No degree up to %d reached the relative residual %.1e ' ...
@@ -195,6 +192,7 @@ if isempty(o.deg) || (ischar(o.deg) && strcmpi(o.deg,'auto'))
     end
     return
 end
+% A fixed degree: numeric
 if ~isnumeric(o.deg),  error('qp_opvar:deg','deg must be numeric, [] or ''auto''.');  end
 % A and B: 'opvar' objects, B with one block column and the block rows of A
 if ~isa(A,'opvar') || ~isa(B,'opvar')
@@ -330,7 +328,7 @@ x = y./s;
 obj = x'*H*x - 2*f'*x + c;
 info = struct('n',n,'obj',obj,'relres',sqrt(max(obj,0)/max(c,eps)),'solver',solver,'exitflag',exitflag,'cond',NaN,'rank',NaN,'mineig',NaN,'nneg',NaN,'H',[],'f',[]);
 if n<=2000,  info.H = Hraw;   info.f = f;  end      % Hraw: H before the lambda term
-info.deg = max(deg);                                % the degree of X (DB, 12/09/2026)
+info.deg = max(deg);                                % the degree of X
 info.x = x;                                         % the coefficients in the chosen basis (blocks at off, sizes nj)
 info.resq = NaN;                                    % ||A X - B||/||B|| from the quadrature samples (assembly 'apply'):
 if strcmp(assembly,'apply')                         % sum_i |W_i x - b_i|_w^2, no cancellation in x'Hx - 2f'x + c

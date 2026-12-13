@@ -11,8 +11,11 @@ function varargout = PIETOOLS_Hinf_gain_2D(varargin) %#ok<STOUT> the call only e
 % The form 'P' poses the LPI of PIETOOLS_Hinf_gain_2D. The executive takes
 % a PIE in any number of spatial variables; the solver status is
 % info.status. GAIN as in 2025: the LPI solved at gam = gain (0 or []
-% minimizes). See PIETOOLS_Hinf_gain for the forms and the outputs, and
-% LPISETTINGS for SETTINGS.
+% minimizes).
+%
+% See also PIETOOLS_Hinf_gain, LPISETTINGS.
+%
+% For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 %
 % PIETOOLS - PIETOOLS_Hinf_gain_2D
 %

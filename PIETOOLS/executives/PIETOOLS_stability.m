@@ -23,9 +23,9 @@ function [prog,P,info] = PIETOOLS_stability(PIE,settings,form)
 % ||T x(t)|| <= M exp(-epneg t) ||T x(0)|| for some M > 0. The forms 'FP', 'FQ' test finite
 % energy, int_0^inf ||T x(t)||^2 dt <= C ||T x(0)||^2 for some C > 0, and
 % need epneg > 0. 'Q' is posed in every dimension, eppos2 the least L2
-% margin; 'Qd' and 'FQ' with the declared storage P in 1-D, and in two or   % MMP, 11/21/2026
-% more variables as 'Q' is, with Q free of the shape of T' ('Qd': the LPI   % MMP, 11/21/2026
-% of 'Q' on the pair (T',A')) or of T ('FQ'). While the solver              % MMP, 11/21/2026
+% margin; 'Qd' and 'FQ' with the declared storage P in 1-D, and in two or
+% more variables as 'Q' is, with Q free of the shape of T' ('Qd': the LPI
+% of 'Q' on the pair (T',A')) or of T ('FQ'). While the solver
 % returns UNKNOWN or INFEASIBLE, the program is rebuilt with the degree of
 % the negativity slack raised by one, up to settings.sop.max_raise_feas (its
 % entry for the dimension of the PIE, the last entry for a higher one; or
@@ -35,11 +35,14 @@ function [prog,P,info] = PIETOOLS_stability(PIE,settings,form)
 % boundary conditions), and the negativity condition of 'P', 'Q', 'FP' and
 % 'FQ' carries + K'*Z + Z'*K, with Z a free operator, which vanishes on
 % ker K: the condition is imposed on ker K only. 'Pd' and 'Qd' are then
-% errors: they test the PIE without K, which is not sufficient for stability. % MMP, 11/21/2026
-% No form is ever replaced by another.                                      % MMP, 11/21/2026
-% On a box with some |s_k| > 1 the LPI is posed for U*PIE*U', U the         % MMP, 12/06/2026
-% unitary change of variables onto the unit box (EXEC_UNITBOX), and P is    % MMP, 12/06/2026
-% returned on the domain of the PIE.                                        % MMP, 12/06/2026
+% errors: they test the PIE without K, which is not sufficient for stability.
+% No form is ever replaced by another.
+% On a box with some |s_k| > 1 the LPI is posed for U*PIE*U', U the
+% unitary change of variables onto the unit box, and P is returned on the
+% domain of the PIE. The result is printed; a certified result comes with
+% the warning PIETOOLS:uncertain when info.maxre > -epneg + 1e-3, the
+% status is 'inaccurate', or the SDP residual eta of the last pass exceeds
+% 1e-6.
 %
 % INPUT
 % - PIE:      'pie_struct' object of a PIE in any number of spatial
@@ -89,13 +92,13 @@ function [prog,P,info] = PIETOOLS_stability(PIE,settings,form)
 %                          mode, its degrees and terms, the size of the SDP,
 %                          and the dual kernel of the negativity constraint
 %                          with its 1-norm;
-%               aux        'struct', the operators of the last pass: Pm (P), % MMP, 11/21/2026
-%                          Dm, Nm, li (the slack degrees and terms), form;  % MMP, 11/21/2026
-%                          Npm, lip: the slack of the margin of P and its   % MMP, 11/21/2026
-%                          info in the direct forms, [] in the others.      % MMP, 11/21/2026
-%               unitbox    [] when not mapped; else the 'struct' of         % MMP, 12/06/2026
-%                          EXEC_UNITBOX, whose field PIE is the PIE of      % MMP, 12/06/2026
-%                          prog, D, N, aux and dual (the unit box).         % MMP, 12/06/2026
+%               aux        'struct', the operators of the last pass: Pm (P),
+%                          Dm, Nm, li (the slack degrees and terms), form;
+%                          Npm, lip: the slack of the margin of P and its
+%                          info in the direct forms, [] in the others.
+%               unitbox    [] when not mapped; else the 'struct' of
+%                          EXEC_UNITBOX, whose field PIE is the PIE of
+%                          prog, D, N, aux and dual (the unit box).
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 
@@ -124,42 +127,6 @@ function [prog,P,info] = PIETOOLS_stability(PIE,settings,form)
 % authorship, and a brief description of modifications
 %
 % Initial coding MMP, 10/28/2026
-% MMP, 11/21/2026: 'Qd' and 'FQ' are posed in two or more variables, in the
-%                direct form of 'Q' (Q free; for 'Qd' the LPI of 'Q' on the
-%                pair (T',A'); for 'FQ' P >= 0 and the decay term
-%                2*epneg*T'*T). They were replaced by 'Pd' and 'FP' without
-%                a message, so a request for either ran another LPI
-%                (maintainer, 11/21: a bug). 1-D unchanged. With K, 'Pd' and
-%                'Qd' are now errors in place of their replacement by 'P'
-%                and 'Q': a form certifies its own notion of stability, and
-%                the executive never poses a form other than FORM
-%                (maintainer, 11/21: "there should NEVER be a swap").
-%                Help text before: "'Qd' and
-%                'FQ' exist in 1-D only, and for a PIE in two or more
-%                variables are posed as 'Pd' and 'FP'." and "'Pd' and 'Qd'
-%                are then posed as 'P' and 'Q': without K they are not
-%                sufficient for stability."
-% MMP, 11/21/2026: info.aux returns the operators of the last pass, which an
-%                a posteriori check of the solve needs (the storage fixed,
-%                the slack sought; maintainer, 11/21: in the toolbox).
-% MMP, 11/21/2026: info.aux also returns the slack of the margin of P in the
-%                direct forms (Npm, lip): sized from the numeric P instead,
-%                the check built a different slack and failed a solve whose
-%                -D passed (PIETOOLS_PDE_Ex_Heat_Eq_w_Delayed_Boundary_Input).
-% MMP, 12/06/2026: The LPI is posed on the unit box (EXEC_UNITBOX) and P is
-%                mapped back to the domain of the PIE; info.unitbox. Posed
-%                on a domain away from [0,1], its monomials let MOSEK return
-%                'optimal' with eta <= 1e-7 for unstable heat equations (36
-%                of 61 false 1-D cases, from max|s| = 3; [2,3]x[3,5] in
-%                2-D); on the unit box no false case and every true one
-%                (record cleaning/private/domain_scaling_1203). A PIE
-%                on a box within [-1,1]^n is not mapped: no monomial exceeds 1
-%                in modulus there, and the map of the DDE boxes [-1,0] cost
-%                the library certificates of DDE18 and DDE24.
-% DB 12/08/2026: The result message is "A stability certificate was successfully
-%   computed." (EXEC_REPORT); the numerical spectrum max Re is no longer
-%   printed, only returned in info.maxre, and a warning is issued if it is
-%   above -epneg by more than 1e-3, the solver is 'inaccurate' or eta > 1e-6.
 
 % Default settings and form, by the dimension of the PIE
 if nargin<3 || isempty(form),   form = 'P';     end
@@ -167,10 +134,10 @@ if ~isa(PIE,'pie_struct')
     error('PIETOOLS_stability:pie','The PIE should be a ''pie_struct'' object.');
 end
 PIE = exec_pie(PIE);                        % every operator an 'opvar' or 0
-% The LPI on the unit box: on a domain away from [0,1] its monomials grow   % MMP, 12/06/2026
-% with the domain and the SDP certified false inequalities; the outputs     % MMP, 12/06/2026
-% are mapped back below                                                     % MMP, 12/06/2026
-[PIE,ub] = exec_unitbox(PIE);                                               % MMP, 12/06/2026
+% The LPI on the unit box: on a domain away from [0,1] its monomials grow
+% with the domain and the SDP certified false inequalities; the outputs
+% are mapped back below
+[PIE,ub] = exec_unitbox(PIE);
 fe = any(strcmp(form,{'FP','FQ'}));         % finite-energy forms
 if nargin<2 || isempty(settings)
     if PIE.dim>=2                           % the 2-D defaults in N-D too
@@ -193,25 +160,19 @@ st.sop = tl.sop;    % the options of this dimension
 if ~any(strcmp(form,{'P','Pd','Q','Qd','FP','FQ'}))
     error('PIETOOLS_stability:form','FORM should be ''P'', ''Pd'', ''Q'', ''Qd'', ''FP'' or ''FQ''.');
 end
-% % 'Q' is posed in every dimension; 'Qd' and 'FQ' in 1-D only              % MMP, 11/21/2026 (was)
-% if nv>=2 && strcmp(form,'Qd'),  form = 'Pd';    end                       % MMP, 11/21/2026 (was)
-% if nv>=2 && strcmp(form,'FQ'),  form = 'FP';    end                       % MMP, 11/21/2026 (was)
 % The constraint K x = 0 on the state, if any (empty for most PIEs)
 Km = PIE.K;     hasK = isa(Km,'opvar') && size(Km,1)>0;
 % The dual forms test the PIE without K, which is not sufficient for
-% % stability: with K, 'Pd' and 'Qd' are posed as 'P' and 'Q'               % MMP, 11/21/2026 (was)
-% stability: with K, 'Pd' and 'Qd' are errors (another form would certify   % MMP, 11/21/2026
-% another notion of stability)                                              % MMP, 11/21/2026
-% if hasK && strcmp(form,'Pd'),   form = 'P';     end                       % MMP, 11/21/2026 (was)
-% if hasK && strcmp(form,'Qd'),   form = 'Q';     end                       % MMP, 11/21/2026 (was)
-if hasK && any(strcmp(form,{'Pd','Qd'}))                                    % MMP, 11/21/2026
+% stability: with K, 'Pd' and 'Qd' are errors (another form would certify
+% another notion of stability)
+if hasK && any(strcmp(form,{'Pd','Qd'}))
     error('PIETOOLS_stability:formK',['PIE.K is nonempty (the state satisfies K x = 0), ', ...
-        'which the dual form ''%s'' does not test; use ''P'' or ''Q''.'],form); % MMP, 11/21/2026
-end                                                                         % MMP, 11/21/2026
-% 'Qd' and 'FQ' in two or more variables: the direct form of 'Q', Q free    % MMP, 11/21/2026
-% with the storage T'*Q (T*Q for 'Qd', the LPI of 'Q' on (T',A')); in 1-D   % MMP, 11/21/2026
-% the declared storage P with T'*Q = P (T*Q = P)                            % MMP, 11/21/2026
-dq = nv>=2 && any(strcmp(form,{'Qd','FQ'}));                                % MMP, 11/21/2026
+        'which the dual form ''%s'' does not test; use ''P'' or ''Q''.'],form);
+end
+% 'Qd' and 'FQ' in two or more variables: the direct form of 'Q', Q free
+% with the storage T'*Q (T*Q for 'Qd', the LPI of 'Q' on (T',A')); in 1-D
+% the declared storage P with T'*Q = P (T*Q = P)
+dq = nv>=2 && any(strcmp(form,{'Qd','FQ'}));
 coercive = any(strcmp(form,{'P','Pd','FP'}));   % 'FP' sizes its slack as 'P'
 
 % Degree raise of the slack, margins of P and the decay term
@@ -221,8 +182,7 @@ if ~isempty(st.sop.dw_feas),    dwbase = st.sop.dw_feas(min(nv,end));  end
 % by construction; dw_feas, dw_P and dw_Q are allowances for slacks sized
 % like the storage, so the base is 0 and the raise loop adds (base 1 in
 % two variables gave 2 to 5 times the variables)
-% if strcmp(form,'Q'),    dwbase = 0;     end                               % MMP, 11/21/2026 (was)
-if strcmp(form,'Q') || dq,  dwbase = 0;     end     % every direct form     % MMP, 11/21/2026
+if strcmp(form,'Q') || dq,  dwbase = 0;     end     % every direct form
 eppos = tl.eppos;   epneg = tl.epneg;
 if ~isempty(st.sop.eppos_stab),     eppos(:) = st.sop.eppos_stab;   end
 if ~isempty(st.sop.max_raise_feas)
@@ -230,8 +190,7 @@ if ~isempty(st.sop.max_raise_feas)
 end
 % The direct form: its own raise count and the degrees of Q; the storage
 % form keeps max_raise_feas, and lpi.var.deg stays with the synthesis LPIs
-% if strcmp(form,'Q') && ~isempty(st.sop.max_raise_Q)                       % MMP, 11/21/2026 (was)
-if (strcmp(form,'Q') || dq) && ~isempty(st.sop.max_raise_Q)                 % MMP, 11/21/2026
+if (strcmp(form,'Q') || dq) && ~isempty(st.sop.max_raise_Q)
     st.sop.max_raise = st.sop.max_raise_Q;      % already the entry of this dimension
 end
 qdeg = st.sop.deg_Q;    if isempty(qdeg),   qdeg = st.lpi.var.deg;  end
@@ -245,9 +204,9 @@ end
 
 % The PIE operators, 'opvar' objects
 Tm = PIE.T;     Am = PIE.A;
-% 'Qd' in two or more variables: 'Q' on the dual pair, since (T')'*Q = T*Q  % MMP, 11/21/2026
-% and (A')'*Q + Q'*A' = A*Q + Q'*A'                                         % MMP, 11/21/2026
-if dq && strcmp(form,'Qd'),  Tm = Tm';  Am = Am';  end                      % MMP, 11/21/2026
+% 'Qd' in two or more variables: 'Q' on the dual pair, since (T')'*Q = T*Q
+% and (A')'*Q + Q'*A' = A*Q + Q'*A'
+if dq && strcmp(form,'Qd'),  Tm = Tm';  Am = Am';  end
 
 % Build and solve, raising the slack degree while the solver returns
 % UNKNOWN or INFEASIBLE
@@ -262,15 +221,15 @@ try
 catch
     P = Psol;
 end
-% P on the domain of the PIE, U'*P*U                                        % MMP, 12/06/2026
-[P,Psol] = exec_unitbox(ub,P,Psol);                                         % MMP, 12/06/2026
+% P on the domain of the PIE, U'*P*U
+[P,Psol] = exec_unitbox(ub,P,Psol);
 
 % Output struct: solver status, slack, SDP shape, dual kernel, and this LPI
 info = exec_info(prog,aux,st,label);
 info.form = form;   info.epneg = epneg;     info.eppos = eppos;     info.nv = nv;
 info.storage = Psol;    info.D = aux.Dm;    info.N = aux.Nm;
-info.aux = aux;     % the internals of the last pass, for a posteriori checks % MMP, 11/21/2026
-info.unitbox = ub;  % the map; prog, D, N, aux on its PIE (on the unit box) % MMP, 12/06/2026
+info.aux = aux;     % the internals of the last pass, for a posteriori checks
+info.unitbox = ub;  % the map; prog, D, N, aux on its PIE (on the unit box)
 
 % Numerical witness (1-D): the spectrum of the discretized pencil (A,T)
 info.witness = [];  info.maxre = NaN;
@@ -279,8 +238,8 @@ if st.sop.witness && nv==1
     info.witness = Wt;
     if Wt.ok,   info.maxre = Wt.maxre;  end
 end
-% Result message; the witness only enters as a warning on a mismatch      % DB, 12/08/2026
-exec_report(info,st,'stability',NaN,~isnan(info.maxre) && info.maxre>-epneg+1e-3);  % DB, 12/08/2026
+% Result message; the witness only enters as a warning on a mismatch
+exec_report(info,st,'stability',NaN,~isnan(info.maxre) && info.maxre>-epneg+1e-3);
 
     function [prog,aux] = assemble(dw)
         % [PROG,AUX] = ASSEMBLE(DW) builds the LPI of FORM with the slack
@@ -290,7 +249,8 @@ exec_report(info,st,'stability',NaN,~isnan(info.maxre) && info.maxre>-epneg+1e-3
         %        aux:   'struct' with fields obj ([] here: a feasibility
         %               LPI), Pm ('dopvar' P), Dm (the derivative
         %               operator), Nm (the slack), li (the info of the
-        %               slack), form.
+        %               slack), form, Npm and lip (the slack of the margin
+        %               of P and its info in the direct forms, else []).
         % New program; record the equality rows when the dual is kept
         prog = lpiprogram(PIE.vars(:,1),PIE.vars(:,2),PIE.dom,st);
         if st.sop.keepdual,     prog.sopeq = {};    end
@@ -298,17 +258,15 @@ exec_report(info,st,'stability',NaN,~isnan(info.maxre) && info.maxre>-epneg+1e-3
         % slack weight ('slack', 'both') and the first entry of deg_Q
         % ('deg', 'both'); the other forms raise the slack weight
         dws = dw;   dwq = 0;
-%       if strcmp(form,'Q')                                                 % MMP, 11/21/2026 (was)
-        if strcmp(form,'Q') || dq                                           % MMP, 11/21/2026
+        if strcmp(form,'Q') || dq
             if strcmp(st.sop.raise_Q,'deg'),    dws = 0;    end
             if ~strcmp(st.sop.raise_Q,'slack'), dwq = dw;   end
         end
         % The positive operator P and the derivative operator Dm of FORM
-        % (the direct 'Qd' and 'FQ' run the code of 'Q')                    % MMP, 11/21/2026
-        fq = form;  if dq,  fq = 'Q';  end                                  % MMP, 11/21/2026
-        Npm = [];   lip = [];   % slack of the margin of P (direct forms)   % MMP, 11/21/2026
-%       switch form                                                         % MMP, 11/21/2026 (was)
-        switch fq                                                           % MMP, 11/21/2026
+        % (the direct 'Qd' and 'FQ' run the code of 'Q')
+        fq = form;  if dq,  fq = 'Q';  end
+        Npm = [];   lip = [];   % slack of the margin of P (direct forms)
+        switch fq
             case 'P'
                 [prog,Pm] = tl.storage(prog,Tm,'out');
                 if ~all(eppos==0),  Pm = Pm + tl.eye(1,eppos);  end
@@ -323,8 +281,8 @@ exec_report(info,st,'stability',NaN,~isnan(info.maxre) && info.maxre>-epneg+1e-3
                 % The direct form: Q free with the shape of T, its degrees
                 % deg_Q (the entry for the number of variables of the PIE)
                 % on every block, the first entry raised by the ladder
-                % Also 'Qd' (T, A their adjoints, set above) and 'FQ' in    % MMP, 11/21/2026
-                % two or more variables                                     % MMP, 11/21/2026
+                % Also 'Qd' (T, A their adjoints, set above) and 'FQ' in
+                % two or more variables
                 q = qdeg;   if isnumeric(q),   q(1) = q(1) + dwq;   end
                 [prog,Qm] = lpivar(prog,Tm,q);           % deg_Q + ladder
                 % T'*Q self-adjoint; P its symmetric part, = T'*Q on the
@@ -336,18 +294,14 @@ exec_report(info,st,'stability',NaN,~isnan(info.maxre) && info.maxre>-epneg+1e-3
                 % like P = T'*Q, the lift degree misses the support of
                 % A'*Q + Q'*A
                 o = struct('dw',dwbase+dws,'margin',st.sop.margin,'cap',tl.capfor(Pm));
-%               prog = lpi_ineq_sop(prog,Pm - min(eppos(min(2,end):end))*(Tm'*Tm),o); % MMP, 11/21/2026 (was)
-                if fe       % 'FQ': P >= 0, no margin                       % MMP, 11/21/2026
-%                   prog = lpi_ineq_sop(prog,Pm,o);                         % MMP, 11/21/2026 (was)
-                    [prog,Npm,lip] = lpi_ineq(prog,Pm,o);                   % MMP, 11/21/2026
-                else                                                        % MMP, 11/21/2026
-%                   prog = lpi_ineq_sop(prog,Pm - min(eppos(min(2,end):end))*(Tm'*Tm),o); % MMP, 11/21/2026 (was)
-                    [prog,Npm,lip] = lpi_ineq(prog,Pm - min(eppos(min(2,end):end))*(Tm'*Tm),o); % MMP, 11/21/2026
-                end                                                         % MMP, 11/21/2026
+                if fe       % 'FQ': P >= 0, no margin
+                    [prog,Npm,lip] = lpi_ineq(prog,Pm,o);
+                else
+                    [prog,Npm,lip] = lpi_ineq(prog,Pm - min(eppos(min(2,end):end))*(Tm'*Tm),o);
+                end
                 Dm = Am'*Qm + Qm'*Am;
-%               if epneg~=0,    Dm = Dm + epfac*epneg*Pm;   end             % MMP, 11/21/2026 (was)
-                if fe,  Dm = Dm + epfac*epneg*(Tm'*Tm);     % 'FQ': decay on T'*T % MMP, 11/21/2026
-                elseif epneg~=0,    Dm = Dm + epfac*epneg*Pm;   end         % MMP, 11/21/2026
+                if fe,  Dm = Dm + epfac*epneg*(Tm'*Tm);     % 'FQ': decay on T'*T
+                elseif epneg~=0,    Dm = Dm + epfac*epneg*Pm;   end
             case 'Qd'
                 [prog,Pm] = tl.storage(prog,Tm,'out');
                 Pm = Pm + eppos(2)*(Tm*Tm');
@@ -387,12 +341,10 @@ exec_report(info,st,'stability',NaN,~isnan(info.maxre) && info.maxre>-epneg+1e-3
             o = struct('like',Pm,'dw',dwbase+dws,'margin',st.sop.margin,'cap',tl.capfor(Dm));
             % 'Q': sized from the support of Dm itself, not like the
             % generalized storage T'*Q
-%           if strcmp(form,'Q'),    o = rmfield(o,'like');  end             % MMP, 11/21/2026 (was)
-            if strcmp(form,'Q') || dq,  o = rmfield(o,'like');  end         % MMP, 11/21/2026
+            if strcmp(form,'Q') || dq,  o = rmfield(o,'like');  end
             [prog,Nm,li] = lpi_ineq(prog,-Dm,o);
         end
-%       aux = struct('obj',[],'Pm',Pm,'Dm',Dm,'Nm',Nm,'li',li,'form',form); % MMP, 11/21/2026 (was)
         aux = struct('obj',[],'Pm',Pm,'Dm',Dm,'Nm',Nm,'li',li,'form',form, ...
-                     'Npm',Npm,'lip',lip);  % the slack of the margin of P  % MMP, 11/21/2026
+                     'Npm',Npm,'lip',lip);  % the slack of the margin of P
     end
 end

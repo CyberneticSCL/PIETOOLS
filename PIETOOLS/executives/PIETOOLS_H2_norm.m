@@ -17,16 +17,21 @@ function [prog,W,gam,R,Q,info] = PIETOOLS_H2_norm(PIE,settings,form)
 %   'oco'  W with the margin of 'cco',
 %          (A'*W)*T + T'*(W*A) + C1'*C1 <= 0,  gam >= trace(B1'*W*B1);
 %
-% the trace taken over the finite-dimensional block. The bound GAM is gam
-% in the forms 'c', 'o' and sqrt(gam) in 'cco', 'oco'. While the solver
-% returns UNKNOWN or INFEASIBLE, the program is rebuilt with the degree of
-% the slacks raised by one, up to settings.sop.max_raise times.
+% the trace taken over the finite-dimensional block; a form whose trace
+% space (z for 'c', 'cco'; w for 'o', 'oco') has a spatial variable is an
+% error. The bound GAM is gam in the forms 'c', 'o' and sqrt(gam) in
+% 'cco', 'oco'. While the solver returns UNKNOWN or INFEASIBLE, the
+% program is rebuilt with the degree of the slacks raised by one, up to
+% settings.sop.max_raise times.
 %
 % PIEs with an algebraic constraint (K, Kw or Ku with rows, e.g. from
 % periodic boundary conditions) are not supported.
-% On a box with some |s_k| > 1 the LPI is posed for U*PIE*U', U the         % MMP, 12/06/2026
-% unitary change of variables onto the unit box (EXEC_UNITBOX), and W, R    % MMP, 12/06/2026
-% and Q are returned on the domain of the PIE; gam is invariant.            % MMP, 12/06/2026
+% On a box with some |s_k| > 1 the LPI is posed for U*PIE*U', U the
+% unitary change of variables onto the unit box, and W, R and Q are
+% returned on the domain of the PIE; gam is invariant. The bound is
+% printed; a certified result comes with the warning PIETOOLS:uncertain
+% when info.gap < -1e-3, the status is 'inaccurate', or the SDP residual
+% eta of the last pass exceeds 1e-6.
 %
 % INPUT
 % - PIE:      'pie_struct' object of a PIE in any number of spatial
@@ -74,11 +79,11 @@ function [prog,W,gam,R,Q,info] = PIETOOLS_H2_norm(PIE,settings,form)
 %                          mode, its degrees and terms, the size of the SDP,
 %                          and the dual kernel of the negativity constraint
 %                          with its 1-norm;
-%               aux        'struct', the operators of the last pass: obj    % MMP, 11/21/2026
-%                          (gam), Rm, Qm, Pm, Zm, Wm, li, form.             % MMP, 11/21/2026
-%               unitbox    [] when not mapped; else the 'struct' of         % MMP, 12/06/2026
-%                          EXEC_UNITBOX, whose field PIE is the PIE of      % MMP, 12/06/2026
-%                          prog, aux and dual (the unit box).               % MMP, 12/06/2026
+%               aux        'struct', the operators of the last pass: obj
+%                          (gam), Rm, Qm, Pm, Zm, Wm, li, form.
+%               unitbox    [] when not mapped; else the 'struct' of
+%                          EXEC_UNITBOX, whose field PIE is the PIE of
+%                          prog, aux and dual (the unit box).
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 
@@ -107,37 +112,6 @@ function [prog,W,gam,R,Q,info] = PIETOOLS_H2_norm(PIE,settings,form)
 % authorship, and a brief description of modifications
 %
 % Initial coding MMP, 10/28/2026
-% MMP, 11/21/2026: with K, 'c' and 'cco' are errors, where they were
-%                replaced by 'o' and 'oco' without a message: each form
-%                certifies its own bound (maintainer, 11/21: "there should
-%                NEVER be a swap"). The programs of the admitted forms are
-%                unchanged. Help text before: "which vanishes on ker K; 'c'
-%                and 'cco' are posed as 'o' and 'oco'."
-% DJ, 11/21/2026: Error for a PIE with an algebraic constraint (K, Kw, Ku
-%                with rows);
-% MMP, 11/21/2026: info.aux returns the operators of the last pass, which an
-%                a posteriori check of the solve needs (maintainer, 11/21: in
-%                the toolbox).
-% MMP, 12/01/2026: An error when the trace space of the form (w for 'o',
-%                'oco'; z for 'c', 'cco') has a spatial variable: TRACE_RN
-%                sums the finite-dimensional block only, so such a bound
-%                omits the distributed part and is not an H2 norm; measured
-%                12/01: the 1-D heat with w in L2 gave 'oco' 3.0e-5 and 'o'
-%                4.5e-4 (exact 0.2041, which 'c' certifies), the 2-D heat
-%                'oco' 1.2e-5, all reported as certified. Record
-%                cleaning/private/settings_1116/nd_settings_1130/h2probe.
-% MMP, 12/06/2026: The LPI is posed on the unit box (EXEC_UNITBOX), and W,
-%                R, Q (info.W, R, Q) are mapped back to the domain of the
-%                PIE; info.unitbox. On a domain away from [0,1] the
-%                monomials of the LPI let MOSEK certify false stability and
-%                gain LPIs (record cleaning/private/domain_scaling_1203). A PIE
-%                on a box within [-1,1]^n is not mapped: no monomial exceeds 1
-%                in modulus there, and the map of the DDE boxes [-1,0] cost
-%                the library certificates of DDE18 and DDE24.
-% DB 12/08/2026: The result message gives the upper bound for the H_2 norm
-%   (EXEC_REPORT); the numerical H2 norm and gap are no longer printed, only
-%   returned in info, and a warning is issued if the gap is below -1e-3, the
-%   solver is 'inaccurate' or eta > 1e-6.
 
 % Default settings and form; check the PIE
 if nargin<2 || isempty(settings),  settings = lpisettings('light'); end
@@ -146,10 +120,10 @@ if ~isa(PIE,'pie_struct')
     error('PIETOOLS_H2_norm:pie','The PIE should be a ''pie_struct'' object.');
 end
 PIE = exec_pie(PIE);                        % every operator an 'opvar' or 0
-% The LPI on the unit box: on a domain away from [0,1] its monomials grow   % MMP, 12/06/2026
-% with the domain and the SDP certified false inequalities; the outputs     % MMP, 12/06/2026
-% are mapped back below                                                     % MMP, 12/06/2026
-[PIE,ub] = exec_unitbox(PIE);                                               % MMP, 12/06/2026
+% The LPI on the unit box: on a domain away from [0,1] its monomials grow
+% with the domain and the SDP certified false inequalities; the outputs
+% are mapped back below
+[PIE,ub] = exec_unitbox(PIE);
 label = ['H2_norm ' form];
 
 % Complete the options of the executives and read the tools of the
@@ -163,23 +137,20 @@ if ~any(strcmp(form,{'c','o','cco','oco'}))
     error('PIETOOLS_H2_norm:form','FORM should be ''c'', ''o'', ''cco'' or ''oco''.');
 end
 % The constraint K x = 0 on the state, if any (empty for most PIEs). 'c'
-% % and 'cco' have no term for it: posed as 'o' and 'oco'                   % MMP, 11/21/2026 (was)
-% and 'cco' have no term for it: an error                                   % MMP, 11/21/2026
+% and 'cco' have no term for it: an error
 Kcon = PIE.K;   hasK = isa(Kcon,'opvar') && size(Kcon,1)>0;
 % PIEs with an algebraic constraint (K, Kw, Ku with rows) are not supported
-if any(cellfun(@(n) isa(PIE.(n),'opvar') && size(PIE.(n),1)>0,{'K','Kw','Ku'})) % DJ, 11/21/2026
+if any(cellfun(@(n) isa(PIE.(n),'opvar') && size(PIE.(n),1)>0,{'K','Kw','Ku'}))
     error('PIETOOLS_H2_norm:algebraicConstraint','The H2 norm LPI is not supported for PIEs with algebraic constraints.');
 end
 % A constraint involving the input (Kw nonzero) is not supported; u is zero
 if hasK && isa(PIE.Kw,'opvar') && any(cellfun(@(B) ~isempty(B) && any(cellfun(@nnz,B.params(:))),PIE.Kw.C(:)))
     error('PIETOOLS_H2_norm:constraintInputs','Algebraic constraints involving inputs are currently not supported.');
 end
-% if hasK && strcmp(form,'c'),    form = 'o';     end                       % MMP, 11/21/2026 (was)
-% if hasK && strcmp(form,'cco'),  form = 'oco';   end                       % MMP, 11/21/2026 (was)
-if hasK && any(strcmp(form,{'c','cco'}))                                    % MMP, 11/21/2026
+if hasK && any(strcmp(form,{'c','cco'}))
     error('PIETOOLS_H2_norm:formK',['PIE.K is nonempty (the state satisfies K x = 0), ', ...
-        'for which form ''%s'' has no term; use ''o'' or ''oco''.'],form);  % MMP, 11/21/2026
-end                                                                         % MMP, 11/21/2026
+        'for which form ''%s'' has no term; use ''o'' or ''oco''.'],form);
+end
 qform = any(strcmp(form,{'c','o'}));
 
 % Degree raise of the slacks and the margins
@@ -189,18 +160,18 @@ eppos = tl.eppos;
 % The PIE operators, 'opvar' objects, and the identities on w and z
 Tm = PIE.T;     Am = PIE.A;
 Bw = PIE.B1;    Cz = PIE.C1;
-% The trace runs over the space of w ('o', 'oco') or of z ('c', 'cco'),     % MMP, 12/01/2026
-% and TRACE_RN sums its finite-dimensional block only: with a spatial       % MMP, 12/01/2026
-% variable on that space the bound omits the rest and is not an H2 norm     % MMP, 12/01/2026
-% (1-D heat, w in L2: 'oco' 3.0e-5 certified, exact 0.2041), an error       % MMP, 12/01/2026
-trs = [];   trn = 'w';                                                      % MMP, 12/01/2026
-if any(strcmp(form,{'o','oco'})) && isa(Bw,'opvar'),   trs = Bw.space_in;    % MMP, 12/01/2026
-elseif any(strcmp(form,{'c','cco'})) && isa(Cz,'opvar'),  trs = Cz.space_out;  trn = 'z';  end % MMP, 12/01/2026
-if any(trs(:))                                                              % MMP, 12/01/2026
+% The trace runs over the space of w ('o', 'oco') or of z ('c', 'cco'),
+% and TRACE_RN sums its finite-dimensional block only: with a spatial
+% variable on that space the bound omits the rest and is not an H2 norm:
+% an error
+trs = [];   trn = 'w';
+if any(strcmp(form,{'o','oco'})) && isa(Bw,'opvar'),   trs = Bw.space_in;
+elseif any(strcmp(form,{'c','cco'})) && isa(Cz,'opvar'),  trs = Cz.space_out;  trn = 'z';  end
+if any(trs(:))
     error('PIETOOLS_H2_norm:traceSpace',['The trace of form ''%s'' runs over ', ...
         'the space of %s, which has a spatial variable; the LPI sums the ', ...
-        'finite-dimensional block only. Use a form whose trace space is R^n.'],form,trn); % MMP, 12/01/2026
-end                                                                         % MMP, 12/01/2026
+        'finite-dimensional block only. Use a form whose trace space is R^n.'],form,trn);
+end
 Iw = tl.ident(PIE.B1,2);    Iz = tl.ident(PIE.C1,1);
 
 % Build and solve, raising the slack degree while the solver returns
@@ -222,16 +193,16 @@ try
 catch ME
     if st.sop.verbose,  fprintf('  [%s] output extraction: %s\n',label,ME.message);  end
 end
-% W, R, Q on the domain of the PIE (U' on the output side of each, U on     % MMP, 12/06/2026
-% the input side)                                                           % MMP, 12/06/2026
-[W,R,Q] = exec_unitbox(ub,W,R,Q);                                           % MMP, 12/06/2026
+% W, R, Q on the domain of the PIE (U' on the output side of each, U on
+% the input side)
+[W,R,Q] = exec_unitbox(ub,W,R,Q);
 
 % Output struct: solver status, slack, SDP shape, dual kernel, and this LPI
 info = exec_info(prog,aux,st,label);
 info.form = form;   info.gam = gam;  info.gam_lpi = gam_lpi;    info.nv = nv;
 info.W = W;     info.R = R;     info.Q = Q;
-info.aux = aux;     % the internals of the last pass, for a posteriori checks % MMP, 11/21/2026
-info.unitbox = ub;  % the map; prog, aux, dual on its PIE (the unit box)    % MMP, 12/06/2026
+info.aux = aux;     % the internals of the last pass, for a posteriori checks
+info.unitbox = ub;  % the map; prog, aux, dual on its PIE (the unit box)
 
 % Numerical witness (1-D): the H2 norm of the discretized PIE
 info.witness = [];  info.h2_num = NaN;  info.gap = NaN;
@@ -243,9 +214,9 @@ if st.sop.witness && nv==1
         if ~isnan(gam) && Wt.h2>0,  info.gap = gam/Wt.h2 - 1;   end
     end
 end
-% Result message; the witness only enters as a warning when the numerical % DB, 12/08/2026
-% H2 norm exceeds the certified bound                                       % DB, 12/08/2026
-exec_report(info,st,'h2',gam,~isnan(info.gap) && info.gap<-1e-3);           % DB, 12/08/2026
+% Result message; the witness only enters as a warning when the numerical
+% H2 norm exceeds the certified bound
+exec_report(info,st,'h2',gam,~isnan(info.gap) && info.gap<-1e-3);
 
     function [prog,aux] = assemble(dw)
         % [PROG,AUX] = ASSEMBLE(DW) builds the H2 LPI of FORM with the slack
@@ -253,8 +224,8 @@ exec_report(info,st,'h2',gam,~isnan(info.gap) && info.gap<-1e-3);           % DB
         % INPUT  dw:    nonnegative integer, the raise of this pass.
         % OUTPUT prog:  'struct', the LPI program;
         %        aux:   'struct' with fields obj (the 'dpvar' gam), Rm, Qm,
-        %               Wm ('dopvar' R, Q, W; Rm, Qm [] in 'cco', 'oco'), li
-        %               (the info of the slack of the negativity
+        %               Wm ('dopvar' R, Q, W; Rm, Qm [] in 'cco', 'oco'), Pm,
+        %               Zm ([]), li (the info of the slack of the negativity
         %               constraint), form.
         % New program; record the equality rows when the dual is kept
         prog = lpiprogram(PIE.vars(:,1),PIE.vars(:,2),PIE.dom,st);

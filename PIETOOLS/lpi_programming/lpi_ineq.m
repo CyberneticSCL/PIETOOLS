@@ -128,8 +128,9 @@ function [prog,Pop,info] = lpi_ineq(prog,P,opts)
 %          for a 'dpvar' or 'polynomial' P, OPTS is not used. The fields
 %          pure and sep of PIETOOLS 2025 stop with the identifier
 %          lpi_ineq:call2025. A number in psatz is read as term codes:
-%          the PIETOOLS 2025 psatz = 1 (the plain and the psatz term) is
-%          'auto' here, and psatz = 1 poses the box product alone.
+%          the PIETOOLS 2025 psatz = 1 (the plain term and the box
+%          product) is 'auto' here, and psatz = 1 poses the box product
+%          alone.
 %
 % OUTPUT
 % - prog:  'struct', the program with the Gram matrices of Pop declared
@@ -253,7 +254,7 @@ if isfield(tier,'psatz_offset') && ~isfield(opts,'psatz_offset')
     opts.psatz_offset = tier.psatz_offset;
 end
 % The factor rows of the tier, only with its term set (no psatz in the
-% call), so the rows never join a call's codes; a field of the call wins
+% call), so the rows never join the codes of a call; a field of the call wins
 for f = {'psatz_rows','psatz_rows_offset','psatz_rows_perdir'}
     if ~cps && isfield(tier,f{1}) && ~isfield(opts,f{1}),  opts.(f{1}) = tier.(f{1});  end
 end

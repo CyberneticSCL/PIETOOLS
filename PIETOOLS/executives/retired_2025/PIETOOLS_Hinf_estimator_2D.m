@@ -11,8 +11,11 @@ function varargout = PIETOOLS_Hinf_estimator_2D(varargin) %#ok<STOUT> the call o
 % PIETOOLS_Hinf_estimator poses the LPI of PIETOOLS_Hinf_estimator_2D. The
 % executive takes a PIE in any number of spatial variables; the solver
 % status is info.status. GAIN as in 2025: the LPI solved at gam = gain (0
-% or [] minimizes). See PIETOOLS_Hinf_estimator for the forms and the
-% outputs, and LPISETTINGS for SETTINGS.
+% or [] minimizes).
+%
+% See also PIETOOLS_Hinf_estimator, LPISETTINGS.
+%
+% For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 %
 % PIETOOLS - PIETOOLS_Hinf_estimator_2D
 %

@@ -93,8 +93,6 @@ function [K,Kop,info] = getController(P,Z,opts)
 % authorship, and a brief description of modifications
 %
 % Initial coding MMP, 10/09/2026
-% DB 12/09/2026: The 'qp' method passes qp_tol, qp_deg0, qp_degmax to
-%   QP_OPVAR, whose default is now the adaptive degree (Legendre basis).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 % A number is the TOL of the PIETOOLS 2025 call getController(P,Z,tol), which
@@ -121,7 +119,7 @@ if strcmpi(method,'qp')
     % inverse of P is formed. The degree of K is bounded by opts.qp_deg; the
     % true K is not a polynomial, which limits the accuracy.
     qo = struct();
-    for f = {'deg','tol','deg0','degmax','basis','assembly','solver','lambda','verbose'}   % DB, 12/09/2026: tol, deg0, degmax
+    for f = {'deg','tol','deg0','degmax','basis','assembly','solver','lambda','verbose'}
         if isfield(opts,['qp_' f{1}]),  qo.(f{1}) = opts.(['qp_' f{1}]);    end
     end
     nu = Z.dim_out(1);

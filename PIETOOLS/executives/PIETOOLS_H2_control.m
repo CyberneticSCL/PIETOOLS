@@ -1,7 +1,7 @@
 function [prog,K,gam,P,Z,W,info] = PIETOOLS_H2_control(PIE,settings)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % [PROG,K,GAM,P,Z,W,INFO] = PIETOOLS_H2_CONTROL(PIE,SETTINGS) computes a
-% state feedback u = K x for the PIE                                        % MMP, 11/30/2026
+% state feedback u = K x for the PIE
 %
 %       T x_t = A x + B1 w + B2 u,      z = C1 x + D12 u
 %
@@ -17,17 +17,20 @@ function [prog,K,gam,P,Z,W,info] = PIETOOLS_H2_control(PIE,settings)
 % Z*P^{-1}. While the solver returns UNKNOWN or INFEASIBLE, the program is
 % rebuilt with the degree of the slacks raised by one, up to
 % settings.sop.max_raise times.
-% On a box with some |s_k| > 1 the LPI is posed for U*PIE*U', U the         % MMP, 12/06/2026
-% unitary change of variables onto the unit box (EXEC_UNITBOX), and K, P,   % MMP, 12/06/2026
-% Z and W are returned on the domain of the PIE; gam is invariant.          % MMP, 12/06/2026
+% On a box with some |s_k| > 1 the LPI is posed for U*PIE*U', U the
+% unitary change of variables onto the unit box, and K, P, Z and W are
+% returned on the domain of the PIE; gam is invariant. The bound is
+% printed; a certified result comes with the warning PIETOOLS:uncertain
+% when the status is 'inaccurate' or the SDP residual eta of the last pass
+% exceeds 1e-6.
 %
 % INPUT
-% - PIE:      'pie_struct' object of a PIE (any number of variables),       % MMP, 11/30/2026
+% - PIE:      'pie_struct' object of a PIE (any number of variables),
 %             initialized when its T is not yet an 'opvar' object; T, A,
 %             B1, B2, C1 and D12 'opvar' objects; Tw, Tu and D11 zero or
 %             absent; K empty (a constraint K x = 0 on the state, e.g.
 %             periodic BCs, is an error); its other operators are not
-%             used;                                                         % MMP, 11/30/2026
+%             used;
 % - settings: (optional) 'struct' of LPI settings:
 %               lpi.pos   the storage row of P;
 %               lpi.var   field deg, a 1x3 'cell': deg{1} the degrees of
@@ -63,9 +66,9 @@ function [prog,K,gam,P,Z,W,info] = PIETOOLS_H2_control(PIE,settings)
 %                          mode, its degrees and terms, the size of the SDP,
 %                          and the dual kernel of the negativity constraint
 %                          with its 1-norm.
-%               unitbox    [] when not mapped; else the 'struct' of         % MMP, 12/06/2026
-%                          EXEC_UNITBOX, whose field PIE is the PIE of      % MMP, 12/06/2026
-%                          prog and dual (the unit box).                    % MMP, 12/06/2026
+%               unitbox    [] when not mapped; else the 'struct' of
+%                          EXEC_UNITBOX, whose field PIE is the PIE of
+%                          prog and dual (the unit box).
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 
@@ -94,21 +97,6 @@ function [prog,K,gam,P,Z,W,info] = PIETOOLS_H2_control(PIE,settings)
 % authorship, and a brief description of modifications
 %
 % Initial coding MMP, 10/08/2026
-% MMP, 11/30/2026: The error for a PIE in two or more variables removed
-%                (maintainer, 11/30): the LPI, the storage, the slacks,
-%                TRACE_RN and GETCONTROLLER (method 'qp') are N-D, so K is
-%                extracted in every dimension.
-% MMP, 12/06/2026: The LPI is posed on the unit box (EXEC_UNITBOX), and K,
-%                P, Z, W (info.P, Z, W, G) are mapped back to the domain of
-%                the PIE; info.unitbox. On a domain away from [0,1] the
-%                monomials of the LPI let MOSEK certify false stability and
-%                gain LPIs (record cleaning/private/domain_scaling_1203). A PIE
-%                on a box within [-1,1]^n is not mapped: no monomial exceeds 1
-%                in modulus there, and the map of the DDE boxes [-1,0] cost
-%                the library certificates of DDE18 and DDE24.
-% DB 12/08/2026: The result message gives the upper bound for the closed-loop
-%   H_2 norm with the controller (EXEC_REPORT), with a warning if the solver
-%   is 'inaccurate' or eta > 1e-6.
 
 % Default settings; check the PIE
 if nargin<2 || isempty(settings),  settings = lpisettings('light'); end
@@ -116,20 +104,19 @@ if ~isa(PIE,'pie_struct')
     error('PIETOOLS_H2_control:pie','The PIE should be a ''pie_struct'' object.');
 end
 PIE = exec_pie(PIE);                        % every operator an 'opvar' or 0
-% The LPI on the unit box: on a domain away from [0,1] its monomials grow   % MMP, 12/06/2026
-% with the domain and the SDP certified false inequalities; the outputs     % MMP, 12/06/2026
-% are mapped back below                                                     % MMP, 12/06/2026
-[PIE,ub] = exec_unitbox(PIE);                                               % MMP, 12/06/2026
+% The LPI on the unit box: on a domain away from [0,1] its monomials grow
+% with the domain and the SDP certified false inequalities; the outputs
+% are mapped back below
+[PIE,ub] = exec_unitbox(PIE);
 label = 'H2_control';
 
 % Complete the options of the executives and read the tools of the
-% dimension of the PIE (storage of P, margins, degrees of Z); boundary      % MMP, 11/30/2026
-% inputs, D11 and a constraint K are errors                                 % MMP, 11/30/2026
+% dimension of the PIE (storage of P, margins, degrees of Z); boundary
+% inputs, D11 and a constraint K are errors
 st = exec_sop_settings(settings);
 tl = exec_tools(PIE,st);    nv = tl.nv;
 st.sop = tl.sop;    % the options of this dimension
 if ~(PIE.Tw==0),    error('PIETOOLS_H2_control:Tw','The H2 LPI cannot be solved with disturbances at the boundary.');  end
-% if nv>=2,           error('PIETOOLS_H2_control:dim2','H2 control of PIEs in two or more variables is not supported.');    end % MMP, 11/30/2026 (was)
 if ~(PIE.Tu==0),    error('PIETOOLS_H2_control:Tu','Inputs at the boundary are not supported.');   end
 if ~(PIE.D11==0),   error('PIETOOLS_H2_control:D11','Feedthrough D11 is not supported.');          end
 % A constraint K x = 0 on the state (e.g. periodic BCs) cannot be imposed
@@ -162,25 +149,25 @@ try
 catch ME
     if st.sop.verbose,  fprintf('  [%s] output extraction: %s\n',label,ME.message);  end
 end
-% K, P, Z, W on the domain of the PIE (U' on the output side of each, U     % MMP, 12/06/2026
-% on the input side)                                                        % MMP, 12/06/2026
-[K,P,Z,W,Gc] = exec_unitbox(ub,K,P,Z,W,Gc);                                 % MMP, 12/06/2026
+% K, P, Z, W on the domain of the PIE (U' on the output side of each, U
+% on the input side)
+[K,P,Z,W,Gc] = exec_unitbox(ub,K,P,Z,W,Gc);
 
 % Output struct: solver status, slack, SDP shape, dual kernel, and this LPI
 info = exec_info(prog,aux,st,label);
 info.form = 'ctrl';     info.gam = gam;     info.gam_lpi = gam;     info.nv = nv;
 info.P = P;     info.Z = Z;     info.W = W;     info.G = Gc;    info.inv = iinv;
-info.unitbox = ub;  % the map; prog and dual on its PIE (the unit box)      % MMP, 12/06/2026
-exec_report(info,st,'h2_cl_control',gam);   % DB, 12/08/2026
+info.unitbox = ub;  % the map; prog and dual on its PIE (the unit box)
+exec_report(info,st,'h2_cl_control',gam);
 
     function [prog,aux] = assemble(dw)
         % [PROG,AUX] = ASSEMBLE(DW) builds the H2 synthesis LPI with the slack
         % degrees raised by settings.sop.dw_P + DW.
         % INPUT  dw:    nonnegative integer, the raise of this pass.
         % OUTPUT prog:  'struct', the LPI program;
-        %        aux:   'struct' with fields obj (the 'dpvar' gam), Pm, Zm, Wm
-        %               ('dopvar' P, Z, W), li (the info of the slack of
-        %               the negativity constraint), form.
+        %        aux:   'struct' with fields obj (the 'dpvar' gam), Rm, Qm
+        %               ([]), Pm, Zm, Wm ('dopvar' P, Z, W), li (the info of
+        %               the slack of the negativity constraint), form.
         % New program; record the equality rows when the dual is kept
         prog = lpiprogram(PIE.vars(:,1),PIE.vars(:,2),PIE.dom,st);
         if st.sop.keepdual,     prog.sopeq = {};    end

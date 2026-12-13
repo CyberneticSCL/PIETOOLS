@@ -10,9 +10,12 @@ function varargout = PIETOOLS_H2_norm_2D_c_non_coercive(varargin) %#ok<STOUT> th
 %
 % The form 'c' poses the LPI of PIETOOLS_H2_norm_2D_c_non_coercive. The
 % executive takes a PIE in any number of spatial variables; the solver
-% status is info.status. The 2025 input OPTIONS.h2, a fixed bound, has no
-% counterpart: PIETOOLS_H2_norm minimizes the bound. See PIETOOLS_H2_norm
-% for the forms and the outputs, and LPISETTINGS for SETTINGS.
+% status is info.status. The 2025 input OPTIONS.h2, a fixed bound, is not
+% taken: PIETOOLS_H2_norm minimizes the bound.
+%
+% See also PIETOOLS_H2_norm, LPISETTINGS.
+%
+% For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 %
 % PIETOOLS - PIETOOLS_H2_norm_2D_c_non_coercive
 %

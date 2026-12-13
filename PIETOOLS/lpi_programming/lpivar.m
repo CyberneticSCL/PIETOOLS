@@ -317,7 +317,7 @@ function s = block_spec(vo,vi,m,n,dg,vars,dom)
 %        dg:     'struct' of degree caps, fields mult, int (1 x 2), out, in;
 %        vars:   1 x nv cellstr, the sorted registry;
 %        dom:    nv x 2 double, the domains in registry order.
-% OUTPUT s:      'struct' with fields vars and dom ('struct's with fields
+% OUTPUT s:      'struct' with fields vars and dom ('struct' objects with fields
 %                out and in), ZL and ZR (cells of exponent columns), dims
 %                ([m,n]), nC (double, the entries of a coefficient matrix)
 %                and pos (3^n3 cells, 3 x ... x 3; cell g the 1-based

@@ -46,41 +46,41 @@ function prog_sol = lpisolve(prog,opts)
 % authorship, and a brief description of modifications
 %
 % DJ, 10/18/2024 - Initial coding
-% MMP, 11/21/2026: Changes since PIETOOLS 2025: OPTS may be a settings
+% MMP, DJ, 12/11/2026: Changes since PIETOOLS 2025: OPTS may be a settings
 %   structure (its field sos_opts is used); without OPTS, the options are
 %   prog.settings.sos_opts if present, else the solver defaults; an empty
 %   solver field is set to 'mosek' when mosekopt is on the path, else to
-%   'sedumi'; help and comments revised.
-% DJ, 11/30/2026: Pass rescale_b = true by default
+%   'sedumi'; without a field rescale_b, rescale_b = true is passed, so
+%   that b is scaled to unit norm; help and comments revised.
 
 % % Solve using 'sossolve' with desired settings, if specified.
-% if nargin>=2                                                              % MMP, 11/21/2026 (was)
-%     prog_sol = sossolve(prog,opts);                                       % MMP, 11/21/2026 (was)
-% else                                                                      % MMP, 11/21/2026 (was)
-%     prog_sol = sossolve(prog);                                            % MMP, 11/21/2026 (was)
-% end                                                                       % MMP, 11/21/2026 (was)
-% The options: OPTS; sos_opts of a settings structure OPTS; without OPTS,   % MMP, 11/21/2026
-% sos_opts of prog.settings; else none (the solver defaults)                % MMP, 11/21/2026
-if nargin<2 || isempty(opts)                                                % MMP, 11/21/2026
-    opts = [];                                                              % MMP, 11/21/2026
-    if isfield(prog,'settings') && isfield(prog.settings,'sos_opts')        % MMP, 11/21/2026
-        opts = prog.settings.sos_opts;                                      % MMP, 11/21/2026
-    end                                                                     % MMP, 11/21/2026
-elseif isfield(opts,'sos_opts')                                             % MMP, 11/21/2026
-    opts = opts.sos_opts;                                                   % MMP, 11/21/2026
-end                                                                         % MMP, 11/21/2026
-% An empty solver resolved: MOSEK when mosekopt is on the path, else        % MMP, 11/21/2026
-% SeDuMi; the solver call refuses ''                                        % MMP, 11/21/2026
-if isstruct(opts) && isfield(opts,'solver') && isempty(opts.solver)         % MMP, 11/21/2026
-    if ~isempty(which('mosekopt')),     opts.solver = 'mosek';              % MMP, 11/21/2026
-    else,                               opts.solver = 'sedumi';             % MMP, 11/21/2026
-    end                                                                     % MMP, 11/21/2026
-end                                                                         % MMP, 11/21/2026
+% if nargin>=2                                                              % MMP, DJ, 12/11/2026 (was)
+%     prog_sol = sossolve(prog,opts);                                       % MMP, DJ, 12/11/2026 (was)
+% else                                                                      % MMP, DJ, 12/11/2026 (was)
+%     prog_sol = sossolve(prog);                                            % MMP, DJ, 12/11/2026 (was)
+% end                                                                       % MMP, DJ, 12/11/2026 (was)
+% The options: OPTS; sos_opts of a settings structure OPTS; without OPTS,   % MMP, DJ, 12/11/2026
+% sos_opts of prog.settings; else none (the solver defaults)                % MMP, DJ, 12/11/2026
+if nargin<2 || isempty(opts)                                                % MMP, DJ, 12/11/2026
+    opts = [];                                                              % MMP, DJ, 12/11/2026
+    if isfield(prog,'settings') && isfield(prog.settings,'sos_opts')        % MMP, DJ, 12/11/2026
+        opts = prog.settings.sos_opts;                                      % MMP, DJ, 12/11/2026
+    end                                                                     % MMP, DJ, 12/11/2026
+elseif isfield(opts,'sos_opts')                                             % MMP, DJ, 12/11/2026
+    opts = opts.sos_opts;                                                   % MMP, DJ, 12/11/2026
+end                                                                         % MMP, DJ, 12/11/2026
+% An empty solver resolved: MOSEK when mosekopt is on the path, else        % MMP, DJ, 12/11/2026
+% SeDuMi; the solver call refuses ''                                        % MMP, DJ, 12/11/2026
+if isstruct(opts) && isfield(opts,'solver') && isempty(opts.solver)         % MMP, DJ, 12/11/2026
+    if ~isempty(which('mosekopt')),     opts.solver = 'mosek';              % MMP, DJ, 12/11/2026
+    else,                               opts.solver = 'sedumi';             % MMP, DJ, 12/11/2026
+    end                                                                     % MMP, DJ, 12/11/2026
+end                                                                         % MMP, DJ, 12/11/2026
 % Scale b to unit norm unless OPTS says otherwise
-if ~isfield(opts,'rescale_b'),  opts.rescale_b = true;  end                 % DJ, 11/30/2026
+if ~isfield(opts,'rescale_b'),  opts.rescale_b = true;  end                 % MMP, DJ, 12/11/2026
 % Solve the program, with the options when there are any
-if isempty(opts),   prog_sol = sossolve(prog);                              % MMP, 11/21/2026
-else,               prog_sol = sossolve(prog,opts);                         % MMP, 11/21/2026
-end                                                                         % MMP, 11/21/2026
+if isempty(opts),   prog_sol = sossolve(prog);                              % MMP, DJ, 12/11/2026
+else,               prog_sol = sossolve(prog,opts);                         % MMP, DJ, 12/11/2026
+end                                                                         % MMP, DJ, 12/11/2026
 
 end

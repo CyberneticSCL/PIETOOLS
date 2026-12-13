@@ -39,15 +39,17 @@ function [deg,terms,info] = get_lift_degs(P,opts)
 %                          is read from P itself (default 0: none);
 %            wR            double, the weight degree of an R^q space
 %                          (default 0, the identity basis);
-%            psatz         the terms: 'auto' (default; in one variable the
-%                          codes [0 1] with offsets [0 1]; in nv ~= 1
-%                          variables the codes [0, 3:2nv+2], the plain term
-%                          and the 2nv faces, the faces at offset 1 when
-%                          every w_d is at least 2, else at offset 0),
+%            psatz         the terms: 'auto' (default; without a spatial
+%                          variable code 0, the plain term alone; in one
+%                          variable the codes [0 1] with offsets [0 1]; in
+%                          nv >= 2 variables the codes [0, 3:2nv+2], the
+%                          plain term and the 2nv face terms (s_d - a_d),
+%                          (b_d - s_d), at offset 1 when every w_d is at
+%                          least 2, else at offset 0),
 %                          'none' (code 0), 'product' (codes [0 1], offsets
 %                          [0 1]), 'faces' (codes [0, 3:2nv+2], offsets 0),
 %                          'faces1' (codes [0, 3:2nv+2], offsets [0, 1,
-%                          ..., 1]: the faces one weight degree below the
+%                          ..., 1]: the face terms one weight degree below the
 %                          plain term for every w, the set 'auto' takes
 %                          when every w_d >= 2; in one variable codes
 %                          [0 1], offsets [0 1]),
@@ -144,10 +146,6 @@ function [deg,terms,info] = get_lift_degs(P,opts)
 % authorship, and a brief description of modifications
 %
 % Initial coding MMP, 10/08/2026
-% MMP, 12/02/2026: 'auto' on an operator without spatial variables (R^q
-%   alone) poses the plain term alone: there is no weight, and the face
-%   branch errored on min(w) of the empty w (the call LPI_INEQ makes for
-%   such an operator, found by PIETOOLS_positivity on a matrix).
 
 % Options; the defaults of dD, dw and wR
 if nargin<2 || isempty(opts),   opts = struct();    end
@@ -350,10 +348,9 @@ if isnumeric(ps)
 else
     switch lower(char(ps))
         case 'auto'
-            if nv==0,   codes = 0;  offs = 0;   % R^q alone: no weight      % MMP, 12/02/2026
-%           if nv==1,   codes = [0 1];  offs = [0 1];                       % MMP, 12/02/2026 (was)
-            elseif nv==1,   codes = [0 1];  offs = [0 1];                   % MMP, 12/02/2026
-            else        % faces one below the plain term when every weight allows it, else at w
+            if nv==0,   codes = 0;  offs = 0;   % R^q alone: no weight
+            elseif nv==1,   codes = [0 1];  offs = [0 1];
+            else        % face terms one below the plain term when every weight allows it, else at w
                 codes = [0, 3:2*nv+2];  offs = [0, double(min(w)>=2)*ones(1,2*nv)];
             end
         case 'none',    codes = 0;              offs = 0;
