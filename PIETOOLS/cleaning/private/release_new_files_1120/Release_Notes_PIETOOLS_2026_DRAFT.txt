@@ -1,72 +1,76 @@
 PIETOOLS 2026 Release Notes
 
 NOTE: [availability line, as in the 2024 and 2025 notes; to be added at release]
+[DRAFT of 12/12/2026 for the beta: names as of commit b21a58ee (the renames of 11/27-11/28/2026
+applied); known issues measured 12/12/2026 unless dated otherwise. Lines marked [verify] were
+not re-checked at b21a58ee.]
 
 PIETOOLS 2026 represents PI operators in any number of spatial variables, including operators between
-spaces of different dimension, and adds SOS programming for nonlinear PIEs (PIESOS). New classes replace
-the PI operator classes of PIETOOLS 2025 (opvar, dopvar, opvar2d, dopvar2d); the functions that used
-those classes have new names, listed under Minor Updates.
+spaces of different dimension, and adds SOS programming for nonlinear PIEs (PIESOS). The classes opvar
+and dopvar keep their names but are new classes; they replace the PIETOOLS 2025 classes opvar, dopvar,
+opvar2d and dopvar2d. Functions keep their PIETOOLS 2025 names, and the 2-D variants (suffix _2d or _2D)
+are merged into them. A call in the PIETOOLS 2025 form either runs or stops with an error that gives
+the current call (see Compatibility).
 
 Major Updates:
 
 1. Classes for PI operators in any number of spatial variables (folder sopvar).
--- copvar (fixed operators) and cdopvar (operators that depend on decision variables) replace opvar,
-   dopvar, opvar2d and dopvar2d. One copvar or cdopvar object maps a concatenation of spaces R^n and
-   L2[s], with s any set of spatial variables, to another such concatenation; one operator can
-   therefore couple states of different dimension, e.g. on R^n x L2[s1] x L2[s1,s2].
--- Each block of a copvar (cdopvar) object is a sopvar (sdopvar) object: a PI operator from
+-- opvar (fixed operators) and dopvar (operators that depend on decision variables) map a
+   concatenation of spaces R^n and L2[s], with s any set of spatial variables, to another such
+   concatenation; one operator can therefore couple states of different dimension, e.g. on
+   R^n x L2[s1] x L2[s1,s2].
+-- Each block of an opvar (dopvar) object is a sopvar (sdopvar) object: a PI operator from
    L2[S1,S3] to L2[S2,S3], for sets S1, S2, S3 of spatial variables.
 -- Operations: +, -, * (composition), ' (adjoint), .', concatenation, blkdiag, diff, int, subs, ==,
-   and inv (operators in one spatial variable; in several variables, separable operators).
--- Constructors: mat2copvar_sop (multiplication by a matrix), eye_copvar_sop (identity),
-   zeros_copvar_sop (zero operator), pi4_copvar_sop (4-PI operator from its parameters P, Q1, Q2, R),
-   int2copvar (integral operator from its kernel).
--- opvar2copvar and pie2copvar convert opvar objects, and PIEs whose operators are opvar objects,
-   to the new classes.
--- The folders opvar, lpi_programming, executives and settings of PIETOOLS 2025 are removed.
+   and inv (operators in one spatial variable; in several variables, separable operators) [verify
+   inv after the update of 12/09/2026].
+-- Constructors: mat2opvar (multiplication by a matrix), eye_opvar (identity), zeros_opvar (zero
+   operator), pi4_opvar (4-PI operator from its parameters P, Q1, Q2, R), int2opvar (integral
+   operator from its kernel).
 
-2. LPI programming with the new classes (folder lpi_programming_sopvar).
--- poscopvar declares positive operators and lpivar_cdopvar free operators; lpi_ineq_sop and
-   lpi_eq_sop impose operator inequalities and equalities; getsol_lpivar_sop and lpigetsol_sop
-   return the solved values.
+2. LPI programming with the new classes (folder lpi_programming).
+-- poslpivar declares positive operators and lpivar free operators; lpi_ineq and lpi_eq impose
+   operator inequalities and equalities; getsol_lpivar and lpigetsol return the solved values.
 -- An operator can stand for the dimensions, spaces and domain of a declaration:
-   poscopvar(prog,T,deg) declares P on the output spaces of T (T' for its input spaces),
-   lpivar_cdopvar(prog,B',deg) declares Z with the spaces of B', and eye_copvar_sop(P) is the
-   identity on the spaces of P. The forms with dimensions, spaces and domain remain.
--- The LPI program carries its settings: lpiprogram(vars,dom,tier), or lpisetsettings(prog,settings)
-   after declaration. With DEG omitted, poscopvar and lpivar_cdopvar take their degrees from these
-   settings; lpi_ineq_sop takes from them the options a call does not give.
+   poslpivar(prog,T,deg) declares P on the output spaces of T (T' for its input spaces),
+   lpivar(prog,B',deg) declares Z with the spaces of B', and eye_opvar(P) is the identity on the
+   spaces of P. The forms with dimensions, spaces and domain remain.
+-- The LPI program carries its settings: lpiprogram takes a settings structure, or the name of a
+   tier, as its last input, and lpisetsettings(prog,settings) sets them after declaration. With DEG
+   omitted, poslpivar and lpivar take their degrees from these settings; lpi_ineq takes from them the
+   options a call does not give.
 
-3. One executive per problem, for PIEs with copvar operators (folder executives_sopvar).
--- PIETOOLS_stability_sop(PIE,settings,form) replaces PIETOOLS_PDEstability, PIETOOLS_PIE2PDEstability,
+3. One executive per problem (folder executives).
+-- PIETOOLS_stability(PIE,settings,form) replaces PIETOOLS_PDEstability, PIETOOLS_PIE2PDEstability,
    their dual versions, PIETOOLS_stability_2D and PIETOOLS_stability_dual_2D.
--- PIETOOLS_Hinf_gain_sop(PIE,settings,form,gain) replaces PIETOOLS_Hinf_gain and its coercive, dual
-   and 2D versions (7 files).
--- PIETOOLS_H2_norm_sop(PIE,settings,form) replaces PIETOOLS_H2_norm_c, PIETOOLS_H2_norm_o and their
+-- PIETOOLS_Hinf_gain(PIE,settings,form,gain) replaces the coercive, dual and 2D versions of
+   PIETOOLS_Hinf_gain (7 files).
+-- PIETOOLS_H2_norm(PIE,settings,form) replaces PIETOOLS_H2_norm_c, PIETOOLS_H2_norm_o and their
    coercive and 2D versions (8 files).
--- PIETOOLS_Hinf_estimator_sop (also replacing PIETOOLS_Hinf_estimator_2D), PIETOOLS_Hinf_control_sop,
-   PIETOOLS_H2_estimator_sop, PIETOOLS_H2_control_sop, PIETOOLS_well_posedness_sop,
-   PIETOOLS_auto_execute_sop and lpiscript_sop replace the PIETOOLS 2025 functions of the same name
-   without the suffix _sop. getController_sop and getObserver_sop replace getController, getObserver
-   and getObserver_2D.
--- Stability, H-infinity gain and H2 norm accept PIEs in any number of spatial variables. The
-   H-infinity estimator returns its gain for PIEs in one or two spatial variables. The H-infinity
-   and H2 controllers, the H2 estimator and the well-posedness test accept PIEs in one spatial
-   variable.
--- New: PIETOOLS_Hinf_OFcontrol_sop computes a dynamic output-feedback controller, itself a PIE, and a
+-- PIETOOLS_Hinf_estimator (which also replaces PIETOOLS_Hinf_estimator_2D), PIETOOLS_Hinf_control,
+   PIETOOLS_H2_estimator, PIETOOLS_H2_control, PIETOOLS_well_posedness, PIETOOLS_auto_execute and
+   lpiscript keep their names; getController and getObserver keep their names, and getObserver
+   replaces getObserver_2D. The 21 PIETOOLS 2025 executives that became forms of these stop with an
+   error that gives the current call.
+-- Every executive accepts PIEs in any number of spatial variables. Where the spatial domain extends
+   beyond |s| <= 1, the executives pose the LPI on the domain mapped to [0,1] and map the result back.
+-- New: PIETOOLS_Hinf_OFcontrol computes a dynamic output-feedback controller, itself a PIE, and a
    bound on the L2 gain from w to z of the closed loop. It requires D22 = 0, no inputs at the
    boundary and no algebraic constraint K. DEMO13 illustrates it.
+-- New: PIETOOLS_positivity(P,settings,ep) tests positivity of a PI operator P on a product of spaces
+   L2[s^1] x ... x L2[s^M], in any number of spatial variables.
 
-4. Settings (folder settings_sopvar).
--- settings_sopvar_stripped, _light, _heavy, _veryheavy, _extreme and _custom replace
-   settings_PIETOOLS_<tier> and settings_PIETOOLS_<tier>_2D: one file per tier, with entries for each
-   number of spatial variables. lpisettings_sop(tier) replaces lpisettings.
+4. Settings (folder settings).
+-- settings_PIETOOLS_stripped, _light, _heavy, _veryheavy, _extreme and _custom keep their names and
+   hold one file per tier, with entries for each number of spatial variables; they replace the files
+   settings_PIETOOLS_<tier>_2D. lpisettings(tier) returns the settings of a tier.
+-- The default solver is MOSEK if found, else SeDuMi.
 
 5. Conversion of PDEs.
 -- The converter accepts PDEs in any number of spatial variables, periodic boundary conditions
    (represented by the constraint K x = 0 on the PIE state, PIE.K), and PDEs that couple states on
-   domains of different dimension. The converter of PIETOOLS 2025 remains, as
-   converters/legacy/convert_PIETOOLS_PDE_2D.
+   domains of different dimension.
+-- convert(PDE,'normalize') (also 'rescale') maps the spatial domain of the PIE to the unit box.
 
 6. Nonlinear PDEs and PIEs (folder PIESOS).
 -- Terms of a PDE can be multiplied and raised to powers (times, power, mpower), which declares
@@ -74,43 +78,110 @@ Major Updates:
    npie2pie_struct convert between the linear and nonlinear PIE structures.
 -- PIESOS poses SOS programs for nonlinear PIEs: the distributed polynomial classes polyopvar,
    tensopvar, tensopmat, intop and quadPoly; the program functions piesos_program, piesos_sosvar,
-   piesos_polyvar, piesos_LF, piesos_ineq, piesos_eq, piesos_setobj, piesos_solve and piesos_getsol;
-   Liediff, the Lie derivative of a distributed functional along solutions of a PIE; and the
-   executives PIESOS_stability_global, PIESOS_stability_local and PIESOS_sublevel.
--- Demos PIESOS_DEMO1_global_stability, PIESOS_DEMO2_local_stability and PIESOS_DEMO3_energy_bound,
-   and the library examples_PDE_library_PIESOS.
+   piesos_quadvar, piesos_polyvar, piesos_lpivar, piesos_poslpivar, piesos_LF, piesos_ineq,
+   piesos_eq, piesos_setobj, piesos_solve and piesos_getsol; Liediff, the Lie derivative of a
+   distributed functional along solutions of a PIE; and the executives PIESOS_stability_global,
+   PIESOS_stability_local and PIESOS_sublevel.
+-- Demos PIESOS_DEMO1_global_stability, PIESOS_DEMO2_local_stability, PIESOS_DEMO3_energy_bound,
+   PIESOS_DEMO4_poincare_inequality and PIESOS_DEMO5_operator_copositivity, and the library
+   examples_PDE_library_PIESOS.
 
 7. Demos and examples.
 -- DEMO10: decay rate of a PDE with periodic boundary conditions. DEMO11: Poincare constant of a 2D
    domain. DEMO12: state-feedback stabilization of a 2D reaction-diffusion PDE. DEMO13: H-infinity
    optimal dynamic output feedback. DEMO14 and DEMO15: trace inequalities on [0,1] and on the unit
    square.
--- DEMO1 to DEMO9 use the new classes and the _sop functions.
--- New examples: examples_FI_library_PIETOOLS, a library of functional inequalities whose constants
-   are computed by LPIs; a 2D plate and a damped 2D wave equation; three 3D examples; 16 examples that
-   couple states on domains of different dimension; and 13 command-line examples (l2gain_23,
-   l2gain_26, stability_13_2, stability_13_3, stability_16_1, stability_16_3, stability_16_4,
-   stability_17, stability_18, stability_19, stability_36, stability_39, stability_42).
+-- DEMO1 to DEMO9 use the new classes and executives.
+-- examples_PDE_library_PIETOOLS holds 80 examples (52 in PIETOOLS 2025); each example file returns
+   recommended settings and names the form of its test. New examples include a 2D plate, a damped 2D
+   wave equation, examples in three spatial variables, and examples that couple states on domains
+   of different dimension.
+-- New: examples_FI_library_PIETOOLS, a library of functional inequalities whose constants are
+   computed by LPIs, opened by the entry script PIETOOLS_FI.m.
+-- 13 command-line examples (l2gain_23, l2gain_26, stability_13_2, stability_13_3, stability_16_1,
+   stability_16_3, stability_16_4, stability_17, stability_18, stability_19, stability_36,
+   stability_39, stability_42).
 
 Minor Updates:
 
-1. Functions replaced or renamed (PIETOOLS 2025 -> PIETOOLS 2026).
--- opvar, opvar2d -> copvar;  dopvar, dopvar2d -> cdopvar
--- poslpivar, poslpivar_2d -> poscopvar
--- lpivar, lpivar_2d -> lpivar_cdopvar
--- lpi_ineq, lpi_ineq_2d -> lpi_ineq_sop
--- lpi_eq, lpi_eq_2d -> lpi_eq_sop
--- lpigetsol -> lpigetsol_sop;  getsol_lpivar, getsol_lpivar_2d -> getsol_lpivar_sop
--- lpiscript -> lpiscript_sop
--- lpisettings -> lpisettings_sop;  settings_PIETOOLS_<tier>, settings_PIETOOLS_<tier>_2D ->
-   settings_sopvar_<tier>
--- mat2opvar -> mat2copvar_sop
--- getController -> getController_sop;  getObserver, getObserver_2D -> getObserver_sop
--- the executives -> one executive per problem with the suffix _sop (Major Update 3)
--- lpiprogram, lpidecvar, lpisetobj and lpisolve keep their names.
+1. Functions merged (PIETOOLS 2025 -> PIETOOLS 2026).
+-- opvar2d -> opvar;  dopvar2d -> dopvar (opvar and dopvar are the new classes)
+-- poslpivar_2d -> poslpivar;  lpivar_2d -> lpivar;  lpi_ineq_2d -> lpi_ineq;  lpi_eq_2d -> lpi_eq;
+   getsol_lpivar_2d -> getsol_lpivar
+-- settings_PIETOOLS_<tier>_2D -> settings_PIETOOLS_<tier>
+-- getObserver_2D -> getObserver
+-- the form-specific executives -> one executive per problem (Major Update 3)
 
 2. PIESIM: 13 operator discretization routines have new names, e.g. PIESIM_PIop_discretize ->
    PIESIM_PI_discretize, PIESIM_3PI2Mat_cheb_opint_discretize -> PIESIM_3PI_opint_discretize and, in
    2D, PIESIM_9PI2Mat_cheb_opint_discretize_area -> PIESIM_9PI_opint_area_discretize_2D;
    PIESIM_disturbance_check holds the disturbance check formerly in PIESIM_input_check. These
-   routines are internal to PIESIM.
+   routines are internal to PIESIM. PIESIM stops with an error for PIEs in three or more spatial
+   variables.
+
+3. Toolbox dependencies: the H2 witness of PIETOOLS_H2_norm no longer needs the Control System
+   Toolbox, and PIESIM no longer needs the Curve Fitting Toolbox for sampled inputs. PIESIM still
+   needs the Symbolic Math Toolbox.
+
+Compatibility with PIETOOLS 2025 (record: cleaning/private/legacy_support_1129/LEGACY_SUPPORT.md,
+measured 11/29/2026 [verify at release]):
+
+-- Run unchanged: the PIETOOLS 2025 fields of opvar objects (at most two spatial variables, 2025
+   block order); lpiprogram, lpisolve and lpi_eq; settings_PIETOOLS_<tier>;
+   PIETOOLS_Hinf_gain(PIE,settings); the PIE fields B1 to D22; batch and terms PDE structures.
+-- Stop with an error that gives the current call: the 21 retired executives; PIETOOLS 2025 calls of
+   poslpivar, lpivar, lpi_ineq, mat2opvar, getController and getObserver; the PIETOOLS 2025 degree
+   fields of the settings (dd1, options1, ...).
+-- Run with a different result:
+   - Decay rate: PIETOOLS_stability imposes 2*epneg*T'PT, which certifies dV/dt <= -2*epneg*V;
+     PIETOOLS 2025 imposed epneg*T'PT. The same epneg certifies twice the decay rate.
+   - 2-D PIEs: the default form 'Q' is posed in every dimension; PIETOOLS 2025 passed 2-D PIEs to
+     the coercive executives (form 'P').
+   - Form 'Q' leaves Q free and imposes T'Q - eppos2*T'T >= 0; PIETOOLS 2025 imposed T'Q = P with
+     P positive.
+   - The default slack is 'like'; the PIETOOLS 2025 slack is available through lpisettings_stock.
+   - lpi_ineq with psatz = 1 poses the box product alone; the PIETOOLS 2025 meaning of psatz = 1 is
+     'auto'.
+   - Margins: eppos2 defaults to eppos (1e-4), where the PIETOOLS 2025 tiers used 1e-6.
+   - getController and getObserver fit the gains by least squares of bounded degree; PIETOOLS 2025
+     returned Z*inv(P). The observer gain L is empty in three or more spatial variables.
+   - closedLoopPIE(PIE,L,'observer') builds the closed loop of an observer driven by y and u; the
+     PIETOOLS 2025 closed loop equals it only when D21 = 0.
+   - PIETOOLS_DDE.m tests stability in form 'P'; PIETOOLS 2025 used the PIE-to-PDE test (form 'Q').
+-- Removed: opvar2d, dopvar2d and the 2-D LPI and settings functions; the 2022 state and terms
+   classes; matrix operands in operator arithmetic. A .mat file holding PIETOOLS 2025 operator
+   objects cannot be loaded. PIESIM stops when uinput.ic.PDE is a structure.
+
+Known Issues (beta):
+
+1. The PIESOS executives reject a solution when the MOSEK interior-point status ratio (feasratio of
+   the solver information) lies outside 1 +/- settings.tol_feas = 0.1, even when MOSEK reports
+   OPTIMAL, so the verdict can change with small changes of the program. For the heat equation
+   with integral feedback of Test_PIESOS_sublevel, PIESOS_stability_local at R = 13 ends with
+   feasratio 0.828 since the correction of the basis reduction in monopmat (12/08/2026); before
+   it, 1.000.
+2. The PIESOS executives print "Local exponential stability verified, with decay rate 0" when the
+   certified decay rate is 0 (e.g. examples_PDE_library_PIESOS(13)); a decay rate of 0 certifies
+   stability, not exponential stability.
+3. The executives report a certificate from the solver status; the residual and the witness they
+   compute do not gate it. A certified bound is accurate to the solver tolerance and can lie on the
+   wrong side of the true value by that amount: library example 24 (H-infinity gain, form 'Q',
+   MOSEK) returns 8.2141224860, 4.7e-7 below the exact norm 8.2141229519.
+4. PIETOOLS_H2_norm in forms 'c' and 'o' does not certify the H2 norm of PIEs in two spatial
+   variables, for every input tested (uniform, weighted, L2); form 'oco' certifies it for
+   finite-dimensional w (measured 12/01/2026).
+5. A finite-dimensional input in a Dirichlet boundary condition of a 2-D PDE whose adjacent edges are
+   also Dirichlet, e.g. x(0,s2) = w with x(s1,0) = x(s1,1) = 0, is dropped without a warning: the
+   PIE has Tw = 0 and B1 = 0. Continuity at the corners admits only w = 0. In one spatial variable
+   the input is kept.
+6. Library examples 56 (2D_Delayed_Heat_Eq_Fridman; its program of 24.7 million decision variables
+   stalls) and 76 (2D_Plate_Eq; MOSEK runs out of memory at 600 GiB) do not certify with their
+   settings. Example 77 certifies stability; its minimized gain is returned at eta = 7.4e-7, above
+   the threshold 1e-7 of the release tests (measured 12/03/2026) [verify the shipped settings].
+7. In three spatial variables, the damped wave and two-field plants need more memory than a 64 GB
+   workstation provides at every settings tier, and the 3-D wave certifies under no shipped setting
+   (measured 11/30/2026).
+8. PIESIM: with plot 'yes', a 2-D simulation with final time tf = 0 stops with an error (measured
+   11/25/2026).
+9. MATLAB R2025b exits with an access violation inside its execution engine in long batch runs: 3 of
+   the 640 rows of the regression run of 12/12/2026; each crashed row passed when run again.
