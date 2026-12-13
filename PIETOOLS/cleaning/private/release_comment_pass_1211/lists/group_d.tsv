@@ -1,0 +1,95 @@
+R	new	PIETOOLS/executives/PIETOOLS_H2_control.m	PIETOOLS/executives_sopvar/PIETOOLS_H2_control_sop.m
+R	new	PIETOOLS/executives/PIETOOLS_H2_estimator.m	PIETOOLS/executives_sopvar/PIETOOLS_H2_estimator_sop.m
+R	new	PIETOOLS/executives/PIETOOLS_H2_norm.m	PIETOOLS/executives_sopvar/PIETOOLS_H2_norm_sop.m
+R	new	PIETOOLS/executives/PIETOOLS_Hinf_OFcontrol.m	PIETOOLS/executives_sopvar/PIETOOLS_Hinf_OFcontrol_sop.m
+A	2025	PIETOOLS/executives/PIETOOLS_Hinf_control.m	
+A	2025	PIETOOLS/executives/PIETOOLS_Hinf_estimator.m	
+R	new	PIETOOLS/executives/PIETOOLS_Hinf_gain.m	PIETOOLS/executives_sopvar/PIETOOLS_Hinf_gain_sop.m
+R	new	PIETOOLS/executives/PIETOOLS_auto_execute.m	PIETOOLS/executives_sopvar/PIETOOLS_auto_execute_sop.m
+A	new	PIETOOLS/executives/PIETOOLS_positivity.m	
+R	new	PIETOOLS/executives/PIETOOLS_stability.m	PIETOOLS/executives_sopvar/PIETOOLS_stability_sop.m
+R	new	PIETOOLS/executives/PIETOOLS_well_posedness.m	PIETOOLS/executives_sopvar/PIETOOLS_well_posedness_sop.m
+A	2025	PIETOOLS/executives/retired_2025/PIETOOLS_H2_norm_2D_c.m	
+A	2025	PIETOOLS/executives/retired_2025/PIETOOLS_H2_norm_2D_c_non_coercive.m	
+A	2025	PIETOOLS/executives/retired_2025/PIETOOLS_H2_norm_2D_o.m	
+A	2025	PIETOOLS/executives/retired_2025/PIETOOLS_H2_norm_2D_o_non_coercive.m	
+A	2025	PIETOOLS/executives/retired_2025/PIETOOLS_H2_norm_c.m	
+A	2025	PIETOOLS/executives/retired_2025/PIETOOLS_H2_norm_c_coercive.m	
+A	2025	PIETOOLS/executives/retired_2025/PIETOOLS_H2_norm_o.m	
+A	2025	PIETOOLS/executives/retired_2025/PIETOOLS_H2_norm_o_coercive.m	
+A	2025	PIETOOLS/executives/retired_2025/PIETOOLS_Hinf_estimator_2D.m	
+A	2025	PIETOOLS/executives/retired_2025/PIETOOLS_Hinf_gain_2D.m	
+A	2025	PIETOOLS/executives/retired_2025/PIETOOLS_Hinf_gain_2D_non_coercive.m	
+A	2025	PIETOOLS/executives/retired_2025/PIETOOLS_Hinf_gain_coercive.m	
+A	2025	PIETOOLS/executives/retired_2025/PIETOOLS_Hinf_gain_dual.m	
+A	2025	PIETOOLS/executives/retired_2025/PIETOOLS_Hinf_gain_dual_2D.m	
+A	2025	PIETOOLS/executives/retired_2025/PIETOOLS_Hinf_gain_dual_coercive.m	
+A	2025	PIETOOLS/executives/retired_2025/PIETOOLS_PDEstability.m	
+A	2025	PIETOOLS/executives/retired_2025/PIETOOLS_PDEstability_dual.m	
+A	2025	PIETOOLS/executives/retired_2025/PIETOOLS_PIE2PDEstability.m	
+A	2025	PIETOOLS/executives/retired_2025/PIETOOLS_PIE2PDEstability_dual.m	
+A	2025	PIETOOLS/executives/retired_2025/PIETOOLS_stability_2D.m	
+A	2025	PIETOOLS/executives/retired_2025/PIETOOLS_stability_dual_2D.m	
+R	2025	PIETOOLS/executives/utility_functions/closedLoopPIE.m	PIETOOLS/executives_sopvar/utility_functions/closedLoopPIE.m
+R	new	PIETOOLS/executives/utility_functions/exec_info.m	PIETOOLS/executives_sopvar/utility_functions/exec_info_sop.m
+R	new	PIETOOLS/executives/utility_functions/exec_kmult.m	PIETOOLS/executives_sopvar/utility_functions/exec_kmult_sop.m
+R	new	PIETOOLS/executives/utility_functions/exec_pie.m	PIETOOLS/executives_sopvar/utility_functions/exec_pie_sop.m
+A	new	PIETOOLS/executives/utility_functions/exec_report.m	
+R	new	PIETOOLS/executives/utility_functions/exec_sop_settings.m	PIETOOLS/executives_sopvar/utility_functions/exec_sop_settings.m
+R	new	PIETOOLS/executives/utility_functions/exec_tools.m	PIETOOLS/executives_sopvar/utility_functions/exec_tools_sop.m
+A	new	PIETOOLS/executives/utility_functions/exec_unitbox.m	
+R	new	PIETOOLS/executives/utility_functions/getController.m	PIETOOLS/executives_sopvar/utility_functions/getController_sop.m
+R	new	PIETOOLS/executives/utility_functions/getObserver.m	PIETOOLS/executives_sopvar/utility_functions/getObserver_sop.m
+R	new	PIETOOLS/executives/utility_functions/get_lpivar_degs.m	PIETOOLS/executives_sopvar/utility_functions/get_lpivar_degs_sop.m
+R	new	PIETOOLS/executives/utility_functions/lpi_solve_loop.m	PIETOOLS/executives_sopvar/utility_functions/lpi_solve_loop_sop.m
+R	new	PIETOOLS/executives/utility_functions/pie_disc.m	PIETOOLS/executives_sopvar/utility_functions/pie_disc_sop.m
+R	new	PIETOOLS/executives/utility_functions/pie_witness.m	PIETOOLS/executives_sopvar/utility_functions/pie_witness_sop.m
+R	new	PIETOOLS/executives/utility_functions/poslpivar_legacy.m	PIETOOLS/executives_sopvar/utility_functions/poslpivar_sop.m
+R	new	PIETOOLS/executives/utility_functions/poslpivar_settings.m	PIETOOLS/executives_sopvar/utility_functions/poslpivar_settings_sop.m
+R	new	PIETOOLS/executives/utility_functions/poslpivar_settings_2d.m	PIETOOLS/executives_sopvar/utility_functions/poslpivar_settings_2d_sop.m
+R	new	PIETOOLS/executives/utility_functions/qp_opvar.m	PIETOOLS/executives_sopvar/utility_functions/qp_copvar.m
+R	new	PIETOOLS/executives/utility_functions/settings2possopvar.m	PIETOOLS/executives_sopvar/utility_functions/settings2possopvar.m
+R	new	PIETOOLS/executives/utility_functions/settings_2d.m	PIETOOLS/executives_sopvar/utility_functions/settings_2d_sop.m
+R	new	PIETOOLS/executives/utility_functions/trace_rn.m	PIETOOLS/executives_sopvar/utility_functions/trace_rn_sop.m
+R	new	PIETOOLS/lpi_programming/getsol_lpivar.m	PIETOOLS/lpi_programming_sopvar/getsol_lpivar_sop.m
+R	new	PIETOOLS/lpi_programming/lpi_eq.m	PIETOOLS/lpi_programming_sopvar/lpi_eq_sop.m
+R	new	PIETOOLS/lpi_programming/lpi_ineq.m	PIETOOLS/lpi_programming_sopvar/lpi_ineq_sop.m
+R	2025	PIETOOLS/lpi_programming/lpidecvar.m	PIETOOLS/lpi_programming_sopvar/lpidecvar.m
+R	new	PIETOOLS/lpi_programming/lpigetsol.m	PIETOOLS/lpi_programming_sopvar/lpigetsol_sop.m
+R	2025	PIETOOLS/lpi_programming/lpiprogram.m	PIETOOLS/lpi_programming_sopvar/lpiprogram.m
+R	new	PIETOOLS/lpi_programming/lpiscript.m	PIETOOLS/lpi_programming_sopvar/lpiscript_sop.m
+R	2025	PIETOOLS/lpi_programming/lpisetobj.m	PIETOOLS/lpi_programming_sopvar/lpisetobj.m
+R	new	PIETOOLS/lpi_programming/lpisetsettings.m	PIETOOLS/lpi_programming_sopvar/lpisetsettings.m
+R	2025	PIETOOLS/lpi_programming/lpisolve.m	PIETOOLS/lpi_programming_sopvar/lpisolve.m
+R	new	PIETOOLS/lpi_programming/lpivar.m	PIETOOLS/lpi_programming_sopvar/lpivar_cdopvar.m
+R	new	PIETOOLS/lpi_programming/misc/get_eq_opts.m	PIETOOLS/lpi_programming_sopvar/misc/eq_opts_sopvar.m
+R	new	PIETOOLS/lpi_programming/misc/get_lift_degs.m	PIETOOLS/lpi_programming_sopvar/misc/get_lift_degs.m
+R	new	PIETOOLS/lpi_programming/misc/lift_opvar.m	PIETOOLS/lpi_programming_sopvar/misc/lift_copvar.m
+R	new	PIETOOLS/lpi_programming/misc/lpi_classify.m	PIETOOLS/lpi_programming_sopvar/misc/lpi_classify_sop.m
+R	new	PIETOOLS/lpi_programming/misc/lpi_eq_dopvar.m	PIETOOLS/lpi_programming_sopvar/misc/lpi_eq_cdopvar.m
+R	new	PIETOOLS/lpi_programming/misc/lpi_eq_sdopvar.m	PIETOOLS/lpi_programming_sopvar/misc/lpi_eq_sdopvar.m
+R	new	PIETOOLS/lpi_programming/misc/lpi_shape.m	PIETOOLS/lpi_programming_sopvar/misc/lpi_shape_sop.m
+R	new	PIETOOLS/lpi_programming/misc/lpi_soseq.m	PIETOOLS/lpi_programming_sopvar/misc/lpi_soseq.m
+R	new	PIETOOLS/lpi_programming/misc/lpigetdual.m	PIETOOLS/lpi_programming_sopvar/misc/lpigetdual_sop.m
+R	new	PIETOOLS/lpi_programming/misc/opquadvar.m	PIETOOLS/lpi_programming_sopvar/misc/copquadvar.m
+R	new	PIETOOLS/lpi_programming/misc/poslpivar_direct.m	PIETOOLS/lpi_programming_sopvar/misc/poscopvar_direct.m
+R	new	PIETOOLS/lpi_programming/misc/poslpivar_lift.m	PIETOOLS/lpi_programming_sopvar/misc/poscopvar_lift.m
+R	new	PIETOOLS/lpi_programming/misc/posmult_dopvar.m	PIETOOLS/lpi_programming_sopvar/misc/posmult_cdopvar.m
+R	new	PIETOOLS/lpi_programming/misc/private/build_exponent_grid.m	PIETOOLS/lpi_programming_sopvar/misc/private/build_exponent_grid.m
+R	new	PIETOOLS/lpi_programming/misc/private/collect_eq_rows.m	PIETOOLS/lpi_programming_sopvar/misc/private/collect_eq_rows.m
+R	new	PIETOOLS/lpi_programming/misc/private/dvar_rows.m	PIETOOLS/lpi_programming_sopvar/misc/private/dvar_rows.m
+R	new	PIETOOLS/lpi_programming/misc/private/expand_full.m	PIETOOLS/lpi_programming_sopvar/misc/private/expand_full.m
+R	new	PIETOOLS/lpi_programming/misc/private/impose_eq_rows.m	PIETOOLS/lpi_programming_sopvar/misc/private/impose_eq_rows.m
+R	new	PIETOOLS/lpi_programming/misc/private/merge_monomial_product.m	PIETOOLS/lpi_programming_sopvar/misc/private/merge_monomial_product.m
+R	new	PIETOOLS/lpi_programming/misc/private/process_degrees_one.m	PIETOOLS/lpi_programming_sopvar/misc/private/process_degrees_one.m
+R	new	PIETOOLS/lpi_programming/misc/private/unpack_sheets.m	PIETOOLS/lpi_programming_sopvar/misc/private/unpack_sheets.m
+R	new	PIETOOLS/lpi_programming/poslpivar.m	PIETOOLS/lpi_programming_sopvar/poscopvar.m
+R	new	PIETOOLS/settings/lpisettings.m	PIETOOLS/settings_sopvar/lpisettings_sop.m
+R	new	PIETOOLS/settings/lpisettings_stock.m	PIETOOLS/settings_sopvar/lpisettings_stock_sop.m
+R	new	PIETOOLS/settings/settings_2d_stock.m	PIETOOLS/settings_sopvar/settings_2d_stock.m
+R	new	PIETOOLS/settings/settings_PIETOOLS_custom.m	PIETOOLS/settings_sopvar/settings_sopvar_custom.m
+R	new	PIETOOLS/settings/settings_PIETOOLS_extreme.m	PIETOOLS/settings_sopvar/settings_sopvar_extreme.m
+R	new	PIETOOLS/settings/settings_PIETOOLS_heavy.m	PIETOOLS/settings_sopvar/settings_sopvar_heavy.m
+R	new	PIETOOLS/settings/settings_PIETOOLS_light.m	PIETOOLS/settings_sopvar/settings_sopvar_light.m
+R	new	PIETOOLS/settings/settings_PIETOOLS_stripped.m	PIETOOLS/settings_sopvar/settings_sopvar_stripped.m
+R	new	PIETOOLS/settings/settings_PIETOOLS_veryheavy.m	PIETOOLS/settings_sopvar/settings_sopvar_veryheavy.m

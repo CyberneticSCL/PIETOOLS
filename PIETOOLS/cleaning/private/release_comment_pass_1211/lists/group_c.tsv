@@ -1,0 +1,106 @@
+R	new	PIETOOLS/sopvar/@dopvar/blkdiag.m	PIETOOLS/sopvar/@cdopvar/blkdiag.m
+R	new	PIETOOLS/sopvar/@dopvar/cat.m	PIETOOLS/sopvar/@cdopvar/cat.m
+R	new	PIETOOLS/sopvar/@dopvar/ctranspose.m	PIETOOLS/sopvar/@cdopvar/ctranspose.m
+R	new	PIETOOLS/sopvar/@dopvar/display.m	PIETOOLS/sopvar/@cdopvar/display.m
+R	new	PIETOOLS/sopvar/@dopvar/dopvar.m	PIETOOLS/sopvar/@cdopvar/cdopvar.m
+R	new	PIETOOLS/sopvar/@dopvar/end.m	PIETOOLS/sopvar/@copvar/end.m
+R	new	PIETOOLS/sopvar/@dopvar/eq.m	PIETOOLS/sopvar/@cdopvar/eq.m
+R	new	PIETOOLS/sopvar/@dopvar/get_display.m	PIETOOLS/sopvar/@cdopvar/get_display.m
+R	new	PIETOOLS/sopvar/@dopvar/getfield_opvar1d.m	PIETOOLS/sopvar/@cdopvar/getfield_opvar1d.m
+R	new	PIETOOLS/sopvar/@dopvar/getfield_opvar2d.m	PIETOOLS/sopvar/@cdopvar/getfield_opvar2d.m
+R	new	PIETOOLS/sopvar/@dopvar/horzcat.m	PIETOOLS/sopvar/@cdopvar/horzcat.m
+R	new	PIETOOLS/sopvar/@dopvar/is_opvar1d.m	PIETOOLS/sopvar/@cdopvar/is_opvar1d.m
+R	new	PIETOOLS/sopvar/@dopvar/is_opvar2d.m	PIETOOLS/sopvar/@cdopvar/is_opvar2d.m
+R	new	PIETOOLS/sopvar/@dopvar/minus.m	PIETOOLS/sopvar/@cdopvar/minus.m
+R	new	PIETOOLS/sopvar/@dopvar/mtimes.m	PIETOOLS/sopvar/@cdopvar/mtimes.m
+R	new	PIETOOLS/sopvar/@dopvar/numArgumentsFromSubscript.m	PIETOOLS/sopvar/@copvar/numArgumentsFromSubscript.m
+R	new	PIETOOLS/sopvar/@dopvar/op_slice.m	PIETOOLS/sopvar/@cdopvar/op_slice.m
+R	new	PIETOOLS/sopvar/@dopvar/plus.m	PIETOOLS/sopvar/@cdopvar/plus.m
+R	new	PIETOOLS/sopvar/@dopvar/plus_batch.m	PIETOOLS/sopvar/@cdopvar/plus_batch.m
+R	new	PIETOOLS/sopvar/@dopvar/private/merge_dvar_lists.m	PIETOOLS/sopvar/@cdopvar/private/merge_dvar_lists.m
+R	new	PIETOOLS/sopvar/@dopvar/private/merge_dvar_pair.m	PIETOOLS/sopvar/@cdopvar/private/merge_dvar_pair.m
+R	new	PIETOOLS/sopvar/@dopvar/setfield_opvar1d.m	PIETOOLS/sopvar/@cdopvar/setfield_opvar1d.m
+R	new	PIETOOLS/sopvar/@dopvar/setfield_opvar2d.m	PIETOOLS/sopvar/@cdopvar/setfield_opvar2d.m
+R	new	PIETOOLS/sopvar/@dopvar/size.m	PIETOOLS/sopvar/@copvar/size.m
+R	new	PIETOOLS/sopvar/@dopvar/subsasgn.m	PIETOOLS/sopvar/@cdopvar/subsasgn.m
+R	new	PIETOOLS/sopvar/@dopvar/subsref.m	PIETOOLS/sopvar/@cdopvar/subsref.m
+R	new	PIETOOLS/sopvar/@dopvar/transpose.m	PIETOOLS/sopvar/@copvar/transpose.m
+R	new	PIETOOLS/sopvar/@dopvar/uminus.m	PIETOOLS/sopvar/@cdopvar/uminus.m
+R	new	PIETOOLS/sopvar/@dopvar/verify.m	PIETOOLS/sopvar/@cdopvar/verify.m
+R	new	PIETOOLS/sopvar/@dopvar/vertcat.m	PIETOOLS/sopvar/@cdopvar/vertcat.m
+R	new	PIETOOLS/sopvar/@opvar/blkdiag.m	PIETOOLS/sopvar/@copvar/blkdiag.m
+R	new	PIETOOLS/sopvar/@opvar/cat.m	PIETOOLS/sopvar/@copvar/cat.m
+R	new	PIETOOLS/sopvar/@opvar/ctranspose.m	PIETOOLS/sopvar/@copvar/ctranspose.m
+R	new	PIETOOLS/sopvar/@opvar/diff.m	PIETOOLS/sopvar/@copvar/diff.m
+R	new	PIETOOLS/sopvar/@opvar/display.m	PIETOOLS/sopvar/@copvar/display.m
+R	new	PIETOOLS/sopvar/@opvar/end.m	PIETOOLS/sopvar/@cdopvar/end.m
+R	new	PIETOOLS/sopvar/@opvar/eq.m	PIETOOLS/sopvar/@copvar/eq.m
+R	new	PIETOOLS/sopvar/@opvar/get_display.m	PIETOOLS/sopvar/@copvar/get_display.m
+R	new	PIETOOLS/sopvar/@opvar/getfield_opvar1d.m	PIETOOLS/sopvar/@copvar/getfield_opvar1d.m
+R	new	PIETOOLS/sopvar/@opvar/getfield_opvar2d.m	PIETOOLS/sopvar/@copvar/getfield_opvar2d.m
+R	new	PIETOOLS/sopvar/@opvar/horzcat.m	PIETOOLS/sopvar/@copvar/horzcat.m
+R	new	PIETOOLS/sopvar/@opvar/int.m	PIETOOLS/sopvar/@copvar/int.m
+R	new	PIETOOLS/sopvar/@opvar/inv.m	PIETOOLS/sopvar/@copvar/inv.m
+R	new	PIETOOLS/sopvar/@opvar/is_id_op.m	PIETOOLS/sopvar/@copvar/is_id_op.m
+R	new	PIETOOLS/sopvar/@opvar/is_opvar1d.m	PIETOOLS/sopvar/@copvar/is_opvar1d.m
+R	new	PIETOOLS/sopvar/@opvar/is_opvar2d.m	PIETOOLS/sopvar/@copvar/is_opvar2d.m
+R	new	PIETOOLS/sopvar/@opvar/minus.m	PIETOOLS/sopvar/@copvar/minus.m
+R	new	PIETOOLS/sopvar/@opvar/mtimes.m	PIETOOLS/sopvar/@copvar/mtimes.m
+R	new	PIETOOLS/sopvar/@opvar/numArgumentsFromSubscript.m	PIETOOLS/sopvar/@cdopvar/numArgumentsFromSubscript.m
+R	new	PIETOOLS/sopvar/@opvar/op_slice.m	PIETOOLS/sopvar/@copvar/op_slice.m
+R	new	PIETOOLS/sopvar/@opvar/opvar.m	PIETOOLS/sopvar/@copvar/copvar.m
+A	new	PIETOOLS/sopvar/@opvar/otimes.m	
+R	new	PIETOOLS/sopvar/@opvar/plus.m	PIETOOLS/sopvar/@copvar/plus.m
+R	new	PIETOOLS/sopvar/@opvar/plus_batch.m	PIETOOLS/sopvar/@copvar/plus_batch.m
+A	new	PIETOOLS/sopvar/@opvar/scale_op.m	
+R	new	PIETOOLS/sopvar/@opvar/setfield_opvar1d.m	PIETOOLS/sopvar/@copvar/setfield_opvar1d.m
+R	new	PIETOOLS/sopvar/@opvar/setfield_opvar2d.m	PIETOOLS/sopvar/@copvar/setfield_opvar2d.m
+R	new	PIETOOLS/sopvar/@opvar/size.m	PIETOOLS/sopvar/@cdopvar/size.m
+R	new	PIETOOLS/sopvar/@opvar/subs.m	PIETOOLS/sopvar/@copvar/subs.m
+R	new	PIETOOLS/sopvar/@opvar/subsasgn.m	PIETOOLS/sopvar/@copvar/subsasgn.m
+R	new	PIETOOLS/sopvar/@opvar/subsref.m	PIETOOLS/sopvar/@copvar/subsref.m
+R	new	PIETOOLS/sopvar/@opvar/transpose.m	PIETOOLS/sopvar/@cdopvar/transpose.m
+R	new	PIETOOLS/sopvar/@opvar/uminus.m	PIETOOLS/sopvar/@copvar/uminus.m
+R	new	PIETOOLS/sopvar/@opvar/verify.m	PIETOOLS/sopvar/@copvar/verify.m
+R	new	PIETOOLS/sopvar/@opvar/vertcat.m	PIETOOLS/sopvar/@copvar/vertcat.m
+A	new	PIETOOLS/sopvar/@sdopvar/clean_op.m	
+M	new	PIETOOLS/sopvar/@sdopvar/degbalance.m	
+M	new	PIETOOLS/sopvar/@sdopvar/horzcat.m	
+M	new	PIETOOLS/sopvar/@sdopvar/mtimes.m	
+M	new	PIETOOLS/sopvar/@sdopvar/numArgumentsFromSubscript.m	
+M	new	PIETOOLS/sopvar/@sdopvar/plus.m	
+M	new	PIETOOLS/sopvar/@sdopvar/sdopvar.m	
+M	new	PIETOOLS/sopvar/@sdopvar/setdvars.m	
+M	new	PIETOOLS/sopvar/@sdopvar/vertcat.m	
+M	new	PIETOOLS/sopvar/@sopvar/degbalance.m	
+M	new	PIETOOLS/sopvar/@sopvar/eq.m	
+M	new	PIETOOLS/sopvar/@sopvar/horzcat.m	
+M	new	PIETOOLS/sopvar/@sopvar/inv.m	
+M	new	PIETOOLS/sopvar/@sopvar/mtimes.m	
+M	new	PIETOOLS/sopvar/@sopvar/numArgumentsFromSubscript.m	
+A	new	PIETOOLS/sopvar/@sopvar/otimes.m	
+M	new	PIETOOLS/sopvar/@sopvar/plus.m	
+A	new	PIETOOLS/sopvar/@sopvar/scale_op.m	
+M	new	PIETOOLS/sopvar/@sopvar/size.m	
+M	new	PIETOOLS/sopvar/@sopvar/subsasgn.m	
+M	new	PIETOOLS/sopvar/@sopvar/vertcat.m	
+R	new	PIETOOLS/sopvar/constructors/eye_opvar.m	PIETOOLS/sopvar/constructors/eye_copvar_sop.m
+R	new	PIETOOLS/sopvar/constructors/int2opvar.m	PIETOOLS/sopvar/constructors/int2copvar.m
+R	new	PIETOOLS/sopvar/constructors/mat2opvar.m	PIETOOLS/sopvar/constructors/mat2copvar_sop.m
+R	new	PIETOOLS/sopvar/constructors/pi4_opvar.m	PIETOOLS/sopvar/constructors/pi4_copvar_sop.m
+R	new	PIETOOLS/sopvar/constructors/zeros_opvar.m	PIETOOLS/sopvar/constructors/zeros_copvar_sop.m
+M	new	PIETOOLS/sopvar/misc/apply_sopvar.m	
+R	new	PIETOOLS/sopvar/misc/cat_opvar_grid.m	PIETOOLS/sopvar/misc/cat_copvar_grid.m
+M	new	PIETOOLS/sopvar/misc/conventions/check_reserved_names.m	
+R	new	PIETOOLS/sopvar/misc/conventions/opvar_space_list.m	PIETOOLS/sopvar/misc/conventions/copvar_space_list.m
+R	new	PIETOOLS/sopvar/misc/conventions/parse_opvar_spaces.m	PIETOOLS/sopvar/misc/conventions/parse_copvar_spaces.m
+M	new	PIETOOLS/sopvar/misc/degree_sizing/degbalance_core.m	
+R	new	PIETOOLS/sopvar/misc/derive_opvar_meta.m	PIETOOLS/sopvar/misc/derive_copvar_meta.m
+R	new	PIETOOLS/sopvar/misc/dpvar_op_opvar.m	PIETOOLS/sopvar/misc/dpvar_op_copvar.m
+R	new	PIETOOLS/sopvar/misc/eq_opvar.m	PIETOOLS/sopvar/misc/eq_copvar.m
+A	new	PIETOOLS/sopvar/misc/get_var_map.m	
+R	new	PIETOOLS/sopvar/misc/mat2opvar_grid.m	PIETOOLS/sopvar/misc/mat2copvar_grid.m
+R	new	PIETOOLS/sopvar/misc/merge_opvar_registry.m	PIETOOLS/sopvar/misc/merge_copvar_registry.m
+R	new	PIETOOLS/sopvar/misc/on_registry.m	PIETOOLS/sopvar/misc/on_registry_sop.m
+R	new	PIETOOLS/sopvar/misc/split_opvar.m	PIETOOLS/sopvar/misc/split_copvar.m
+R	new	PIETOOLS/sopvar/misc/verify_opvar_meta.m	PIETOOLS/sopvar/misc/verify_copvar_meta.m

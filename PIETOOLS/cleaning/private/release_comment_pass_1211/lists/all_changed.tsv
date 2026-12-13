@@ -1,0 +1,598 @@
+M	PIETOOLS/PIESIM/PIESIM_routines/2D/Discretization_Of_Operators/PIESIM_Poly2Mat_cheb_2D.m	
+M	PIETOOLS/PIESIM/PIESIM_routines/PIESIM.m	
+M	PIETOOLS/PIESIM/PIESIM_routines/PIESIM_Setup/PIESIM_initial_setup.m	
+M	PIETOOLS/PIESIM/PIESIM_routines/PIESIM_Setup/PIESIM_input_check.m	
+M	PIETOOLS/PIESIM/PIESIM_routines/Postprocessing/PIESIM_transform_to_solution.m	
+M	PIETOOLS/PIESOS/Liediff.m	
+M	PIETOOLS/PIESOS/custom/DMB.m	
+M	PIETOOLS/PIESOS/custom/SOS_DP.m	
+M	PIETOOLS/PIESOS/custom/filter_Pcell.m	
+M	PIETOOLS/PIESOS/custom/kernel_degree.m	
+M	PIETOOLS/PIESOS/custom/polyopvar_equal.m	
+M	PIETOOLS/PIESOS/custom/weighted_sobolev_norm.m	
+M	PIETOOLS/PIESOS/demos_and_examples/PIESOS_DEMO1_global_stability.m	
+M	PIETOOLS/PIESOS/demos_and_examples/PIESOS_DEMO2_local_stability.m	
+M	PIETOOLS/PIESOS/demos_and_examples/PIESOS_DEMO3_energy_bound.m	
+A	PIETOOLS/PIESOS/demos_and_examples/PIESOS_DEMO4_poincare_inequality.m	
+A	PIETOOLS/PIESOS/demos_and_examples/PIESOS_DEMO5_operator_copositivity.m	
+M	PIETOOLS/PIESOS/demos_and_examples/examples_PDE_library_PIESOS.m	
+M	PIETOOLS/PIESOS/dmonomials.m	
+M	PIETOOLS/PIESOS/executives/PIESOS_settings.m	
+M	PIETOOLS/PIESOS/executives/PIESOS_stability_global.m	
+M	PIETOOLS/PIESOS/executives/PIESOS_stability_local.m	
+M	PIETOOLS/PIESOS/executives/PIESOS_sublevel.m	
+M	PIETOOLS/PIESOS/innerprod.m	
+A	PIETOOLS/PIESOS/internal/check_opts.m	
+M	PIETOOLS/PIESOS/internal/coeff_error.m	
+M	PIETOOLS/PIESOS/internal/common_vars_quadPolyCell.m	
+M	PIETOOLS/PIESOS/internal/find_common_idcs.m	
+A	PIETOOLS/PIESOS/internal/get_ineq_opts.m	
+M	PIETOOLS/PIESOS/internal/get_tensorvars.m	
+M	PIETOOLS/PIESOS/internal/is_eye.m	
+M	PIETOOLS/PIESOS/internal/otimes_params.m	
+M	PIETOOLS/PIESOS/internal/quad_expand.m	
+M	PIETOOLS/PIESOS/internal/set_vars_quadPolyCell.m	
+A	PIETOOLS/PIESOS/internal/size_dims.m	
+M	PIETOOLS/PIESOS/monopmat.m	
+M	PIETOOLS/PIESOS/piesos_LF.m	
+M	PIETOOLS/PIESOS/piesos_eq.m	
+M	PIETOOLS/PIESOS/piesos_getsol.m	
+M	PIETOOLS/PIESOS/piesos_ineq.m	
+M	PIETOOLS/PIESOS/piesos_intopvar.m	
+M	PIETOOLS/PIESOS/piesos_lpivar.m	
+M	PIETOOLS/PIESOS/piesos_polyvar.m	
+M	PIETOOLS/PIESOS/piesos_poslpivar.m	
+M	PIETOOLS/PIESOS/piesos_program.m	
+M	PIETOOLS/PIESOS/piesos_quadopvar.m	
+M	PIETOOLS/PIESOS/piesos_quadvar.m	
+M	PIETOOLS/PIESOS/piesos_solve.m	
+M	PIETOOLS/PIESOS/piesos_sosvar.m	
+M	PIETOOLS/PIESOS/polyopvar/@intop/apply_op.m	
+M	PIETOOLS/PIESOS/polyopvar/@intop/canonicalize_intmat.m	
+M	PIETOOLS/PIESOS/polyopvar/@intop/clean_op.m	
+M	PIETOOLS/PIESOS/polyopvar/@intop/combine_terms.m	
+M	PIETOOLS/PIESOS/polyopvar/@intop/ctranspose.m	
+M	PIETOOLS/PIESOS/polyopvar/@intop/diff.m	
+M	PIETOOLS/PIESOS/polyopvar/@intop/display.m	
+M	PIETOOLS/PIESOS/polyopvar/@intop/get_display.m	
+A	PIETOOLS/PIESOS/polyopvar/@intop/int.m	
+M	PIETOOLS/PIESOS/polyopvar/@intop/intop.m	
+M	PIETOOLS/PIESOS/polyopvar/@intop/is_id_op.m	
+M	PIETOOLS/PIESOS/polyopvar/@intop/isvalid.m	
+M	PIETOOLS/PIESOS/polyopvar/@intop/minus.m	
+M	PIETOOLS/PIESOS/polyopvar/@intop/mtimes.m	
+M	PIETOOLS/PIESOS/polyopvar/@intop/mtimes_tensopvar.m	
+M	PIETOOLS/PIESOS/polyopvar/@intop/numel.m	
+M	PIETOOLS/PIESOS/polyopvar/@intop/otimes.m	
+M	PIETOOLS/PIESOS/polyopvar/@intop/plus.m	
+M	PIETOOLS/PIESOS/polyopvar/@intop/private/Zmap.m	
+M	PIETOOLS/PIESOS/polyopvar/@intop/private/display_term.m	
+M	PIETOOLS/PIESOS/polyopvar/@intop/private/enumerate_valid_orders.m	
+M	PIETOOLS/PIESOS/polyopvar/@intop/private/get_int_order.m	
+M	PIETOOLS/PIESOS/polyopvar/@intop/private/params2kernel.m	
+M	PIETOOLS/PIESOS/polyopvar/@intop/private/prune_basis.m	
+M	PIETOOLS/PIESOS/polyopvar/@intop/private/sync_basis.m	
+M	PIETOOLS/PIESOS/polyopvar/@intop/reorder_states.m	
+M	PIETOOLS/PIESOS/polyopvar/@intop/reorder_vars.m	
+A	PIETOOLS/PIESOS/polyopvar/@intop/scale_op.m	
+M	PIETOOLS/PIESOS/polyopvar/@intop/size.m	
+M	PIETOOLS/PIESOS/polyopvar/@intop/subsref.m	
+M	PIETOOLS/PIESOS/polyopvar/@intop/times.m	
+M	PIETOOLS/PIESOS/polyopvar/@intop/transpose.m	
+M	PIETOOLS/PIESOS/polyopvar/@intop/unique_intmat.m	
+M	PIETOOLS/PIESOS/polyopvar/@polyopvar/apply_poly.m	
+M	PIETOOLS/PIESOS/polyopvar/@polyopvar/clean_poly.m	
+M	PIETOOLS/PIESOS/polyopvar/@polyopvar/combine_factors.m	
+M	PIETOOLS/PIESOS/polyopvar/@polyopvar/combine_terms.m	
+M	PIETOOLS/PIESOS/polyopvar/@polyopvar/common_basis.m	
+M	PIETOOLS/PIESOS/polyopvar/@polyopvar/common_outputs.m	
+M	PIETOOLS/PIESOS/polyopvar/@polyopvar/common_states.m	
+M	PIETOOLS/PIESOS/polyopvar/@polyopvar/common_vars.m	
+M	PIETOOLS/PIESOS/polyopvar/@polyopvar/ctranspose.m	
+M	PIETOOLS/PIESOS/polyopvar/@polyopvar/diff.m	
+M	PIETOOLS/PIESOS/polyopvar/@polyopvar/display.m	
+M	PIETOOLS/PIESOS/polyopvar/@polyopvar/get_display.m	
+M	PIETOOLS/PIESOS/polyopvar/@polyopvar/horzcat.m	
+M	PIETOOLS/PIESOS/polyopvar/@polyopvar/initialize.m	
+A	PIETOOLS/PIESOS/polyopvar/@polyopvar/int.m	
+M	PIETOOLS/PIESOS/polyopvar/@polyopvar/ispvar.m	
+M	PIETOOLS/PIESOS/polyopvar/@polyopvar/lift_output.m	
+M	PIETOOLS/PIESOS/polyopvar/@polyopvar/minus.m	
+M	PIETOOLS/PIESOS/polyopvar/@polyopvar/mpower.m	
+M	PIETOOLS/PIESOS/polyopvar/@polyopvar/mtimes.m	
+M	PIETOOLS/PIESOS/polyopvar/@polyopvar/num_factors.m	
+M	PIETOOLS/PIESOS/polyopvar/@polyopvar/opower.m	
+M	PIETOOLS/PIESOS/polyopvar/@polyopvar/otimes.m	
+M	PIETOOLS/PIESOS/polyopvar/@polyopvar/plus.m	
+M	PIETOOLS/PIESOS/polyopvar/@polyopvar/polyopvar.m	
+M	PIETOOLS/PIESOS/polyopvar/@polyopvar/power.m	
+M	PIETOOLS/PIESOS/polyopvar/@polyopvar/repelem.m	
+M	PIETOOLS/PIESOS/polyopvar/@polyopvar/repmat.m	
+A	PIETOOLS/PIESOS/polyopvar/@polyopvar/scale_op.m	
+M	PIETOOLS/PIESOS/polyopvar/@polyopvar/size.m	
+M	PIETOOLS/PIESOS/polyopvar/@polyopvar/subs.m	
+M	PIETOOLS/PIESOS/polyopvar/@polyopvar/subsasgn.m	
+M	PIETOOLS/PIESOS/polyopvar/@polyopvar/subsref.m	
+M	PIETOOLS/PIESOS/polyopvar/@polyopvar/times.m	
+R	PIETOOLS/PIESOS/polyopvar/@polyopvar/transpose.m	PIETOOLS/parser/legacy/@state/horzcat.m
+M	PIETOOLS/PIESOS/polyopvar/@polyopvar/vertcat.m	
+M	PIETOOLS/PIESOS/polyopvar/@quadPoly/Sym2quadPoly.m	
+M	PIETOOLS/PIESOS/polyopvar/@quadPoly/blkdiag.m	
+M	PIETOOLS/PIESOS/polyopvar/@quadPoly/combine.m	
+M	PIETOOLS/PIESOS/polyopvar/@quadPoly/common_vars.m	
+M	PIETOOLS/PIESOS/polyopvar/@quadPoly/ctranspose.m	
+M	PIETOOLS/PIESOS/polyopvar/@quadPoly/decomposeLR.m	
+M	PIETOOLS/PIESOS/polyopvar/@quadPoly/diff.m	
+M	PIETOOLS/PIESOS/polyopvar/@quadPoly/disp.m	
+M	PIETOOLS/PIESOS/polyopvar/@quadPoly/end.m	
+M	PIETOOLS/PIESOS/polyopvar/@quadPoly/eq.m	
+M	PIETOOLS/PIESOS/polyopvar/@quadPoly/hessian.m	
+M	PIETOOLS/PIESOS/polyopvar/@quadPoly/horzcat.m	
+M	PIETOOLS/PIESOS/polyopvar/@quadPoly/int.m	
+M	PIETOOLS/PIESOS/polyopvar/@quadPoly/isempty.m	
+M	PIETOOLS/PIESOS/polyopvar/@quadPoly/jacobian.m	
+M	PIETOOLS/PIESOS/polyopvar/@quadPoly/minus.m	
+M	PIETOOLS/PIESOS/polyopvar/@quadPoly/mtimes.m	
+M	PIETOOLS/PIESOS/polyopvar/@quadPoly/numArgumentsFromSubscript.m	
+M	PIETOOLS/PIESOS/polyopvar/@quadPoly/numel.m	
+M	PIETOOLS/PIESOS/polyopvar/@quadPoly/plus.m	
+M	PIETOOLS/PIESOS/polyopvar/@quadPoly/polynomial2quadPoly.m	
+M	PIETOOLS/PIESOS/polyopvar/@quadPoly/private/liftIndex.m	
+M	PIETOOLS/PIESOS/polyopvar/@quadPoly/private/unionBasis.m	
+M	PIETOOLS/PIESOS/polyopvar/@quadPoly/quadPoly.m	
+M	PIETOOLS/PIESOS/polyopvar/@quadPoly/quadPoly2polynomial.m	
+M	PIETOOLS/PIESOS/polyopvar/@quadPoly/randquadPoly.m	
+M	PIETOOLS/PIESOS/polyopvar/@quadPoly/repmat.m	
+M	PIETOOLS/PIESOS/polyopvar/@quadPoly/reshape.m	
+M	PIETOOLS/PIESOS/polyopvar/@quadPoly/set_vars.m	
+M	PIETOOLS/PIESOS/polyopvar/@quadPoly/size.m	
+M	PIETOOLS/PIESOS/polyopvar/@quadPoly/subs.m	
+M	PIETOOLS/PIESOS/polyopvar/@quadPoly/subsref.m	
+M	PIETOOLS/PIESOS/polyopvar/@quadPoly/times.m	
+M	PIETOOLS/PIESOS/polyopvar/@quadPoly/trace.m	
+M	PIETOOLS/PIESOS/polyopvar/@quadPoly/transpose.m	
+M	PIETOOLS/PIESOS/polyopvar/@quadPoly/uminus.m	
+M	PIETOOLS/PIESOS/polyopvar/@quadPoly/uplus.m	
+M	PIETOOLS/PIESOS/polyopvar/@quadPoly/var_swap.m	
+M	PIETOOLS/PIESOS/polyopvar/@quadPoly/vertcat.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopmat/apply_op.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopmat/clean_op.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopmat/common_vars.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopmat/diff.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopmat/display.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopmat/get_display.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopmat/initialize.m	
+A	PIETOOLS/PIESOS/polyopvar/@tensopmat/int.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopmat/is_id_op.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopmat/isvalid.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopmat/lift_output.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopmat/minus.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopmat/mtimes.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopmat/opower.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopmat/otimes.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopmat/plus.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopmat/private/is_native_op.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopmat/private/merge_out_spaces.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopmat/private/native_mask.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopmat/repelem.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopmat/repmat.m	
+A	PIETOOLS/PIESOS/polyopvar/@tensopmat/scale_op.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopmat/size.m	
+A	PIETOOLS/PIESOS/polyopvar/@tensopmat/split_row_blocks.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopmat/subsasgn.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopmat/subsref.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopmat/tensopmat.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopmat/times.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopvar/apply_op.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopvar/blkdiag.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopvar/clean_op.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopvar/combine_factors.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopvar/common_vars.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopvar/diff.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopvar/display.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopvar/eq.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopvar/get_display.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopvar/horzcat.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopvar/initialize.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopvar/int.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopvar/is_id_op.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopvar/isvalid.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopvar/kron.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopvar/lift_output.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopvar/mtimes.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopvar/num_factors.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopvar/opower.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopvar/otimes.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopvar/plus.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopvar/reorder_vars.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopvar/repelem.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopvar/repmat.m	
+A	PIETOOLS/PIESOS/polyopvar/@tensopvar/scale_op.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopvar/size.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopvar/subsasgn.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopvar/subsref.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopvar/tensopvar.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopvar/times.m	
+M	PIETOOLS/PIESOS/polyopvar/@tensopvar/vertcat.m	
+M	PIETOOLS/PIESOS/polyopvar/constant2polyopvar.m	
+M	PIETOOLS/PIESOS/polyopvar/int_simple.m	
+M	PIETOOLS/PIESOS/polyopvar/mat2tensopmat.m	
+M	PIETOOLS/PIESOS/polyopvar/mat2tensopvar.m	
+R	PIETOOLS/PIESOS/polyopvar/opvar2tensopmat.m	PIETOOLS/PIESOS/polyopvar/copvar2tensopmat.m
+M	PIETOOLS/PIESOS/polyopvar/pdevar2polyopvar.m	
+M	PIETOOLS/PIESOS/polyopvar/sopvar2tensopvar.m	
+R	PIETOOLS/PIESOS/polyopvar/tensopmat2opvar.m	PIETOOLS/PIESOS/polyopvar/tensopmat2copvar.m
+M	PIETOOLS/PIESOS/polyopvar/tensopvar2polynomial.m	
+M	PIETOOLS/PIETOOLS_DDE.m	
+M	PIETOOLS/PIETOOLS_DDF.m	
+A	PIETOOLS/PIETOOLS_FI.m	
+M	PIETOOLS/PIETOOLS_PDE.m	
+M	PIETOOLS/PIETOOLS_demos/DEMO10_PBC.m	
+M	PIETOOLS/PIETOOLS_demos/DEMO11_poincare_inequality_2D.m	
+M	PIETOOLS/PIETOOLS_demos/DEMO12_2DControl.m	
+M	PIETOOLS/PIETOOLS_demos/DEMO13_Hinf_OFcontrol.m	
+M	PIETOOLS/PIETOOLS_demos/DEMO14_trace_inequality.m	
+M	PIETOOLS/PIETOOLS_demos/DEMO15_trace_inequality_2D.m	
+M	PIETOOLS/PIETOOLS_demos/DEMO1_stability_and_simulation.m	
+M	PIETOOLS/PIETOOLS_demos/DEMO2_volterra_operator_norm.m	
+M	PIETOOLS/PIETOOLS_demos/DEMO3_poincare_inequality.m	
+M	PIETOOLS/PIETOOLS_demos/DEMO4_stability_parameter_bisection.m	
+M	PIETOOLS/PIETOOLS_demos/DEMO5_Hinf_optimal_estimator.m	
+M	PIETOOLS/PIETOOLS_demos/DEMO6_Hinf_optimal_control.m	
+M	PIETOOLS/PIETOOLS_demos/DEMO7_observer_based_control.m	
+M	PIETOOLS/PIETOOLS_demos/DEMO8_H2norm.m	
+M	PIETOOLS/PIETOOLS_demos/DEMO9_L2_gain_analysis.m	
+M	PIETOOLS/PIETOOLS_demos/snippets_from_manual/GettingStarted.m	
+M	PIETOOLS/PIETOOLS_demos/snippets_from_manual/PIETOOLS_Code_Illustrations_Ch11_Demos.m	
+M	PIETOOLS/PIETOOLS_demos/snippets_from_manual/PIETOOLS_Code_Illustrations_Ch2_Introduction.m	
+M	PIETOOLS/PIETOOLS_demos/snippets_from_manual/PIETOOLS_Code_Illustrations_Ch3_PI_Operators.m	
+M	PIETOOLS/PIETOOLS_demos/snippets_from_manual/PIETOOLS_Code_Illustrations_Ch4_Declaring_PDEs.m	
+M	PIETOOLS/PIETOOLS_demos/snippets_from_manual/PIETOOLS_Code_Illustrations_Ch5_PIEs.m	
+M	PIETOOLS/PIETOOLS_demos/snippets_from_manual/PIETOOLS_Code_Illustrations_Ch6_PIESIM.m	
+M	PIETOOLS/PIETOOLS_demos/snippets_from_manual/PIETOOLS_Code_Illustrations_Ch7_LPI_Programming.m	
+M	PIETOOLS/PIETOOLS_demos/sopvar_demos/heatNd_apply.m	
+A	PIETOOLS/PIETOOLS_examples/Examples_Library/2D/Hinf_Gain_Examples/PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/2D/Hinf_Gain_Examples/PIETOOLS_PDE_Ex_2D_ReactionDiffusion_DDDD.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/2D/Hinf_Gain_Examples/PIETOOLS_PDE_Ex_2D_ReactionDiffusion_DDDN.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/2D/Hinf_Gain_Examples/PIETOOLS_PDE_Ex_2D_ReactionDiffusion_DNDN.m	
+A	PIETOOLS/PIETOOLS_examples/Examples_Library/2D/Hinf_Optimal_Controller_Examples/PIETOOLS_PDE_Ex_2D_Plate_Eq_with_Controlled_Input.m	
+A	PIETOOLS/PIETOOLS_examples/Examples_Library/2D/Hinf_Optimal_Observer_Examples/PIETOOLS_PDE_Ex_2D_Plate_Eq_with_Observed_Output.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/2D/Hinf_Optimal_Observer_Examples/PIETOOLS_PDE_Ex_2D_ReactionDiffusion_DNDN_EdgeObserve.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/2D/PIETOOLS_PDDE_Ex.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/2D/PIETOOLS_PDE_Ex_2D_Heat_Eq_with_ODE.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/2D/PIETOOLS_PDE_Ex_2D_KISS_Model.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/2D/PIETOOLS_PDE_Ex_2D_NS_Antonelli.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/2D/PIETOOLS_PDE_Ex_2D_Parabolic_Eq.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/2D/PIETOOLS_PDE_Ex_2D_Plate_Eq.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/2D/PIETOOLS_PDE_Ex_2D_Reaction_Diffusion_Eq.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/2D/PIETOOLS_PDE_Ex_2D_Telegraph_Eq.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/2D/PIETOOLS_PDE_Ex_2D_Transport_Eq.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/2D/PIETOOLS_PDE_Ex_2D_Wave_Eq.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/2D/PIETOOLS_PDE_Ex_2D_Wave_Eq_Damped.m	
+A	PIETOOLS/PIETOOLS_examples/Examples_Library/2D/PIETOOLS_PDE_Ex_2D_Wave_Eq_Disturbance.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/2D/PIETOOLS_PDE_Ex_Coupled_ODE_Heat_Eq_w_Delay.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/2D/PIETOOLS_PDE_Ex_Heat_Eq_w_Delayed_Boundary_Input.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/2D/PIETOOLS_PDE_Ex_Heat_Eq_w_Interior_Delay.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/3D/PIETOOLS_PDE_Ex_3D_Advection_Diffusion_Eq.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/3D/PIETOOLS_PDE_Ex_3D_Coupled_Heat_Eq.m	
+A	PIETOOLS/PIETOOLS_examples/Examples_Library/3D/PIETOOLS_PDE_Ex_3D_Damped_Wave_Eq.m	
+A	PIETOOLS/PIETOOLS_examples/Examples_Library/3D/PIETOOLS_PDE_Ex_3D_Reaction_Diffusion_Disturbance.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/3D/PIETOOLS_PDE_Ex_3D_Reaction_Diffusion_Eq.m	
+A	PIETOOLS/PIETOOLS_examples/Examples_Library/3D/PIETOOLS_PDE_Ex_3D_Transport_Reaction_Eq.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Hinf_Gain_Examples/PIETOOLS_PDE_Ex_Diffusive_Eq_with_Distributed_Disturbance.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Hinf_Gain_Examples/PIETOOLS_PDE_Ex_Diffusive_Eq_with_Distributed_Disturbance_2.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Hinf_Gain_Examples/PIETOOLS_PDE_Ex_Heat_Eq_with_Distributed_Disturbance.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Hinf_Gain_Examples/PIETOOLS_PDE_Ex_Parabolic_Eq_with_Disturbance.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Hinf_Gain_Examples/PIETOOLS_PDE_Ex_Reaction_Diffusion_Eq_with_Disturbance.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Hinf_Gain_Examples/PIETOOLS_PDE_Ex_Transport_Eq_with_Disturbance.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Hinf_Gain_Examples/PIETOOLS_PDE_Ex_Wave_Eq_Tip_Damped.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Hinf_Optimal_Controller_Examples/PIETOOLS_PDE_Ex_Euler_Bernoulli_Beam_with_Control.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Hinf_Optimal_Controller_Examples/PIETOOLS_PDE_Ex_Reaction_Diffusion_Boundary_ODE_Control.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Hinf_Optimal_Controller_Examples/PIETOOLS_PDE_Ex_Reaction_Diffusion_Eq_with_Controlled_Input.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Hinf_Optimal_Controller_Examples/PIETOOLS_PDE_Ex_Wave_Eq_Boundary_ODE_Control.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Hinf_Optimal_Observer_Examples/PIETOOLS_PDE_Ex_Heat_Eq_with_Observed_Output.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Hinf_Optimal_Observer_Examples/PIETOOLS_PDE_Ex_Transport_Eq_with_Observed_Output.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Mixed_Domain_Examples/PIETOOLS_PDE_Ex_2D_Delayed_Heat_Eq_Fridman.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Mixed_Domain_Examples/PIETOOLS_PDE_Ex_2D_Heat_Eq_Exact_Gain_Lidstrom.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Mixed_Domain_Examples/PIETOOLS_PDE_Ex_2D_Linear_Turing_Pair.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Mixed_Domain_Examples/PIETOOLS_PDE_Ex_2D_Wave_Acoustic_Boundary_Beale.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Mixed_Domain_Examples/PIETOOLS_PDE_Ex_Age_Structured_Diffusion_Kang.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Mixed_Domain_Examples/PIETOOLS_PDE_Ex_Damped_Wave_Interior_Delay_Fridman.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Mixed_Domain_Examples/PIETOOLS_PDE_Ex_Damped_Wave_Interior_Delay_Riemann_Fridman.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Mixed_Domain_Examples/PIETOOLS_PDE_Ex_Elastic_Thermoelastic_Transmission_Marzocchi.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Mixed_Domain_Examples/PIETOOLS_PDE_Ex_Heat_Delayed_Robin_Boundary_Nicaise.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Mixed_Domain_Examples/PIETOOLS_PDE_Ex_Heat_Edge_Cascade_Variable_Coeff.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Mixed_Domain_Examples/PIETOOLS_PDE_Ex_Heat_Laplace_Beltrami_Edge.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Mixed_Domain_Examples/PIETOOLS_PDE_Ex_Road_Field_Berestycki.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Mixed_Domain_Examples/PIETOOLS_PDE_Ex_Transport_Edge_Diffusion.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Mixed_Domain_Examples/PIETOOLS_PDE_Ex_Two_Layer_Heat_Rectangles.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Mixed_Domain_Examples/PIETOOLS_PDE_Ex_Wave_Delayed_Boundary_Damping_Xu.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Mixed_Domain_Examples/PIETOOLS_PDE_Ex_Wave_Heat_Transmission_1D_Batty.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Mixed_Domain_Examples/PIETOOLS_PDE_Ex_Wave_Heat_Transmission_2D_Batty.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/PIETOOLS_PDE_Ex_Transport_Eq_with_Disturbance2.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/PIETOOLS_PDE_Ex_Unstable_ReactionDiffusion.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/PIETOOLS_PDE_Ex_Unstable_ReactionDiffusion_Control.m	
+A	PIETOOLS/PIETOOLS_examples/Examples_Library/QP_Examples/PIETOOLS_QP_Ex_Clamped_Beam_Eigenfunctions.m	
+A	PIETOOLS/PIETOOLS_examples/Examples_Library/QP_Examples/PIETOOLS_QP_Ex_Dirichlet_Eigenvalue_Problem.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Stability_Examples/PIETOOLS_PDE_Ex_Diagne.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Stability_Examples/PIETOOLS_PDE_Ex_Euler_Bernoulli_Beam_Eq.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Stability_Examples/PIETOOLS_PDE_Ex_Heat_Eq_with_ODE_Das.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Stability_Examples/PIETOOLS_PDE_Ex_Heat_Eq_with_ODE_Tang.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Stability_Examples/PIETOOLS_PDE_Ex_Heat_Eq_with_ODE_in_BC.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Stability_Examples/PIETOOLS_PDE_Ex_Lamare.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Stability_Examples/PIETOOLS_PDE_Ex_Parabolic_Eq_Gahlawat.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Stability_Examples/PIETOOLS_PDE_Ex_Reaction_Diffusion_Ahmadi.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Stability_Examples/PIETOOLS_PDE_Ex_Reaction_Diffusion_Ahmadi_2.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Stability_Examples/PIETOOLS_PDE_Ex_Reaction_Diffusion_Eq.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Stability_Examples/PIETOOLS_PDE_Ex_Reaction_Diffusion_Gahlawat.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Stability_Examples/PIETOOLS_PDE_Ex_Reaction_Diffusion_Robin.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Stability_Examples/PIETOOLS_PDE_Ex_Saba.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Stability_Examples/PIETOOLS_PDE_Ex_Timoshenko_Beam_1.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Stability_Examples/PIETOOLS_PDE_Ex_Timoshenko_Beam_2.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Stability_Examples/PIETOOLS_PDE_Ex_Transport_Eq.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Stability_Examples/PIETOOLS_PDE_Ex_Wave_Eq_Boundary_Damped.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Stability_Examples/PIETOOLS_PDE_Ex_Wave_Eq_Datko_Boundary_Damped_1.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/Stability_Examples/PIETOOLS_PDE_Ex_Wave_Eq_Datko_Boundary_Damped_2.m	
+M	PIETOOLS/PIETOOLS_examples/Examples_Library/command_line_input_Examples/stability_3.m	
+M	PIETOOLS/PIETOOLS_examples/examples_DDE_library_PIETOOLS.m	
+M	PIETOOLS/PIETOOLS_examples/examples_FI_library_PIETOOLS.m	
+M	PIETOOLS/PIETOOLS_examples/examples_NDSDDF_library_PIETOOLS.m	
+M	PIETOOLS/PIETOOLS_examples/examples_PDE_library_PIETOOLS.m	
+M	PIETOOLS/converters/convert_PIETOOLS_BVP.m	
+M	PIETOOLS/converters/convert_PIETOOLS_DDE.m	
+M	PIETOOLS/converters/convert_PIETOOLS_DDF.m	
+M	PIETOOLS/converters/convert_PIETOOLS_NDS.m	
+M	PIETOOLS/converters/convert_PIETOOLS_PDE.m	
+M	PIETOOLS/converters/initialize_PIETOOLS_DDE.m	
+M	PIETOOLS/converters/internal/BVP/compose_Tmaps.m	
+M	PIETOOLS/converters/internal/BVP/compute_Tmap_1D.m	
+M	PIETOOLS/converters/internal/BVP/eliminate_BVP_sources.m	
+M	PIETOOLS/converters/internal/BVP/lift_BVP_sources.m	
+M	PIETOOLS/converters/internal/BVP/split_BVPs.m	
+M	PIETOOLS/converters/internal/convert_PDE_term.m	
+M	PIETOOLS/converters/legacy/convert_PIETOOLS_DDE2PIE_legacy.m	
+M	PIETOOLS/converters/legacy/convert_PIETOOLS_PDE_batch.m	
+M	PIETOOLS/converters/legacy/convert_PIETOOLS_PDE_terms_legacy.m	
+M	PIETOOLS/converters/operator_converters/npie2pie_struct.m	
+M	PIETOOLS/converters/operator_converters/pie2npie_struct.m	
+M	PIETOOLS/converters/operator_converters/pie2piesim.m	
+A	PIETOOLS/converters/operator_converters/rescalePIE.m	
+R	PIETOOLS/executives/PIETOOLS_H2_control.m	PIETOOLS/executives_sopvar/PIETOOLS_H2_control_sop.m
+R	PIETOOLS/executives/PIETOOLS_H2_estimator.m	PIETOOLS/executives_sopvar/PIETOOLS_H2_estimator_sop.m
+R	PIETOOLS/executives/PIETOOLS_H2_norm.m	PIETOOLS/executives_sopvar/PIETOOLS_H2_norm_sop.m
+R	PIETOOLS/executives/PIETOOLS_Hinf_OFcontrol.m	PIETOOLS/executives_sopvar/PIETOOLS_Hinf_OFcontrol_sop.m
+A	PIETOOLS/executives/PIETOOLS_Hinf_control.m	
+A	PIETOOLS/executives/PIETOOLS_Hinf_estimator.m	
+R	PIETOOLS/executives/PIETOOLS_Hinf_gain.m	PIETOOLS/executives_sopvar/PIETOOLS_Hinf_gain_sop.m
+R	PIETOOLS/executives/PIETOOLS_auto_execute.m	PIETOOLS/executives_sopvar/PIETOOLS_auto_execute_sop.m
+A	PIETOOLS/executives/PIETOOLS_positivity.m	
+R	PIETOOLS/executives/PIETOOLS_stability.m	PIETOOLS/executives_sopvar/PIETOOLS_stability_sop.m
+R	PIETOOLS/executives/PIETOOLS_well_posedness.m	PIETOOLS/executives_sopvar/PIETOOLS_well_posedness_sop.m
+A	PIETOOLS/executives/retired_2025/PIETOOLS_H2_norm_2D_c.m	
+A	PIETOOLS/executives/retired_2025/PIETOOLS_H2_norm_2D_c_non_coercive.m	
+A	PIETOOLS/executives/retired_2025/PIETOOLS_H2_norm_2D_o.m	
+A	PIETOOLS/executives/retired_2025/PIETOOLS_H2_norm_2D_o_non_coercive.m	
+A	PIETOOLS/executives/retired_2025/PIETOOLS_H2_norm_c.m	
+A	PIETOOLS/executives/retired_2025/PIETOOLS_H2_norm_c_coercive.m	
+A	PIETOOLS/executives/retired_2025/PIETOOLS_H2_norm_o.m	
+A	PIETOOLS/executives/retired_2025/PIETOOLS_H2_norm_o_coercive.m	
+A	PIETOOLS/executives/retired_2025/PIETOOLS_Hinf_estimator_2D.m	
+A	PIETOOLS/executives/retired_2025/PIETOOLS_Hinf_gain_2D.m	
+A	PIETOOLS/executives/retired_2025/PIETOOLS_Hinf_gain_2D_non_coercive.m	
+A	PIETOOLS/executives/retired_2025/PIETOOLS_Hinf_gain_coercive.m	
+A	PIETOOLS/executives/retired_2025/PIETOOLS_Hinf_gain_dual.m	
+A	PIETOOLS/executives/retired_2025/PIETOOLS_Hinf_gain_dual_2D.m	
+A	PIETOOLS/executives/retired_2025/PIETOOLS_Hinf_gain_dual_coercive.m	
+A	PIETOOLS/executives/retired_2025/PIETOOLS_PDEstability.m	
+A	PIETOOLS/executives/retired_2025/PIETOOLS_PDEstability_dual.m	
+A	PIETOOLS/executives/retired_2025/PIETOOLS_PIE2PDEstability.m	
+A	PIETOOLS/executives/retired_2025/PIETOOLS_PIE2PDEstability_dual.m	
+A	PIETOOLS/executives/retired_2025/PIETOOLS_stability_2D.m	
+A	PIETOOLS/executives/retired_2025/PIETOOLS_stability_dual_2D.m	
+R	PIETOOLS/executives/utility_functions/closedLoopPIE.m	PIETOOLS/executives_sopvar/utility_functions/closedLoopPIE.m
+R	PIETOOLS/executives/utility_functions/exec_info.m	PIETOOLS/executives_sopvar/utility_functions/exec_info_sop.m
+R	PIETOOLS/executives/utility_functions/exec_kmult.m	PIETOOLS/executives_sopvar/utility_functions/exec_kmult_sop.m
+R	PIETOOLS/executives/utility_functions/exec_pie.m	PIETOOLS/executives_sopvar/utility_functions/exec_pie_sop.m
+A	PIETOOLS/executives/utility_functions/exec_report.m	
+R	PIETOOLS/executives/utility_functions/exec_sop_settings.m	PIETOOLS/executives_sopvar/utility_functions/exec_sop_settings.m
+R	PIETOOLS/executives/utility_functions/exec_tools.m	PIETOOLS/executives_sopvar/utility_functions/exec_tools_sop.m
+A	PIETOOLS/executives/utility_functions/exec_unitbox.m	
+R	PIETOOLS/executives/utility_functions/getController.m	PIETOOLS/executives_sopvar/utility_functions/getController_sop.m
+R	PIETOOLS/executives/utility_functions/getObserver.m	PIETOOLS/executives_sopvar/utility_functions/getObserver_sop.m
+R	PIETOOLS/executives/utility_functions/get_lpivar_degs.m	PIETOOLS/executives_sopvar/utility_functions/get_lpivar_degs_sop.m
+R	PIETOOLS/executives/utility_functions/lpi_solve_loop.m	PIETOOLS/executives_sopvar/utility_functions/lpi_solve_loop_sop.m
+R	PIETOOLS/executives/utility_functions/pie_disc.m	PIETOOLS/executives_sopvar/utility_functions/pie_disc_sop.m
+R	PIETOOLS/executives/utility_functions/pie_witness.m	PIETOOLS/executives_sopvar/utility_functions/pie_witness_sop.m
+R	PIETOOLS/executives/utility_functions/poslpivar_legacy.m	PIETOOLS/executives_sopvar/utility_functions/poslpivar_sop.m
+R	PIETOOLS/executives/utility_functions/poslpivar_settings.m	PIETOOLS/executives_sopvar/utility_functions/poslpivar_settings_sop.m
+R	PIETOOLS/executives/utility_functions/poslpivar_settings_2d.m	PIETOOLS/executives_sopvar/utility_functions/poslpivar_settings_2d_sop.m
+R	PIETOOLS/executives/utility_functions/qp_opvar.m	PIETOOLS/executives_sopvar/utility_functions/qp_copvar.m
+R	PIETOOLS/executives/utility_functions/settings2possopvar.m	PIETOOLS/executives_sopvar/utility_functions/settings2possopvar.m
+R	PIETOOLS/executives/utility_functions/settings_2d.m	PIETOOLS/executives_sopvar/utility_functions/settings_2d_sop.m
+R	PIETOOLS/executives/utility_functions/trace_rn.m	PIETOOLS/executives_sopvar/utility_functions/trace_rn_sop.m
+R	PIETOOLS/lpi_programming/getsol_lpivar.m	PIETOOLS/lpi_programming_sopvar/getsol_lpivar_sop.m
+R	PIETOOLS/lpi_programming/lpi_eq.m	PIETOOLS/lpi_programming_sopvar/lpi_eq_sop.m
+R	PIETOOLS/lpi_programming/lpi_ineq.m	PIETOOLS/lpi_programming_sopvar/lpi_ineq_sop.m
+R	PIETOOLS/lpi_programming/lpidecvar.m	PIETOOLS/lpi_programming_sopvar/lpidecvar.m
+R	PIETOOLS/lpi_programming/lpigetsol.m	PIETOOLS/lpi_programming_sopvar/lpigetsol_sop.m
+R	PIETOOLS/lpi_programming/lpiprogram.m	PIETOOLS/lpi_programming_sopvar/lpiprogram.m
+R	PIETOOLS/lpi_programming/lpiscript.m	PIETOOLS/lpi_programming_sopvar/lpiscript_sop.m
+R	PIETOOLS/lpi_programming/lpisetobj.m	PIETOOLS/lpi_programming_sopvar/lpisetobj.m
+R	PIETOOLS/lpi_programming/lpisetsettings.m	PIETOOLS/lpi_programming_sopvar/lpisetsettings.m
+R	PIETOOLS/lpi_programming/lpisolve.m	PIETOOLS/lpi_programming_sopvar/lpisolve.m
+R	PIETOOLS/lpi_programming/lpivar.m	PIETOOLS/lpi_programming_sopvar/lpivar_cdopvar.m
+R	PIETOOLS/lpi_programming/misc/get_eq_opts.m	PIETOOLS/lpi_programming_sopvar/misc/eq_opts_sopvar.m
+R	PIETOOLS/lpi_programming/misc/get_lift_degs.m	PIETOOLS/lpi_programming_sopvar/misc/get_lift_degs.m
+R	PIETOOLS/lpi_programming/misc/lift_opvar.m	PIETOOLS/lpi_programming_sopvar/misc/lift_copvar.m
+R	PIETOOLS/lpi_programming/misc/lpi_classify.m	PIETOOLS/lpi_programming_sopvar/misc/lpi_classify_sop.m
+R	PIETOOLS/lpi_programming/misc/lpi_eq_dopvar.m	PIETOOLS/lpi_programming_sopvar/misc/lpi_eq_cdopvar.m
+R	PIETOOLS/lpi_programming/misc/lpi_eq_sdopvar.m	PIETOOLS/lpi_programming_sopvar/misc/lpi_eq_sdopvar.m
+R	PIETOOLS/lpi_programming/misc/lpi_shape.m	PIETOOLS/lpi_programming_sopvar/misc/lpi_shape_sop.m
+R	PIETOOLS/lpi_programming/misc/lpi_soseq.m	PIETOOLS/lpi_programming_sopvar/misc/lpi_soseq.m
+R	PIETOOLS/lpi_programming/misc/lpigetdual.m	PIETOOLS/lpi_programming_sopvar/misc/lpigetdual_sop.m
+R	PIETOOLS/lpi_programming/misc/opquadvar.m	PIETOOLS/lpi_programming_sopvar/misc/copquadvar.m
+R	PIETOOLS/lpi_programming/misc/poslpivar_direct.m	PIETOOLS/lpi_programming_sopvar/misc/poscopvar_direct.m
+R	PIETOOLS/lpi_programming/misc/poslpivar_lift.m	PIETOOLS/lpi_programming_sopvar/misc/poscopvar_lift.m
+R	PIETOOLS/lpi_programming/misc/posmult_dopvar.m	PIETOOLS/lpi_programming_sopvar/misc/posmult_cdopvar.m
+R	PIETOOLS/lpi_programming/misc/private/build_exponent_grid.m	PIETOOLS/lpi_programming_sopvar/misc/private/build_exponent_grid.m
+R	PIETOOLS/lpi_programming/misc/private/collect_eq_rows.m	PIETOOLS/lpi_programming_sopvar/misc/private/collect_eq_rows.m
+R	PIETOOLS/lpi_programming/misc/private/dvar_rows.m	PIETOOLS/lpi_programming_sopvar/misc/private/dvar_rows.m
+R	PIETOOLS/lpi_programming/misc/private/expand_full.m	PIETOOLS/lpi_programming_sopvar/misc/private/expand_full.m
+R	PIETOOLS/lpi_programming/misc/private/impose_eq_rows.m	PIETOOLS/lpi_programming_sopvar/misc/private/impose_eq_rows.m
+R	PIETOOLS/lpi_programming/misc/private/merge_monomial_product.m	PIETOOLS/lpi_programming_sopvar/misc/private/merge_monomial_product.m
+R	PIETOOLS/lpi_programming/misc/private/process_degrees_one.m	PIETOOLS/lpi_programming_sopvar/misc/private/process_degrees_one.m
+R	PIETOOLS/lpi_programming/misc/private/unpack_sheets.m	PIETOOLS/lpi_programming_sopvar/misc/private/unpack_sheets.m
+R	PIETOOLS/lpi_programming/poslpivar.m	PIETOOLS/lpi_programming_sopvar/poscopvar.m
+M	PIETOOLS/parser/@npie_struct/display.m	
+M	PIETOOLS/parser/@npie_struct/eq.m	
+M	PIETOOLS/parser/@npie_struct/initialize.m	
+M	PIETOOLS/parser/@pde_struct/convert.m	
+M	PIETOOLS/parser/@pde_struct/diff.m	
+M	PIETOOLS/parser/@pde_struct/display.m	
+M	PIETOOLS/parser/@pde_struct/display_PDE_crude.m	
+R	PIETOOLS/parser/@pde_struct/end.m	PIETOOLS/parser/legacy/@terms/isequal.m
+M	PIETOOLS/parser/@pde_struct/eq.m	
+M	PIETOOLS/parser/@pde_struct/expand_delays.m	
+A	PIETOOLS/parser/@pde_struct/get_op.m	
+M	PIETOOLS/parser/@pde_struct/initialize.m	
+M	PIETOOLS/parser/@pde_struct/int.m	
+A	PIETOOLS/parser/@pde_struct/isequal.m	
+M	PIETOOLS/parser/@pde_struct/minus.m	
+M	PIETOOLS/parser/@pde_struct/mtimes.m	
+M	PIETOOLS/parser/@pde_struct/pde_struct.m	
+M	PIETOOLS/parser/@pde_struct/plus.m	
+A	PIETOOLS/parser/@pde_struct/private/mtimes_opvar.m	
+A	PIETOOLS/parser/@pde_struct/private/squash_eqs.m	
+M	PIETOOLS/parser/@pde_struct/reorder_comps.m	
+M	PIETOOLS/parser/@pde_struct/subs.m	
+M	PIETOOLS/parser/@pde_struct/subsref.m	
+M	PIETOOLS/parser/@pde_struct/times.m	
+M	PIETOOLS/parser/@pde_struct/uminus.m	
+M	PIETOOLS/parser/@pie_struct/ctranspose.m	
+M	PIETOOLS/parser/@pie_struct/display.m	
+M	PIETOOLS/parser/@pie_struct/eq.m	
+M	PIETOOLS/parser/@pie_struct/expand_tderivatives.m	
+M	PIETOOLS/parser/@pie_struct/horzcat.m	
+M	PIETOOLS/parser/@pie_struct/initialize.m	
+M	PIETOOLS/parser/@pie_struct/pie_struct.m	
+M	PIETOOLS/parser/@pie_struct/vertcat.m	
+M	PIETOOLS/parser/internal/display_PDE.m	
+M	PIETOOLS/parser/internal/terms2pde_struct.m	
+M	PIETOOLS/parser/pde_var.m	
+M	PIETOOLS/parser/pielft.m	
+M	PIETOOLS/parser/piess.m	
+R	PIETOOLS/settings/lpisettings.m	PIETOOLS/settings_sopvar/lpisettings_sop.m
+R	PIETOOLS/settings/lpisettings_stock.m	PIETOOLS/settings_sopvar/lpisettings_stock_sop.m
+R	PIETOOLS/settings/settings_2d_stock.m	PIETOOLS/settings_sopvar/settings_2d_stock.m
+R	PIETOOLS/settings/settings_PIETOOLS_custom.m	PIETOOLS/settings_sopvar/settings_sopvar_custom.m
+R	PIETOOLS/settings/settings_PIETOOLS_extreme.m	PIETOOLS/settings_sopvar/settings_sopvar_extreme.m
+R	PIETOOLS/settings/settings_PIETOOLS_heavy.m	PIETOOLS/settings_sopvar/settings_sopvar_heavy.m
+R	PIETOOLS/settings/settings_PIETOOLS_light.m	PIETOOLS/settings_sopvar/settings_sopvar_light.m
+R	PIETOOLS/settings/settings_PIETOOLS_stripped.m	PIETOOLS/settings_sopvar/settings_sopvar_stripped.m
+R	PIETOOLS/settings/settings_PIETOOLS_veryheavy.m	PIETOOLS/settings_sopvar/settings_sopvar_veryheavy.m
+R	PIETOOLS/sopvar/@dopvar/blkdiag.m	PIETOOLS/sopvar/@cdopvar/blkdiag.m
+R	PIETOOLS/sopvar/@dopvar/cat.m	PIETOOLS/sopvar/@cdopvar/cat.m
+R	PIETOOLS/sopvar/@dopvar/ctranspose.m	PIETOOLS/sopvar/@cdopvar/ctranspose.m
+R	PIETOOLS/sopvar/@dopvar/display.m	PIETOOLS/sopvar/@cdopvar/display.m
+R	PIETOOLS/sopvar/@dopvar/dopvar.m	PIETOOLS/sopvar/@cdopvar/cdopvar.m
+R	PIETOOLS/sopvar/@dopvar/end.m	PIETOOLS/sopvar/@copvar/end.m
+R	PIETOOLS/sopvar/@dopvar/eq.m	PIETOOLS/sopvar/@cdopvar/eq.m
+R	PIETOOLS/sopvar/@dopvar/get_display.m	PIETOOLS/sopvar/@cdopvar/get_display.m
+R	PIETOOLS/sopvar/@dopvar/getfield_opvar1d.m	PIETOOLS/sopvar/@cdopvar/getfield_opvar1d.m
+R	PIETOOLS/sopvar/@dopvar/getfield_opvar2d.m	PIETOOLS/sopvar/@cdopvar/getfield_opvar2d.m
+R	PIETOOLS/sopvar/@dopvar/horzcat.m	PIETOOLS/sopvar/@cdopvar/horzcat.m
+R	PIETOOLS/sopvar/@dopvar/is_opvar1d.m	PIETOOLS/sopvar/@cdopvar/is_opvar1d.m
+R	PIETOOLS/sopvar/@dopvar/is_opvar2d.m	PIETOOLS/sopvar/@cdopvar/is_opvar2d.m
+R	PIETOOLS/sopvar/@dopvar/minus.m	PIETOOLS/sopvar/@cdopvar/minus.m
+R	PIETOOLS/sopvar/@dopvar/mtimes.m	PIETOOLS/sopvar/@cdopvar/mtimes.m
+R	PIETOOLS/sopvar/@dopvar/numArgumentsFromSubscript.m	PIETOOLS/sopvar/@copvar/numArgumentsFromSubscript.m
+R	PIETOOLS/sopvar/@dopvar/op_slice.m	PIETOOLS/sopvar/@cdopvar/op_slice.m
+R	PIETOOLS/sopvar/@dopvar/plus.m	PIETOOLS/sopvar/@cdopvar/plus.m
+R	PIETOOLS/sopvar/@dopvar/plus_batch.m	PIETOOLS/sopvar/@cdopvar/plus_batch.m
+R	PIETOOLS/sopvar/@dopvar/private/merge_dvar_lists.m	PIETOOLS/sopvar/@cdopvar/private/merge_dvar_lists.m
+R	PIETOOLS/sopvar/@dopvar/private/merge_dvar_pair.m	PIETOOLS/sopvar/@cdopvar/private/merge_dvar_pair.m
+R	PIETOOLS/sopvar/@dopvar/setfield_opvar1d.m	PIETOOLS/sopvar/@cdopvar/setfield_opvar1d.m
+R	PIETOOLS/sopvar/@dopvar/setfield_opvar2d.m	PIETOOLS/sopvar/@cdopvar/setfield_opvar2d.m
+R	PIETOOLS/sopvar/@dopvar/size.m	PIETOOLS/sopvar/@copvar/size.m
+R	PIETOOLS/sopvar/@dopvar/subsasgn.m	PIETOOLS/sopvar/@cdopvar/subsasgn.m
+R	PIETOOLS/sopvar/@dopvar/subsref.m	PIETOOLS/sopvar/@cdopvar/subsref.m
+R	PIETOOLS/sopvar/@dopvar/transpose.m	PIETOOLS/sopvar/@copvar/transpose.m
+R	PIETOOLS/sopvar/@dopvar/uminus.m	PIETOOLS/sopvar/@cdopvar/uminus.m
+R	PIETOOLS/sopvar/@dopvar/verify.m	PIETOOLS/sopvar/@cdopvar/verify.m
+R	PIETOOLS/sopvar/@dopvar/vertcat.m	PIETOOLS/sopvar/@cdopvar/vertcat.m
+R	PIETOOLS/sopvar/@opvar/blkdiag.m	PIETOOLS/sopvar/@copvar/blkdiag.m
+R	PIETOOLS/sopvar/@opvar/cat.m	PIETOOLS/sopvar/@copvar/cat.m
+R	PIETOOLS/sopvar/@opvar/ctranspose.m	PIETOOLS/sopvar/@copvar/ctranspose.m
+R	PIETOOLS/sopvar/@opvar/diff.m	PIETOOLS/sopvar/@copvar/diff.m
+R	PIETOOLS/sopvar/@opvar/display.m	PIETOOLS/sopvar/@copvar/display.m
+R	PIETOOLS/sopvar/@opvar/end.m	PIETOOLS/sopvar/@cdopvar/end.m
+R	PIETOOLS/sopvar/@opvar/eq.m	PIETOOLS/sopvar/@copvar/eq.m
+R	PIETOOLS/sopvar/@opvar/get_display.m	PIETOOLS/sopvar/@copvar/get_display.m
+R	PIETOOLS/sopvar/@opvar/getfield_opvar1d.m	PIETOOLS/sopvar/@copvar/getfield_opvar1d.m
+R	PIETOOLS/sopvar/@opvar/getfield_opvar2d.m	PIETOOLS/sopvar/@copvar/getfield_opvar2d.m
+R	PIETOOLS/sopvar/@opvar/horzcat.m	PIETOOLS/sopvar/@copvar/horzcat.m
+R	PIETOOLS/sopvar/@opvar/int.m	PIETOOLS/sopvar/@copvar/int.m
+R	PIETOOLS/sopvar/@opvar/inv.m	PIETOOLS/sopvar/@copvar/inv.m
+R	PIETOOLS/sopvar/@opvar/is_id_op.m	PIETOOLS/sopvar/@copvar/is_id_op.m
+R	PIETOOLS/sopvar/@opvar/is_opvar1d.m	PIETOOLS/sopvar/@copvar/is_opvar1d.m
+R	PIETOOLS/sopvar/@opvar/is_opvar2d.m	PIETOOLS/sopvar/@copvar/is_opvar2d.m
+R	PIETOOLS/sopvar/@opvar/minus.m	PIETOOLS/sopvar/@copvar/minus.m
+R	PIETOOLS/sopvar/@opvar/mtimes.m	PIETOOLS/sopvar/@copvar/mtimes.m
+R	PIETOOLS/sopvar/@opvar/numArgumentsFromSubscript.m	PIETOOLS/sopvar/@cdopvar/numArgumentsFromSubscript.m
+R	PIETOOLS/sopvar/@opvar/op_slice.m	PIETOOLS/sopvar/@copvar/op_slice.m
+R	PIETOOLS/sopvar/@opvar/opvar.m	PIETOOLS/sopvar/@copvar/copvar.m
+A	PIETOOLS/sopvar/@opvar/otimes.m	
+R	PIETOOLS/sopvar/@opvar/plus.m	PIETOOLS/sopvar/@copvar/plus.m
+R	PIETOOLS/sopvar/@opvar/plus_batch.m	PIETOOLS/sopvar/@copvar/plus_batch.m
+A	PIETOOLS/sopvar/@opvar/scale_op.m	
+R	PIETOOLS/sopvar/@opvar/setfield_opvar1d.m	PIETOOLS/sopvar/@copvar/setfield_opvar1d.m
+R	PIETOOLS/sopvar/@opvar/setfield_opvar2d.m	PIETOOLS/sopvar/@copvar/setfield_opvar2d.m
+R	PIETOOLS/sopvar/@opvar/size.m	PIETOOLS/sopvar/@cdopvar/size.m
+R	PIETOOLS/sopvar/@opvar/subs.m	PIETOOLS/sopvar/@copvar/subs.m
+R	PIETOOLS/sopvar/@opvar/subsasgn.m	PIETOOLS/sopvar/@copvar/subsasgn.m
+R	PIETOOLS/sopvar/@opvar/subsref.m	PIETOOLS/sopvar/@copvar/subsref.m
+R	PIETOOLS/sopvar/@opvar/transpose.m	PIETOOLS/sopvar/@cdopvar/transpose.m
+R	PIETOOLS/sopvar/@opvar/uminus.m	PIETOOLS/sopvar/@copvar/uminus.m
+R	PIETOOLS/sopvar/@opvar/verify.m	PIETOOLS/sopvar/@copvar/verify.m
+R	PIETOOLS/sopvar/@opvar/vertcat.m	PIETOOLS/sopvar/@copvar/vertcat.m
+A	PIETOOLS/sopvar/@sdopvar/clean_op.m	
+M	PIETOOLS/sopvar/@sdopvar/degbalance.m	
+M	PIETOOLS/sopvar/@sdopvar/horzcat.m	
+M	PIETOOLS/sopvar/@sdopvar/mtimes.m	
+M	PIETOOLS/sopvar/@sdopvar/numArgumentsFromSubscript.m	
+M	PIETOOLS/sopvar/@sdopvar/plus.m	
+M	PIETOOLS/sopvar/@sdopvar/sdopvar.m	
+M	PIETOOLS/sopvar/@sdopvar/setdvars.m	
+M	PIETOOLS/sopvar/@sdopvar/vertcat.m	
+M	PIETOOLS/sopvar/@sopvar/degbalance.m	
+M	PIETOOLS/sopvar/@sopvar/eq.m	
+M	PIETOOLS/sopvar/@sopvar/horzcat.m	
+M	PIETOOLS/sopvar/@sopvar/inv.m	
+M	PIETOOLS/sopvar/@sopvar/mtimes.m	
+M	PIETOOLS/sopvar/@sopvar/numArgumentsFromSubscript.m	
+A	PIETOOLS/sopvar/@sopvar/otimes.m	
+M	PIETOOLS/sopvar/@sopvar/plus.m	
+A	PIETOOLS/sopvar/@sopvar/scale_op.m	
+M	PIETOOLS/sopvar/@sopvar/size.m	
+M	PIETOOLS/sopvar/@sopvar/subsasgn.m	
+M	PIETOOLS/sopvar/@sopvar/vertcat.m	
+R	PIETOOLS/sopvar/constructors/eye_opvar.m	PIETOOLS/sopvar/constructors/eye_copvar_sop.m
+R	PIETOOLS/sopvar/constructors/int2opvar.m	PIETOOLS/sopvar/constructors/int2copvar.m
+R	PIETOOLS/sopvar/constructors/mat2opvar.m	PIETOOLS/sopvar/constructors/mat2copvar_sop.m
+R	PIETOOLS/sopvar/constructors/pi4_opvar.m	PIETOOLS/sopvar/constructors/pi4_copvar_sop.m
+R	PIETOOLS/sopvar/constructors/zeros_opvar.m	PIETOOLS/sopvar/constructors/zeros_copvar_sop.m
+M	PIETOOLS/sopvar/misc/apply_sopvar.m	
+R	PIETOOLS/sopvar/misc/cat_opvar_grid.m	PIETOOLS/sopvar/misc/cat_copvar_grid.m
+M	PIETOOLS/sopvar/misc/conventions/check_reserved_names.m	
+R	PIETOOLS/sopvar/misc/conventions/opvar_space_list.m	PIETOOLS/sopvar/misc/conventions/copvar_space_list.m
+R	PIETOOLS/sopvar/misc/conventions/parse_opvar_spaces.m	PIETOOLS/sopvar/misc/conventions/parse_copvar_spaces.m
+M	PIETOOLS/sopvar/misc/degree_sizing/degbalance_core.m	
+R	PIETOOLS/sopvar/misc/derive_opvar_meta.m	PIETOOLS/sopvar/misc/derive_copvar_meta.m
+R	PIETOOLS/sopvar/misc/dpvar_op_opvar.m	PIETOOLS/sopvar/misc/dpvar_op_copvar.m
+R	PIETOOLS/sopvar/misc/eq_opvar.m	PIETOOLS/sopvar/misc/eq_copvar.m
+A	PIETOOLS/sopvar/misc/get_var_map.m	
+R	PIETOOLS/sopvar/misc/mat2opvar_grid.m	PIETOOLS/sopvar/misc/mat2copvar_grid.m
+R	PIETOOLS/sopvar/misc/merge_opvar_registry.m	PIETOOLS/sopvar/misc/merge_copvar_registry.m
+R	PIETOOLS/sopvar/misc/on_registry.m	PIETOOLS/sopvar/misc/on_registry_sop.m
+R	PIETOOLS/sopvar/misc/split_opvar.m	PIETOOLS/sopvar/misc/split_copvar.m
+R	PIETOOLS/sopvar/misc/verify_opvar_meta.m	PIETOOLS/sopvar/misc/verify_copvar_meta.m
