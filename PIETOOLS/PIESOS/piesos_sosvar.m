@@ -15,7 +15,7 @@ function [prog,V,Pmat,Zop] = piesos_sosvar(prog,Z,opts)
 %               cell used for both, specifying the degrees of the
 %               monomials in the dummy variables (kernels of Zop) and in
 %               the primary variables (basis of the SOS matrix Pmat(s)),
-%               respectively, as in `piesos_quadopvar`. Defaults to 0;
+%               respectively. Defaults to 0;
 %           - 'exclude': 3 x 1 logical array indicating whether to exclude
 %               the multiplier term (exclude(1)=1), lower integral
 %               (exclude(2)=1), or upper integral (exclude(3)=1) from the
@@ -32,8 +32,7 @@ function [prog,V,Pmat,Zop] = piesos_sosvar(prog,Z,opts)
 %           - 'sep': scalar boolean specifying whether to enforce
 %               separability of the operator;
 %           - 'otype': type of output of Zop: 1 for pointwise products, 2
-%               for tensor products, 3 for both, see `piesos_quadopvar`.
-%               Defaults to 1;
+%               for tensor products, 3 for both. Defaults to 1;
 %           Other options of `piesos_quadvar` can be used, but the
 %           operators on the left and right must be the same (opts.L,
 %           opts.R, degs.L, degs.R);
@@ -46,8 +45,8 @@ function [prog,V,Pmat,Zop] = piesos_sosvar(prog,Z,opts)
 % - Pmat:   r x r cell, for r the number of block rows of Zop, with
 %           Pmat{i,j} an mi x mj 'dpvar' object in the primary variables,
 %           representing the SOS matrix decision variable Pmat(s). With
-%           regions (opts.intmat), a cell of such cells, as in
-%           `piesos_quadvar`;
+%           regions (opts.intmat), a q1 x ... x qN cell of such cells, one
+%           per combination of regions;
 % - Zop:    m x n 'tensopmat' object representing the monomial basis
 %           operator acting on the distributed monomial basis defined by Z;
 %

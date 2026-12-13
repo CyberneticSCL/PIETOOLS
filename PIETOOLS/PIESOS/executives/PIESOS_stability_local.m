@@ -55,8 +55,8 @@ function [prog_sol,info] = PIESOS_stability_local(PIE,r,alpha,lambda,LF_form,set
 %               ('pie'), or an SOS polynomial in the PDE states u=T*x, plus
 %               eppos*N ('pde'). The form 'pde' can only be used if the
 %               weights alpha involve no derivatives. Defaults to 'pie';
-% - settings:   (optional) 'struct' of settings, as output by
-%               PIESOS_settings, with fields LF (dist_deg, mon_deg,
+% - settings:   (optional) 'struct' of settings, with fields
+%               LF (dist_deg, mon_deg,
 %               exclude, sep, psatz, otype, intmat, eppos, C, lower), mult
 %               (dist_deg, mon_deg, psatz, exclude, otype, intmat), sos
 %               (use_ineq, mon_deg, psatz, exclude, otype, intmat), solver,
@@ -283,6 +283,8 @@ cons(end+1,:) = {-dV-2*lambda*V,3};
 mult = settings.mult;
 for k=1:2
     if mult.dist_deg(k)>0
+        % Options of p_k; the multiplier term is kept if there are ODE
+        % states
         mult_opts = struct();
         mult_opts.degs = mult.mon_deg(k);
         mult_opts.exclude = mult.exclude;
@@ -294,6 +296,8 @@ for k=1:2
         if mult.psatz(k)>0
             mult_opts.psatz = mult.psatz(k);
         end
+        % Declare p_k, and subtract p_k*g from the upper bound (k=1) or
+        % the decay condition (k=2)
         [prog,p] = piesos_sosvar(prog,dmonomials(x,(1:mult.dist_deg(k))'),mult_opts);
         cons{end-2+k,1} = cons{end-2+k,1} - p*g;
     end
@@ -339,8 +343,8 @@ for c=1:size(cons,1)
         end
         sos_opts.exclude = sos.exclude;
         sos_opts.exclude(1) = sos.exclude(1) && ~has_ode;
-        % otype 'auto' from the structure of the polynomial, as piesos_ineq
-        % does (piesos_sosvar has no polynomial to choose it from)
+        % otype 'auto' from the structure of the polynomial (piesos_sosvar
+        % has no polynomial to choose it from)
         if ~isnumeric(sos_opts.otype)
             [~,auto_opts] = get_ineq_opts(clean_poly(cons{c,1}),struct('otype',sos_opts.otype));
             sos_opts.otype = auto_opts.otype;

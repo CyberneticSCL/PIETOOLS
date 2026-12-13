@@ -446,7 +446,6 @@ settings.simplify = false;              % solver stalls (numerr=2) if simplified
 %   BCs:    y(s=0) = 0;     y_{s}(s=1) = -k*y(s=1);
 % The linearization is exponentially stable iff a < lambda_1, the smallest
 % eigenvalue of -d^2/ds^2 under the boundary conditions. 
-% ||z_{s}||^2 + ||y||^2.
 % Local stability can be verified on the ball of radius 1.4 in the energy
 % norm, ||z_{s}||^2 + ||y||^2, at decay rate 0; solutions with energy below 
 % 0.66 remain in the ball. Simulation finds a diverging solution at 1.35.

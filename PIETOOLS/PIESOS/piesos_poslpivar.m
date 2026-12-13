@@ -12,13 +12,13 @@ function [prog,Pmat,Zop] = piesos_poslpivar(prog,Z,degs,opts)
 % - prog:   'struct' specifying a PIESOS program in which to declare the
 %           operator variable;
 % - Z:      'polyopvar' object, the vector on whose entries Zop acts (block
-%           i on the output of row i of Z.C), see `monopmat`. degs.in,
+%           i on the output of row i of Z.C). degs.in,
 %           exclude, sep and psatz refer to the variables of Z.C, in
 %           sorted order;
 % - degs:   (optional) struct with fields
 %       'in':   1 x q cell, for q the number of entries of Z, specifying
-%               the degrees of the input variables in each operator block,
-%               as degs.in of `monopmat`. Element degs.in{i} can be a
+%               the degrees of the input variables in each operator block.
+%               Element degs.in{i} can be a
 %               di x N cell, for di the number of factors of entry i and N
 %               the number of variables of Z, specifying the monomial
 %               degrees (including 0) in each factor of each variable in
@@ -85,7 +85,7 @@ function [prog,Pmat,Zop] = piesos_poslpivar(prog,Z,degs,opts)
 %       'otype':  1, 2 or 3, specifying whether to take the pointwise
 %               product (1), the proper tensor product (2), or both (3)
 %               of the 3-PI operators in constructing the tensor-PI
-%               operator basis, as in `monopmat`. Defaults to 1. For
+%               operator basis. Defaults to 1. For
 %               otype 2, Pmat is a matrix in the d copies si_1,...,si_d
 %               of each variable si, for d the largest number of factors of
 %               an entry of Z depending on si;
@@ -158,7 +158,7 @@ if nargin<=2
     degs = 0;
 end
 if nargin<=3
-    opts = struct();    % defaults of monopmat
+    opts = struct();    % default exclude, sep and otype
 end
 if ~isstruct(opts)
     error("Options must be specified as a 'struct'.")

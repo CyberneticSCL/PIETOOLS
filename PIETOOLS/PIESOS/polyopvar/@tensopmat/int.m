@@ -66,6 +66,7 @@ vars_dep = Cop.vars.out(any(Cop.depmat.out>0,1));
 if nargin<2
     vars = vars_dep;
 end
+% Names from pvars, a char or a cellstr
 if isa(vars,'polynomial')
     if ~ispvar(vars)
         error("Variables of integration must be specified as 'cellstr' or array of 'pvar' objects.")
@@ -141,6 +142,7 @@ for k=find(~cellfun('isempty',Cop.ops(:)))'
             Kop = int(Kop,polynomial(vars(l)),dom(l,1),dom(l,2));
         end
     end
+    % Scale by the interval length of each copy not integrated over above
     fac = prod(L_arr.^(ncps-deps_blk));
     if fac~=1
         Kop = fac*Kop;

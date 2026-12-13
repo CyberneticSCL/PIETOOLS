@@ -28,8 +28,7 @@ function C = mtimes(A,B)
 %   multiplication instead.
 % - A scalar 'dpvar' A times a block acting on R (e.g. the constant term)
 %   gives a 'dpvar' block; times an operator on functions it is not
-%   supported ('polyopvar' also refuses it for states without spatial
-%   variables).
+%   supported.
 %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -267,7 +266,7 @@ else
             continue
         elseif isa(A,'dpvar') && isa(B.ops{i},'tensopvar')
             % A decision variable times an operator acting on R (e.g. the
-            % constant term) is a 'dpvar' block, as in constant2polyopvar;
+            % constant term) is a 'dpvar' block;
             % on functions, the factors would depend on decision variables
             [P,is_ok] = tensopvar2polynomial(B.ops{i});
             if ~is_ok

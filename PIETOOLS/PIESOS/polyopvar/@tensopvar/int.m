@@ -267,6 +267,7 @@ for k=1:numel(dom)
         names_lim(k) = pvar2varname(dom{k});    dom{k} = 0;
     end
 end
+% The names of the variables of integration, and their numeric limits
 [vars,lims] = parse_int_inputs(vars,dom,names_cp,dom_cp);
 N = numel(vars);
 % idcs_lim(k,j): the index in VARS of limit j of variable k, 0 for a number

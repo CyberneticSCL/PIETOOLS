@@ -81,6 +81,8 @@ for i=1:numel(rends)
         ops_new(i,:) = ops_old(k,:);
         continue
     end
+    % The rows of the new row-block in the old one, from each nonempty
+    % block
     ridcs = (rends(i)-dims_new(i)+1:rends(i)) - nnr_old(k);
     for j=1:size(ops_old,2)
         if ~isempty(ops_old{k,j})
@@ -88,6 +90,7 @@ for i=1:numel(rends)
         end
     end
 end
+% The new blocks, row-block sizes and output dependence
 Cop.ops = ops_new;
 Cop.dims.out = dims_new;
 Cop.depmat.out = Cop.depmat.out(blk_old,:);

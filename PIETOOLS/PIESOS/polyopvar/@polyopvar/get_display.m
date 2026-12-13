@@ -188,6 +188,8 @@ for i=1:nr
             else
                 cf = full(double(blk));     nms = {''};
             end
+            % A term per nonzero coefficient: its absolute value (omitted
+            % if 1 for a decision variable) and the decision variable
             blk_disp = struct('terms',{cell(1,0)},'signs',zeros(1,0));
             for k=reshape(find(cf),1,[])
                 if k>1 && abs(cf(k))==1
@@ -201,6 +203,7 @@ for i=1:nr
         else
             is_ok = false;
         end
+        % A block not displayed explicitly: all blocks displayed by name
         if ~is_ok
             expanded = false;
             break

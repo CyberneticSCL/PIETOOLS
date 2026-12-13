@@ -381,6 +381,7 @@ for i=1:numel(Kop.vars.in)
         elseif sum(is_dep)~=ncp
             error("The number of factors depending on variable "+Kop.vars.in{i}+" does not match the number of its copies in the functional.")
         end
+        % Copies in the order of the factors whose state depends on s
         copies = zeros(1,d);
         copies(is_dep) = 1:ncp;
     elseif ncp==d
@@ -391,11 +392,13 @@ for i=1:numel(Kop.vars.in)
     else
         error("The number of factors depending on variable "+Kop.vars.in{i}+" does not match the number of its copies in the functional.")
     end
+    % Rename the variable in each factor to its copy
     names_cp = get_tensorvars(Kop.vars.in{i},ncp,'full');
     for j=find(has_var(:))'
         vc{j}.varname(strcmp(vc{j}.varname,Kop.vars.in{i})) = names_cp(copies(j));
     end
 end
+% Kronecker product of the factors
 v = vc{1};
 for j=2:d
     v = kron(v,vc{j});

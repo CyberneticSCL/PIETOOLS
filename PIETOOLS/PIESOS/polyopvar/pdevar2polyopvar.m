@@ -25,8 +25,8 @@ function x = pdevar2polyopvar(u,PIE,form)
 %
 % NOTES
 % - The PIE names the PDE states x1, x2, ... in the order of their IDs,
-%   not 'x<ID>'. Functionals of x that are passed with the PIE to e.g.
-%   Liediff or piesos_LF must use the names of the PIE.
+%   not 'x<ID>'. Functionals of x that are combined with the PIE must
+%   use the names of the PIE.
 % - With 'pie', x is u as in PIE.x_pde = T_pde*PIE.x. An error is thrown if
 %   u also depends on the inputs of the PIE (an input in a BC of u).
 % - With PIE, x is in the spatial variables of the PIE, which convert may

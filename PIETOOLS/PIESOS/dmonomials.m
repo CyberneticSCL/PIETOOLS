@@ -30,13 +30,11 @@ function Z = dmonomials(vartab,degs,opts)
 %   y o ... o y of size n^d.
 % - The orders of 'full' are different functions, (z o y)(s1,s2) =
 %   z(s1)y(s2) and (y o z)(s1,s2) = y(s1)z(s2), but with the same pointwise
-%   product z(s)y(s). A tensor-product basis operator (otype 2 in
-%   `piesos_quadvar`) gives different rows on each, so that an SOS
-%   functional does not depend on the order of the variables;
-%   `piesos_quadvar` uses the pointwise product of only one of them
-%   (opts.unique). A factor without spatial variables has no copy, so its
-%   place does not change the rows: x o xo and xo o x (xo an ODE state)
-%   give the same rows, so 'full' returns only the first.
+%   product z(s)y(s). A tensor-product basis operator (otype 2) gives
+%   different rows on each, so that an SOS functional does not depend on
+%   the order of the variables. A factor without spatial variables has no
+%   copy, so its place does not change the rows: x o xo and xo o x (xo an
+%   ODE state) give the same rows, so 'full' returns only the first.
 %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

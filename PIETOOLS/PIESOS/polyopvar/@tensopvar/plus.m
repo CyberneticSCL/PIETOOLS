@@ -66,11 +66,13 @@ if isa(A,'dpvar') || isa(B,'dpvar')
     else
         D = B;      T = A;
     end
+    % The other term a constant: a single 'sopvar' factor without variables
     if isa(T,'tensopvar') && isempty(T.vars.in) && isempty(T.vars.out) && isequal(size(T.ops),[1,1]) && isa(T.ops{1},'sopvar') && isscalar(T.ops{1}.params)
         C = D + full(T.ops{1}.params{1});
         return
     end
 end
+% Convert the other classes to 'tensopvar'
 if ~isa(A,'tensopvar')
     try A = tensopvar(A);
     catch

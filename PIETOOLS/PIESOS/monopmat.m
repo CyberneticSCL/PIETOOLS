@@ -12,7 +12,7 @@ function Zop = monopmat(Z,degs,opts)
 %
 % INPUTS
 % - Z:      q x 1 'polyopvar' object, a vector of distributed polynomials,
-%           e.g. a basis of distributed monomials (see `dmonomials`). The
+%           e.g. a basis of distributed monomials. The
 %           coefficients in Z.C must be tensor-PI operators with a
 %           Kronecker product of the outputs of their factors
 %           (otype(1)=2, or a single factor), without nested factors, and
@@ -95,7 +95,7 @@ function Zop = monopmat(Z,degs,opts)
 %   monomials, and maps to these (the 3-PI variables of the factor) and to
 %   the output-only variables of the block. With otype 2, the output has a
 %   copy of a variable for each factor mapping to it, numbered over the
-%   factors in order (as in `apply_op`): for x1(s1) o x2(s1,s2), the copies
+%   factors in order: for x1(s1) o x2(s1,s2), the copies
 %   s1_1, s1_2 and s2_1. The output-only variables are mapped to by each
 %   factor that has variables (by the first factor if none has any).
 % - A factor without variables (e.g. an ODE state) gives a factor without
@@ -141,8 +141,6 @@ function Zop = monopmat(Z,degs,opts)
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % DJ, 11/28/2026: Initial coding;
-% DJ, 12/07/2026: Pointwise products of factors of the same state kept
-%                   once, scaled by sqrt(number of copies);
 
 
 %% Process the inputs
@@ -186,6 +184,7 @@ if isfield(opts,'out')
     if ~isstruct(opts.out) || ~isfield(opts.out,'vars') || ~isfield(opts.out,'dom')
         error("Option 'out' must be a struct with fields 'vars' and 'dom'.")
     end
+    % Distinct variable names (cellstr or 'polynomial'), an interval each
     vars_out = opts.out.vars;       dom_out = opts.out.dom;
     if isa(vars_out,'polynomial')
         vars_out = pvar2varname(vars_out);
@@ -199,6 +198,7 @@ if isfield(opts,'out')
         error("Number of intervals should match number of variables.")
     end
 else
+    % The variables of Z on which some block depends
     is_used = any(is_dep_in,1);
     vars_out = vars_in(is_used);    dom_out = dom_in(is_used,:);
 end
@@ -226,6 +226,7 @@ if isfield(opts,'exclude')
 else
     excl = false(3,1);
 end
+% Check the format: a 1 x q cell, or a 3 x 1 or 3^N3 logical array
 is_cell = iscell(excl);
 if N3>0
     if is_cell && numel(excl)~=q
@@ -236,6 +237,7 @@ if N3>0
         error("Option 'exclude' must be specified as 3^N = 3 x ... x 3 logical array for N spatial variables.")
     end
 end
+% The 3^Ni array of excluded terms of each block
 exclude_cell = cell(1,q);
 for j=1:q
     Ni = N3_arr(j);
@@ -642,6 +644,8 @@ for i=1:q
         error("Row %d of Z.C is zero: the entries of Z must be nonzero.",i)
     end
     for j=cols
+        % Each nonzero block: a 'tensopvar' of unnested factors, combined
+        % by a tensor product
         blk = C.ops{i,j};
         if ~isa(blk,'tensopvar')
             error("The coefficients of Z must be tensor-PI operators (row %d, column %d is not).",i,j)

@@ -49,6 +49,7 @@ if nargin==1
 elseif nargin<3
     error("Intervals of integration must be specified: a functional has no output variables to take them from.")
 end
+% The variables as a cellstr of distinct names, with an interval each
 if isa(vars,'polynomial') && ispvar(vars)
     vars = pvar2varname(vars);
 elseif ischar(vars)

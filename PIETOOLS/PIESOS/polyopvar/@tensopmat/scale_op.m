@@ -3,7 +3,7 @@ function [P_new,norm_fac,var_map] = scale_op(P,varargin)
 % matrix P (a 'tensopmat' object) of tensor-PI operators on a new domain,
 % with each variable s_k in VARS on the interval DOM_NEW(k,:). With s_k =
 % offset_k + scale_k*sbar_k the change of variables that maps the new
-% interval onto the old one (get_var_map), and V the map
+% interval onto the old one, and V the map
 %
 %       (V*u)(sbar) = u(offset + scale*sbar)
 %
@@ -12,12 +12,12 @@ function [P_new,norm_fac,var_map] = scale_op(P,varargin)
 % 'intop') block by its own SCALE_OP, and a block M(s) acting on R
 % ('polynomial' or 'dpvar') becomes M(offset + scale*sbar).
 %
-% INPUT (VARS, DOM_NEW as the inputs SEL, DOM_NEW, VAR_MAP_IN of
-% get_var_map, and as for SCALE_OP of 'sopvar')
+% INPUT
 % - P:          p x d blocks 'tensopmat' object;
 % - vars:       (optional) the names of the variables to rescale, or a
-%               change of variables VAR_MAP. Defaults to all variables of
-%               P, the union of P.vars.in and P.vars.out;
+%               change of variables (a struct as the output VAR_MAP).
+%               Defaults to all variables of P, the union of P.vars.in and
+%               P.vars.out;
 % - dom_new:    (optional) the new interval of each variable in VARS. With
 %               VARS omitted, of each variable of P in sorted order.
 %               Defaults to [-1,1];
@@ -32,8 +32,9 @@ function [P_new,norm_fac,var_map] = scale_op(P,varargin)
 %               d_k = P.depmat.in(j,k) copies of s_k (likewise for the
 %               row-blocks): ||V*u|| = norm_fac.in(j)*||u|| for u in the
 %               input space of column-block j;
-% - var_map:    struct as returned by get_var_map, for the variables of P
-%               in sorted order.
+% - var_map:    struct with fields vars, dom and dom_new (the intervals of
+%               s_k and sbar_k), offset and scale, the change of variables
+%               of the variables of P in sorted order.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % PIETOOLS - scale_op (tensopmat)
@@ -121,7 +122,8 @@ function M = subs_map(M,var_map)
 %
 % INPUTS
 % - M:          'polynomial' or 'dpvar' array;
-% - var_map:    struct as returned by get_var_map;
+% - var_map:    struct of the change of variables, with fields vars,
+%               offset and scale;
 %
 % OUTPUTS
 % - M:          array of the same class and size, in the same variables.

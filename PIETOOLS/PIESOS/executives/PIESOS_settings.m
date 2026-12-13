@@ -37,13 +37,14 @@ function settings = PIESOS_settings(preset)
 %                   the SOS matrix defining V (LF_form 'pde' only).
 %                   Default 0;
 %     LF.otype      1, 2 or 3, the output of Zop in V: pointwise (1) or
-%                   tensor (2) products, or both (3), passed to
-%                   piesos_quadopvar as opts.otype. Default 1;
-%     LF.intmat     'full', 'steps' or 'all', or a 1 x N 'cell': the
-%                   regions of integration of the Gram forms in V, each
-%                   with its own matrix, passed to piesos_quadopvar as
-%                   opts.intmat. Only used with tensor products (otype 2
-%                   or 3). Default 'full';
+%                   tensor (2) products, or both (3). Default 1;
+%     LF.intmat     'full' (the whole domain), 'steps' (each strict
+%                   ordering of the copies of a variable) or 'all' (each
+%                   ordering, with ties, except all copies tied), or a
+%                   1 x N 'cell' of regions per variable: the regions of
+%                   integration of the Gram forms in V, each with its own
+%                   matrix. Only used with tensor products (otype 2 or 3).
+%                   Default 'full';
 %     LF.eppos      positive scalar, the weight of the lower bound
 %                   V >= eppos*N(u) on V, with N the norm of the test.
 %                   Default 1;
@@ -96,9 +97,11 @@ function settings = PIESOS_settings(preset)
 %                   polynomials of the lower bound, upper bound and
 %                   derivative condition, respectively. NaN to let
 %                   piesos_ineq select the degree (use_ineq only). Or,
-%                   except for PIESOS_sublevel, a 1 x 3 'cell' of
-%                   opts.degs of piesos_ineq, e.g. with degrees per factor
-%                   ([d;d]), as a scalar degree is split over the factors.
+%                   except for PIESOS_sublevel, a 1 x 3 'cell' of the
+%                   monomial degrees of each constraint (array, cell, or
+%                   struct with fields 'in' and 'out'), e.g. with degrees
+%                   per factor ([d;d]), as a scalar degree is split over
+%                   the factors.
 %                   Default [3,3,4];
 %     sos.psatz     1 x 3 array, orders of the psatz multipliers in the
 %                   SOS polynomials. Default [1,1,1];
@@ -106,15 +109,14 @@ function settings = PIESOS_settings(preset)
 %                   of the SOS polynomials, as mult.exclude (only used if
 %                   use_ineq is false, otherwise they follow from the
 %                   kernels of the polynomial). Or, with use_ineq, a 1 x 3
-%                   'cell' of opts.exclude of piesos_ineq per constraint
-%                   ([] to let it choose), e.g. per block of the basis
+%                   'cell' of the terms to exclude per constraint ([] to
+%                   set them from the kernels), e.g. per block of the basis
 %                   (PIESOS_stability_local only). Default [1;0;0];
 %     sos.otype     1, 2 or 3, the output of the operators of the SOS
 %                   polynomials, as LF.otype, or 'auto' (default) to
-%                   choose it from the structure of each polynomial, as
-%                   opts.otype='auto' of piesos_ineq;
+%                   choose it from the structure of each polynomial;
 %     sos.intmat    regions of integration of the SOS polynomials, as
-%                   LF.intmat (opts.intmat of piesos_ineq). Default 'full';
+%                   LF.intmat. Default 'full';
 %
 %   Solver
 %     solver        char, the SDP solver (e.g. 'mosek', 'sedumi'), or ''

@@ -5,16 +5,16 @@ function [prog,Pop,Pmat,Zop] = piesos_lpivar(prog,Z,out,degs,opts)
 % where each Zop{i} is a tensor-PI operator, built by `monopmat`, acting
 % on the outputs of the rows of the coefficients of Z, a vector of
 % distributed polynomials (e.g. a basis of distributed monomials), with the
-% factors of its monomials (see `monopmat`), and mapping to output i of
+% factors of its monomials, and mapping to output i of
 % the output space OUT.
 %
 % INPUTS
 % - prog:   'struct' specifying a PIESOS program in which to declare the
 %           operator variable;
 % - Z:      'polyopvar' object, the vector on whose entries Zop{i} acts
-%           (block j on the output of row j of Z.C), see `monopmat`.
+%           (block j on the output of row j of Z.C).
 %           degs.in, exclude and sep refer to the variables of Z.C, in
-%           sorted order, as in `monopmat`;
+%           sorted order;
 % - out:    the output space: a 'polyopvar' object, output i being the
 %           output of row i of its coefficients (its size and variables,
 %           with one copy of each variable), or a struct with fields 'dims'
@@ -150,6 +150,7 @@ end
 if ~isfield(out,'depmat')
     out.depmat = true(numel(out.dims),numel(out.vars));
 end
+% Check the sizes of the domain and of the dependence
 if ~isequal(size(out.dom),[numel(out.vars),2]) || ~isequal(size(out.depmat),[numel(out.dims),numel(out.vars)])
     error("The output space must have an M x 2 domain and a p x M dependence, for M variables and p outputs.")
 end
@@ -171,6 +172,7 @@ check_opts(opts,'piesos_lpivar');
 if isnumeric(degs) || iscell(degs)
     degs = struct('in',{degs},'out',{degs});
 end
+% degs.out as a 1 x nZ cell, one element per entry of Z
 nZ = size(Z.C.ops,1);
 Dout = degs.out;
 if ~(iscell(Dout) && numel(Dout)==nZ)
@@ -179,6 +181,8 @@ if ~(iscell(Dout) && numel(Dout)==nZ)
     end
     Dout = repmat(Dout,1,nZ);
 end
+% Block row i: the basis on Z mapping to the variables of output i, with
+% degs.out restricted to these variables where given for all of them
 Zop = [];
 for i=1:size(out.depmat,1)
     is_out = out.depmat(i,:);

@@ -36,8 +36,8 @@ function [prog,V,Pmat,ZopL,ZopR] = piesos_quadvar(prog,ZL,ZR,opts)
 %           If psatz(i)=qi, the multipliers are (si-ai)^j*(bi-si)^(qi-j),
 %           j in {0,...,qi};
 %    degs:  array, cell, or struct with fields 'in' and 'out', specifying
-%           the degrees of the monomials in the operators ZopL and ZopR,
-%           as in `piesos_quadopvar`. The degrees in degs.in define the
+%           the degrees of the monomials in the operators ZopL and ZopR.
+%           The degrees in degs.in define the
 %           monomials in the dummy variables, in terms of which the
 %           kernels of ZopL and ZopR are defined, those in degs.out the
 %           monomials in the primary variables, defining the basis of
@@ -60,21 +60,23 @@ function [prog,V,Pmat,ZopL,ZopR] = piesos_quadvar(prog,ZL,ZR,opts)
 %           gives the degrees of the other operator. The fields
 %           'exclude', 'sep', and 'otype' of opts are used for each
 %           operator for which L or R does not specify them;
-% exclude, sep:  (optional) options of the operators ZopL and ZopR, as in
-%           `piesos_quadopvar`;
+% exclude, sep:  (optional) the terms to exclude and the separability of
+%           the operators ZopL and ZopR, as in L/R;
 %   otype:  (optional) type of output of ZopL and ZopR: 1 for a pointwise
-%           product, 2 for a tensor product, 3 for both (see `monopmat`),
+%           product, 2 for a tensor product, 3 for both,
 %           used for both operators unless opts.L or opts.R specify it.
 %           Defaults to 1;
 %  intmat:  (optional) regions of integration of the copies si_1,...,si_di
 %           of the output variables, a 1 x N cell of qi x 2*di arrays or
-%           presets 'full' (default), 'steps', 'all', see
-%           `piesos_quadopvar`. V sums a Gram form over each of the
-%           q1*...*qN combinations of regions, each with its own Pmat;
+%           presets 'full' (default, the whole domain), 'steps' (each
+%           strict ordering of the copies), 'all' (each ordering, with
+%           ties, except all copies tied). V sums a Gram form over each
+%           of the q1*...*qN combinations of regions, each with its own
+%           Pmat;
 %  unique:  (optional) logical, true to use the pointwise product (otype 1,
 %           or the pointwise part of otype 3) for only one of the entries
 %           that are monomials of the same factors in different orders,
-%           e.g. z o y and y o z (`dmonomials` with 'full'), as their
+%           e.g. z o y and y o z, as their
 %           pointwise products are the same function, see NOTES. Dropping
 %           an entry of otype 1 is an error if degs, exclude or sep are
 %           given per entry (as cells). Defaults to true;
@@ -88,7 +90,7 @@ function [prog,V,Pmat,ZopL,ZopR] = piesos_quadvar(prog,ZL,ZR,opts)
 % - Pmat:   rL x rR cell, for rL and rR the numbers of block rows of ZopL
 %           and ZopR, with element Pmat{i,j} an mi x nj 'dpvar' object in
 %           the primary variables, coupling the ith block row of ZopL and
-%           the jth block row of ZopR, see `piesos_quadopvar`. With
+%           the jth block row of ZopR. With
 %           regions other than the whole domain (opts.intmat), a
 %           q1 x ... x qN cell of such cells, Pmat{k1,...,kN} for rows
 %           k1,...,kN of the regions;
@@ -110,7 +112,7 @@ function [prog,V,Pmat,ZopL,ZopR] = piesos_quadvar(prog,ZL,ZR,opts)
 %   tensor product, is not supported either. The factors of a monomial
 %   must have the same size; its states may depend on different
 %   variables, e.g. x1(s1) o x2(s1,s2), each factor of ZopL, ZopR then
-%   acting on the variables of its state (see `monopmat`).
+%   acting on the variables of its state.
 % - The states in ZL and ZR are matched by name, and must have the same
 %   size and domain in both.
 % - For full generality, a basis should include distributed monomials in
@@ -256,19 +258,22 @@ end
 % orders (opts.unique, see NOTES): an entry whose factors appear in an
 % earlier entry gets otype 2 instead of 3, or is left out for otype 1
 if ~isfield(opts,'unique') || opts.unique
-    % A lone opts.L or opts.R applies to both bases (as in piesos_quadopvar),
-    % also for the otype of each side here
+    % A lone opts.L or opts.R applies to both bases, also for the otype of
+    % each side here
     if isfield(opts,'L') && ~isfield(opts,'R')
         opts.R = opts.L;
     elseif isfield(opts,'R') && ~isfield(opts,'L')
         opts.L = opts.R;
     end
+    % Per side: the otype of each entry, and the entries whose pointwise
+    % product is kept
     for side = 'LR'
         if side=='L'
             Zs = ZL;    cols = colsL;
         else
             Zs = ZR;    cols = colsR;
         end
+        % otype per entry: that of opts.L or opts.R, else opts.otype, else 1
         otype = 1;
         if isfield(opts,'otype')
             otype = opts.otype;
@@ -297,6 +302,7 @@ if ~isfield(opts,'unique') || opts.unique
                         (isstruct(Df) && any(cellfun(@(g) per_entry(Df.(g)),fieldnames(Df))));
                 end
             end
+            % Cells in exclude, sep of opts, opts.L or opts.R
             for fname = {'exclude','sep'}
                 has_cells = has_cells || (isfield(opts,fname{1}) && iscell(opts.(fname{1}))) || ...
                     (isfield(opts,side) && isfield(opts.(side),fname{1}) && iscell(opts.(side).(fname{1})));
@@ -314,8 +320,8 @@ if ~isfield(opts,'unique') || opts.unique
                 ZR = Zs;    CR = Zs.C;  colsR = cols;
             end
         end
-        % Both opts.L and opts.R, as piesos_quadopvar uses one given alone
-        % for both, and fills fields not given from opts
+        % Both opts.L and opts.R: one given alone applies to both, with the
+        % fields not given taken from opts
         if isfield(opts,'L') && ~isfield(opts,'R')
             opts.R = opts.L;
         elseif isfield(opts,'R') && ~isfield(opts,'L')
@@ -350,7 +356,7 @@ is_sym = (isfield(opts,'pos') && opts.pos) || (isfield(opts,'sym') && opts.sym);
 is_sym = is_sym && is_eqZLR && isequal(ZopL,ZopR);
 % The block rows of ZopL, ZopR (of Pmat), and the entry of ZL, ZR on
 % which each acts (its only nonempty block): entry i for block row i, or
-% two block rows for an entry of otype 3 (see piesos_quadopvar)
+% two block rows for an entry of otype 3
 [nZL,nZR] = size(Pregs{1});
 [~,blk_idcsL] = max(~cellfun(@isempty,ZopL.ops),[],2);
 [~,blk_idcsR] = max(~cellfun(@isempty,ZopR.ops),[],2);
@@ -620,6 +626,7 @@ for i=1:nr
         end
     end
 end
+% Each group of entries of the same factors keeps one pointwise product
 is_kept = true(nr,1);
 is_done = cellfun(@isempty,fctrs_sorted);
 for i=find(~is_done).'
@@ -630,6 +637,8 @@ for i=find(~is_done).'
     grp = find(cellfun(@(f) isequal(f,fctrs_sorted{i}),fctrs_sorted));
     is_ordered = arrayfun(@(k) issorted(nonzeros(Zmat(cols{k},:))),grp);
     grp = [grp(is_ordered);grp(~is_ordered)];
+    % After the first pointwise product: otype 3 becomes 2, otype 1 is left
+    % out
     has_pointwise = false;
     for k=grp.'
         if has_pointwise && otype(k)==3

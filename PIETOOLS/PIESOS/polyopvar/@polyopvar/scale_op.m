@@ -3,7 +3,7 @@ function [P_new,norm_fac,var_map] = scale_op(P,varargin)
 % distributed polynomial P(x) = C*Z(x) (a 'polyopvar' object) on a new
 % domain, with each variable s_k in VARS on the interval DOM_NEW(k,:). With
 % s_k = offset_k + scale_k*sbar_k the change of variables that maps the new
-% interval onto the old one (get_var_map), and V the map
+% interval onto the old one, and V the map
 %
 %       (V*u)(sbar) = u(offset + scale*sbar)
 %
@@ -14,12 +14,12 @@ function [P_new,norm_fac,var_map] = scale_op(P,varargin)
 % are rescaled by SCALE_OP of 'tensopmat', with the same map. A polynomial
 % without output variables (a functional) has P_NEW(V*x) = P(x).
 %
-% INPUT (VARS, DOM_NEW as the inputs SEL, DOM_NEW, VAR_MAP_IN of
-% get_var_map, and as for SCALE_OP of 'sopvar')
+% INPUT
 % - P:          'polyopvar' object, not an adjoint;
 % - vars:       (optional) the names of the variables to rescale, or a
-%               change of variables VAR_MAP. Defaults to all variables of
-%               P, the union of P.vars.in and P.vars.out;
+%               change of variables (a struct as the output VAR_MAP).
+%               Defaults to all variables of P, the union of P.vars.in and
+%               P.vars.out;
 % - dom_new:    (optional) the new interval of each variable in VARS. With
 %               VARS omitted, of each variable of P in sorted order.
 %               Defaults to [-1,1];
@@ -33,8 +33,9 @@ function [P_new,norm_fac,var_map] = scale_op(P,varargin)
 %               factor prod_k |scale_k|^(-d_k/2) for d_k =
 %               P.depmat.out(i,k) copies of s_k in row-block i:
 %               ||V*x_i|| = norm_fac.in(i)*||x_i||;
-% - var_map:    struct as returned by get_var_map, for the variables of P
-%               in sorted order.
+% - var_map:    struct with fields vars, dom and dom_new (the intervals of
+%               s_k and sbar_k), offset and scale, the change of variables
+%               of the variables of P in sorted order.
 %
 % NOTES
 % - An adjoint U'*W is not supported: its product with V is an inner

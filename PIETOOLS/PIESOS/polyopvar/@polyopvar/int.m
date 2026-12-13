@@ -25,8 +25,9 @@ function F = int(P,varargin)
 %   variable that P depends on, integrated over its full domain.
 % - Every copy of a variable is integrated over, so that for a row-block
 %   with d copies of s in [a,b] is integrated over [a,b]^d.
-%   for x0 in R, and the integral of a functional is (b-a) times it.
-% - See @tensopmat/int, which integrates P.C.
+% - A row-block constant in a variable of VARS, e.g. x0 in R or a
+%   functional, is multiplied by the length b-a of its interval.
+% - The coefficients P.C are integrated; the monomials are unchanged.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % PIETOOLS - int

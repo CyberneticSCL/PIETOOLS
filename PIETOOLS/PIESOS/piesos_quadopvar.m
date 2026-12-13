@@ -5,25 +5,25 @@ function [prog,Pmat,ZopL,ZopR,intmat] = piesos_quadopvar(prog,ZL,ZR,degs,opts)
 % where PMAT(s) is a polynomial or SOS function in primary variables s,
 % and ZOPL and ZOPR are bases of tensor-PI operators acting on the entries
 % of ZL and ZR, vectors of distributed polynomials (e.g. bases of
-% distributed monomials), with the factors of their monomials (see
-% `monopmat`). (The operator Pop itself is not returned, since it cannot
+% distributed monomials), with the factors of their monomials. (The
+% operator Pop itself is not returned, since it cannot
 % be represented by a 'tensopmat'.)
 %
 % INPUTS
 % - prog:   'struct' specifying a PIESOS program in which to declare the
 %           operator variable;
 % - ZL, ZR: 'polyopvar' objects, the vectors on whose entries ZopL and
-%           ZopR act (block i on the output of row i of ZL.C, ZR.C), see
-%           `monopmat`. A monomial may combine states on different
+%           ZopR act (block i on the output of row i of ZL.C, ZR.C). A
+%           monomial may combine states on different
 %           variables, e.g. x1(s1) o x2(s1,s2). degs.in, exclude and sep
-%           refer to the variables of ZL.C (ZR.C), in sorted order, as in
-%           `monopmat`. ZR=ZL if omitted or empty;
+%           refer to the variables of ZL.C (ZR.C), in sorted order. ZR=ZL
+%           if omitted or empty;
 % - degs:   (optional) struct with fields L and R, specifying the monomial
 %           degrees defining the operators ZopL and ZopR. Each field is
 %           itself a struct with the following fields:
 %   L/R.in: 1 x (p or q) cell, for p and q the numbers of entries of ZL
 %           and ZR, specifying the degrees of the input variables in each
-%           operator block, as degs.in of `monopmat`. Element in{i} can be
+%           operator block. Element in{i} can be
 %           a di x (M or N) cell, for di the number of factors of entry i
 %           and M, N the numbers of variables of ZL, ZR, specifying the
 %           monomial degrees (including 0) in each factor of each input
@@ -155,7 +155,7 @@ function [prog,Pmat,ZopL,ZopR,intmat] = piesos_quadopvar(prog,ZL,ZR,degs,opts)
 %   variable si, named si_1,...,si_d, and V=<Zop*Z,Pmat*Zop*Z>
 %   integrates over all copies. For a monomial of factors on different
 %   variables, a block maps to a copy of si for each factor
-%   that depends on si (see `monopmat`), and Pmat of its block row depends
+%   that depends on si, and Pmat of its block row depends
 %   on these copies only. The field degs.out gives the degrees of
 %   the basis Zs in each copy, as a scalar, a 1 x P array (for all
 %   copies of a variable), or a d x P array (a row per copy, for the
@@ -220,8 +220,9 @@ if nargin<=3
     degs = 0;
 end
 if nargin<=4
-    opts = struct();    % defaults of monopmat
+    opts = struct();    % default exclude, sep and otype
 end
+% Check and initialize each basis; L, R from the output of its coefficients
 sides = {ZL,ZR};
 for k=1:2
     Zk = sides{k};
@@ -1014,6 +1015,7 @@ for c=unique(grp(free))
         E = E(sum(E,2)<=m,:);
     end
     E = E(sum(E,2)==m,:);
+    % The products of the faces with these exponents
     g_c = cell(1,size(E,1));
     for e=1:size(E,1)
         g_c{e} = 1;
@@ -1021,6 +1023,7 @@ for c=unique(grp(free))
             g_c{e} = g_c{e}*(vals{ys(faces(f))}-vals{xs(faces(f))})^E(e,f);
         end
     end
+    % Multiply with the multipliers of the groups before
     [idcs1,idcs2] = ndgrid(1:numel(g),1:numel(g_c));
     g = arrayfun(@(k1,k2) g{k1}*g_c{k2},idcs1(:).',idcs2(:).','UniformOutput',false);
 end

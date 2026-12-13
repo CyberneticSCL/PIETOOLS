@@ -66,8 +66,6 @@ function V = innerprod(u1,P,u2)
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % DJ, 11/24/2026: Initial coding;
-% DJ, 12/06/2026: Lift vectors with the same number of rows in different
-%                   row-blocks, which common_outputs splits;
 
 % Check that the inputs are appropriate
 is_symmetric = false;

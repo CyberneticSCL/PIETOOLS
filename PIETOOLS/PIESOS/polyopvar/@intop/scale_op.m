@@ -2,8 +2,8 @@ function [P_new,norm_fac,var_map] = scale_op(P,varargin)
 % [P_NEW,NORM_FAC,VAR_MAP] = SCALE_OP(P,VARS,DOM_NEW) poses the functional
 % P (an 'intop' object) on a new domain, with each variable s_k in VARS on
 % the interval DOM_NEW(k,:). With s_k = offset_k + scale_k*sbar_k the
-% change of variables that maps the new interval onto the old one
-% (get_var_map), and V the map
+% change of variables that maps the new interval onto the old one, and V
+% the map
 %
 %       (V*v)(sbar) = v(offset + scale*sbar)
 %
@@ -14,12 +14,11 @@ function [P_new,norm_fac,var_map] = scale_op(P,varargin)
 % factor |scale_k|; an evaluation at another copy (a Dirac delta) does
 % not.
 %
-% INPUT (VARS, DOM_NEW as the inputs SEL, DOM_NEW, VAR_MAP_IN of
-% get_var_map, and as for SCALE_OP of 'sopvar')
+% INPUT
 % - P:          m x n 'intop' object;
 % - vars:       (optional) the names of the variables to rescale, or a
-%               change of variables VAR_MAP. Defaults to all variables of
-%               P, those of P.vars.in;
+%               change of variables (a struct as the output VAR_MAP).
+%               Defaults to all variables of P, those of P.vars.in;
 % - dom_new:    (optional) the new interval of each variable in VARS. With
 %               VARS omitted, of each variable of P.vars.in. Defaults to
 %               [-1,1];
@@ -35,8 +34,9 @@ function [P_new,norm_fac,var_map] = scale_op(P,varargin)
 % - norm_fac:   struct with fields 'in', the factor
 %               prod_k |scale_k|^(-d_k/2) for d_k = P.deps.in(k) copies of
 %               s_k (||V*v|| = norm_fac.in*||v||), and 'out', 1;
-% - var_map:    struct as returned by get_var_map, for the variables
-%               P.vars.in.
+% - var_map:    struct with fields vars, dom and dom_new (the intervals of
+%               s_k and sbar_k), offset and scale, the change of variables
+%               of the variables P.vars.in.
 %
 % NOTES
 % - The decision variables (the rows of the parameters) are not changed.

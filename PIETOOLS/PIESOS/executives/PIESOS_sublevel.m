@@ -28,17 +28,19 @@ function [prog_sol,info] = PIESOS_sublevel(V,g,h,settings)
 % - h:          (optional) scalar 'polyopvar' object in x, or 'cell' of
 %               such objects, defining the equalities h_j = 0, with
 %               h_j(0)=0. Defaults to {};
-% - settings:   (optional) 'struct' of settings, as output by
-%               PIESOS_settings, of which only the following fields are
-%               used. Defaults to PIESOS_settings();
+% - settings:   (optional) 'struct' of settings, of which only the
+%               following fields are used. Defaults to PIESOS_settings();
 %     LF.mon_deg        degree of the kernels in V: set it to the value
 %                       used to obtain V;
 %     sos.mon_deg(3)    the SOS constraint uses kernels of degree
 %                       max(sos.mon_deg(3),LF.mon_deg+2);
 %     sos.psatz(3)      order of the psatz multipliers in the SOS
 %                       constraint;
-%     sos.otype, sos.intmat, solver, simplify, tol_feas, verbose
-%                       as described in PIESOS_settings;
+%     sos.otype, sos.intmat   type of output and regions of integration
+%                       of the operators of the SOS constraint;
+%     solver, simplify, tol_feas, verbose   the SDP solver, simplification
+%                       of the SDP, tolerance on the feasibility ratio, and
+%                       display of the progress;
 %
 % OUTPUTS
 % - prog_sol:   'struct' specifying the last solved PIESOS program;

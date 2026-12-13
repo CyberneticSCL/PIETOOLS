@@ -43,8 +43,7 @@ function [prog,V,dV,Pmat,Zop] = piesos_LF(prog,PIE,xvars,degmat,opts)
 %           - 'degs': struct with fields 'in' and 'out', or an array or
 %               cell used for both, specifying the degrees of the monomials
 %               in the dummy variables (kernels of Zop) and in the primary
-%               variables (basis of Pmat(s)), respectively, as in
-%               `piesos_quadopvar`. Defaults to 0;
+%               variables (basis of Pmat(s)), respectively. Defaults to 0;
 %           - 'exclude': 3 x 1 logical array indicating whether to
 %               exclude the multiplier term (exclude(1)=1), lower integral
 %               (exclude(2)=1), or upper integral (exclude(3)=1) from the
@@ -57,8 +56,7 @@ function [prog,V,dV,Pmat,Zop] = piesos_LF(prog,PIE,xvars,degmat,opts)
 %           - 'sep': scalar boolean specifying whether to enforce
 %               separability of the operator;
 %           - 'otype': type of output of Zop: 1 for pointwise products, 2
-%               for tensor products, 3 for both, see `piesos_quadopvar`.
-%               Defaults to 1;
+%               for tensor products, 3 for both. Defaults to 1;
 %           - 'pos': scalar boolean, set to true to declare V as a sum of
 %               squares (only for PDE state variables: an error for PIE
 %               state variables). Otherwise, Pmat is symmetric but
@@ -84,7 +82,7 @@ function [prog,V,dV,Pmat,Zop] = piesos_LF(prog,PIE,xvars,degmat,opts)
 %           opts.derivative). prog, V, Pmat and Zop do not depend on this;
 % - Pmat:   r x r cell, for r the number of block rows of Zop, with
 %           Pmat{i,j} a 'dpvar' object in the primary variables, defining
-%           the matrix Pmat(s), as in `piesos_quadvar`;
+%           the matrix Pmat(s);
 % - Zop:    m x n 'tensopmat' object representing the monomial basis
 %           operator acting on the distributed monomial basis defined by
 %           Z. If V is the sum of a functional in the PDE states and one

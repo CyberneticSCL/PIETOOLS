@@ -1,17 +1,17 @@
 function [Z,opts,kst] = get_ineq_opts(f,opts)
 % [Z,OPTS,KST] = GET_INEQ_OPTS(F,OPTS) returns the distributed monomial
-% basis Z and the options of `piesos_sosvar` for the SOS functional
+% basis Z and the options of the SOS functional
 %   g = <Zop*Z,Qmat*Zop*Z>
-% by which `piesos_ineq` imposes F>=0: the type of output of Zop for
+% for which F = g imposes F>=0: the type of output of Zop for
 % opts.otype='auto', and the monomial degrees and term types of Zop, set
 % from the kernels of F unless specified in OPTS.
 %
 % INPUTS
 % - f:      'polyopvar' object, a scalar functional (f.matdim=[1,1], no
 %           output variables) with 'intop' coefficients, or constants for
-%           degree-0 monomials, cleaned by `clean_poly`, as in
-%           `piesos_ineq`;
-% - opts:   (optional) 'struct', the options of `piesos_ineq`. Used here:
+%           degree-0 monomials, with zero and duplicate monomials
+%           removed;
+% - opts:   (optional) 'struct' of options. Used here:
 %           otype (also of opts.L and opts.R), degs (or deg), exclude,
 %           psatz;
 %
@@ -21,8 +21,8 @@ function [Z,opts,kst] = get_ineq_opts(f,opts)
 %           the Newton polytope of f, also of states that depend on
 %           different spatial variables (e.g. x1(s1) o x2(s1,s2)). With
 %           tensor-product rows (otype 2 or 3), each monomial of different
-%           states also in each other order of its factors (dmonomials with
-%           'full'). [] if no monomial remains;
+%           states also in each other order of its factors. [] if no
+%           monomial remains;
 % - opts:   'struct', OPTS with the fields
 %    otype:   1, 2 or 3 if OPTS.otype was 'auto', see NOTES;
 %    degs:    if neither degs nor deg is specified: 'struct' with fields
@@ -31,8 +31,8 @@ function [Z,opts,kst] = get_ineq_opts(f,opts)
 %             degree p of the primary variables in Qmat); 0 if Z has no
 %             spatial variables;
 %    exclude: if not specified and Z has spatial variables: 1 x q 'cell',
-%             the option exclude of `monopmat` for each block of Zop (the
-%             term types not needed per variable);
+%             the term types to exclude in each block of Zop (those not
+%             needed per variable);
 % - kst:    'struct', the statistics of the exponents of the monomials in
 %           the dummy variables of the kernels of f, and of their delta
 %           groups, over the coefficients of all distributed monomials of
@@ -131,7 +131,7 @@ for i=1:size(f.degmat,1)
             error("Enforcing positivity of polynomial vector fields is not supported.")
         end
     elseif isa(Cop,'tensopvar') && ~any(f.C.depmat.in(i,:))
-        % Constants are stored as 'tensopvar' (see constant2polyopvar),
+        % Constants are stored as 'tensopvar',
         % with no dependence on spatial variables, so no integration
     elseif isa(Cop,'intop')
         % Exponents of kernels and delta terms per variable (kernel_stats)
@@ -242,7 +242,7 @@ for L=1:numel(Kc)
             end
         end
         if any(is_bnd)
-            kst.hasD(V) = true;     % as before: multiplier
+            kst.hasD(V) = true;     % boundary evaluation: multiplier term
         end
         % Exponents of the dummy variables in each monomial, added per group
         Ev = zeros(max(size(degmat,1),1),dv(v));
@@ -252,6 +252,8 @@ for L=1:numel(Kc)
                 Ev(:,j) = degmat(:,c);
             end
         end
+        % Exponent of each group, the sum over its dummy variables; a
+        % group of two or more dummy variables is a delta group
         [ug,~,gi] = unique(grp(~is_bnd));
         if isempty(ug)
             continue
@@ -274,6 +276,8 @@ for L=1:numel(Kc)
         % free exponent for a delta group), per monomial, and total degree
         kst.D(V) = max(kst.D(V),max(sum(Ge,2)));
         if any(isD)
+            % Delta group: required exponent the largest free one; eM the
+            % largest group exponent
             ed = zeros(size(Ge,1),1);
             if any(~isD)
                 ed = max(Ge(:,~isD),[],2);
@@ -283,6 +287,8 @@ for L=1:numel(Kc)
                 kst.eMreq(V) = max(kst.eMreq(V),max(max(Ge(is_req,isD))));
             end
         else
+            % No delta group: required exponent the second-largest one; e1
+            % the largest
             Ge = sort(Ge,2,'descend');
             ed = zeros(size(Ge,1),1);
             if size(Ge,2)>=2
@@ -318,7 +324,8 @@ function otype = ineq_otype(kst)
 %           of get_ineq_opts (fields ngrp, gmax, hastie used);
 %
 % OUTPUTS
-% - otype:  1, 2 or 3, the option otype of `piesos_quadopvar`.
+% - otype:  1, 2 or 3: pointwise, tensor-product, or both types of rows of
+%           Zop.
 
 % Tensor-product rows are needed for two points in a variable, pointwise
 % rows for three or more factors at one point
@@ -331,6 +338,7 @@ elseif ~is_pointwise
 else
     otype = 3;
 end
+% Warn for a partial tie of copies, which no otype represents
 if kst.hastie
     warning('PIESOS:ineq:partialTie',['Some terms of f tie a subset of the copies of a',...
         ' variable, which no otype represents on the whole domain: f>=0 may be',...
@@ -348,17 +356,15 @@ function Z = ineq_monomials(f,opts)
 % the monomials of half the degrees of those of F within half its Newton
 % polytope.
 % With tensor-product rows, each monomial of different states also in
-% each other order of its factors (dmonomials with 'full'): the pointwise
-% rows of otype 3 couple only with the first factor of a tensor-product
-% row, so that with one order the cone depends on the order of the states.
-% piesos_quadvar keeps the pointwise rows of one order (opts.unique).
+% each other order of its factors: the pointwise rows of otype 3 couple
+% only with the first factor of a tensor-product row, so that with one
+% order the cone depends on the order of the states.
 %
 % INPUTS
 % - f:      'polyopvar' object, the scalar functional of get_ineq_opts;
-% - opts:   'struct', the options of piesos_ineq with otype resolved
-%           (numeric): tensor-product rows if otype, or that of opts.L or
-%           opts.R, is 2 or 3 (or not given: the default 1 of
-%           piesos_sosvar);
+% - opts:   'struct' of options with otype resolved (numeric):
+%           tensor-product rows if otype, or that of opts.L or opts.R, is
+%           2 or 3 (otype 1 if not given);
 %
 % OUTPUTS
 % - Z:      nZ x 1 'polyopvar' object, the basis, with the sizes and
@@ -401,10 +407,11 @@ vartab = polyopvar(f.varname,f.dims.in,f.vars.in,f.dom.in,f.depmat.in);
 [~,vidx] = ismember(vartab.varname,f.varname);
 % Degrees per state: a state of size n is one variable of dmonomials. With
 % tensor-product rows, each monomial in each order of its factors ('full')
-otype_dflt = 1;     % the default of piesos_sosvar
+otype_dflt = 1;     % default: pointwise rows
 if isfield(opts,'otype')
     otype_dflt = opts.otype;
 end
+% Tensor-product rows if otype, or that of opts.L or opts.R, is 2 or 3
 is_tens = false;
 for side = 'LR'
     otype_side = otype_dflt;
@@ -419,7 +426,7 @@ else
     Z = dmonomials(vartab,Z_degmat(:,vidx));
 end
 % dmonomials leaves monomials with zero coefficient in Z.Z, e.g. x1*x2 for
-% the basis [x1^2;x2^2], which piesos_sosvar would treat as monomials:
+% the basis [x1^2;x2^2], which would be taken as monomials of the basis:
 % remove
 Z = clean_poly(Z);
 
@@ -438,17 +445,17 @@ function [degs,exclude] = ineq_degs(f,Z,opts,kst)
 % INPUTS
 % - f:      'polyopvar' object, the scalar functional of get_ineq_opts;
 % - Z:      'polyopvar' object, the basis of g;
-% - opts:   'struct', the options of piesos_ineq (field psatz used);
+% - opts:   'struct' of options (field psatz used);
 % - kst:    'struct', the statistics of the kernels of f;
 %
 % OUTPUTS
 % - degs:   'struct' with fields 'in' (nf x N) and 'out' (1 x N), see the
 %           OUTPUTS of get_ineq_opts; 0 if Z has no spatial variables;
-% - exclude: 1 x q 'cell', the option exclude of monopmat per block of Zop;
+% - exclude: 1 x q 'cell', the term types to exclude per block of Zop;
 %           [] if Z has no spatial variables.
 
 % Degrees and term types follow from the kernel exponents of f per spatial
-% variable (see NOTES of piesos_ineq): d for the dummy variables of Zop
+% variable: d for the dummy variables of Zop
 % (same for each factor), p for the primary variables, term types per
 % block of Zop
 [~,zvidx] = ismember(Z.C.vars.in,f.vars.in);
@@ -466,6 +473,8 @@ dz = max(kst.dreq(zvidx),dbal);
 % numeric monomials (req), which, for psatz multipliers of order q, is
 % q+2*(p-ceil(q/2)) for p>=ceil(q/2)
 DP = max([kst.eMreq(zvidx);kst.e1req(zvidx)-dz-1;zeros(1,numel(zvidx))],[],1);
+% Psatz order q per variable: opts.psatz, or the size minus 1 of a logical
+% psatz array along each variable
 qz = zeros(1,numel(zvidx));
 if isfield(opts,'psatz')
     ps = opts.psatz;
@@ -480,6 +489,7 @@ if isfield(opts,'psatz')
         qz = reshape(ps,1,[]);
     end
 end
+% Smallest primary degree p per variable giving degree DP, at least dbal
 pz = ceil(DP/2);
 pz(qz>0) = ceil(qz(qz>0)/2) + ceil(max(DP(qz>0)-qz(qz>0),0)/2);
 pz = max(pz,dbal);
@@ -500,8 +510,8 @@ end
 
 %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %%
 function excl = exclude_types(depmat,allowed)
-% EXCL = EXCLUDE_TYPES(DEPMAT,ALLOWED) returns the option 'exclude' of
-% monopmat for each block (row of DEPMAT): a 3 x ... x 3 logical array over
+% EXCL = EXCLUDE_TYPES(DEPMAT,ALLOWED) returns the term types to exclude
+% for each block (row of DEPMAT): a 3 x ... x 3 logical array over
 % the variables on which the block depends, true for the combinations of
 % types (multiplier, lower integral, upper integral) in which a type not
 % allowed in that variable appears. A variable without allowed types (no
@@ -524,6 +534,8 @@ for j=1:q
         excl{j} = false;
         continue
     end
+    % Allowed combinations: the outer product of the allowed types of the
+    % variables of the block
     A = 1;      nv = 0;
     for k=idcs
         al = double(allowed(:,k));

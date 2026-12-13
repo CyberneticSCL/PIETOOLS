@@ -20,8 +20,7 @@ function C = times(A,B)
 %   (columns) of the other.
 % - A scalar 'dpvar' A times a block acting on R (e.g. the constant term)
 %   gives a 'dpvar' block; times an operator on functions it is not
-%   supported ('polyopvar' also refuses it for states without spatial
-%   variables).
+%   supported.
 %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -74,7 +73,7 @@ if all(Adim==1)
             continue
         elseif isa(A,'dpvar') && isa(B.ops{k},'tensopvar')
             % A decision variable times an operator acting on R (e.g. the
-            % constant term) is a 'dpvar' block, as in constant2polyopvar;
+            % constant term) is a 'dpvar' block;
             % on functions, the factors would depend on decision variables
             [P,is_ok] = tensopvar2polynomial(B.ops{k});
             if ~is_ok

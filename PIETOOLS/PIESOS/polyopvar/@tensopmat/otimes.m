@@ -62,8 +62,6 @@ function C = otimes(A,B,otype,keep_factors)
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % DJ, 11/24/2026: Initial coding;
-% DJ, 12/06/2026: Split factors in different row-blocks to their common
-%                   refinement;
 
 % By default, perform Kronecker product along columns but pointwise product
 % along rows

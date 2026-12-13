@@ -64,6 +64,8 @@ is_empty_col = ~any(~cellfun('isempty',Cop.ops),1) & p>0;
 nvars_in = numel(Cop.vars.in);
 has_stored_in = numel(Cop.dims.in)==d && size(Cop.dom.in,1)==nvars_in ...
     && isequal(size(Cop.depmat.in),[d,nvars_in]);
+% Input space of each column: the stored fields for a column without
+% blocks, else that of the first nonempty block
 for j=1:d
     if is_empty_col(j) && has_stored_in
         dims_in(j) = Cop.dims.in(j);

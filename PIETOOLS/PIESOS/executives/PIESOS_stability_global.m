@@ -35,8 +35,8 @@ function [prog_sol,info] = PIESOS_stability_global(PIE,lambda,LF_form,settings)
 %               lower bound V >= eppos*||u||^2 enforced as an SOS
 %               constraint ('pie'), or V = (SOS polynomial in the PDE
 %               states u=T*x) + eppos*||u||^2 ('pde'). Defaults to 'pie';
-% - settings:   (optional) 'struct' of settings, as output by
-%               PIESOS_settings, with fields LF (dist_deg, mon_deg,
+% - settings:   (optional) 'struct' of settings, with fields
+%               LF (dist_deg, mon_deg,
 %               exclude, sep, psatz, otype, intmat, eppos, C, lower), sos
 %               (use_ineq, mon_deg, psatz, exclude, otype, intmat), solver,
 %               simplify, tol_feas and verbose. Defaults to
@@ -251,8 +251,8 @@ for c=1:size(cons,1)
         Z_degmat = Z_degmat(sum(Z_degmat,2)>0,:);
         sos_opts.exclude = sos.exclude;
         sos_opts.exclude(1) = sos.exclude(1) && ~has_ode;
-        % otype 'auto' from the structure of the polynomial, as piesos_ineq
-        % does (piesos_sosvar has no polynomial to choose it from)
+        % otype 'auto' from the structure of the polynomial (piesos_sosvar
+        % has no polynomial to choose it from)
         if ~isnumeric(sos_opts.otype)
             [~,auto_opts] = get_ineq_opts(clean_poly(cons{c,1}),struct('otype',sos_opts.otype));
             sos_opts.otype = auto_opts.otype;

@@ -7,11 +7,10 @@ function check_opts(opts,fname,defaults)
 % - opts:       'struct' of options; anything else is not checked;
 % - fname:      'char', the name of the function, used in the warning;
 % - defaults:   (optional) 'struct' with all recognized fields, whose
-%               'struct' fields list the recognized subfields, e.g. the
-%               output of PIESOS_settings. Defaults to the options of the
-%               PIESOS programming functions (piesos_ineq, piesos_sosvar,
-%               piesos_quadvar, piesos_LF, ...), also within opts.L and
-%               opts.R;
+%               'struct' fields list the recognized subfields. Defaults to
+%               the fields deg, degs, derivative, exclude, intmat, L,
+%               otype, pos, psatz, R, sep, sym, tol and unique, also within
+%               opts.L and opts.R;
 %
 % NOTES
 % - Options are passed on from one PIESOS function to another: only the
@@ -62,6 +61,8 @@ else
     known = fieldnames(defaults);
     subs = known(structfun(@isstruct,defaults));
 end
+% Unrecognized fields, and unrecognized subfields of the fields with
+% recognized subfields
 bad = setdiff(fieldnames(opts),known);
 for k=1:numel(subs)
     if isfield(opts,subs{k}) && isstruct(opts.(subs{k}))

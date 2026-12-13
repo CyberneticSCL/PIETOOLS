@@ -22,9 +22,8 @@ function [prog,p] = piesos_polyvar(prog,Zx,opts)
 %                            variable i, in the 'intop' format;
 %                          OPTION 2: 'char' object, one of 'full',
 %                            'nomult' (or 'no_mult'), 'lower' or
-%                            'upper', as INTMAT of `piesos_intopvar`,
-%                            specifying what type of intmat to use for
-%                            all of the distributed monomials: all
+%                            'upper', specifying what type of intmat to
+%                            use for all of the distributed monomials: all
 %                            admissible integrals, no delta terms, or
 %                            only the integral ordering the dummy
 %                            variables of each variable decreasingly
@@ -37,7 +36,7 @@ function [prog,p] = piesos_polyvar(prog,Zx,opts)
 %               'degs':    degrees of the monomials in the kernels of the
 %                          functionals: a struct with field 'max', the
 %                          maximal degrees, or 'full', the full arrays of
-%                          monomial degrees, as DEGS of `piesos_intopvar`.
+%                          monomial degrees.
 %                          A cell or array is read as struct('max',degs).
 %                          It can be specified as
 %                          - nZ x 1 cell, with element i the degrees for
