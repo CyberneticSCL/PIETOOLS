@@ -10,7 +10,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Plate_Eq(GUI,params)
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based
 %               format.
-% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
+% - st:         recommended settings (lpisettings structure).
 %
 % %---------------------------------------------------------------------% %
 % % % Clamped Kirchhoff plate with structural damping (Jagt & Peet, 2025,
@@ -28,7 +28,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Plate_Eq(GUI,params)
 % % % With BCs    clamped on all four edges for the whole vector u, as in (21)
 % % %             of the paper (so w_t is clamped too).
 % %
-% % Parameter alp0 (> 0) can be set.                                        % MMP, 12/02/2026
+% % Parameter alp0 (> 0) can be set.
 % %---------------------------------------------------------------------% %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -57,20 +57,13 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Plate_Eq(GUI,params)
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding MMP - 09/28/2026
-% MMP, 12/01/2026: Executive flag stability = 1 in the direct form 'Q' (the
-%                plate is PIE-to-PDE stable, not PIE stable); the settings of
-%                that test, with the note that its program does not fit a
-%                64 GB workstation; help revised.
-% MMP, 12/02/2026: the workstation note of the 12/01 entry removed.
-% MMP, 12/02/2026: help reduced to the interface and the model with its
-%   reference (public release); notes on tests and development removed.
 
 % Initialize variables
 pvar s1 s2
 
 %%% Executive Function:
 evalin('base','stability = 1;');
-evalin('base','stability_form = ''Q'';');   % form of the stability test    % MMP, 12/02/2026
+evalin('base','stability_form = ''Q'';');   % form of the stability test
 
 % Default parameter, overridden by the assignment strings in params
 alp0 = 0.2;
@@ -92,7 +85,7 @@ PDE_t = [diff(u,'t')==[0,1;0,0]*u - [0,0;1,0]*(diff(u,s1,4)+2*diff(u,[s1;s2],[2;
          subs(u,s2,0)==0;     subs(diff(u,s2),s2,0)==0;
          subs(u,s2,1)==0;     subs(diff(u,s2),s2,1)==0];
 
-% Example-specific settings: the light tier.                                % MMP, 12/02/2026
+% Example-specific settings: the light tier.
 st = lpisettings('light');
 
 % No GUI representation of this system

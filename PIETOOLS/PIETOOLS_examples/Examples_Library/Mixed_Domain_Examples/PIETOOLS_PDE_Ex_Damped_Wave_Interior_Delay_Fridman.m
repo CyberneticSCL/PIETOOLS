@@ -10,7 +10,7 @@ function [PDE_t, st] = PIETOOLS_PDE_Ex_Damped_Wave_Interior_Delay_Fridman(GUI,pa
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based
 %               format.
-% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
+% - st:         recommended settings (lpisettings structure).
 %
 % %---------------------------------------------------------------------% %
 % % Damped wave equation with an interior delay (Fridman, Orlov 2009,
@@ -26,7 +26,7 @@ function [PDE_t, st] = PIETOOLS_PDE_Ex_Damped_Wave_Interior_Delay_Fridman(GUI,pa
 % % With BCs    z = y = 0 at s1 = 0, pi;   y(t,s1,s2=0) = z(t,s1).
 % %
 % % Parameter tau can be set; default tau = 0.9*tau*.
-% % Stable if and only if tau < tau* = 2.881401.                            % MMP, 12/02/2026
+% % Stable if and only if tau < tau* = 2.881401.
 % %---------------------------------------------------------------------% %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -55,14 +55,6 @@ function [PDE_t, st] = PIETOOLS_PDE_Ex_Damped_Wave_Interior_Delay_Fridman(GUI,pa
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding MMP - 11/17/2026
-% MMP, 11/22/2026: st with Q of degree 1 in every direction, slack weights
-%   in the directions a space does not own, and the slack integral bases
-%   capped at degree Dmax-1: the smallest setting found that certifies
-%   stability under an acceptance that also bounds the residual of the
-%   solve.
-% MMP, 12/02/2026: help reduced to the interface and the model with its
-%   reference (public release); notes on tests and development removed.
-% MMP, 12/02/2026: estimated memory requirement of the stated settings.
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -99,16 +91,15 @@ PDE_t = [diff(z,'t')==v;
          subs(y,s2,0)==z];
 
 
-% Example-specific settings (second output only): the light tier, with      % MMP, 11/22/2026
-% the changes below                                                         % MMP, 11/22/2026
+% Example-specific settings (second output only): the light tier, with
+% the changes below
+% Estimated memory requirement: about 1 GB.
 if nargout>1
-% Estimated memory requirement: about 1 GB.                                 % MMP, 12/02/2026
     st = lpisettings('light');
     st.lpi.ineq.dD = 0;             % slack lift degree at its minimum Dmin
-%   st.sop.deg_Q{2} = [2 1 1];      % Q of degree 2 (multiplier), 1 (integrals) % MMP, 11/22/2026 (was)
-    st.sop.deg_Q{2} = [1 1 1];      % Q of degree 1 in every direction      % MMP, 11/22/2026
-    st.lpi.ineq.wcross = 1;         % slack weights in unowned directions   % MMP, 11/22/2026
-    st.lpi.ineq.cap_inc = 'auto';   % slack integral bases, degree Dmax-1   % MMP, 11/22/2026
+    st.sop.deg_Q{2} = [1 1 1];      % Q of degree 1 in every direction
+    st.lpi.ineq.wcross = 1;         % slack weights in unowned directions
+    st.lpi.ineq.cap_inc = 'auto';   % slack integral bases, degree Dmax-1
 end
 
 % No GUI representation of this system

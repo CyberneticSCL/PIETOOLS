@@ -11,8 +11,8 @@
 % and defined manually in Step 1 (six values for b = 1, scaled by b^2); they
 % are the largest-magnitude eigenvalues of this problem, the largest being
 % lambda_1 = -(b/(2*pi))^2 (buckling load of the clamped column; the
-% constant of the LPI ||u_s||^2 <= C ||u_ss||^2 is C = -lambda_1, see
-% example 15 of examples_FI_library_PIETOOLS). The exact eigenvalues are
+% constant of the LPI ||u_s||^2 <= C ||u_ss||^2 is C = -lambda_1). The
+% exact eigenvalues are
 % lambda = -(b/beta)^2, with beta = 2*pi*j or beta = 2*x, tan(x) = x.
 %
 % Method.
@@ -67,6 +67,7 @@
 % If you modify this code, document all changes carefully and include date
 % authorship, and a brief description of modifications
 %
+% For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % AT, 11/25/2026: Initial coding. 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 

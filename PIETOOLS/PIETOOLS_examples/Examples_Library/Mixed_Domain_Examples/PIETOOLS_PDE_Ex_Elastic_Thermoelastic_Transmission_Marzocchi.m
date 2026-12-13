@@ -10,12 +10,12 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Elastic_Thermoelastic_Transmission_Marzocc
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based
 %               format.
-% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
+% - st:         recommended settings (lpisettings structure).
 %
 % %---------------------------------------------------------------------% %
 % % Elastic-thermoelastic transmission problem, 1D (Marzocchi, Munoz
-% % Rivera, Naso 2002), a = b = k = alpha = beta = 1, with a free end at    % MMP, 12/02/2026
-% % x = 0:                                                                  % MMP, 12/02/2026
+% % Rivera, Naso 2002), a = b = k = alpha = beta = 1, with a free end at
+% % x = 0:
 % % PDE         u_{tt} = u_{xx}                         x in [0,L]
 % %             v_{tt} = v_{xx} - theta_{x},
 % %             theta_{t} = theta_{xx} - v_{xt}         x in [L,2L]
@@ -58,8 +58,6 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Elastic_Thermoelastic_Transmission_Marzocc
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding MMP - 11/17/2026
-% MMP, 12/02/2026: help reduced to the interface and the model with its
-%   reference (public release); notes on tests and development removed.
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');

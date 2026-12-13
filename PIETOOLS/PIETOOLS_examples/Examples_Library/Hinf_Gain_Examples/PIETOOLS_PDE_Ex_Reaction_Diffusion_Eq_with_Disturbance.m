@@ -1,4 +1,4 @@
-function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Reaction_Diffusion_Eq_with_Disturbance(GUI,params) % MMP, 11/21/2026
+function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Reaction_Diffusion_Eq_with_Disturbance(GUI,params) % MMP, 12/11/2026
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
 % INPUT
@@ -12,7 +12,7 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Reaction_Diffusion_Eq_with_Disturban
 %               format.
 % - PDE_b:      PDE structure defining the example system in the batch
 %               format.
-% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/11/2026
 %
 % %---------------------------------------------------------------------% %
 % % Diffusion-Reaction equation from Shivakumar (Example 3):
@@ -52,15 +52,13 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Reaction_Diffusion_Eq_with_Disturban
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding DJ - 08/20/2022
-% MMP, 11/21/2026: Changes since PIETOOLS 2025: third output st, the
+% MMP, 12/11/2026: Changes since PIETOOLS 2025: third output st, the
 %   recommended settings of the H-infinity gain test; Hinf_gain_form = 'Q'
 %   set in the base workspace; the SeDuMi warning states that the settings
 %   st do not certify the gain with SeDuMi and the light tier does; help
 %   revised (stated gain 8.1069 corrected to 8.2141, with its formula),
 %   license added.
-% MMP, 12/02/2026: help reduced to the interface and the model with its
-%   reference (public release); notes on tests and development removed.
-% function [PDE_t,PDE_b] = PIETOOLS_PDE_Ex_Reaction_Diffusion_Eq_with_Disturbance(GUI,params) % MMP, 11/21/2026 (was)
+% function [PDE_t,PDE_b] = PIETOOLS_PDE_Ex_Reaction_Diffusion_Eq_with_Disturbance(GUI,params) % MMP, 12/11/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -71,7 +69,7 @@ pvar s
 
 %%% Executive Function:
 evalin('base','Hinf_gain = 1;')
-evalin('base','Hinf_gain_form = ''Q'';');  % form of the gain test          % MMP, 11/21/2026
+evalin('base','Hinf_gain_form = ''Q'';');  % form of the gain test          % MMP, 12/11/2026
 %%% evalin('base','Hinf_gain_dual = 1;')
 
 % Default parameters, overridden by the assignment strings in params
@@ -140,14 +138,14 @@ if GUI
         disp("Failed to load data object. Incorrect structure");
     end
 end
-% disp('Warning: With sedumi solver, this example requires at least settings veryheavy.') % MMP, 11/21/2026 (was)
-disp('Warning: with SeDuMi, the settings st do not certify the gain; lpisettings(''light'') does.') % MMP, 11/21/2026
-% Example-specific settings                                                 % MMP, 11/21/2026
+% disp('Warning: With sedumi solver, this example requires at least settings veryheavy.') % MMP, 12/11/2026 (was)
+disp('Warning: with SeDuMi, the settings st do not certify the gain; lpisettings(''light'') does.') % MMP, 12/11/2026
+% Example-specific settings                                                 % MMP, 12/11/2026
 % (light tier; slack lift degree at its minimum Dmin; slack integral bases
 % capped at total degree theta+s <= Dmax-1)
-st = lpisettings('light');                                                  % MMP, 11/21/2026
-st.lpi.ineq.dD = 0;                                                         % MMP, 11/21/2026
-st.lpi.ineq.cap_inc = 'auto';                                               % MMP, 11/21/2026
+st = lpisettings('light');                                                  % MMP, 12/11/2026
+st.lpi.ineq.dD = 0;                                                         % MMP, 12/11/2026
+st.lpi.ineq.cap_inc = 'auto';                                               % MMP, 12/11/2026
 
 end
 % @inproceedings{shivakumar2019computing,

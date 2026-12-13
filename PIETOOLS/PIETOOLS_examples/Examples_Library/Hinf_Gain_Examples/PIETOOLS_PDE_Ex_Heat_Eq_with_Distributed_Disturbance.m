@@ -1,4 +1,4 @@
-function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Heat_Eq_with_Distributed_Disturbance(GUI,params) % MMP, 11/21/2026
+function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Heat_Eq_with_Distributed_Disturbance(GUI,params) % MMP, 12/11/2026
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
 % INPUT
@@ -12,7 +12,7 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Heat_Eq_with_Distributed_Disturbance
 %               format.
 % - PDE_b:      PDE structure defining the example system in the batch
 %               format.
-% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/11/2026
 %
 % %---------------------------------------------------------------------% %
 % % Heat equation with distributed disturbance:
@@ -21,7 +21,7 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Heat_Eq_with_Distributed_Disturbance
 % %             x_{s}(s=1) = 0
 % % And Output  z(t) = int(x(t,s),s,0,1)
 % %
-% % gamma = 0.2083 (= 5/24, attained at frequency 0).                       % MMP, 11/21/2026
+% % gamma = 0.2083 (= 5/24, attained at frequency 0).                       % MMP, 12/11/2026
 % %---------------------------------------------------------------------% %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -50,20 +50,13 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Heat_Eq_with_Distributed_Disturbance
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding DJ - 08/18/2022
-% MMP, 11/21/2026: Changes since PIETOOLS 2025: third output st, the
+% MMP, 12/11/2026: Changes since PIETOOLS 2025: third output st, the
 %   recommended settings of the H-infinity gain test; Hinf_gain_form = 'P'
 %   set in the base workspace; help revised: the stated gain 0.3333, that
 %   of x_t = x_ss + w, corrected to gamma = 5/24 = 0.2083, the gain at
 %   frequency 0 with the disturbance s*w (steady state x = s/2 - s^3/6);
 %   license added.
-% function [PDE_t,PDE_b] = PIETOOLS_PDE_Ex_Heat_Eq_with_Distributed_Disturbance(GUI,params) % MMP, 11/21/2026 (was)
-% MMP, 11/22/2026: st with the multiplier basis operator alone (the lower
-%   integral removed, len_inc{1} = 0) and the slack lift degree at its tier
-%   value (dD = 0 removed): the smallest setting found that certifies the
-%   gain bound under an acceptance that also bounds the residual of the
-%   solve.
-% MMP, 12/02/2026: help reduced to the interface and the model with its
-%   reference (public release); notes on tests and development removed.
+% function [PDE_t,PDE_b] = PIETOOLS_PDE_Ex_Heat_Eq_with_Distributed_Disturbance(GUI,params) % MMP, 12/11/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -74,7 +67,7 @@ pvar s
 
 %%% Executive Function:
 evalin('base','Hinf_gain = 1;')
-evalin('base','Hinf_gain_form = ''P'';');  % form of the gain test          % MMP, 11/21/2026
+evalin('base','Hinf_gain_form = ''P'';');  % form of the gain test          % MMP, 12/11/2026
 
 % Default state size, overridden by the assignment strings in params
 ne = 1;
@@ -139,15 +132,14 @@ if GUI
     end
 end
 
-% Example-specific settings                                                 % MMP, 11/21/2026
-% (stripped tier; 1-D storage with the multiplier basis operator            % MMP, 11/22/2026
-% alone: both integral basis operators at s-length 0, theta-length          % MMP, 11/22/2026
-% 2 for the multiplier; slack lift degree one above its minimum             % MMP, 11/22/2026
-% Dmin)                                                                     % MMP, 11/22/2026
-st = lpisettings('stripped');                                               % MMP, 11/21/2026
-st.lpi.pos.len_inc{1} = 0;                                                  % MMP, 11/22/2026
-st.lpi.pos.len_com{1} = 0;                                                  % MMP, 11/21/2026
-st.lpi.pos.len_sos{1} = [2;1;1];                                            % MMP, 11/21/2026
-% st.lpi.ineq.dD = 0;                                                       % MMP, 11/22/2026 (was)
+% Example-specific settings                                                 % MMP, 12/11/2026
+% (stripped tier; 1-D storage with the multiplier basis operator            % MMP, 12/11/2026
+% alone: both integral basis operators at s-length 0, theta-length          % MMP, 12/11/2026
+% 2 for the multiplier; slack lift degree one above its minimum             % MMP, 12/11/2026
+% Dmin)                                                                     % MMP, 12/11/2026
+st = lpisettings('stripped');                                               % MMP, 12/11/2026
+st.lpi.pos.len_inc{1} = 0;                                                  % MMP, 12/11/2026
+st.lpi.pos.len_com{1} = 0;                                                  % MMP, 12/11/2026
+st.lpi.pos.len_sos{1} = [2;1;1];                                            % MMP, 12/11/2026
 
 end

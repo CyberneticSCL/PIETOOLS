@@ -10,7 +10,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Wave_Delayed_Boundary_Damping_Xu(GUI,param
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based
 %               format.
-% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
+% - st:         recommended settings (lpisettings structure).
 %
 % %---------------------------------------------------------------------% %
 % % Wave equation with partially delayed boundary damping (Xu, Yung, Li
@@ -27,7 +27,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Wave_Delayed_Boundary_Damping_Xu(GUI,param
 % %             y(t,s2=0) = v(t,s1=1);
 % %
 % % Parameters mu, k and tau can be set; default mu = 0.6, k = 1, tau = 2.
-% % For k = 1 and tau = 2, exponentially stable if and only if mu > 1/2.    % MMP, 12/02/2026
+% % For k = 1 and tau = 2, exponentially stable if and only if mu > 1/2.
 % %---------------------------------------------------------------------% %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -56,9 +56,6 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Wave_Delayed_Boundary_Damping_Xu(GUI,param
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding MMP - 11/17/2026
-% MMP, 12/02/2026: help reduced to the interface and the model with its
-%   reference (public release); notes on tests and development removed.
-% MMP, 12/02/2026: estimated memory requirement of the stated settings.
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -100,7 +97,7 @@ PDE_t = [diff(e,'t')==diff(v,s1);
 % its minimum Dmin, the 2-D slack with the plain term only (psatz 'none'),
 % Q of degree 0, and up to 2 raises in one or two variables, each raising
 % the degree of Q (raise_Q 'deg')
-% Estimated memory requirement: about 1 GB.                                 % MMP, 12/02/2026
+% Estimated memory requirement: about 1 GB.
 st = lpisettings('light');
 st.lpi.ineq.dD = 0;
 st.lpi.ineq.psatz{2} = 'none';

@@ -10,12 +10,12 @@ function [PDE_t, st] = PIETOOLS_PDE_Ex_Heat_Laplace_Beltrami_Edge(GUI,params)
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based
 %               format.
-% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
+% - st:         recommended settings (lpisettings structure).
 %
 % %---------------------------------------------------------------------% %
 % % 2D heat equation with a dynamic boundary condition of reactive-
 % % diffusive (Laplace-Beltrami) type on the edge s2 = 1 (box version of
-% % Goldstein 2006; Vazquez, Vitillaro 2011):                               % MMP, 12/02/2026
+% % Goldstein 2006; Vazquez, Vitillaro 2011):
 % % PDE         u_{t}(t,s1,s2) = u_{s1s1} + u_{s2s2} + lam*u;
 % %                                               (s1,s2) in [0,1]^2
 % %             v_{t}(t,s1)    = sig*v_{s1s1} - u_{s2}(t,s1,s2=1) + lam*v;
@@ -24,7 +24,7 @@ function [PDE_t, st] = PIETOOLS_PDE_Ex_Heat_Laplace_Beltrami_Edge(GUI,params)
 % %             u(t,s1,s2=0) = 0;          u(t,s1,s2=1) = v(t,s1).
 % %
 % % Parameters lam and sig can be set; default sig = 1, lam = 0.9*lam*.
-% % For sig = 1, stable if and only if lam < lam* = 0.740174.               % MMP, 12/02/2026
+% % For sig = 1, stable if and only if lam < lam* = 0.740174.
 % %---------------------------------------------------------------------% %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -53,9 +53,6 @@ function [PDE_t, st] = PIETOOLS_PDE_Ex_Heat_Laplace_Beltrami_Edge(GUI,params)
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding MMP - 11/17/2026
-% MMP, 12/02/2026: help reduced to the interface and the model with its
-%   reference (public release); notes on tests and development removed.
-% MMP, 12/02/2026: estimated memory requirement of the stated settings.
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -92,8 +89,9 @@ PDE_t = [diff(v,'t')==sig*diff(v,s1,2)-subs(diff(u,s2),s2,1)+lam*v;
 
 
 % Example-specific settings (second output only): the light tier, with
+% the changes below
+% Estimated memory requirement: about 2 GB.
 if nargout>1
-% Estimated memory requirement: about 2 GB.                                 % MMP, 12/02/2026
     st = lpisettings('light');
     st.lpi.ineq.dD = 0;             % slack lift degree at its minimum Dmin
     st.lpi.ineq.cap_inc = 'auto';   % slack integral bases: theta+s <= Dmax-1
@@ -123,5 +121,3 @@ end
 %   year={2011},
 %   doi={10.1016/j.jde.2010.12.012}
 % }
-% (Goldstein 2006: one repository lists pages 419-456; the DOI of
-% Vazquez, Vitillaro 2011 is unverified.)

@@ -1,4 +1,4 @@
-function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Heat_Eq_with_ODE_Tang(GUI,params) % DB, MMP, 11/21/2026
+function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Heat_Eq_with_ODE_Tang(GUI,params) % DB, MMP, 12/11/2026
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
 % INPUT
@@ -12,7 +12,7 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Heat_Eq_with_ODE_Tang(GUI,params) % 
 %               format.
 % - PDE_b:      PDE structure defining the example system in the batch
 %               format.
-% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
+% - st:         recommended settings (lpisettings structure).               % DB, MMP, 12/11/2026
 %
 % %---------------------------------------------------------------------% %
 % % Coupled ODE-PDE system from Tang (see reference below):
@@ -50,14 +50,12 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Heat_Eq_with_ODE_Tang(GUI,params) % 
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding DJ - 08/20/2022
-% DB, MMP, 11/21/2026: Changes since PIETOOLS 2025: the term-based BC at
+% DB, MMP, 12/11/2026: Changes since PIETOOLS 2025: the term-based BC at
 %   s = 0 reads x(0) = -xo, as the batch format (it read x(0) = xo), and
 %   the help states the BCs x(0) = -xo, x(1) = k*xo; new output st, the
 %   recommended settings of the stability test; stability_form = 'Q' set
 %   in the base workspace; help and comments revised.
-% MMP, 12/02/2026: help reduced to the interface and the model with its
-%   reference (public release); notes on tests and development removed.
-% function [PDE_t,PDE_b] = PIETOOLS_PDE_Ex_Heat_Eq_with_ODE_Tang(GUI,params) % DB, MMP, 11/21/2026 (was)
+% function [PDE_t,PDE_b] = PIETOOLS_PDE_Ex_Heat_Eq_with_ODE_Tang(GUI,params) % DB, MMP, 12/11/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -68,7 +66,7 @@ pvar s
 
 %%% Executive Function:
 evalin('base','stability = 1;');
-evalin('base','stability_form = ''Q'';');  % form of the stability test     % DB, MMP, 11/21/2026
+evalin('base','stability_form = ''Q'';');  % form of the stability test     % DB, MMP, 12/11/2026
 
 % Default parameter, overridden by the assignment strings in params
 k = -2;
@@ -141,14 +139,14 @@ if GUI
     end
 end
 
-% Example-specific settings                                                 % DB, MMP, 11/21/2026
+% Example-specific settings                                                 % DB, MMP, 12/11/2026
 % (stripped tier; slack lift degree at its minimum Dmin; slack integral
 % bases capped at total degree theta+s <= Dmax-1; Q of degree 2 in the
 % multiplier and 1 in the integral kernels)
-st = lpisettings('stripped');                                               % DB, MMP, 11/21/2026
-st.lpi.ineq.dD = 0;                                                         % DB, MMP, 11/21/2026
-st.lpi.ineq.cap_inc = 'auto';                                               % DB, MMP, 11/21/2026
-st.sop.deg_Q{1} = [2 1 1];                                                  % DB, MMP, 11/21/2026
+st = lpisettings('stripped');                                               % DB, MMP, 12/11/2026
+st.lpi.ineq.dD = 0;                                                         % DB, MMP, 12/11/2026
+st.lpi.ineq.cap_inc = 'auto';                                               % DB, MMP, 12/11/2026
+st.sop.deg_Q{1} = [2 1 1];                                                  % DB, MMP, 12/11/2026
 
 end
 % @article{tang2011state,

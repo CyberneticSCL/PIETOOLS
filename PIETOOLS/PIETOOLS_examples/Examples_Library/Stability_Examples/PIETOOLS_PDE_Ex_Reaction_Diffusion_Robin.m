@@ -1,4 +1,4 @@
-function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Reaction_Diffusion_Robin(GUI,params) % MMP, 11/21/2026
+function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Reaction_Diffusion_Robin(GUI,params) % MMP, 12/11/2026
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
 % INPUT
@@ -12,7 +12,7 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Reaction_Diffusion_Robin(GUI,params)
 %               format.
 % - PDE_b:      PDE structure defining the example system in the batch
 %               format.
-% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/11/2026
 %
 % %---------------------------------------------------------------------% %
 % % Reaction-Diffusion Equation with Robin Boundary Conditions:
@@ -51,12 +51,10 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Reaction_Diffusion_Robin(GUI,params)
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding DJ - 01/13/2025
-% MMP, 11/21/2026: Changes since PIETOOLS 2025: new output st, the
+% MMP, 12/11/2026: Changes since PIETOOLS 2025: new output st, the
 %   recommended settings of the stability tests; stability_form = 'P' set
 %   in the base workspace; help and comments revised.
-% MMP, 12/02/2026: help reduced to the interface and the model with its
-%   reference (public release); notes on tests and development removed.
-% function [PDE_t,PDE_b] = PIETOOLS_PDE_Ex_Reaction_Diffusion_Robin(GUI,params) % MMP, 11/21/2026 (was)
+% function [PDE_t,PDE_b] = PIETOOLS_PDE_Ex_Reaction_Diffusion_Robin(GUI,params) % MMP, 12/11/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -68,7 +66,7 @@ pvar s
 %%% Executive Function:
 evalin('base','stability = 1;');
 evalin('base','stability_dual = 1;')
-evalin('base','stability_form = ''P'';');  % form of the stability test     % MMP, 11/21/2026
+evalin('base','stability_form = ''P'';');  % form of the stability test     % MMP, 12/11/2026
 
 % Specify the parameters
 ne = 1;   lam = 1.705; %1.705
@@ -128,12 +126,12 @@ if GUI
     disp('No GUI representation available for this system.')
 end
 
-% Example-specific settings                                                 % MMP, 11/21/2026
+% Example-specific settings                                                 % MMP, 12/11/2026
 % (stripped tier; 1-D storage with upper-integral s-length 1 and
 % theta-lengths 0 (multiplier: absent), 1 (upper), 1 (lower integral))
-st = lpisettings('stripped');                                               % MMP, 11/21/2026
-st.lpi.pos.len_com{1} = 1;                                                  % MMP, 11/21/2026
-st.lpi.pos.len_sos{1} = [0;1;1];                                            % MMP, 11/21/2026
+st = lpisettings('stripped');                                               % MMP, 12/11/2026
+st.lpi.pos.len_com{1} = 1;                                                  % MMP, 12/11/2026
+st.lpi.pos.len_sos{1} = [0;1;1];                                            % MMP, 12/11/2026
 
 end
 

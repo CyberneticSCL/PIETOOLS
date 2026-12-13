@@ -10,11 +10,11 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Plate_Eq_with_Observed_Output(GUI,param
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based
 %               format.
-% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
+% - st:         recommended settings (lpisettings structure).
 %
 % %---------------------------------------------------------------------% %
-% % Hinged Kirchhoff plate with viscous damping (Loyola 2025,               % MMP, 12/02/2026
-% % arXiv:2511.17468), x_{tt} = -Lap^2 x -                                  % MMP, 12/02/2026
+% % Hinged Kirchhoff plate with viscous damping (Loyola 2025,
+% % arXiv:2511.17468), x_{tt} = -Lap^2 x -
 % % 2*a*x_{t} + b(s)*w(t) with x = Lap x = 0 on the edges of [0,1]^2, in
 % % the moment-velocity form v = Lap x, x2 = x_{t}:
 % % PDE         v_{t}  = x2_{s1s1} + x2_{s2s2}
@@ -51,9 +51,6 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Plate_Eq_with_Observed_Output(GUI,param
 % authorship, and a brief description of modifications
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding MMP - 12/01/2026
-% MMP, 12/02/2026: help reduced to the interface and the model with its
-%   reference (public release); notes on tests and development removed.
-% MMP, 12/02/2026: estimated memory requirement of the stated settings.
 
 % Initialize variables
 pvar s1 s2
@@ -90,8 +87,8 @@ PDE_t = [diff(v,'t')==diff(x2,s1,2)+diff(x2,s2,2);
          subs([v;x2],s2,0)==0;   subs([v;x2],s2,1)==0];
 
 
-% Example-specific settings: the light tier.                                % MMP, 12/02/2026
-% Estimated memory requirement: about 15 GB.                                % MMP, 12/02/2026
+% Example-specific settings: the light tier.
+% Estimated memory requirement: about 15 GB.
 st = lpisettings('light');
 
 % No GUI representation of this system

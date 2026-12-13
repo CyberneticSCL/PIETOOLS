@@ -10,7 +10,7 @@ function [PDE_t, st] = PIETOOLS_PDE_Ex_Damped_Wave_Interior_Delay_Riemann_Fridma
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based
 %               format.
-% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
+% - st:         recommended settings (lpisettings structure).
 %
 % %---------------------------------------------------------------------% %
 % % Damped wave equation with an interior delay (Fridman, Orlov 2009,
@@ -19,8 +19,8 @@ function [PDE_t, st] = PIETOOLS_PDE_Ex_Damped_Wave_Interior_Delay_Riemann_Fridma
 % %                                                       s in [0,pi]
 % % With BCs    z(t,s=0) = 0;   z(t,s=pi) = 0;
 % %
-% % Restricted to the modes symmetric about s = pi/2 (the odd sine modes):  % MMP, 12/02/2026
-% % s1 in [0,pi/2], z(t,0) = 0,                                             % MMP, 12/02/2026
+% % Restricted to the modes symmetric about s = pi/2 (the odd sine modes):
+% % s1 in [0,pi/2], z(t,0) = 0,
 % % z_{s}(t,pi/2) = 0. Let e = z_{s}, v = z_{t}, and
 % % y(t,s1,s2) = e(t-s2,s1), s2 in [0,tau], so that
 % % z(t-tau,s1) = int_0^s1 y(t,r,tau) dr:
@@ -30,7 +30,7 @@ function [PDE_t, st] = PIETOOLS_PDE_Ex_Damped_Wave_Interior_Delay_Riemann_Fridma
 % % With BCs    v(t,s1=0) = 0;   e(t,s1=pi/2) = 0;   y(t,s1,s2=0) = e(t,s1).
 % %
 % % Parameter tau can be set; default tau = 0.9*tau*.
-% % Stable if and only if tau < tau* = 2.881401.                            % MMP, 12/02/2026
+% % Stable if and only if tau < tau* = 2.881401.
 % %---------------------------------------------------------------------% %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -59,14 +59,6 @@ function [PDE_t, st] = PIETOOLS_PDE_Ex_Damped_Wave_Interior_Delay_Riemann_Fridma
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding MMP - 11/17/2026
-% MMP, 12/02/2026: help reduced to the interface and the model with its
-%   reference (public release); notes on tests and development removed.
-% MMP, 12/02/2026: estimated memory requirement of the stated settings.
-% MMP, 12/07/2026: MOSEK's relaxation of a stalled solve
-%   (MSK_DPAR_INTPNT_CO_TOL_NEAR_REL) at 1e4 in place of 1000: the
-%   executives now pose this PIE (domain [0,pi/2]x[0,tau]) on the unit box,
-%   where the stability test certifies after one raise of the weight
-%   degree; memory estimate of these settings (was about 1 GB).
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -105,17 +97,18 @@ PDE_t = [diff(e,'t')==diff(v,s1);
 
 
 % Example-specific settings (second output only): the light tier, with
+% the changes below
+% Estimated memory requirement: about 3 GB.
 if nargout>1
-% Estimated memory requirement: about 3 GB.                                 % MMP, 12/07/2026
     st = lpisettings('light');
     st.lpi.ineq.dD = 0;             % slack lift degree at its minimum Dmin
     st.sop.deg_Q{2} = [1 2 2];      % Q of degree 1 (multiplier), 2 (integrals)
     st.lpi.ineq.psatz{2} = 'none';  % 2-D slack with the plain term only
     st.lpi.ineq.cap_inc = 'auto';   % slack integral bases: theta+s <= Dmax-1
-    % MOSEK stalls on this LPI with the duality gap open; on the unit box,  % MMP, 12/07/2026
-    % where the executive poses this PIE, the stall ends beyond its default % MMP, 12/07/2026
-    % relaxation (1000 times its tolerances)                                % MMP, 12/07/2026
-    st.sos_opts.params.MSK_DPAR_INTPNT_CO_TOL_NEAR_REL = 1e4;               % MMP, 12/07/2026
+    % MOSEK stalls on this LPI with the duality gap open; on the unit box,
+    % where the executive poses this PIE, the stall ends beyond its default
+    % relaxation (1000 times its tolerances)
+    st.sos_opts.params.MSK_DPAR_INTPNT_CO_TOL_NEAR_REL = 1e4;
 end
 
 % No GUI representation of this system

@@ -10,11 +10,11 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Road_Field_Berestycki(GUI,params)
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based
 %               format.
-% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
+% - st:         recommended settings (lpisettings structure).
 %
 % %---------------------------------------------------------------------% %
 % % Road-field model (Berestycki, Roquejoffre, Rossi 2013, eq. (1.1),
-% % linearized, on a box): a road r(s1) on the edge s2 = 0 of a             % MMP, 12/02/2026
+% % linearized, on a box): a road r(s1) on the edge s2 = 0 of a
 % % field f(s1,s2):
 % % PDE         r_{t}(t,s1)    = Dr*r_{s1s1} + nu*f(t,s1,s2=0) - mu*r;
 % %                                               s1 in [0,1]
@@ -25,7 +25,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Road_Field_Berestycki(GUI,params)
 % % lam is the linearized growth rate f'(0) of the field.
 % %
 % % Parameters lam, Dr, d, mu and nu can be set; default Dr = 2, d = 1,
-% % mu = nu = 1, lam = 0.9*lam*; stable if and only if lam < lam* = 13.92.  % MMP, 12/02/2026
+% % mu = nu = 1, lam = 0.9*lam*; stable if and only if lam < lam* = 13.92.
 % %---------------------------------------------------------------------% %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -54,9 +54,6 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Road_Field_Berestycki(GUI,params)
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding MMP - 11/17/2026
-% MMP, 12/02/2026: help reduced to the interface and the model with its
-%   reference (public release); notes on tests and development removed.
-% MMP, 12/02/2026: estimated memory requirement of the stated settings.
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -97,7 +94,7 @@ PDE_t = [diff(r,'t')==Dr*diff(r,s1,2)+nu*subs(f,s2,0)-mu*r;
 % Example-specific settings: the light tier, with the 1-D storage from the
 % multiplier only (s-lengths 0 of both integrals) and the 2-D storage with
 % theta-lengths [1 1] (multiplier) and [1 2] (integral)
-% Estimated memory requirement: about 2 GB.                                 % MMP, 12/02/2026
+% Estimated memory requirement: about 2 GB.
 st = lpisettings('light');
 st.lpi.pos.len_inc{1} = 0;
 st.lpi.pos.len_com{1} = 0;
@@ -116,5 +113,6 @@ end
 %   volume={66},
 %   pages={743--766},
 %   year={2013},
-%   note={arXiv:1210.3721; journal DOI 10.1007/s00285-012-0508-1 unverified}
+%   doi={10.1007/s00285-012-0604-z},
+%   note={arXiv:1210.3721}
 % }

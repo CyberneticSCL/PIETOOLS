@@ -10,7 +10,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Linear_Turing_Pair(GUI,params)
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based
 %               format.
-% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
+% - st:         recommended settings (lpisettings structure).
 %
 % %---------------------------------------------------------------------% %
 % % Linear Turing system: two 2D states coupled in-domain (Turing 1952;
@@ -21,7 +21,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Linear_Turing_Pair(GUI,params)
 % %             bc = 'D': x = 0 on all edges, with J replaced by 2*J.
 % %
 % % Parameters d and bc can be set; default bc = 'N', d = 0.9*d*.
-% % Stable if and only if d < d* = 4.461640.                                % MMP, 12/02/2026
+% % Stable if and only if d < d* = 4.461640.
 % %---------------------------------------------------------------------% %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -50,13 +50,6 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Linear_Turing_Pair(GUI,params)
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding MMP - 11/17/2026
-% MMP, 11/22/2026: st without the slack weight raise of the feasibility
-%   passes on the spaces in one and two variables: the smallest setting
-%   found that certifies stability under an acceptance that also bounds the
-%   residual of the solve.
-% MMP, 12/02/2026: help reduced to the interface and the model with its
-%   reference (public release); notes on tests and development removed.
-% MMP, 12/02/2026: estimated memory requirement of the stated settings.
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -97,13 +90,13 @@ end
 
 
 % Example-specific settings: the light tier, with the 2-D storage built by
-% the 16-basis construction of the 'light' level (settings_2d), and no      % MMP, 11/22/2026
-% slack weight raise of the feasibility passes on the spaces in one         % MMP, 11/22/2026
-% and two variables                                                         % MMP, 11/22/2026
-% Estimated memory requirement: about 4 GB.                                 % MMP, 12/02/2026
+% the 16-basis construction of the 'light' level (settings_2d), and no
+% slack weight raise of the feasibility passes on the spaces in one
+% and two variables
+% Estimated memory requirement: about 4 GB.
 st = lpisettings('light');
 st.settings_2d = settings_2d_stock('light');
-st.sop.dw_feas = [0 0 1];                                                   % MMP, 11/22/2026
+st.sop.dw_feas = [0 0 1];
 
 % No GUI representation of this system
 if GUI~=0
@@ -127,4 +120,3 @@ end
 %   publisher={Springer},
 %   year={2003}
 % }
-% (DOI of Turing 1952 and the chapter of Murray 2003 unverified.)

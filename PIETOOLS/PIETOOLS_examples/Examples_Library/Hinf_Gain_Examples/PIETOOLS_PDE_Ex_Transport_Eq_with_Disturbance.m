@@ -1,4 +1,4 @@
-function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Transport_Eq_with_Disturbance(GUI,params) % MMP, 11/21/2026
+function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Transport_Eq_with_Disturbance(GUI,params) % MMP, 12/11/2026
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
 % INPUT
@@ -12,7 +12,7 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Transport_Eq_with_Disturbance(GUI,pa
 %               format.
 % - PDE_b:      PDE structure defining the example system in the batch
 %               format.
-% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/11/2026
 %
 % %---------------------------------------------------------------------% %
 % % Example pure transport equation 1D: 
@@ -49,12 +49,10 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Transport_Eq_with_Disturbance(GUI,pa
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding DJ - 08/18/2022
-% MMP, 11/21/2026: Changes since PIETOOLS 2025: third output st, the
+% MMP, 12/11/2026: Changes since PIETOOLS 2025: third output st, the
 %   recommended settings of the H-infinity gain test; Hinf_gain_form = 'P'
 %   set in the base workspace; help revised, license added.
-% MMP, 12/02/2026: help reduced to the interface and the model with its
-%   reference (public release); notes on tests and development removed.
-% function [PDE_t,PDE_b] = PIETOOLS_PDE_Ex_Transport_Eq_with_Disturbance(GUI,params) % MMP, 11/21/2026 (was)
+% function [PDE_t,PDE_b] = PIETOOLS_PDE_Ex_Transport_Eq_with_Disturbance(GUI,params) % MMP, 12/11/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -66,7 +64,7 @@ pvar s
 %%% Executive Function:
 evalin('base','Hinf_gain = 1;')
 evalin('base','Hinf_gain_dual = 1;')
-evalin('base','Hinf_gain_form = ''P'';');  % form of the gain test          % MMP, 11/21/2026
+evalin('base','Hinf_gain_form = ''P'';');  % form of the gain test          % MMP, 12/11/2026
 
 % Default state size, overridden by the assignment strings in params
 ne = 1;
@@ -142,11 +140,11 @@ if GUI
     end
 end
 
-% Example-specific settings                                                 % MMP, 11/21/2026
+% Example-specific settings                                                 % MMP, 12/11/2026
 % (stripped tier; 1-D storage with upper-integral s-length 1 and
 % theta-lengths 2 (multiplier), 2 (upper), 1 (lower integral))
-st = lpisettings('stripped');                                               % MMP, 11/21/2026
-st.lpi.pos.len_com{1} = 1;                                                  % MMP, 11/21/2026
-st.lpi.pos.len_sos{1} = [2;2;1];                                            % MMP, 11/21/2026
+st = lpisettings('stripped');                                               % MMP, 12/11/2026
+st.lpi.pos.len_com{1} = 1;                                                  % MMP, 12/11/2026
+st.lpi.pos.len_sos{1} = [2;2;1];                                            % MMP, 12/11/2026
 
 end

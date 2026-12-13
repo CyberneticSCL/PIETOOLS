@@ -47,8 +47,7 @@ function varargout = examples_FI_library_PIETOOLS(varargin)
 %   The Heisenberg-type and Ehrling (Landau-Kolmogorov) inequalities, which
 %   come from products of norms, are not in this library. The eigenvalues and
 %   eigenfunctions computed with qp_opvar (Dirichlet problem x = lambda*x_ss,
-%   clamped beam eigenfunctions) are in the folder
-%   PIETOOLS_examples/Examples_Library/QP_Examples.
+%   clamped beam eigenfunctions) are not in this library either.
 %
 % Outputs:
 %       - C    - double; the upper bound on the constant that the LPI returns,
@@ -314,7 +313,7 @@ switch index
 %   E0(x0,y) = x0,
 %   E1(x0,y) = x0 + int_0^b y(theta) dtheta,
 %   B(x0,y) = y
-%   LPI:  min C  s.t.  C*(X'*X + B'*B) - E0'*E0 - E1'*E1 >= 0
+%   LPI:  min C  s.t.  C*(T'*T + B'*B) - E0'*E0 - E1'*E1 >= 0
 %   For b = 1 the optimal value is 2.164 (finite elements).
         name = 'Trace: x(0)^2 + x(b)^2 <= C (int x_s^2 + int x^2)';
         dg = degrees(opts,2,2);
@@ -344,7 +343,7 @@ switch index
 %   Free variable (x0, y) in R x L_2[0, b]
 %   Introduce x0,y such that: x = x0 + int_0^s y
 %                           (implies that x(b) = x0 + int_0^b y and x_s = y).
-%   Define operators T, E0, B such that
+%   Define operators T, E, B such that
 %   x = T(x0,y), x(b) = E(x0,y), x_s = B(x0,y), where
 %   T(x0,y)(s) = x0 + int_0^s y(theta) dtheta,
 %   E(x0,y) = x0 + int_0^b y(theta) dtheta  

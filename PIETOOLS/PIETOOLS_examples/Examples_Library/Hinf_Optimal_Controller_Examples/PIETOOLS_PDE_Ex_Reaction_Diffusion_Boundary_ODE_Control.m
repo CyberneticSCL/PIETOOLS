@@ -1,4 +1,4 @@
-function [PDE_t,st] = PIETOOLS_PDE_Ex_Reaction_Diffusion_Boundary_ODE_Control(GUI,params) % MMP, 11/21/2026
+function [PDE_t,st] = PIETOOLS_PDE_Ex_Reaction_Diffusion_Boundary_ODE_Control(GUI,params) % MMP, 12/11/2026
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
 % INPUT
@@ -10,7 +10,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Reaction_Diffusion_Boundary_ODE_Control(GU
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based 
 %               format.
-% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/11/2026
 %
 % %---------------------------------------------------------------------% %
 % % Example reaction-diffusion equation with boundary control through ODE
@@ -50,12 +50,10 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Reaction_Diffusion_Boundary_ODE_Control(GU
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding DJ - 01/13/2025
-% MMP, 11/21/2026: Changes since PIETOOLS 2025: second output st, the
+% MMP, 12/11/2026: Changes since PIETOOLS 2025: second output st, the
 %   recommended settings of the H-infinity optimal controller synthesis;
 %   help revised, license added.
-% MMP, 12/02/2026: help reduced to the interface and the model with its
-%   reference (public release); notes on tests and development removed.
-% function [PDE_t] = PIETOOLS_PDE_Ex_Reaction_Diffusion_Boundary_ODE_Control(GUI,params) % MMP, 11/21/2026 (was)
+% function [PDE_t] = PIETOOLS_PDE_Ex_Reaction_Diffusion_Boundary_ODE_Control(GUI,params) % MMP, 12/11/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -96,16 +94,16 @@ if GUI
     disp('No GUI representation available for this system.')
 end
 
-% Example-specific settings                                                 % MMP, 11/21/2026
+% Example-specific settings                                                 % MMP, 12/11/2026
 % (light tier; 1-D storage with upper-integral s-length 1 and theta-lengths
 % 3, 2, 1 (multiplier, upper, lower integral); slack integral bases capped
 % at total degree theta+s <= Dmax-1; free operators of degree 0 in the
 % multiplier and 2 in the integral kernels)
-st = lpisettings('light');                                                  % MMP, 11/21/2026
-st.lpi.pos.len_com{1} = 1;                                                  % MMP, 11/21/2026
-st.lpi.pos.len_sos{1} = [3;2;1];                                            % MMP, 11/21/2026
-st.lpi.ineq.cap_inc = 'auto';                                               % MMP, 11/21/2026
-st.lpi.var.deg{1} = [0 2 2];                                                % MMP, 11/21/2026
+st = lpisettings('light');                                                  % MMP, 12/11/2026
+st.lpi.pos.len_com{1} = 1;                                                  % MMP, 12/11/2026
+st.lpi.pos.len_sos{1} = [3;2;1];                                            % MMP, 12/11/2026
+st.lpi.ineq.cap_inc = 'auto';                                               % MMP, 12/11/2026
+st.lpi.var.deg{1} = [0 2 2];                                                % MMP, 12/11/2026
 
 end
 % @article{shivakumar2022h_,

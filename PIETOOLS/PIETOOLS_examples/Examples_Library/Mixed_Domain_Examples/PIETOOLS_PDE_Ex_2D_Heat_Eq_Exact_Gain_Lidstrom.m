@@ -10,7 +10,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Heat_Eq_Exact_Gain_Lidstrom(GUI,params)
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based
 %               format.
-% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
+% - st:         recommended settings (lpisettings structure).
 %
 % %---------------------------------------------------------------------% %
 % % 2D heat equation with a 1D distributed disturbance and a 2D output,
@@ -21,7 +21,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Heat_Eq_Exact_Gain_Lidstrom(GUI,params)
 % % OUT         z(t,s1,s2) = x(t,s1,s2);
 % % With BCs    x = 0 at s1 = 0, 1 and at s2 = 0, 1.
 % %
-% % gamma = 0.04571818.                                                     % MMP, 12/02/2026
+% % gamma = 0.04571818.
 % %---------------------------------------------------------------------% %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -50,9 +50,6 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Heat_Eq_Exact_Gain_Lidstrom(GUI,params)
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding MMP - 11/17/2026
-% MMP, 12/02/2026: help reduced to the interface and the model with its
-%   reference (public release); notes on tests and development removed.
-% MMP, 12/02/2026: estimated memory requirement of the stated settings.
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -90,7 +87,7 @@ PDE_t = [diff(x,'t')==diff(x,s1,2)+diff(x,s2,2)+w;
 % space from the basis operators aa and bb only ('uniform'), s-lengths
 % [2 1] of the integral b and theta-lengths [1 1] of a and b; slack weight
 % degree 1 in the directions a space does not own (wcross)
-% Estimated memory requirement: about 1 GB.                                 % MMP, 12/02/2026
+% Estimated memory requirement: about 1 GB.
 st = lpisettings('light');
 st.lpi.pos.len_com{2} = [2 1];
 st.lpi.pos.len_sos{2} = [1 1;1 1;0 0];

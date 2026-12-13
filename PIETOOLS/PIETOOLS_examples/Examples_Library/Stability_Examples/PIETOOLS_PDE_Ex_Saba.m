@@ -1,4 +1,4 @@
-function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Saba(index,GUI,params)          % MMP, 11/21/2026
+function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Saba(index,GUI,params)          % MMP, 12/11/2026
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
 % INPUT
@@ -14,7 +14,7 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Saba(index,GUI,params)          % MM
 %               format.
 % - PDE_b:      PDE structure defining the example system in the batch
 %               format.
-% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/11/2026
 %
 % %---------------------------------------------------------------------% %
 % % Saba 2019 examples (see reference below): 
@@ -50,14 +50,12 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Saba(index,GUI,params)          % MM
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding DJ - 08/18/2022
-% MMP, 11/21/2026: Changes since PIETOOLS 2025: case 4.5 takes sig2 =
+% MMP, 12/11/2026: Changes since PIETOOLS 2025: case 4.5 takes sig2 =
 %   1.048, the value of its source (Peet, Automatica 2021, Sec. 10, Ex. 5),
 %   in place of 2.048; new output st, the recommended settings of the
 %   stability test by case; stability_form = 'P' set in the base
 %   workspace; help and comments revised.
-% MMP, 12/02/2026: help reduced to the interface and the model with its
-%   reference (public release); notes on tests and development removed.
-% function [PDE_t,PDE_b] = PIETOOLS_PDE_Ex_Saba(index,GUI,params)           % MMP, 11/21/2026 (was)
+% function [PDE_t,PDE_b] = PIETOOLS_PDE_Ex_Saba(index,GUI,params)           % MMP, 12/11/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -69,7 +67,7 @@ pvar s
 %%% Executive Function:
 evalin('base','stability = 1;');
 % evalin('base','stability_dual = 1;');
-evalin('base','stability_form = ''P'';');  % form of the stability test     % MMP, 11/21/2026
+evalin('base','stability_form = ''P'';');  % form of the stability test     % MMP, 12/11/2026
 
 
 %%%% There are several examples included here. Add a decimal to
@@ -91,8 +89,8 @@ elseif index==4.4
  dir = fullfile(root,'PIETOOLS_PDE_Ex_Saba_4_GUI.mat');
  
 elseif index==4.5
-% r1=.5;   r2=1.1;   sig1=1;     sig2=2.048;   qb=1.2;   pb=-.4; % max sig2=1.049 % MMP, 11/21/2026 (was)
- r1=.5;   r2=1.1;   sig1=1;     sig2=1.048;   qb=1.2;   pb=-.4; % max sig2=1.049 % MMP, 11/21/2026
+% r1=.5;   r2=1.1;   sig1=1;     sig2=2.048;   qb=1.2;   pb=-.4; % max sig2=1.049 % MMP, 12/11/2026 (was)
+ r1=.5;   r2=1.1;   sig1=1;     sig2=1.048;   qb=1.2;   pb=-.4; % max sig2=1.049 % MMP, 12/11/2026
  dir = fullfile(root,'PIETOOLS_PDE_Ex_Saba_5_GUI.mat');
  
 else
@@ -136,27 +134,27 @@ end
  PDE_t.BC{1}.term{2}.loc = 1;
  PDE_t.BC{1}.term{2}.C = [0 0; -pb 1];
 
-% Example-specific settings, by case                                        % MMP, 11/21/2026
+% Example-specific settings, by case                                        % MMP, 12/11/2026
 % (stripped tier; 4.1: 1-D storage s-lengths 1 (lower and upper integral);
 % 4.2: multiplier only, theta-length 1, slack lift degree at its minimum
 % Dmin; 4.3, 4.5: slack lift degree Dmin; 4.4: upper-integral s-length 1,
 % theta-lengths 2, 1, 1 (multiplier, upper, lower integral), Dmin)
-st = lpisettings('stripped');                                               % MMP, 11/21/2026
-if index==4 || index==4.1                                                   % MMP, 11/21/2026
-    st.lpi.pos.len_inc{1} = 1;                                              % MMP, 11/21/2026
-    st.lpi.pos.len_com{1} = 1;                                              % MMP, 11/21/2026
-elseif index==4.2                                                           % MMP, 11/21/2026
-    st.lpi.pos.len_inc{1} = 0;                                              % MMP, 11/21/2026
-    st.lpi.pos.len_com{1} = 0;                                              % MMP, 11/21/2026
-    st.lpi.pos.len_sos{1} = [1;2;2];                                        % MMP, 11/21/2026
-    st.lpi.ineq.dD = 0;                                                     % MMP, 11/21/2026
-elseif index==4.3 || index==4.5                                             % MMP, 11/21/2026
-    st.lpi.ineq.dD = 0;                                                     % MMP, 11/21/2026
-elseif index==4.4                                                           % MMP, 11/21/2026
-    st.lpi.pos.len_com{1} = 1;                                              % MMP, 11/21/2026
-    st.lpi.pos.len_sos{1} = [2;1;1];                                        % MMP, 11/21/2026
-    st.lpi.ineq.dD = 0;                                                     % MMP, 11/21/2026
-end                                                                         % MMP, 11/21/2026
+st = lpisettings('stripped');                                               % MMP, 12/11/2026
+if index==4 || index==4.1                                                   % MMP, 12/11/2026
+    st.lpi.pos.len_inc{1} = 1;                                              % MMP, 12/11/2026
+    st.lpi.pos.len_com{1} = 1;                                              % MMP, 12/11/2026
+elseif index==4.2                                                           % MMP, 12/11/2026
+    st.lpi.pos.len_inc{1} = 0;                                              % MMP, 12/11/2026
+    st.lpi.pos.len_com{1} = 0;                                              % MMP, 12/11/2026
+    st.lpi.pos.len_sos{1} = [1;2;2];                                        % MMP, 12/11/2026
+    st.lpi.ineq.dD = 0;                                                     % MMP, 12/11/2026
+elseif index==4.3 || index==4.5                                             % MMP, 12/11/2026
+    st.lpi.ineq.dD = 0;                                                     % MMP, 12/11/2026
+elseif index==4.4                                                           % MMP, 12/11/2026
+    st.lpi.pos.len_com{1} = 1;                                              % MMP, 12/11/2026
+    st.lpi.pos.len_sos{1} = [2;1;1];                                        % MMP, 12/11/2026
+    st.lpi.ineq.dD = 0;                                                     % MMP, 12/11/2026
+end                                                                         % MMP, 12/11/2026
  
 if GUI
     %%% Associated GUI save file

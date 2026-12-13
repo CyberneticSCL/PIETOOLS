@@ -1,4 +1,4 @@
-function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_ReactionDiffusion_DNDN_EdgeObserve(GUI,params) % MMP, 11/21/2026
+function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_ReactionDiffusion_DNDN_EdgeObserve(GUI,params) % MMP, 12/11/2026
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
 % INPUT
@@ -10,7 +10,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_ReactionDiffusion_DNDN_EdgeObserve(GUI,
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based 
 %               format.
-% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/11/2026
 %
 % %---------------------------------------------------------------------% %
 % % Reaction-diffusion input-output-PDE with 
@@ -58,14 +58,11 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_ReactionDiffusion_DNDN_EdgeObserve(GUI,
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding DJ - 08/02/2024
-% MMP, 11/21/2026: Changes since PIETOOLS 2025: second output st, the
-%   recommended settings of the H-infinity optimal estimator synthesis;
-%   help revised, its outputs y1, y2 corrected to the integrals the code
-%   takes; license added.
-% MMP, 12/02/2026: help reduced to the interface and the model with its
-%   reference (public release); notes on tests and development removed.
-% MMP, 12/02/2026: estimated memory requirement of the stated settings.
-% function [PDE_t] = PIETOOLS_PDE_Ex_2D_ReactionDiffusion_DNDN_EdgeObserve(GUI,params) % MMP, 11/21/2026 (was)
+% MMP, 12/11/2026: Changes since PIETOOLS 2025: second output st, the
+%   recommended settings of the H-infinity optimal estimator synthesis,
+%   with an estimate of the memory they need; help revised, its outputs
+%   y1, y2 corrected to the integrals the code takes; license added.
+% function [PDE_t] = PIETOOLS_PDE_Ex_2D_ReactionDiffusion_DNDN_EdgeObserve(GUI,params) % MMP, 12/11/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -148,9 +145,9 @@ PDE_t = [diff(x,'t')==r*x+nu*(diff(x,s1,2)+diff(x,s2,2))+Cw*w1;
 %                                        PDE_t.BC{4}.term{1}.D = [1,0];
 
 
-% Example-specific settings: the heavy tier                                 % MMP, 11/21/2026
-% Estimated memory requirement: about 4 GB.                                 % MMP, 12/02/2026
-st = lpisettings('heavy');                                                  % MMP, 11/21/2026
+% Example-specific settings: the heavy tier                                 % MMP, 12/11/2026
+% Estimated memory requirement: about 4 GB.                                 % MMP, 12/11/2026
+st = lpisettings('heavy');                                                  % MMP, 12/11/2026
 
 % No GUI representation of this system
 if GUI~=0

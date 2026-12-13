@@ -10,7 +10,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_3D_Reaction_Diffusion_Disturbance(GUI,para
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based
 %               format.
-% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
+% - st:         recommended settings (lpisettings structure).
 %
 % %---------------------------------------------------------------------% %
 % % 3D reaction-diffusion equation with disturbance:
@@ -22,7 +22,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_3D_Reaction_Diffusion_Disturbance(GUI,para
 % %             x_{s3}(s3=0) = 0;   x(s3=1) = 0;
 % %
 % % Parameters C, lam can be set.
-% % Stable for lam < 3*pi^2*C/2; gamma = 0.0541 for C = 1, lam = 1.         % MMP, 12/02/2026
+% % Stable for lam < 3*pi^2*C/2; gamma = 0.0541 for C = 1, lam = 1.
 % %---------------------------------------------------------------------% %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -49,9 +49,6 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_3D_Reaction_Diffusion_Disturbance(GUI,para
 % authorship, and a brief description of modifications
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding MMP - 11/30/2026
-% MMP, 12/02/2026: help reduced to the interface and the model with its
-%   reference (public release); notes on tests and development removed.
-% MMP, 12/02/2026: estimated memory requirement of the stated settings.
 
 % Initialize variables
 pvar s1 s2 s3
@@ -87,7 +84,7 @@ PDE_t = [diff(x,'t')==C*(diff(x,s1,2)+diff(x,s2,2)+diff(x,s3,2)) + lam*x + w;
 
 
 % Example-specific settings: the light tier
-% Estimated memory requirement: about 7 GB.                                 % MMP, 12/02/2026
+% Estimated memory requirement: about 7 GB.
 st = lpisettings('light');
 
 % No GUI representation of this system

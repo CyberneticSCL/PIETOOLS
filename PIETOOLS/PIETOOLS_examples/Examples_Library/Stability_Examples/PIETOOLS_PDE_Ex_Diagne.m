@@ -1,4 +1,4 @@
-function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Diagne(GUI,params)              % DB, MMP, 11/21/2026
+function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Diagne(GUI,params)              % DB, MMP, DJ, 12/11/2026
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
 % INPUT
@@ -12,7 +12,7 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Diagne(GUI,params)              % DB
 %               format.
 % - PDE_b:      PDE structure defining the example system in the batch
 %               format.
-% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
+% - st:         recommended settings (lpisettings structure).               % DB, MMP, DJ, 12/11/2026
 %
 % %---------------------------------------------------------------------% %
 % % Diagne 2012 example (see reference below): 
@@ -50,17 +50,16 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Diagne(GUI,params)              % DB
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding DJ - 08/18/2022
-% DB, MMP, 11/21/2026: Changes since PIETOOLS 2025: the BCs read
+% DB, MMP, DJ, 12/11/2026: Changes since PIETOOLS 2025: the BCs read
 %   [x1(1); x2(0); x3(0)] = K [x1(0); x2(1); x3(1)], the incoming traces
 %   in terms of the outgoing ones, in both formats (were [x1(0); x2(1);
 %   x3(1)] = K [x1(1); x2(0); x3(0)]); Lm uses g in place of the constant
-%   10; default gains k1 = -0.5, k2 = -4.5 (were 1, 2); new output st, the
-%   recommended settings of the stability test; stability_form = 'P' set
-%   in the base workspace; help and comments revised.
-% function [PDE_t,PDE_b] = PIETOOLS_PDE_Ex_Diagne(GUI,params)               % DB, MMP, 11/21/2026 (was)
-% DJ, 11/21/2026: Overrides in params apply to Hs, Vs, Bs, g and Cf;
-% MMP, 12/02/2026: help reduced to the interface and the model with its
-%   reference (public release); notes on tests and development removed.
+%   10; overrides in params of Hs, Vs, Bs, g and Cf apply before the
+%   quantities derived from them; default gains k1 = -0.5, k2 = -4.5 (were
+%   1, 2); new output st, the recommended settings of the stability test;
+%   stability_form = 'P' set in the base workspace; help and comments
+%   revised.
+% function [PDE_t,PDE_b] = PIETOOLS_PDE_Ex_Diagne(GUI,params)               % DB, MMP, DJ, 12/11/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -71,7 +70,7 @@ pvar s
 
 %%% Executive Function:
 evalin('base','stability = 1;')
-evalin('base','stability_form = ''P'';');  % form of the stability test     % DB, MMP, 11/21/2026
+evalin('base','stability_form = ''P'';');  % form of the stability test     % DB, MMP, DJ, 12/11/2026
 %evalin('base','stability_dual = 1;')
 
 % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % %
@@ -79,7 +78,7 @@ evalin('base','stability_form = ''P'';');  % form of the stability test     % DB
 Hs = 1;       Vs = 1;     Bs = 0.1;
 g = 10;       Cf = 1;
 % Overrides in params, before the quantities derived from the defaults
-npars = length(params);                                                     % DJ, 11/21/2026
+npars = length(params);                                                     % DB, MMP, DJ, 12/11/2026
 if npars~=0
     %%% Specify potential parameters
     for j=1:npars
@@ -202,14 +201,14 @@ if GUI
     end
 end
 
-% Example-specific settings                                                 % DB, MMP, 11/21/2026
+% Example-specific settings                                                 % DB, MMP, DJ, 12/11/2026
 % (stripped tier; 1-D storage without the upper-integral basis operator,
 % s-length 0, and theta-lengths 1 (multiplier), 1 (lower integral); slack
 % lift degree at its minimum Dmin)
-st = lpisettings('stripped');                                               % DB, MMP, 11/21/2026
-st.lpi.pos.len_com{1} = 0;                                                  % DB, MMP, 11/21/2026
-st.lpi.pos.len_sos{1} = [1;2;1];                                            % DB, MMP, 11/21/2026
-st.lpi.ineq.dD = 0;                                                         % DB, MMP, 11/21/2026
+st = lpisettings('stripped');                                               % DB, MMP, DJ, 12/11/2026
+st.lpi.pos.len_com{1} = 0;                                                  % DB, MMP, DJ, 12/11/2026
+st.lpi.pos.len_sos{1} = [1;2;1];                                            % DB, MMP, DJ, 12/11/2026
+st.lpi.ineq.dD = 0;                                                         % DB, MMP, DJ, 12/11/2026
 
 end
 % @article{diagne2012lyapunov,

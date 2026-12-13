@@ -1,4 +1,4 @@
-function [PDE_t,st] = PIETOOLS_PDE_Ex_Unstable_ReactionDiffusion(GUI,params) % MMP, 11/21/2026
+function [PDE_t,st] = PIETOOLS_PDE_Ex_Unstable_ReactionDiffusion(GUI,params) % MMP, 12/11/2026
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
 % INPUT
@@ -10,7 +10,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Unstable_ReactionDiffusion(GUI,params) % M
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based 
 %               format.
-% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/11/2026
 %
 % %---------------------------------------------------------------------% %
 %  PDE :        x_{t} = 3x+(s^2+0.2)x_{ss} -(s^2)/2w(t)
@@ -47,15 +47,13 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Unstable_ReactionDiffusion(GUI,params) % M
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding DB - 01/06/2025
-% MMP, 11/21/2026: Changes since PIETOOLS 2025: second output st, the
+% MMP, 12/11/2026: Changes since PIETOOLS 2025: second output st, the
 %   recommended settings of the H2 optimal estimator synthesis; a nonzero
 %   GUI raises an error, since no GUI file exists for this example (the
 %   2025 code loaded the GUI file of the Euler-Bernoulli beam example);
 %   help revised (OUTPUT lists no PDE_b, which is not returned; no
 %   parameter can be set), license added.
-% MMP, 12/02/2026: help reduced to the interface and the model with its
-%   reference (public release); notes on tests and development removed.
-% function       [PDE_t] = PIETOOLS_PDE_Ex_Unstable_ReactionDiffusion(GUI,params) % MMP, 11/21/2026 (was)
+% function       [PDE_t] = PIETOOLS_PDE_Ex_Unstable_ReactionDiffusion(GUI,params) % MMP, 12/11/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -77,24 +75,24 @@ PDE_t = [diff(x,t)==3*x+(s^2+0.2)*diff(x,s,2)-0.5*s^2*w; subs(x,s,0)==0; subs(di
          z==int(x,s,[0,1]); y==subs(x,s,1)+w];
 if GUI
     %%% Associated GUI save file
-%     app = PIETOOLS_PDE_GUI;                                               % MMP, 11/21/2026 (was)
-%     load(fullfile(root,'PIETOOLS_PDE_Ex_Euler_Bernoulli_Beam_Eq_GUI.mat')); % MMP, 11/21/2026 (was)
-%     logval = app.loadData(data);                                          % MMP, 11/21/2026 (was)
-%     if logval                                                             % MMP, 11/21/2026 (was)
-%         disp("Failed to load data object. Incorrect structure");          % MMP, 11/21/2026 (was)
-%     end                                                                   % MMP, 11/21/2026 (was)
-    error("No GUI file associated with this example");                      % MMP, 11/21/2026
+%     app = PIETOOLS_PDE_GUI;                                               % MMP, 12/11/2026 (was)
+%     load(fullfile(root,'PIETOOLS_PDE_Ex_Euler_Bernoulli_Beam_Eq_GUI.mat')); % MMP, 12/11/2026 (was)
+%     logval = app.loadData(data);                                          % MMP, 12/11/2026 (was)
+%     if logval                                                             % MMP, 12/11/2026 (was)
+%         disp("Failed to load data object. Incorrect structure");          % MMP, 12/11/2026 (was)
+%     end                                                                   % MMP, 12/11/2026 (was)
+    error("No GUI file associated with this example");                      % MMP, 12/11/2026
 end
 
-% Example-specific settings                                                 % MMP, 11/21/2026
+% Example-specific settings                                                 % MMP, 12/11/2026
 % (heavy tier; 1-D storage with upper-integral s-length 1 and theta-lengths
 % 3, 2, 1 (multiplier, upper, lower integral); free operators of degree 2;
-% no slack weight raise of the synthesis LPI)                               % MMP, 11/21/2026
-st = lpisettings('heavy');                                                  % MMP, 11/21/2026
-st.lpi.pos.len_com{1} = 1;                                                  % MMP, 11/21/2026
-st.lpi.pos.len_sos{1} = [3;2;1];                                            % MMP, 11/21/2026
-st.lpi.var.deg{1} = [2 2 2];                                                % MMP, 11/21/2026
-st.sop.dw_P = 0;                                                            % MMP, 11/21/2026
+% no slack weight raise of the synthesis LPI)                               % MMP, 12/11/2026
+st = lpisettings('heavy');                                                  % MMP, 12/11/2026
+st.lpi.pos.len_com{1} = 1;                                                  % MMP, 12/11/2026
+st.lpi.pos.len_sos{1} = [3;2;1];                                            % MMP, 12/11/2026
+st.lpi.var.deg{1} = [2 2 2];                                                % MMP, 12/11/2026
+st.sop.dw_P = 0;                                                            % MMP, 12/11/2026
 
 end
 % @article{peet2019discussion,

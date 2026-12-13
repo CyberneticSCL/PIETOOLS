@@ -10,7 +10,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_3D_Damped_Wave_Eq(GUI,params)
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based
 %               format.
-% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
+% - st:         recommended settings (lpisettings structure).
 %
 % %---------------------------------------------------------------------% %
 % % 3D damped wave equation, first-order form:
@@ -21,7 +21,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_3D_Damped_Wave_Eq(GUI,params)
 % %             j = 1, 2, 3   (dirichlet = 1: x1 = x2 = 0 on every face).
 % %
 % % Parameters c (wave speed), a (damping) and dirichlet can be set.
-% % Exponentially stable if and only if a > 0.                              % MMP, 12/02/2026
+% % Exponentially stable if and only if a > 0.
 % %---------------------------------------------------------------------% %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -48,18 +48,14 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_3D_Damped_Wave_Eq(GUI,params)
 % authorship, and a brief description of modifications
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding MMP - 11/30/2026
-% MMP, 12/02/2026: help reduced to the interface and the model with its
-%   reference (public release); notes on tests and development removed.
-% MMP, 12/02/2026: estimated memory requirement of the stated settings, in
-%                place of the note on a compute node and a workstation.
 
 % Initialize variables
 pvar s1 s2 s3
 
 %%% Executive Function:
 evalin('base','stability = 1;');
-evalin('base','stability_form = ''Q'';');   % form of the stability test    % MMP, 12/02/2026
-evalin('base','Hinf_gain = 0;');                                            % MMP, 12/02/2026
+evalin('base','stability_form = ''Q'';');   % form of the stability test
+evalin('base','Hinf_gain = 0;');
 
 % Default parameters, overridden by the assignment strings in params
 c = 1;  a = 1;  dirichlet = 0;   % dirichlet = 1: x1 = x2 = 0 on every face
@@ -83,6 +79,8 @@ z = pde_var('out',1);
 PDE_t = [diff(x1,'t')==x2;
          diff(x2,'t')==c^2*(diff(x1,s1,2)+diff(x1,s2,2)+diff(x1,s3,2)) - 2*a*x2 + w;
          z==int(x1,[s1;s2;s3],dom)];
+% BCs: x = 0 on every face (dirichlet = 1), else x = 0 at s_j = 0 and
+% x_{s_j} = 0 at s_j = 1
 x = [x1;x2];
 if dirichlet
     PDE_t = [PDE_t;
@@ -98,9 +96,10 @@ end
 
 
 % Example-specific settings: the light tier with the face terms of the
-% slack one weight degree below the plain term and the lift at its least    % MMP, 12/02/2026
-% degree.                                                                   % MMP, 12/02/2026
-% Estimated memory requirement: about 14 GB.                                % MMP, 12/02/2026
+% slack in three variables, factors s_j and (1 - s_j), one weight
+% degree below the plain term ('faces1'), and the slack lift at its least
+% degree in three variables (dD = 0; 1 in one and two variables).
+% Estimated memory requirement: about 14 GB.
 st = lpisettings('light');
 st.lpi.ineq.psatz{3} = 'faces1';
 st.lpi.ineq.dD = [1 1 0];

@@ -1,4 +1,4 @@
-function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_NS_Antonelli(GUI,params)           % MMP, 11/21/2026
+function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_NS_Antonelli(GUI,params)           % MMP, 12/11/2026
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
 % INPUT
@@ -10,7 +10,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_NS_Antonelli(GUI,params)           % MM
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based 
 %               format.
-% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/11/2026
 %
 % %---------------------------------------------------------------------% %
 % % Isentropic compressible Navier-Stokes, linearized around pE=1, and
@@ -51,14 +51,11 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_NS_Antonelli(GUI,params)           % MM
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding DJ - 08/20/2022
-% MMP, 11/21/2026: Changes since PIETOOLS 2025: second output st, the
-%   recommended settings of the stability test; stability_form = 'Q' set in
-%   the base workspace; help revised (OUTPUT lists no PDE_b, which is not
-%   returned), license added.
-% MMP, 12/02/2026: help reduced to the interface and the model with its
-%   reference (public release); notes on tests and development removed.
-% MMP, 12/02/2026: estimated memory requirement of the stated settings.
-% function [PDE_t] = PIETOOLS_PDE_Ex_2D_NS_Antonelli(GUI,params)            % MMP, 11/21/2026 (was)
+% MMP, 12/11/2026: Changes since PIETOOLS 2025: second output st, the
+%   recommended settings of the stability test, with an estimate of the
+%   memory they need; stability_form = 'Q' set in the base workspace; help
+%   revised (OUTPUT lists no PDE_b, which is not returned), license added.
+% function [PDE_t] = PIETOOLS_PDE_Ex_2D_NS_Antonelli(GUI,params)            % MMP, 12/11/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -69,7 +66,7 @@ pvar s1 s2
 
 %%% Executive Function:
 evalin('base','stability = 1;');
-evalin('base','stability_form = ''Q'';');  % form of the stability test     % MMP, 11/21/2026
+evalin('base','stability_form = ''Q'';');  % form of the stability test     % MMP, 12/11/2026
 %evalin('base','stability_dual = 1;');
 
 % Default parameters, overridden by the assignment strings in params
@@ -173,9 +170,9 @@ PDE_t = [diff(x1,'t')==-s2*diff(x1,s1)-x2-(1/M^2)*diff(x3,s1)+nu*(diff(x1,s1,2)+
 % PDE_t.BC{9}.term{1}.loc = [0,s2];      PDE_t.BC{10}.term{1}.loc = [s1,0];
 
 
-% Example-specific settings: the light tier                                 % MMP, 11/21/2026
-% Estimated memory requirement: about 9 GB.                                 % MMP, 12/02/2026
-st = lpisettings('light');                                                  % MMP, 11/21/2026
+% Example-specific settings: the light tier                                 % MMP, 12/11/2026
+% Estimated memory requirement: about 9 GB.                                 % MMP, 12/11/2026
+st = lpisettings('light');                                                  % MMP, 12/11/2026
 
 % No GUI representation of this system
 if GUI~=0

@@ -42,7 +42,7 @@
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding SS - 11/16/2022
-% DB, MMP, 11/22/2026: Changes since PIETOOLS 2025: the script clears the
+% DB, MMP, 12/11/2026: Changes since PIETOOLS 2025: the script clears the
 %   workspace except a cell params of assignment strings, whose entries
 %   are evaluated after the default parameters; Lm takes g in place of the
 %   constant 10 (equal at the default g); default gains k1 = -0.5,
@@ -52,8 +52,8 @@
 %   comments revised.
 
 % Clear the workspace
-%clc; clear; clear stateNameGenerator                                       % DB, MMP, 11/22/2026 (was)
-clc; clearvars -except params; clear stateNameGenerator                     % DB, MMP, 11/22/2026
+%clc; clear; clear stateNameGenerator                                       % DB, MMP, 12/11/2026 (was)
+clc; clearvars -except params; clear stateNameGenerator                     % DB, MMP, 12/11/2026
 pvar s t; % define independent variables
 % Define dependent variables and system variable
 x = pde_var(3,s,[0,1]); % x = [x_+; x_-];
@@ -69,8 +69,8 @@ x = pde_var(3,s,[0,1]); % x = [x_+; x_-];
  end
  % Characteristic speeds Lm (sorted), source matrix Mm, and the boundary
  % feedback K of the gains k1, k2
-%  Lm = diag(sort(eig([Vs,Hs,0;10,Vs,10;0,1*Vs^2,0])));                     % DB, MMP, 11/22/2026 (was)
- Lm = diag(sort(eig([Vs,Hs,0;g,Vs,g;0,1*Vs^2,0])));     % g, as in a21-a13  % DB, MMP, 11/22/2026
+%  Lm = diag(sort(eig([Vs,Hs,0;10,Vs,10;0,1*Vs^2,0])));                     % DB, MMP, 12/11/2026 (was)
+ Lm = diag(sort(eig([Vs,Hs,0;g,Vs,g;0,1*Vs^2,0])));     % g, as in a21-a13  % DB, MMP, 12/11/2026
  lm1 = Lm(1,1);    lm2 = Lm(2,2);      lm3 = Lm(3,3);
  al1 = Cf*(3*Vs - 2*lm1) * Vs/Hs * lm1/((lm1-lm2)*(lm1-lm3));
  al2 = Cf*(3*Vs - 2*lm2) * Vs/Hs * lm2/((lm2-lm3)*(lm2-lm1));

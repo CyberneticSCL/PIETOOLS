@@ -10,11 +10,11 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Wave_Heat_Transmission_1D_Batty(GUI,params
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based
 %               format.
-% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
+% - st:         recommended settings (lpisettings structure).
 %
 % %---------------------------------------------------------------------% %
 % % Wave-heat transmission in 1D (Batty, Paunonen, Seifert 2016, Dirichlet
-% % variant of Sec. 5; Zhang, Zuazua 2004):                                 % MMP, 12/02/2026
+% % variant of Sec. 5; Zhang, Zuazua 2004):
 % % PDE         u_{tt} = u_{xx}  on x in [-1,0];   w_{t} = w_{xx}  on x in [0,1]
 % % With BCs    u(t,-1) = 0;   w(t,1) = 0;
 % %             u_{t}(t,0) = w(t,0);   u_{x}(t,0) = w_{x}(t,0).
@@ -25,7 +25,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Wave_Heat_Transmission_1D_Batty(GUI,params
 % % With BCs    v(t,s1=1) = 0;   e(t,s1=0) = -w_{s1}(t,0);
 % %             w(t,s1=1) = 0;   w(t,s1=0) = v(t,s1=0).
 % %
-% % Stable, not exponentially stable: the energy decays as o(t^{-4}).       % MMP, 12/02/2026
+% % Stable, not exponentially stable: the energy decays as o(t^{-4}).
 % %---------------------------------------------------------------------% %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -54,8 +54,6 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Wave_Heat_Transmission_1D_Batty(GUI,params
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding MMP - 11/17/2026
-% MMP, 12/02/2026: help reduced to the interface and the model with its
-%   reference (public release); notes on tests and development removed.
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -112,7 +110,8 @@ end
 %   volume={16},
 %   pages={649--664},
 %   year={2016},
-%   note={arXiv:1505.04951; DOI 10.1007/s00028-015-0316-y unverified}
+%   doi={10.1007/s00028-015-0316-0},
+%   note={arXiv:1505.04951}
 % }
 % @article{zhang2004polynomial,
 %   title={Polynomial decay and control of a 1-d hyperbolic-parabolic coupled system},

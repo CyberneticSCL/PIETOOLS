@@ -1,4 +1,4 @@
-function [PDE_t,st] = PIETOOLS_PDE_Ex_Euler_Bernoulli_Beam_with_Control(GUI,params) % MMP, 11/21/2026
+function [PDE_t,st] = PIETOOLS_PDE_Ex_Euler_Bernoulli_Beam_with_Control(GUI,params) % MMP, 12/11/2026
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
 % INPUT
@@ -10,7 +10,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Euler_Bernoulli_Beam_with_Control(GUI,para
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based 
 %               format.
-% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/11/2026
 %
 % %---------------------------------------------------------------------% %
 % % Euler-Bernoulli Beam Equation with in-domain control
@@ -49,13 +49,11 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Euler_Bernoulli_Beam_with_Control(GUI,para
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding DJ - 01/13/2025
-% MMP, 11/21/2026: Changes since PIETOOLS 2025: second output st, the
+% MMP, 12/11/2026: Changes since PIETOOLS 2025: second output st, the
 %   recommended settings of the H-infinity optimal controller synthesis;
 %   help revised (regulated output z corrected to the one the code sets),
 %   license added.
-% MMP, 12/02/2026: help reduced to the interface and the model with its
-%   reference (public release); notes on tests and development removed.
-% function PDE_t = PIETOOLS_PDE_Ex_Euler_Bernoulli_Beam_with_Control(GUI,params) % MMP, 11/21/2026 (was)
+% function PDE_t = PIETOOLS_PDE_Ex_Euler_Bernoulli_Beam_with_Control(GUI,params) % MMP, 12/11/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -96,19 +94,19 @@ if GUI
     disp('No GUI representation available for this system.')
 end
 
-% Example-specific settings                                                 % MMP, 11/21/2026
+% Example-specific settings                                                 % MMP, 12/11/2026
 % (veryheavy tier; 1-D storage with s-lengths 2 (lower integral), 3 (upper
 % integral) and theta-lengths 4, 4, 3 (multiplier, upper, lower integral);
 % slack lift degree at its minimum Dmin; free operators of degree 1 in the
 % multiplier and 6, 2 in the integral kernels (output, integration
 % variable); no slack weight raise of the synthesis LPI)
-st = lpisettings('veryheavy');                                              % MMP, 11/21/2026
-st.lpi.pos.len_inc{1} = 2;                                                  % MMP, 11/21/2026
-st.lpi.pos.len_com{1} = 3;                                                  % MMP, 11/21/2026
-st.lpi.pos.len_sos{1} = [4;4;3];                                            % MMP, 11/21/2026
-st.lpi.ineq.dD = 0;                                                         % MMP, 11/21/2026
-st.lpi.var.deg{1} = [1 2 6];                                                % MMP, 11/21/2026
-st.sop.dw_P = 0;                                                            % MMP, 11/21/2026
+st = lpisettings('veryheavy');                                              % MMP, 12/11/2026
+st.lpi.pos.len_inc{1} = 2;                                                  % MMP, 12/11/2026
+st.lpi.pos.len_com{1} = 3;                                                  % MMP, 12/11/2026
+st.lpi.pos.len_sos{1} = [4;4;3];                                            % MMP, 12/11/2026
+st.lpi.ineq.dD = 0;                                                         % MMP, 12/11/2026
+st.lpi.var.deg{1} = [1 2 6];                                                % MMP, 12/11/2026
+st.sop.dw_P = 0;                                                            % MMP, 12/11/2026
 
 end
 % @article{shivakumar2022h_,

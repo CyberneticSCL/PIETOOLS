@@ -1,4 +1,4 @@
-function [PDE_t,st] = PIETOOLS_PDE_Ex_Transport_Eq_with_Disturbance2(GUI,params) % MMP, 11/21/2026
+function [PDE_t,st] = PIETOOLS_PDE_Ex_Transport_Eq_with_Disturbance2(GUI,params) % MMP, 12/11/2026
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
 % INPUT
@@ -10,7 +10,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Transport_Eq_with_Disturbance2(GUI,params)
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system using the pde_var
 %               structure.
-% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/11/2026
 %
 % %---------------------------------------------------------------------% %
 %  PDE :        x_{t} = x_{s} + (s-s^2)w(t)
@@ -44,17 +44,11 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Transport_Eq_with_Disturbance2(GUI,params)
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding DB - 01/06/2025
-% MMP, 11/21/2026: Changes since PIETOOLS 2025: second output st, the
-%   recommended settings of the H2 norm test; H2_norm_form = 'o' set in the
-%   base workspace; the unused pvar s1 s2 removed (the PDE is in s); help
-%   revised, license added.
-% function [PDE_t] = PIETOOLS_PDE_Ex_Transport_Eq_with_Disturbance2(GUI,params) % MMP, 11/21/2026 (was)
-% MMP, 11/22/2026: H2 norm test in the coercive form 'oco' (dual 'cco'): in
-%   the form 'c' the dual test certified the bound at no setting tried
-%   under an acceptance that also bounds the residual of the solve. st: the
-%   smallest storage found that certifies both tests.
-% MMP, 12/02/2026: help reduced to the interface and the model with its
-%   reference (public release); notes on tests and development removed.
+% MMP, 12/11/2026: Changes since PIETOOLS 2025: second output st, the
+%   recommended settings of the H2 norm test and its dual; H2_norm_form =
+%   'oco' (dual 'cco') set in the base workspace; the unused pvar s1 s2
+%   removed (the PDE is in s); help revised, license added.
+% function [PDE_t] = PIETOOLS_PDE_Ex_Transport_Eq_with_Disturbance2(GUI,params) % MMP, 12/11/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -62,13 +56,12 @@ root = fileparts(loc);
  clear stateNameGenerator
 % Initialize variables
 pde_struct PDE_t;
-%pvar s1 s2                                                                 % MMP, 11/21/2026 (was)
+%pvar s1 s2                                                                 % MMP, 12/11/2026 (was)
 
 %%% Executive Function:
 evalin('base','H2_norm = 1;');
 evalin('base','H2_norm_dual = 1;');
-% evalin('base','H2_norm_form = ''o'';');  % form of the H2 norm test       % MMP, 11/22/2026 (was)
-evalin('base','H2_norm_form = ''oco'';');  % coercive, dual 'cco'           % MMP, 11/22/2026
+evalin('base','H2_norm_form = ''oco'';');  % coercive, dual 'cco'           % MMP, 12/11/2026
 
 npars = length(params);
 if npars~=0
@@ -91,15 +84,15 @@ pde = [diff(x,t,1)==diff(x,s,1)+(s-s^2)*w;    % dynamics
 PDE_t=initialize(pde);
 
 
-% Example-specific settings: the veryheavy tier                             % MMP, 11/21/2026
-% (no multiplier basis operator; s-lengths 3 (lower integral) and           % MMP, 11/22/2026
-% 2 (upper integral), theta-lengths 2; slack lift degree at its             % MMP, 11/22/2026
-% minimum Dmin)                                                             % MMP, 11/22/2026
-st = lpisettings('veryheavy');                                              % MMP, 11/21/2026
-st.lpi.pos.len_inc{1} = 3;                                                  % MMP, 11/22/2026
-st.lpi.pos.len_com{1} = 2;                                                  % MMP, 11/22/2026
-st.lpi.pos.len_sos{1} = [0;2;2];                                            % MMP, 11/22/2026
-st.lpi.ineq.dD = 0;                                                         % MMP, 11/22/2026
+% Example-specific settings: the veryheavy tier                             % MMP, 12/11/2026
+% (no multiplier basis operator; s-lengths 3 (lower integral) and           % MMP, 12/11/2026
+% 2 (upper integral), theta-lengths 2; slack lift degree at its             % MMP, 12/11/2026
+% minimum Dmin)                                                             % MMP, 12/11/2026
+st = lpisettings('veryheavy');                                              % MMP, 12/11/2026
+st.lpi.pos.len_inc{1} = 3;                                                  % MMP, 12/11/2026
+st.lpi.pos.len_com{1} = 2;                                                  % MMP, 12/11/2026
+st.lpi.pos.len_sos{1} = [0;2;2];                                            % MMP, 12/11/2026
+st.lpi.ineq.dD = 0;                                                         % MMP, 12/11/2026
 
 % No GUI representation of this system
 if GUI~=0

@@ -10,7 +10,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Heat_Delayed_Robin_Boundary_Nicaise(GUI,pa
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based
 %               format.
-% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
+% - st:         recommended settings (lpisettings structure).
 %
 % %---------------------------------------------------------------------% %
 % % Heat equation with a delayed Robin boundary term (Nicaise, Valein,
@@ -26,7 +26,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Heat_Delayed_Robin_Boundary_Nicaise(GUI,pa
 % %             y(t,s2=0) = u(t,s1=pi);
 % %
 % % Parameters mu0, mu1 and tau can be set; default mu0 = 1, mu1 = 0.5,
-% % tau = 1.                                                                % MMP, 12/02/2026
+% % tau = 1.
 % %---------------------------------------------------------------------% %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -55,9 +55,6 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Heat_Delayed_Robin_Boundary_Nicaise(GUI,pa
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding MMP - 11/17/2026
-% MMP, 12/02/2026: help reduced to the interface and the model with its
-%   reference (public release); notes on tests and development removed.
-% MMP, 12/02/2026: estimated memory requirement of the stated settings.
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -97,7 +94,7 @@ PDE_t = [diff(u,'t')==diff(u,s1,2);
 % at its minimum Dmin, the 2-D slack with the plain term only (psatz
 % 'none'), the slack integral bases capped at theta+s <= Dmax-1, and Q of
 % degree 2 in the multiplier and 1 in the integral kernels
-% Estimated memory requirement: about 1 GB.                                 % MMP, 12/02/2026
+% Estimated memory requirement: about 1 GB.
 st = lpisettings('stripped');
 st.lpi.ineq.dD = 0;
 st.lpi.ineq.psatz{2} = 'none';

@@ -1,4 +1,4 @@
-function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Reaction_Diffusion_Ahmadi_2(GUI,params) % DB, MMP, 11/21/2026
+function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Reaction_Diffusion_Ahmadi_2(GUI,params) % DB, MMP, 12/11/2026
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
 % INPUT
@@ -12,7 +12,7 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Reaction_Diffusion_Ahmadi_2(GUI,para
 %               format.
 % - PDE_b:      PDE structure defining the example system in the batch
 %               format.
-% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
+% - st:         recommended settings (lpisettings structure).               % DB, MMP, 12/11/2026
 %
 % %---------------------------------------------------------------------% %
 % % Adapted Example B (Diffusion-Reaction equation) from Ahmadi:
@@ -50,13 +50,11 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Reaction_Diffusion_Ahmadi_2(GUI,para
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding DJ - 08/20/2022
-% DB, MMP, 11/21/2026: Changes since PIETOOLS 2025: new output st, the
+% DB, MMP, 12/11/2026: Changes since PIETOOLS 2025: new output st, the
 %   recommended settings of the stability test; stability_form = 'P' set
 %   in the base workspace; default R written as 30 (was 21+9, the same
 %   value); help and comments revised.
-% MMP, 12/02/2026: help reduced to the interface and the model with its
-%   reference (public release); notes on tests and development removed.
-% function [PDE_t,PDE_b] = PIETOOLS_PDE_Ex_Reaction_Diffusion_Ahmadi_2(GUI,params) % DB, MMP, 11/21/2026 (was)
+% function [PDE_t,PDE_b] = PIETOOLS_PDE_Ex_Reaction_Diffusion_Ahmadi_2(GUI,params) % DB, MMP, 12/11/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -67,7 +65,7 @@ pvar s
 
 %%% Executive Function:
 evalin('base','stability = 1;');
-evalin('base','stability_form = ''P'';');  % form of the stability test     % DB, MMP, 11/21/2026
+evalin('base','stability_form = ''P'';');  % form of the stability test     % DB, MMP, 12/11/2026
 evalin('base','stability_dual = 0;')
 
 % Specify the parameters
@@ -125,10 +123,10 @@ if GUI
     end
 end
 
-% Example-specific settings                                                 % DB, MMP, 11/21/2026
+% Example-specific settings                                                 % DB, MMP, 12/11/2026
 % (light tier; slack lift degree at its minimum Dmin)
-st = lpisettings('light');                                                  % DB, MMP, 11/21/2026
-st.lpi.ineq.dD = 0;                                                         % DB, MMP, 11/21/2026
+st = lpisettings('light');                                                  % DB, MMP, 12/11/2026
+st.lpi.ineq.dD = 0;                                                         % DB, MMP, 12/11/2026
 
 end
 % @article{valmorbida2015stability,

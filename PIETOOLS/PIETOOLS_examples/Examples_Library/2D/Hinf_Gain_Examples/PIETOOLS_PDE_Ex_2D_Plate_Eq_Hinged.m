@@ -10,11 +10,11 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged(GUI,params)
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based
 %               format.
-% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
+% - st:         recommended settings (lpisettings structure).
 %
 % %---------------------------------------------------------------------% %
-% % Hinged Kirchhoff plate with viscous damping (Loyola 2025,               % MMP, 12/02/2026
-% % arXiv:2511.17468; Lagnese 1989, Boundary Stabilization of Thin Plates): % MMP, 12/02/2026
+% % Hinged Kirchhoff plate with viscous damping (Loyola 2025,
+% % arXiv:2511.17468; Lagnese 1989, Boundary Stabilization of Thin Plates):
 % %             x_{tt} = -(x_{s1s1s1s1} + 2*x_{s1s1s2s2} + x_{s2s2s2s2})
 % %                      - 2*a*x_{t} + b(s)*w(t),
 % %             b(s) = 16*s1*(1-s1)*s2*(1-s2),
@@ -28,7 +28,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged(GUI,params)
 % % With BCs    v = 0 and x2 = 0 at s1 = 0, s1 = 1, s2 = 0 and s2 = 1.
 % %
 % % Parameter a (the damping, > 0) can be set.
-% % Exponentially stable for a > 0; gamma = 0.2161 for a = 1.               % MMP, 12/02/2026
+% % Exponentially stable for a > 0; gamma = 0.2161 for a = 1.
 % %---------------------------------------------------------------------% %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -55,19 +55,13 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Plate_Eq_Hinged(GUI,params)
 % authorship, and a brief description of modifications
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding MMP - 12/01/2026
-% MMP, 12/02/2026: help reduced to the interface and the model with its
-%   reference (public release); notes on tests and development removed.
-% MMP, 12/02/2026: estimated memory requirement of the stated settings.
-% MMP, 12/03/2026: slack lift degree dD = 1 in place of 0, with which
-%   the gain bound certifies with the bound fixed 1 % above its minimum;
-%   the memory estimate of these settings.
 
 % Initialize variables
 pvar s1 s2
 
 %%% Executive Function:
 evalin('base','stability = 1;');
-evalin('base','stability_form = ''Q'';');   % form of the stability test    % MMP, 12/02/2026
+evalin('base','stability_form = ''Q'';');   % form of the stability test
 evalin('base','Hinf_gain = 1;');
 evalin('base','Hinf_gain_form = ''Q'';');   % the direct form of the gain test
 
@@ -99,13 +93,11 @@ PDE_t = [diff(v,'t')==diff(x2,s1,2)+diff(x2,s2,2);
 
 
 % Example-specific settings: the light tier with Q of degree 0 in the
-% multiplier and 1 in the integral kernels and the slack lift at its        % MMP, 12/02/2026
-% least degree.                                                             % MMP, 12/02/2026
-% Estimated memory requirement: about 12 GB.                                % MMP, 12/03/2026
+% multiplier and 1 in the integral kernels, and slack lift degree Dmin + 1.
+% Estimated memory requirement: about 12 GB.
 st = lpisettings('light');
 st.sop.deg_Q{2} = [0 1 1];
-% st.lpi.ineq.dD = 0;                                                       % MMP, 12/03/2026 (was)
-st.lpi.ineq.dD = 1;                                                         % MMP, 12/03/2026
+st.lpi.ineq.dD = 1;
 
 % No GUI representation of this system
 if GUI~=0

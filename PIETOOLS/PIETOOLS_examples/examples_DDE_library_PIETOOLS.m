@@ -79,25 +79,15 @@
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding MP - 10_01_2020
 % updated to DDE data structure 5_3_2021
-% MMP, 11/21/2026: Changes since PIETOOLS 2025: the active block (Example 2b
+% MMP, 12/11/2026: Changes since PIETOOLS 2025: the active block (Example 2b
 %   of [13], H2 norm) sets st, its recommended settings; the other blocks
 %   carry, commented, their st and the form of their test (stability_form,
 %   Hinf_gain_form); the wind tunnel block sets z = [x1; x2; .1u] through
 %   DDE.C1, C1i, D11, D12 (the fields C0, C{1}, D1, D2 it set are not read,
 %   so z was 0) and its delay as the discrete delay Ai{1} of [5] (was
-%   Adi{1}); help and license added.
-% MMP, 11/22/2026: H-infinity gain Example 1 (unsourced): st with the
-%   lower-integral s-length 1 and the slack lift degree at its tier value,
-%   the smallest setting found that certifies both gain bounds under an
-%   acceptance that also bounds the residual of the solve.
-% MMP, 11/24/2026: random example generator: its kernels are polynomials in
-%   s1, the variable of the DDE converters since 12/07/2024 (s, which it
-%   used, was never declared: an error at the first kernel); rng(seed)
-%   before the size draws, which preceded it, so the sizes depended on the
-%   generator state at entry; nK = randi(maxn) (was randi(maxn+1)-1), since
-%   a DDE without delay is an error in the converters, and ny = randi(maxn)
-%   likewise, since the estimator the block calls (Hinf_estimator = 1)
-%   errors without a sensed output.
+%   Adi{1}); the random example draws its kernels in s1, its sizes after
+%   rng(seed), and at least one delay and one sensed output; help and
+%   license added.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -110,9 +100,9 @@
 % DDE.tau(1)=2.0;%    h=1/DDE.tau(1);
 % % st: the light tier, with slack lift degree at its minimum; stability
 % %   form 'P' (storage <T x, P T x>)
-% st = lpisettings('light');                                            % MMP, 11/21/2026
-% st.lpi.ineq.dD = 0;                                                       % MMP, 11/21/2026
-% stability_form = 'P';                                                     % MMP, 11/21/2026
+% st = lpisettings('light');                                                % MMP, 12/11/2026
+% st.lpi.ineq.dD = 0;                                                       % MMP, 12/11/2026
+% stability_form = 'P';                                                     % MMP, 12/11/2026
 % the analytical range is [0.2, 2.04]
 % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % %%% Distributed delay from [1], page 270
@@ -125,11 +115,11 @@
 % % st: the stripped tier, with upper-integral s-length 1; theta-lengths
 % %   [2;1;2] (multiplier; upper; lower integral); slack lift degree at its
 % %   minimum; stability form 'P' (storage <T x, P T x>)
-% st = lpisettings('stripped');                                         % MMP, 11/21/2026
-% st.lpi.pos.len_com{1} = 1;                                                % MMP, 11/21/2026
-% st.lpi.pos.len_sos{1} = [2;1;2];                                          % MMP, 11/21/2026
-% st.lpi.ineq.dD = 0;                                                       % MMP, 11/21/2026
-% stability_form = 'P';                                                     % MMP, 11/21/2026
+% st = lpisettings('stripped');                                             % MMP, 12/11/2026
+% st.lpi.pos.len_com{1} = 1;                                                % MMP, 12/11/2026
+% st.lpi.pos.len_sos{1} = [2;1;2];                                          % MMP, 12/11/2026
+% st.lpi.ineq.dD = 0;                                                       % MMP, 12/11/2026
+% stability_form = 'P';                                                     % MMP, 12/11/2026
 % % [1] says the stable range is tauNmax<2
 % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -141,9 +131,9 @@
 % DDE.tau(1)=1.5;
 % % st: the stripped tier, with slack lift degree at its minimum; stability
 % %   form 'P' (storage <T x, P T x>)
-% st = lpisettings('stripped');                                         % MMP, 11/21/2026
-% st.lpi.ineq.dD = 0;                                                       % MMP, 11/21/2026
-% stability_form = 'P';                                                     % MMP, 11/21/2026
+% st = lpisettings('stripped');                                             % MMP, 12/11/2026
+% st.lpi.ineq.dD = 0;                                                       % MMP, 12/11/2026
+% stability_form = 'P';                                                     % MMP, 12/11/2026
 % % %%%% answer - taumin=.100174
 % % %%%% answer - taumax=1.71785
 % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -157,10 +147,10 @@
 % % st: the stripped tier, with theta-lengths [2;2;1] (multiplier; upper;
 % %   lower integral); slack lift degree at its minimum; stability form 'P'
 % %   (storage <T x, P T x>)
-% st = lpisettings('stripped');                                         % MMP, 11/21/2026
-% st.lpi.pos.len_sos{1} = [2;2;1];                                          % MMP, 11/21/2026
-% st.lpi.ineq.dD = 0;                                                       % MMP, 11/21/2026
-% stability_form = 'P';                                                     % MMP, 11/21/2026
+% st = lpisettings('stripped');                                             % MMP, 12/11/2026
+% st.lpi.pos.len_sos{1} = [2;2;1];                                          % MMP, 12/11/2026
+% st.lpi.ineq.dD = 0;                                                       % MMP, 12/11/2026
+% stability_form = 'P';                                                     % MMP, 12/11/2026
 % % %%%% [1] says stable range is tau < 6.17258
 % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % % % Example A from [2]
@@ -174,10 +164,10 @@
 % % st: the stripped tier, with theta-lengths [2;2;1] (multiplier; upper;
 % %   lower integral); slack lift degree at its minimum; stability form 'P'
 % %   (storage <T x, P T x>)
-% st = lpisettings('stripped');                                         % MMP, 11/21/2026
-% st.lpi.pos.len_sos{1} = [2;2;1];                                          % MMP, 11/21/2026
-% st.lpi.ineq.dD = 0;                                                       % MMP, 11/21/2026
-% stability_form = 'P';                                                     % MMP, 11/21/2026
+% st = lpisettings('stripped');                                             % MMP, 12/11/2026
+% st.lpi.pos.len_sos{1} = [2;2;1];                                          % MMP, 12/11/2026
+% st.lpi.ineq.dD = 0;                                                       % MMP, 12/11/2026
+% stability_form = 'P';                                                     % MMP, 12/11/2026
 % % %%%% answer - taumax=1.5707
 % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % % % Example C from [2] and from [3]
@@ -191,12 +181,12 @@
 % %   s-length 1; theta-lengths [2;1;1] (multiplier; upper; lower integral);
 % %   slack lift degree at its minimum; stability form 'P' (storage
 % %   <T x, P T x>)
-% st = lpisettings('stripped');                                         % MMP, 11/21/2026
-% st.lpi.pos.len_inc{1} = 1;                                                % MMP, 11/21/2026
-% st.lpi.pos.len_com{1} = 1;                                                % MMP, 11/21/2026
-% st.lpi.pos.len_sos{1} = [2;1;1];                                          % MMP, 11/21/2026
-% st.lpi.ineq.dD = 0;                                                       % MMP, 11/21/2026
-% stability_form = 'P';                                                     % MMP, 11/21/2026
+% st = lpisettings('stripped');                                             % MMP, 12/11/2026
+% st.lpi.pos.len_inc{1} = 1;                                                % MMP, 12/11/2026
+% st.lpi.pos.len_com{1} = 1;                                                % MMP, 12/11/2026
+% st.lpi.pos.len_sos{1} = [2;1;1];                                          % MMP, 12/11/2026
+% st.lpi.ineq.dD = 0;                                                       % MMP, 12/11/2026
+% stability_form = 'P';                                                     % MMP, 12/11/2026
 % % %%%% answer - bmax=3
 % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % % % % Example D from [2]
@@ -210,10 +200,10 @@
  % % st: the stripped tier, with theta-lengths [2;2;1] (multiplier; upper;
  % %   lower integral); slack lift degree at its minimum; stability form 'P'
  % %   (storage <T x, P T x>)
- % st = lpisettings('stripped');                                        % MMP, 11/21/2026
- % st.lpi.pos.len_sos{1} = [2;2;1];                                         % MMP, 11/21/2026
- % st.lpi.ineq.dD = 0;                                                      % MMP, 11/21/2026
- % stability_form = 'P';                                                    % MMP, 11/21/2026
+ % st = lpisettings('stripped');                                            % MMP, 12/11/2026
+ % st.lpi.pos.len_sos{1} = [2;2;1];                                         % MMP, 12/11/2026
+ % st.lpi.ineq.dD = 0;                                                      % MMP, 12/11/2026
+ % stability_form = 'P';                                                    % MMP, 12/11/2026
 % % % %%%% answer - tauNmax=1.3722
 % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % % % % % Example E from [2], taken from [9]
@@ -229,13 +219,13 @@
  % %   [2;3;4] (multiplier; upper; lower integral); slack lift degree at its
  % %   minimum; stability slack weight raise 0 in 1-D; stability form 'P'
  % %   (storage <T x, P T x>)
- % st = lpisettings('veryheavy');                                       % MMP, 11/21/2026
- % st.lpi.pos.len_com{1} = 2;                                               % MMP, 11/21/2026
- % st.lpi.pos.len_sos{1} = [2;3;4];                                         % MMP, 11/21/2026
- % st.lpi.ineq.dD = 0;                                                      % MMP, 11/21/2026
- % st.sop.dw_feas = [0 2 2];                                                % MMP, 11/21/2026
- % stability_form = 'P';                                                    % MMP, 11/21/2026
- % stability_form='Q';     % overrides 'P' above                            % MMP, 11/21/2026
+ % st = lpisettings('veryheavy');                                           % MMP, 12/11/2026
+ % st.lpi.pos.len_com{1} = 2;                                               % MMP, 12/11/2026
+ % st.lpi.pos.len_sos{1} = [2;3;4];                                         % MMP, 12/11/2026
+ % st.lpi.ineq.dD = 0;                                                      % MMP, 12/11/2026
+ % st.sop.dw_feas = [0 2 2];                                                % MMP, 12/11/2026
+ % stability_form = 'P';                                                    % MMP, 12/11/2026
+ % stability_form='Q';     % overrides 'P' above                            % MMP, 12/11/2026
 % % % %%%% answer - tauNmax\in [3.9,3.95]
 %
 
@@ -254,15 +244,14 @@
 %  DDE.C1=[1];
 %  DDE.D11=[1];
 %  DDE.tau(1)=1.5;
-% % st: the light tier, with lower- and upper-integral s-lengths 1;         % MMP, 11/22/2026
-% %   theta-lengths [2;1;2] (multiplier; upper; lower integral);            % MMP, 11/22/2026
-% %   gain form 'P' (storage <T x, R T x>)                                  % MMP, 11/22/2026
-% st = lpisettings('light');                                            % MMP, 11/21/2026
-% st.lpi.pos.len_inc{1} = 1;                                                % MMP, 11/22/2026
-% st.lpi.pos.len_com{1} = 1;                                                % MMP, 11/21/2026
-% st.lpi.pos.len_sos{1} = [2;1;2];                                          % MMP, 11/21/2026
-% % st.lpi.ineq.dD = 0;                                                     % MMP, 11/22/2026 (was)
-% Hinf_gain_form = 'P';                                                     % MMP, 11/21/2026
+% % st: the light tier, with lower- and upper-integral s-lengths 1;         % MMP, 12/11/2026
+% %   theta-lengths [2;1;2] (multiplier; upper; lower integral);            % MMP, 12/11/2026
+% %   gain form 'P' (storage <T x, R T x>)                                  % MMP, 12/11/2026
+% st = lpisettings('light');                                                % MMP, 12/11/2026
+% st.lpi.pos.len_inc{1} = 1;                                                % MMP, 12/11/2026
+% st.lpi.pos.len_com{1} = 1;                                                % MMP, 12/11/2026
+% st.lpi.pos.len_sos{1} = [2;1;2];                                          % MMP, 12/11/2026
+% Hinf_gain_form = 'P';                                                     % MMP, 12/11/2026
 % %%%% answer - 2 @ tau=.5
 % %%%% answer - 25.907 @ tau=1.5
 % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -277,9 +266,9 @@
 %     DDE.tau(1) = .846;
 % % st: the stripped tier, with slack lift degree at its minimum; gain form
 % %   'P' (storage <T x, R T x>)
-% st = lpisettings('stripped');                                         % MMP, 11/21/2026
-% st.lpi.ineq.dD = 0;                                                       % MMP, 11/21/2026
-% Hinf_gain_form = 'P';                                                     % MMP, 11/21/2026
+% st = lpisettings('stripped');                                             % MMP, 12/11/2026
+% st.lpi.ineq.dD = 0;                                                       % MMP, 12/11/2026
+% Hinf_gain_form = 'P';                                                     % MMP, 12/11/2026
 % % %%%% answer - .2364 (tau=.846)
 % %
 % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -295,12 +284,12 @@
    % %   s-length 3; theta-lengths [2;2;1] (multiplier; upper; lower
    % %   integral); slack weight raise 0 (dw_P); gain form 'P' (storage
    % %   <T x, R T x>)
-   % st = lpisettings('stripped');                                      % MMP, 11/21/2026
-   % st.lpi.pos.len_inc{1} = 1;                                             % MMP, 11/21/2026
-   % st.lpi.pos.len_com{1} = 3;                                             % MMP, 11/21/2026
-   % st.lpi.pos.len_sos{1} = [2;2;1];                                       % MMP, 11/21/2026
-   % st.sop.dw_P = 0;                                                       % MMP, 11/21/2026
-   % Hinf_gain_form = 'P';                                                  % MMP, 11/21/2026
+   % st = lpisettings('stripped');                                          % MMP, 12/11/2026
+   % st.lpi.pos.len_inc{1} = 1;                                             % MMP, 12/11/2026
+   % st.lpi.pos.len_com{1} = 3;                                             % MMP, 12/11/2026
+   % st.lpi.pos.len_sos{1} = [2;2;1];                                       % MMP, 12/11/2026
+   % st.sop.dw_P = 0;                                                       % MMP, 12/11/2026
+   % Hinf_gain_form = 'P';                                                  % MMP, 12/11/2026
 % % %%%% answer - 2.87 (tau=.846)
 % %
 % % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -316,9 +305,9 @@
 %  DDE.tau(1)=tauN/2;DDE.tau(2)=tauN;
 % % st: the stripped tier, with slack lift degree at its minimum; gain form
 % %   'P' (storage <T x, R T x>)
-% st = lpisettings('stripped');                                         % MMP, 11/21/2026
-% st.lpi.ineq.dD = 0;                                                       % MMP, 11/21/2026
-% Hinf_gain_form = 'P';                                                     % MMP, 11/21/2026
+% st = lpisettings('stripped');                                             % MMP, 12/11/2026
+% st.lpi.ineq.dD = 0;                                                       % MMP, 12/11/2026
+% Hinf_gain_form = 'P';                                                     % MMP, 12/11/2026
 % % % %%%% answer - gamma=4.9784
 
 
@@ -340,12 +329,12 @@
 % %   s-length 3; theta-lengths [2;3;4] (multiplier; upper; lower integral);
 % %   slack lift degree at its minimum; free operators of multiplier
 % %   degree 0, integral degree 6
-% st = lpisettings('veryheavy');                                        % MMP, 11/21/2026
-% st.lpi.pos.len_inc{1} = 2;                                                % MMP, 11/21/2026
-% st.lpi.pos.len_com{1} = 3;                                                % MMP, 11/21/2026
-% st.lpi.pos.len_sos{1} = [2;3;4];                                          % MMP, 11/21/2026
-% st.lpi.ineq.dD = 0;                                                       % MMP, 11/21/2026
-% st.lpi.var.deg{1} = [0 6 6];                                              % MMP, 11/21/2026
+% st = lpisettings('veryheavy');                                            % MMP, 12/11/2026
+% st.lpi.pos.len_inc{1} = 2;                                                % MMP, 12/11/2026
+% st.lpi.pos.len_com{1} = 3;                                                % MMP, 12/11/2026
+% st.lpi.pos.len_sos{1} = [2;3;4];                                          % MMP, 12/11/2026
+% st.lpi.ineq.dD = 0;                                                       % MMP, 12/11/2026
+% st.lpi.var.deg{1} = [0 6 6];                                              % MMP, 12/11/2026
 % %
 % % % % %%%% answer - .1000 (tau=.99)
 % % % % %%%% answer - 1.339 (tau=2)
@@ -364,11 +353,11 @@
 % % st: the stripped tier, with lower-integral s-length 1; upper-integral
 % %   s-length 1; free operators of multiplier degree 0, integral degree 2;
 % %   slack weight raise 0 (dw_P)
-% st = lpisettings('stripped');                                         % MMP, 11/21/2026
-% st.lpi.pos.len_inc{1} = 1;                                                % MMP, 11/21/2026
-% st.lpi.pos.len_com{1} = 1;                                                % MMP, 11/21/2026
-% st.lpi.var.deg{1} = [0 2 2];                                              % MMP, 11/21/2026
-% st.sop.dw_P = 0;                                                          % MMP, 11/21/2026
+% st = lpisettings('stripped');                                             % MMP, 12/11/2026
+% st.lpi.pos.len_inc{1} = 1;                                                % MMP, 12/11/2026
+% st.lpi.pos.len_com{1} = 1;                                                % MMP, 12/11/2026
+% st.lpi.var.deg{1} = [0 2 2];                                              % MMP, 12/11/2026
+% st.sop.dw_P = 0;                                                          % MMP, 12/11/2026
 % %%% answer - .3953
 
 % % % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -383,10 +372,10 @@
 %    DDE.tau(1) = 1;DDE.tau(2)=2;
 % % st: the stripped tier, with upper-integral s-length 0; free operators of
 % %   multiplier degree 0, integral degree 2; slack weight raise 0 (dw_P)
-% st = lpisettings('stripped');                                         % MMP, 11/21/2026
-% st.lpi.pos.len_com{1} = 0;                                                % MMP, 11/21/2026
-% st.lpi.var.deg{1} = [0 2 2];                                              % MMP, 11/21/2026
-% st.sop.dw_P = 0;                                                          % MMP, 11/21/2026
+% st = lpisettings('stripped');                                             % MMP, 12/11/2026
+% st.lpi.pos.len_com{1} = 0;                                                % MMP, 12/11/2026
+% st.lpi.var.deg{1} = [0 2 2];                                              % MMP, 12/11/2026
+% st.sop.dw_P = 0;                                                          % MMP, 12/11/2026
 % %%% answer - .6104
 % % % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % % % Scalability Example from [4]
@@ -413,11 +402,11 @@
 % % st: the stripped tier, with upper-integral s-length 1; theta-lengths
 % %   [2;1;2] (multiplier; upper; lower integral); slack lift degree at its
 % %   minimum; free operators of multiplier degree 0, integral degree 2
-% st = lpisettings('stripped');                                         % MMP, 11/21/2026
-% st.lpi.pos.len_com{1} = 1;                                                % MMP, 11/21/2026
-% st.lpi.pos.len_sos{1} = [2;1;2];                                          % MMP, 11/21/2026
-% st.lpi.ineq.dD = 0;                                                       % MMP, 11/21/2026
-% st.lpi.var.deg{1} = [0 2 2];                                              % MMP, 11/21/2026
+% st = lpisettings('stripped');                                             % MMP, 12/11/2026
+% st.lpi.pos.len_com{1} = 1;                                                % MMP, 12/11/2026
+% st.lpi.pos.len_sos{1} = [2;1;2];                                          % MMP, 12/11/2026
+% st.lpi.ineq.dD = 0;                                                       % MMP, 12/11/2026
+% st.lpi.var.deg{1} = [0 2 2];                                              % MMP, 12/11/2026
 % Answer [3,3] - .9630
 % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % % % % % %%% Spring-Mass Network delay problem
@@ -451,9 +440,9 @@
 % Hinf_control=1;
 % % st: the stripped tier, with slack lift degree at its minimum; stability
 % %   form 'P' (storage <T x, P T x>)
-% st = lpisettings('stripped');                                         % MMP, 11/21/2026
-% st.lpi.ineq.dD = 0;                                                       % MMP, 11/21/2026
-% stability_form = 'P';                                                     % MMP, 11/21/2026
+% st = lpisettings('stripped');                                             % MMP, 12/11/2026
+% st.lpi.ineq.dD = 0;                                                       % MMP, 12/11/2026
+% stability_form = 'P';                                                     % MMP, 12/11/2026
 % % stable at h=.08, unstable at h=1
 % % for n=3: full size: d=24, reduced size: d=5 
 % % for n=5: full size: d=60, reduced size: d=9
@@ -497,11 +486,11 @@
 % % st: the veryheavy tier, with upper-integral s-length 2; theta-lengths
 % %   [2;3;4] (multiplier; upper; lower integral); free operators of
 % %   multiplier degree 2, integral degree 6; slack weight raise 1 (dw_P)
-% st = lpisettings('veryheavy');                                        % MMP, 11/21/2026
-% st.lpi.pos.len_com{1} = 2;                                                % MMP, 11/21/2026
-% st.lpi.pos.len_sos{1} = [2;3;4];                                          % MMP, 11/21/2026
-% st.lpi.var.deg{1} = [2 6 6];                                              % MMP, 11/21/2026
-% st.sop.dw_P = 1;                                                          % MMP, 11/21/2026
+% st = lpisettings('veryheavy');                                            % MMP, 12/11/2026
+% st.lpi.pos.len_com{1} = 2;                                                % MMP, 12/11/2026
+% st.lpi.pos.len_sos{1} = [2;3;4];                                          % MMP, 12/11/2026
+% st.lpi.var.deg{1} = [2 6 6];                                              % MMP, 12/11/2026
+% st.sop.dw_P = 1;                                                          % MMP, 12/11/2026
 % % % %gam_guess; % min in [.32 .38]
 % % % n=3 -> .4092
 % % % n=10 -> .5964
@@ -515,34 +504,34 @@
 % Hinf_control=1
 % aM=1/1.964; kM=-.0117;zM=.8;wM=6;
 % DDE.A0=[-aM 0 0; 0 0 1; 0 -wM^2 -2*zM*wM];
-% %  DDE.Adi{1}=[0 kM*aM 0; 0 0 0; 0 0 0];                                  % MMP, 11/21/2026 (was)
-%  DDE.Ai{1}=[0 kM*aM 0; 0 0 0; 0 0 0];                                     % MMP, 11/21/2026
-% % [5] has the discrete delay x2(t-tau): kappa m' + m = k theta(t-tau0),   % MMP, 11/21/2026
-% % eq. (6.7) of Mazanti, Boussaada, Niculescu, arXiv 2002.06128: hence     % MMP, 11/21/2026
-% % Ai{1}, a discrete delay, not Adi{1}, a distributed delay.               % MMP, 11/21/2026
-% % Regulated output z = [x1; x2; .1u] (DDE.C1, C1i, D11, D12). Neither     % MMP, 11/21/2026
-% % [5] nor arXiv 1806.08071 ([4]) defines z for this model; the choice     % MMP, 11/21/2026
-% % follows the examples of [4], z = [x; .1u].                              % MMP, 11/21/2026
-% %  DDE.C0=[1 0 0; 0 1 0;0 0 0]; DDE.C{1}=[0 0 0;0 0 0;0 0 0];             % MMP, 11/21/2026 (was)
-%  DDE.C1=[1 0 0; 0 1 0;0 0 0]; DDE.C1i{1}=[0 0 0;0 0 0;0 0 0];             % MMP, 11/21/2026
+% %  DDE.Adi{1}=[0 kM*aM 0; 0 0 0; 0 0 0];                                  % MMP, 12/11/2026 (was)
+%  DDE.Ai{1}=[0 kM*aM 0; 0 0 0; 0 0 0];                                     % MMP, 12/11/2026
+% % [5] has the discrete delay x2(t-tau): kappa m' + m = k theta(t-tau0),   % MMP, 12/11/2026
+% % eq. (6.7) of Mazanti, Boussaada, Niculescu, arXiv 2002.06128: hence     % MMP, 12/11/2026
+% % Ai{1}, a discrete delay, not Adi{1}, a distributed delay.               % MMP, 12/11/2026
+% % Regulated output z = [x1; x2; .1u] (DDE.C1, C1i, D11, D12). Neither     % MMP, 12/11/2026
+% % [5] nor arXiv 1806.08071 ([4]) defines z for this model; the choice     % MMP, 12/11/2026
+% % follows the examples of [4], z = [x; .1u].                              % MMP, 12/11/2026
+% %  DDE.C0=[1 0 0; 0 1 0;0 0 0]; DDE.C{1}=[0 0 0;0 0 0;0 0 0];             % MMP, 12/11/2026 (was)
+%  DDE.C1=[1 0 0; 0 1 0;0 0 0]; DDE.C1i{1}=[0 0 0;0 0 0;0 0 0];             % MMP, 12/11/2026
 %  DDE.B2=[0;0;wM^2]; %B in paper
 %  DDE.B1=[1 0;0 0;0 10]; % D in paper
 %  DDE.tau(1)=.33;
-% %  DDE.D1=[0 0;0 0;0 0];                                                  % MMP, 11/21/2026 (was)
-%  DDE.D11=[0 0;0 0;0 0];                                                   % MMP, 11/21/2026
-% %  DDE.D2=[0;0;.1];                                                       % MMP, 11/21/2026 (was)
-%  DDE.D12=[0;0;.1];                                                        % MMP, 11/21/2026
+% %  DDE.D1=[0 0;0 0;0 0];                                                  % MMP, 12/11/2026 (was)
+%  DDE.D11=[0 0;0 0;0 0];                                                   % MMP, 12/11/2026
+% %  DDE.D2=[0;0;.1];                                                       % MMP, 12/11/2026 (was)
+%  DDE.D12=[0;0;.1];                                                        % MMP, 12/11/2026
 % % st: the stripped tier, with lower-integral s-length 0; upper-integral
 % %   s-length 0; theta-lengths [1;2;2] (multiplier; upper; lower integral);
 % %   slack lift degree at its minimum; free operators of multiplier
 % %   degree 0, integral degree 2; slack weight raise 0 (dw_P)
-% st = lpisettings('stripped');                                         % MMP, 11/21/2026
-% st.lpi.pos.len_inc{1} = 0;                                                % MMP, 11/21/2026
-% st.lpi.pos.len_com{1} = 0;                                                % MMP, 11/21/2026
-% st.lpi.pos.len_sos{1} = [1;2;2];                                          % MMP, 11/21/2026
-% st.lpi.ineq.dD = 0;                                                       % MMP, 11/21/2026
-% st.lpi.var.deg{1} = [0 2 2];                                              % MMP, 11/21/2026
-% st.sop.dw_P = 0;                                                          % MMP, 11/21/2026
+% st = lpisettings('stripped');                                             % MMP, 12/11/2026
+% st.lpi.pos.len_inc{1} = 0;                                                % MMP, 12/11/2026
+% st.lpi.pos.len_com{1} = 0;                                                % MMP, 12/11/2026
+% st.lpi.pos.len_sos{1} = [1;2;2];                                          % MMP, 12/11/2026
+% st.lpi.ineq.dD = 0;                                                       % MMP, 12/11/2026
+% st.lpi.var.deg{1} = [0 2 2];                                              % MMP, 12/11/2026
+% st.sop.dw_P = 0;                                                          % MMP, 12/11/2026
 % % %  % C=[0 10]
 
 
@@ -562,13 +551,13 @@
 % %   s-length 1; theta-lengths [2;2;1] (multiplier; upper; lower integral);
 % %   slack lift degree at its minimum; free operators of multiplier
 % %   degree 0, integral degree 2; slack weight raise 0 (dw_P)
-% st = lpisettings('stripped');                                         % MMP, 11/21/2026
-% st.lpi.pos.len_inc{1} = 1;                                                % MMP, 11/21/2026
-% st.lpi.pos.len_com{1} = 1;                                                % MMP, 11/21/2026
-% st.lpi.pos.len_sos{1} = [2;2;1];                                          % MMP, 11/21/2026
-% st.lpi.ineq.dD = 0;                                                       % MMP, 11/21/2026
-% st.lpi.var.deg{1} = [0 2 2];                                              % MMP, 11/21/2026
-% st.sop.dw_P = 0;                                                          % MMP, 11/21/2026
+% st = lpisettings('stripped');                                             % MMP, 12/11/2026
+% st.lpi.pos.len_inc{1} = 1;                                                % MMP, 12/11/2026
+% st.lpi.pos.len_com{1} = 1;                                                % MMP, 12/11/2026
+% st.lpi.pos.len_sos{1} = [2;2;1];                                          % MMP, 12/11/2026
+% st.lpi.ineq.dD = 0;                                                       % MMP, 12/11/2026
+% st.lpi.var.deg{1} = [0 2 2];                                              % MMP, 12/11/2026
+% st.sop.dw_P = 0;                                                          % MMP, 12/11/2026
 % % % %%%% answer - .2357
 
 % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -585,11 +574,11 @@
    % %   [2;1;2] (multiplier; upper; lower integral); slack lift degree at
    % %   its minimum; free operators of multiplier degree 0, integral
    % %   degree 2
-   % st = lpisettings('stripped');                                      % MMP, 11/21/2026
-   % st.lpi.pos.len_com{1} = 1;                                             % MMP, 11/21/2026
-   % st.lpi.pos.len_sos{1} = [2;1;2];                                       % MMP, 11/21/2026
-   % st.lpi.ineq.dD = 0;                                                    % MMP, 11/21/2026
-   % st.lpi.var.deg{1} = [0 2 2];                                           % MMP, 11/21/2026
+   % st = lpisettings('stripped');                                          % MMP, 12/11/2026
+   % st.lpi.pos.len_com{1} = 1;                                             % MMP, 12/11/2026
+   % st.lpi.pos.len_sos{1} = [2;1;2];                                       % MMP, 12/11/2026
+   % st.lpi.ineq.dD = 0;                                                    % MMP, 12/11/2026
+   % st.lpi.var.deg{1} = [0 2 2];                                           % MMP, 12/11/2026
 % %%%% answer - 2.327
 
 % % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -607,12 +596,12 @@
 % %   [2;1;2] (multiplier; upper; lower integral); slack lift degree at its
 % %   minimum; free operators of multiplier degree 0, integral degree 2;
 % %   slack weight raise 0 (dw_P)
-% st = lpisettings('stripped');                                         % MMP, 11/21/2026
-% st.lpi.pos.len_com{1} = 1;                                                % MMP, 11/21/2026
-% st.lpi.pos.len_sos{1} = [2;1;2];                                          % MMP, 11/21/2026
-% st.lpi.ineq.dD = 0;                                                       % MMP, 11/21/2026
-% st.lpi.var.deg{1} = [0 2 2];                                              % MMP, 11/21/2026
-% st.sop.dw_P = 0;                                                          % MMP, 11/21/2026
+% st = lpisettings('stripped');                                             % MMP, 12/11/2026
+% st.lpi.pos.len_com{1} = 1;                                                % MMP, 12/11/2026
+% st.lpi.pos.len_sos{1} = [2;1;2];                                          % MMP, 12/11/2026
+% st.lpi.ineq.dD = 0;                                                       % MMP, 12/11/2026
+% st.lpi.var.deg{1} = [0 2 2];                                              % MMP, 12/11/2026
+% st.sop.dw_P = 0;                                                          % MMP, 12/11/2026
 % %%%% answer - 1.3501
 % % % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % % % Example 1 from [10]
@@ -627,11 +616,11 @@
 % % st: the stripped tier, with upper-integral s-length 1; theta-lengths
 % %   [2;1;2] (multiplier; upper; lower integral); slack lift degree at its
 % %   minimum; free operators of multiplier degree 0, integral degree 2
-% st = lpisettings('stripped');                                         % MMP, 11/21/2026
-% st.lpi.pos.len_com{1} = 1;                                                % MMP, 11/21/2026
-% st.lpi.pos.len_sos{1} = [2;1;2];                                          % MMP, 11/21/2026
-% st.lpi.ineq.dD = 0;                                                       % MMP, 11/21/2026
-% st.lpi.var.deg{1} = [0 2 2];                                              % MMP, 11/21/2026
+% st = lpisettings('stripped');                                             % MMP, 12/11/2026
+% st.lpi.pos.len_com{1} = 1;                                                % MMP, 12/11/2026
+% st.lpi.pos.len_sos{1} = [2;1;2];                                          % MMP, 12/11/2026
+% st.lpi.ineq.dD = 0;                                                       % MMP, 12/11/2026
+% st.lpi.var.deg{1} = [0 2 2];                                              % MMP, 12/11/2026
 
 % % %%%% answer - 1.808
 % % % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -649,9 +638,9 @@
 %    DDE.tau(1)=.3; DDE.tau(2)=.5;
 % % st: the stripped tier, with slack lift degree at its minimum; free
 % %   operators of multiplier degree 1, integral degree 2
-% st = lpisettings('stripped');                                         % MMP, 11/21/2026
-% st.lpi.ineq.dD = 0;                                                       % MMP, 11/21/2026
-% st.lpi.var.deg{1} = [1 2 2];                                              % MMP, 11/21/2026
+% st = lpisettings('stripped');                                             % MMP, 12/11/2026
+% st.lpi.ineq.dD = 0;                                                       % MMP, 12/11/2026
+% st.lpi.var.deg{1} = [1 2 2];                                              % MMP, 12/11/2026
 % %
 
 
@@ -671,9 +660,9 @@
 % DDE.tau = tau;
 % % st: the stripped tier, with theta-lengths [0;2;2] (multiplier; upper;
 % %   lower integral); slack lift degree at its minimum
-% st = lpisettings('stripped');                                         % MMP, 11/21/2026
-% st.lpi.pos.len_sos{1} = [0;2;2];                                          % MMP, 11/21/2026
-% st.lpi.ineq.dD = 0;                                                       % MMP, 11/21/2026
+% st = lpisettings('stripped');                                             % MMP, 12/11/2026
+% st.lpi.pos.len_sos{1} = [0;2;2];                                          % MMP, 12/11/2026
+% st.lpi.ineq.dD = 0;                                                       % MMP, 12/11/2026
 % % %%%% answer - 3.6724
 % % % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % % % Example 2b from [13]
@@ -699,9 +688,9 @@ DDE.C1=[1 1 1];
 DDE.tau=[pi/10 1];
 % st: the stripped tier, with theta-lengths [0;2;1] (multiplier; upper;
 %   lower integral); slack lift degree at its minimum
-st = lpisettings('stripped');                                               % MMP, 11/21/2026
-st.lpi.pos.len_sos{1} = [0;2;1];                                            % MMP, 11/21/2026
-st.lpi.ineq.dD = 0;                                                         % MMP, 11/21/2026
+st = lpisettings('stripped');                                               % MMP, 12/11/2026
+st.lpi.pos.len_sos{1} = [0;2;1];                                            % MMP, 12/11/2026
+st.lpi.ineq.dD = 0;                                                         % MMP, 12/11/2026
 % % % %%%% answer - 3.8307
 
 
@@ -710,8 +699,8 @@ st.lpi.ineq.dD = 0;                                                         % MM
 % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % seed='default';%234235;
 % maxn=3; pvar_deg=1;
-% % kernels in s1, the variable of the DDE converters                       % MMP, 11/24/2026
-% s = polynomial({'s1'});                                                   % MMP, 11/24/2026
+% % kernels in s1, the variable of the DDE converters                       % MMP, 12/11/2026
+% s = polynomial({'s1'});                                                   % MMP, 12/11/2026
 % stability=0;
 % stability_dual=0;
 % Hinf_gain=0;
@@ -720,13 +709,13 @@ st.lpi.ineq.dD = 0;                                                         % MM
 % Hinf_estimator=1;
 % 
 % %%%%%%%% Begin generating case
-% % rng(seed) before the size draws, so the seed fixes the sizes too        % MMP, 11/24/2026
-% rng(seed)                                                                 % MMP, 11/24/2026
-% % nK=randi(maxn+1)-1; nx =randi(maxn+1)-1; nw=randi(maxn+1)-1; nu=randi(maxn+1)-1; nz=randi(maxn+1)-1; ny=randi(maxn+1)-1; % MMP, 11/24/2026 (was)
-% % nK, ny >= 1: the converters need a delay, the estimator an output       % MMP, 11/24/2026
-% nK=randi(maxn); nx =randi(maxn+1)-1; nw=randi(maxn+1)-1; nu=randi(maxn+1)-1; nz=randi(maxn+1)-1; ny=randi(maxn); % MMP, 11/24/2026
+% % rng(seed) before the size draws, so the seed fixes the sizes too        % MMP, 12/11/2026
+% rng(seed)                                                                 % MMP, 12/11/2026
+% % nK=randi(maxn+1)-1; nx =randi(maxn+1)-1; nw=randi(maxn+1)-1; nu=randi(maxn+1)-1; nz=randi(maxn+1)-1; ny=randi(maxn+1)-1; % MMP, 12/11/2026 (was)
+% % nK, ny >= 1: the converters need a delay, the estimator an output       % MMP, 12/11/2026
+% nK=randi(maxn); nx =randi(maxn+1)-1; nw=randi(maxn+1)-1; nu=randi(maxn+1)-1; nz=randi(maxn+1)-1; ny=randi(maxn); % MMP, 12/11/2026
 % %nK=2; nx =2; nw=1; nu=2; nz=1; ny=2;
-% % rng(seed)                                                               % MMP, 11/24/2026 (was)
+% % rng(seed)                                                               % MMP, 12/11/2026 (was)
 % DDE.tau=rand([1 nK]);
 % DDE.A0=rand([nx nx]);
 % DDE.B1=rand([nx nw]);

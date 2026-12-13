@@ -1,4 +1,4 @@
-function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Wave_Eq_Datko_Boundary_Damped_1(GUI,params) % DB, MMP, 11/21/2026
+function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Wave_Eq_Datko_Boundary_Damped_1(GUI,params) % DB, MMP, 12/11/2026
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
 % INPUT
@@ -12,7 +12,7 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Wave_Eq_Datko_Boundary_Damped_1(GUI,
 %               format.
 % - PDE_b:      PDE structure defining the example system in the batch
 %               format.
-% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
+% - st:         recommended settings (lpisettings structure).               % DB, MMP, 12/11/2026
 %
 % %---------------------------------------------------------------------% %
 % % Test 7.5c - Datko Boundary-Damped Wave equation (see reference below):
@@ -51,14 +51,12 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Wave_Eq_Datko_Boundary_Damped_1(GUI,
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding DJ - 08/20/2022
-% DB, MMP, 11/21/2026: Changes since PIETOOLS 2025: the term-based format
+% DB, MMP, 12/11/2026: Changes since PIETOOLS 2025: the term-based format
 %   does not set the field PDE_t.PDE (an assignment of an older input
 %   format, commented out); new output st, the recommended settings of the
 %   dual stability test; stability_form = 'P' set in the base workspace;
 %   help and comments revised.
-% MMP, 12/02/2026: help reduced to the interface and the model with its
-%   reference (public release); notes on tests and development removed.
-% function [PDE_t,PDE_b] = PIETOOLS_PDE_Ex_Wave_Eq_Datko_Boundary_Damped_1(GUI,params) % DB, MMP, 11/21/2026 (was)
+% function [PDE_t,PDE_b] = PIETOOLS_PDE_Ex_Wave_Eq_Datko_Boundary_Damped_1(GUI,params) % DB, MMP, 12/11/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -69,7 +67,7 @@ pvar s
 
 %%% Executive Function:
 evalin('base','stability_dual = 1;');
-evalin('base','stability_form = ''P'';');  % form of the stability test     % DB, MMP, 11/21/2026
+evalin('base','stability_form = ''P'';');  % form of the stability test     % DB, MMP, 12/11/2026
 
 % Default parameters, overridden by the assignment strings in params
 k = 1;    ad = 1;
@@ -135,14 +133,14 @@ if GUI
     end
 end
 
-% Example-specific settings                                                 % DB, MMP, 11/21/2026
+% Example-specific settings                                                 % DB, MMP, 12/11/2026
 % (stripped tier; 1-D storage without the upper-integral basis operator,
 % s-length 0, and theta-lengths 1 (multiplier), 1 (lower integral); slack
 % lift degree at its minimum Dmin)
-st = lpisettings('stripped');                                               % DB, MMP, 11/21/2026
-st.lpi.pos.len_com{1} = 0;                                                  % DB, MMP, 11/21/2026
-st.lpi.pos.len_sos{1} = [1;2;1];                                            % DB, MMP, 11/21/2026
-st.lpi.ineq.dD = 0;                                                         % DB, MMP, 11/21/2026
+st = lpisettings('stripped');                                               % DB, MMP, 12/11/2026
+st.lpi.pos.len_com{1} = 0;                                                  % DB, MMP, 12/11/2026
+st.lpi.pos.len_sos{1} = [1;2;1];                                            % DB, MMP, 12/11/2026
+st.lpi.ineq.dD = 0;                                                         % DB, MMP, 12/11/2026
 
 end
 % @article{datko1986example,

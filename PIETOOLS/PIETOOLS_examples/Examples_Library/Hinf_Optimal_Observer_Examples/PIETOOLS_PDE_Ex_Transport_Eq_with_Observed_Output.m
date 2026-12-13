@@ -1,4 +1,4 @@
-function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Transport_Eq_with_Observed_Output(GUI,params) % MMP, 11/21/2026
+function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Transport_Eq_with_Observed_Output(GUI,params) % MMP, 12/11/2026
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
 % INPUT
@@ -12,7 +12,7 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Transport_Eq_with_Observed_Output(GU
 %               format.
 % - PDE_b:      PDE structure defining the example system in the batch
 %               format.
-% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/11/2026
 %
 % %---------------------------------------------------------------------% %
 % % Example 1D transport:
@@ -50,13 +50,11 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Transport_Eq_with_Observed_Output(GU
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding DJ - 08/18/2022
-% MMP, 11/21/2026: Changes since PIETOOLS 2025: third output st, the
+% MMP, 12/11/2026: Changes since PIETOOLS 2025: third output st, the
 %   recommended settings of the H-infinity optimal estimator synthesis;
 %   help revised (disturbance term corrected to the w(t) of the code),
 %   license added.
-% MMP, 12/02/2026: help reduced to the interface and the model with its
-%   reference (public release); notes on tests and development removed.
-% function [PDE_t,PDE_b] = PIETOOLS_PDE_Ex_Transport_Eq_with_Observed_Output(GUI,params) % MMP, 11/21/2026 (was)
+% function [PDE_t,PDE_b] = PIETOOLS_PDE_Ex_Transport_Eq_with_Observed_Output(GUI,params) % MMP, 12/11/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -135,14 +133,14 @@ if GUI
     end
 end
 
-% Example-specific settings                                                 % MMP, 11/21/2026
+% Example-specific settings                                                 % MMP, 12/11/2026
 % (extreme tier; 1-D storage from the multiplier only, theta-length 1;
 % free operators of degree 0 in the multiplier and 0, 2 in the integral
 % kernels (output, integration variable); no slack weight raise of the
 % synthesis LPI)
-st = lpisettings('extreme');                                                % MMP, 11/21/2026
-st.lpi.pos.len_sos{1} = [1;0;0];                                            % MMP, 11/21/2026
-st.lpi.var.deg{1} = [0 2 0];                                                % MMP, 11/21/2026
-st.sop.dw_P = 0;                                                            % MMP, 11/21/2026
+st = lpisettings('extreme');                                                % MMP, 12/11/2026
+st.lpi.pos.len_sos{1} = [1;0;0];                                            % MMP, 12/11/2026
+st.lpi.var.deg{1} = [0 2 0];                                                % MMP, 12/11/2026
+st.sop.dw_P = 0;                                                            % MMP, 12/11/2026
 
 end

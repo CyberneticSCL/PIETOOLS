@@ -1,4 +1,4 @@
-function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Timoshenko_Beam_2(GUI,params)   % DB, MMP, 11/21/2026
+function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Timoshenko_Beam_2(GUI,params)   % DB, MMP, 12/11/2026
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
 % INPUT
@@ -12,7 +12,7 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Timoshenko_Beam_2(GUI,params)   % DB
 %               format.
 % - PDE_b:      PDE structure defining the example system in the batch
 %               format.
-% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
+% - st:         recommended settings (lpisettings structure).               % DB, MMP, 12/11/2026
 %
 % %---------------------------------------------------------------------% %
 % % Timoschenko Beam equation Example (hyperbolic/diffusive) from Peet:
@@ -27,13 +27,13 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Timoshenko_Beam_2(GUI,params)   % DB
 % % We also assume all coefficients are 1. Then, our system becomes:
 % % PDE        x1_{t} = x2_{s} - x4_{s}
 % %            x2_{t} = x1_{s}
-% %            x3_{t} = x2 - x4 + x4_{ss} - c x_3                           % DB, MMP, 11/21/2026
+% %            x3_{t} = x2 - x4 + x4_{ss} - c x_3                           % DB, MMP, 12/11/2026
 % %            x4_{t} = x3
 % % with BCs   x4(0) = 0, x4_{s}(1) = 0, x3(0) = 0, x1(0) = 0, x2(1)-x4(1) = 0
 % %
-% % At c = 0 the beam is conservative: stable, not                          % MMP, 12/02/2026
-% % exponentially stable (Peet, Automatica 2021, Sec. 11.1); stable         % DB, MMP, 11/21/2026
-% % for c > 0 (Peet et al. 2019, Sec. 8.1).                                 % DB, MMP, 11/21/2026
+% % At c = 0 the beam is conservative: stable, not                          % DB, MMP, 12/11/2026
+% % exponentially stable (Peet, Automatica 2021, Sec. 11.1); stable         % DB, MMP, 12/11/2026
+% % for c > 0 (Peet et al. 2019, Sec. 8.1).                                 % DB, MMP, 12/11/2026
 % %---------------------------------------------------------------------% %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -62,21 +62,14 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Timoshenko_Beam_2(GUI,params)   % DB
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding DJ - 08/20/2022
-% DB, MMP, 11/21/2026: Changes since PIETOOLS 2025: the bending term
+% DB, MMP, 12/11/2026: Changes since PIETOOLS 2025: the bending term
 %   x4_{ss} (E*II*phi_{ss}) enters the dynamics of x3 in both formats (the
 %   batch A2 was zero and the term-based format lacked it); new parameter
-%   c (default 0), the damping term -c*x3 in the same equation; new output
-%   st, the recommended settings of the dual stability test;
-%   stability_form = 'Q' set in the base workspace; help and comments
-%   revised.
-% MMP, 12/02/2026: help reduced to the interface and the model with its
-%   reference (public release); notes on tests and development removed.
-% function [PDE_t,PDE_b] = PIETOOLS_PDE_Ex_Timoshenko_Beam_2(GUI,params)    % DB, MMP, 11/21/2026 (was)
-% MMP, 12/03/2026: the primal stability test (stability = 1, form 'Q'),
-%   with Q of degree [0 1 1] (a constant multiplier and integral kernels
-%   of degree 1), in place of the dual test, which does not certify at
-%   these settings; st in the entry of 11/21/2026 is now the setting of
-%   the primal test.
+%   c (default 0), the damping term -c*x3 in the same equation; the primal
+%   stability test (stability = 1) in place of the dual one; new output
+%   st, its recommended settings; stability_form = 'Q' set in the base
+%   workspace; help and comments revised.
+% function [PDE_t,PDE_b] = PIETOOLS_PDE_Ex_Timoshenko_Beam_2(GUI,params)    % DB, MMP, 12/11/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -86,9 +79,9 @@ root = fileparts(loc);
 pvar s
 
 %%% Executive Function:
-% evalin('base','stability_dual= 1;');                                      % MMP, 12/03/2026 (was)
-evalin('base','stability = 1;');                                            % MMP, 12/03/2026
-evalin('base','stability_form = ''Q'';');  % form of the stability test     % DB, MMP, 11/21/2026
+% evalin('base','stability_dual= 1;');                                      % DB, MMP, 12/11/2026 (was)
+evalin('base','stability = 1;');                                            % DB, MMP, 12/11/2026
+evalin('base','stability_form = ''Q'';');  % form of the stability test     % DB, MMP, 12/11/2026
 
 
 % Specify the parameters
@@ -114,8 +107,8 @@ PDE_b.A1 = [0 1 0 -1;
     1 0 0 0;
     0 0 0 0;
     0 0 0 0];
-% PDE_b.A2 = [0;0;0;0];                                                     % DB, MMP, 11/21/2026 (was)
-PDE_b.A2 = [0;0;1;0];   % x4_{ss} in x3_t, the bending term                 % DB, MMP, 11/21/2026
+% PDE_b.A2 = [0;0;0;0];                                                     % DB, MMP, 12/11/2026 (was)
+PDE_b.A2 = [0;0;1;0];   % x4_{ss} in x3_t, the bending term                 % DB, MMP, 12/11/2026
 
 PDE_b.B = [1 0 0 0 0 0 0 0 0 0;
            0 0 1 0 0 0 0 0 0 0;
@@ -136,11 +129,11 @@ PDE_t.x{1}.term{1}.C = [1,-1];
 PDE_t.x{2}.term{1}.x = 1;
 PDE_t.x{2}.term{1}.D = 1;
 
-% PDE 3: x3_{t} = x2 - x4 + x4_{ss} - c x_3                                 % DB, MMP, 11/21/2026
+% PDE 3: x3_{t} = x2 - x4 + x4_{ss} - c x_3                                 % DB, MMP, 12/11/2026
 PDE_t.x{3}.term{1}.x = [2;4;3];
 PDE_t.x{3}.term{1}.C = [1,-1,-c];
-PDE_t.x{3}.term{2}.x = 4;                                                   % DB, MMP, 11/21/2026
-PDE_t.x{3}.term{2}.D = 2;                                                   % DB, MMP, 11/21/2026
+PDE_t.x{3}.term{2}.x = 4;                                                   % DB, MMP, 12/11/2026
+PDE_t.x{3}.term{2}.D = 2;                                                   % DB, MMP, 12/11/2026
 
 % PDE 4: x4_{t} = x3
 PDE_t.x{4}.term{1}.x = 3;
@@ -223,11 +216,11 @@ PDE_t.BC{5}.term{1}.C = [1,-1];
 %  PDE_t.BC{4}.term{2}.C = -1;
 
 
-% Example-specific settings                                                 % DB, MMP, 11/21/2026
+% Example-specific settings                                                 % DB, MMP, 12/11/2026
 % (veryheavy tier; slack lift degree at its minimum Dmin)
-st = lpisettings('veryheavy');                                              % DB, MMP, 11/21/2026
-st.lpi.ineq.dD = 0;                                                         % DB, MMP, 11/21/2026
-st.sop.deg_Q{1} = [0 1 1];  % Q: constant multiplier, kernels of degree 1   % MMP, 12/03/2026
+st = lpisettings('veryheavy');                                              % DB, MMP, 12/11/2026
+st.lpi.ineq.dD = 0;                                                         % DB, MMP, 12/11/2026
+st.sop.deg_Q{1} = [0 1 1];  % Q: constant multiplier, kernels of degree 1   % DB, MMP, 12/11/2026
 
 if GUI
     %%% Associated GUI save file

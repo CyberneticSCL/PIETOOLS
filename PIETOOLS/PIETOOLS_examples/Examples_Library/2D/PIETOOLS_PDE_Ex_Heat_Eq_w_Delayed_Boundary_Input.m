@@ -1,4 +1,4 @@
-function [PDE_t,st] = PIETOOLS_PDE_Ex_Heat_Eq_w_Delayed_Boundary_Input(GUI,params) % MMP, 11/21/2026
+function [PDE_t,st] = PIETOOLS_PDE_Ex_Heat_Eq_w_Delayed_Boundary_Input(GUI,params) % MMP, 12/11/2026
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
 % INPUT
@@ -10,7 +10,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Heat_Eq_w_Delayed_Boundary_Input(GUI,param
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based 
 %               format.
-% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/11/2026
 %
 % %---------------------------------------------------------------------% %
 % % Diffusive Equation with Delayed Boundary Input (Krstic 2009):
@@ -58,23 +58,15 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_Heat_Eq_w_Delayed_Boundary_Input(GUI,param
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding DJ - 08/20/2022
-% MMP, 11/21/2026: Changes since PIETOOLS 2025: second output st, the
-%   recommended settings of the stability test; stability_form = 'Q' set in
-%   the base workspace; help revised (OUTPUT lists no PDE_b, which is not
-%   returned; stability statement added), license added.
-% MMP, 12/02/2026: help reduced to the interface and the model with its
-%   reference (public release); notes on tests and development removed.
-% function [PDE_t] = PIETOOLS_PDE_Ex_Heat_Eq_w_Delayed_Boundary_Input(GUI,params) % MMP, 11/21/2026 (was)
-% MMP, 12/03/2026: expand_delays = true by default (the delay as the
-%   transport state x2 of the model above), with the settings of the
-%   form 'Q'; with expand_delays = false the stability test runs in the
-%   form 'P' with a reduced storage, whose result may read as unknown
-%   and can be verified a posteriori; estimated memory of both settings.
-% MMP, 12/06/2026: form 'Q' with MOSEK's relaxation of a stalled solve
-%   (MSK_DPAR_INTPNT_CO_TOL_NEAR_REL) at 1e4 in place of 1000: the
-%   executives now pose this PIE (domain [0,1]x[1,2]) on the unit box,
-%   where the stalled solve of the stability test ends beyond the default
-%   relaxation; the primal point it returns satisfies the LPI.
+% MMP, 12/11/2026: Changes since PIETOOLS 2025: second output st, the
+%   recommended settings of the stability test, with an estimate of the
+%   memory they need; expand_delays = true by default (the delay as the
+%   transport state x2), with stability_form = 'Q' and the MOSEK parameter
+%   MSK_DPAR_INTPNT_CO_TOL_NEAR_REL = 1e4 in st; with expand_delays =
+%   false, stability_form = 'P' and a reduced storage; help revised
+%   (OUTPUT lists no PDE_b, which is not returned; stability statement
+%   added), license added.
+% function [PDE_t] = PIETOOLS_PDE_Ex_Heat_Eq_w_Delayed_Boundary_Input(GUI,params) % MMP, 12/11/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -85,7 +77,7 @@ pvar s1 s2 t
 
 %%% Executive Function:
 evalin('base','stability = 1;');
-evalin('base','stability_form = ''Q'';');  % form of the stability test     % MMP, 11/21/2026
+evalin('base','stability_form = ''Q'';');  % form of the stability test     % MMP, 12/11/2026
 %evalin('base','stability_dual = 1;');
 
 % Default parameters, overridden by the assignment strings in params
@@ -102,8 +94,8 @@ end
 % % % Construct the PDE.
 % false: keep the delayed input u(t-tau); true: write the delay as the
 % transport state x2
-% expand_delays = false;                                                    % MMP, 12/03/2026 (was)
-expand_delays = true;                                                       % MMP, 12/03/2026
+% expand_delays = false;                                                    % MMP, 12/11/2026 (was)
+expand_delays = true;                                                       % MMP, 12/11/2026
 if ~expand_delays
     %%% pde_var input format with delay
     clear stateNameGenerator
@@ -170,29 +162,29 @@ else
     % PDE_t.BC{3}.term{1}.loc = 1+tau;      PDE_t.BC{3}.term{2}.C = -1;
 end
 
-% Example-specific settings: the light tier                                 % MMP, 11/21/2026
-% Estimated memory requirement: about 1 GB.                                 % MMP, 12/03/2026
-st = lpisettings('light');                                                  % MMP, 11/21/2026
-if ~expand_delays                                                           % MMP, 12/03/2026
-    % The delay kept as a delay: form 'P' with a reduced storage            % MMP, 12/03/2026
-    % (upper-integral s-length 0; theta-lengths [1;2;0] (multiplier;        % MMP, 12/03/2026
-    % upper; lower integral); at most one raise of the feasibility          % MMP, 12/03/2026
-    % passes). The test may report its result as unknown, a marginal        % MMP, 12/03/2026
-    % certificate that can be verified a posteriori: fix the storage        % MMP, 12/03/2026
-    % returned in info.aux and solve for the slack alone.                   % MMP, 12/03/2026
-    % Estimated memory requirement: about 1 GB.                             % MMP, 12/03/2026
-    evalin('base','stability_form = ''P'';');  % form of the stability test % MMP, 12/03/2026
-    st.lpi.pos.len_com{1} = 0;                                              % MMP, 12/03/2026
-    st.lpi.pos.len_sos{1} = [1;2;0];                                        % MMP, 12/03/2026
-    st.sop.max_raise_feas = [1 1 0];                                        % MMP, 12/03/2026
-end                                                                         % MMP, 12/03/2026
-% Form 'Q': MOSEK stalls on this LPI with the duality gap open and          % MMP, 12/06/2026
-% accepts a stalled solve within NEAR_REL times its tolerances (default     % MMP, 12/06/2026
-% 1000); on the unit box, where the executive poses this PIE, the stall     % MMP, 12/06/2026
-% ends beyond that, at a primal point that satisfies the LPI                % MMP, 12/06/2026
-if expand_delays                                                            % MMP, 12/06/2026
-    st.sos_opts.params.MSK_DPAR_INTPNT_CO_TOL_NEAR_REL = 1e4;               % MMP, 12/06/2026
-end                                                                         % MMP, 12/06/2026
+% Example-specific settings: the light tier                                 % MMP, 12/11/2026
+% Estimated memory requirement: about 1 GB.                                 % MMP, 12/11/2026
+st = lpisettings('light');                                                  % MMP, 12/11/2026
+if ~expand_delays                                                           % MMP, 12/11/2026
+    % The delay kept as a delay: form 'P' with a reduced storage            % MMP, 12/11/2026
+    % (upper-integral s-length 0; theta-lengths [1;2;0] (multiplier;        % MMP, 12/11/2026
+    % upper; lower integral); at most one raise of the feasibility          % MMP, 12/11/2026
+    % passes). The test may report its result as unknown, a marginal        % MMP, 12/11/2026
+    % certificate that can be verified a posteriori: fix the storage        % MMP, 12/11/2026
+    % returned in info.aux and solve for the slack alone.                   % MMP, 12/11/2026
+    % Estimated memory requirement: about 1 GB.                             % MMP, 12/11/2026
+    evalin('base','stability_form = ''P'';');  % form of the stability test % MMP, 12/11/2026
+    st.lpi.pos.len_com{1} = 0;                                              % MMP, 12/11/2026
+    st.lpi.pos.len_sos{1} = [1;2;0];                                        % MMP, 12/11/2026
+    st.sop.max_raise_feas = [1 1 0];                                        % MMP, 12/11/2026
+end                                                                         % MMP, 12/11/2026
+% Form 'Q': MOSEK stalls on this LPI with the duality gap open and          % MMP, 12/11/2026
+% accepts a stalled solve within NEAR_REL times its tolerances (default     % MMP, 12/11/2026
+% 1000); on the unit box, where the executive poses this PIE, the stall     % MMP, 12/11/2026
+% ends beyond that, at a primal point that satisfies the LPI                % MMP, 12/11/2026
+if expand_delays                                                            % MMP, 12/11/2026
+    st.sos_opts.params.MSK_DPAR_INTPNT_CO_TOL_NEAR_REL = 1e4;               % MMP, 12/11/2026
+end                                                                         % MMP, 12/11/2026
 
 % No GUI representation of this system
 if GUI~=0

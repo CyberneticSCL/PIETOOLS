@@ -1,4 +1,4 @@
-function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Parabolic_Eq_Gahlawat(GUI,params) % DB, MMP, 11/21/2026
+function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Parabolic_Eq_Gahlawat(GUI,params) % DB, MMP, DJ, 12/11/2026
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
 % INPUT
@@ -12,7 +12,7 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Parabolic_Eq_Gahlawat(GUI,params) % 
 %               format.
 % - PDE_b:      PDE structure defining the example system in the batch
 %               format.
-% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
+% - st:         recommended settings (lpisettings structure).               % DB, MMP, DJ, 12/11/2026
 %
 % %---------------------------------------------------------------------% %
 % % Diffusion Equation Problem 2 from Gahlawat 2017:
@@ -55,14 +55,12 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Parabolic_Eq_Gahlawat(GUI,params) % 
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding DJ - 08/20/2022
-% DB, MMP, 11/21/2026: Changes since PIETOOLS 2025: default lam = 4.65
-%   (was 4.6); new output st, the recommended settings of the stability
-%   tests; stability_form = 'Q' set in the base workspace; help and
-%   comments revised.
-% function [PDE_t,PDE_b] = PIETOOLS_PDE_Ex_Parabolic_Eq_Gahlawat(GUI,params) % DB, MMP, 11/21/2026 (was)
-% DJ, 11/21/2026: c computed after params, so an override of lam applies;
-% MMP, 12/02/2026: help reduced to the interface and the model with its
-%   reference (public release); notes on tests and development removed.
+% DB, MMP, DJ, 12/11/2026: Changes since PIETOOLS 2025: default lam = 4.65
+%   (was 4.6); c is computed after params, so an override of lam applies;
+%   new output st, the recommended settings of the stability tests;
+%   stability_form = 'Q' set in the base workspace; help and comments
+%   revised.
+% function [PDE_t,PDE_b] = PIETOOLS_PDE_Ex_Parabolic_Eq_Gahlawat(GUI,params) % DB, MMP, DJ, 12/11/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -74,7 +72,7 @@ pvar s
 %%% Executive Function:
 evalin('base','stability = 1;');
 evalin('base','stability_dual = 1;')
-evalin('base','stability_form = ''Q'';');  % form of the stability test     % DB, MMP, 11/21/2026
+evalin('base','stability_form = ''Q'';');  % form of the stability test     % DB, MMP, DJ, 12/11/2026
 
 % Specify the parameters
 ne = 1; lam = 4.65;
@@ -89,7 +87,7 @@ if npars~=0
     end
 end
 % c(s,lam) after params, so that an override of lam applies
-c = -0.5*s^3 + 1.3*s^2 - 1.5*s + 0.7 + lam;                                 % DJ, 11/21/2026
+c = -0.5*s^3 + 1.3*s^2 - 1.5*s + 0.7 + lam;                                 % DB, MMP, DJ, 12/11/2026
 
 
 % Construct the PDE.
@@ -137,11 +135,11 @@ if GUI
     end
 end
 
-% Example-specific settings                                                 % DB, MMP, 11/21/2026
+% Example-specific settings                                                 % DB, MMP, DJ, 12/11/2026
 % (light tier; slack integral bases capped at total degree theta+s <=
 % Dmax-1)
-st = lpisettings('light');                                                  % DB, MMP, 11/21/2026
-st.lpi.ineq.cap_inc = 'auto';                                               % DB, MMP, 11/21/2026
+st = lpisettings('light');                                                  % DB, MMP, DJ, 12/11/2026
+st.lpi.ineq.cap_inc = 'auto';                                               % DB, MMP, DJ, 12/11/2026
 
 end
 % @article{gahlawat2016convex,

@@ -1,4 +1,4 @@
-function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_ReactionDiffusion_DDDN(GUI,params) % MMP, 11/21/2026
+function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_ReactionDiffusion_DDDN(GUI,params) % MMP, 12/11/2026
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
 % INPUT
@@ -10,7 +10,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_ReactionDiffusion_DDDN(GUI,params) % MM
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based 
 %               format.
-% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/11/2026
 %
 % %---------------------------------------------------------------------% %
 % % Reaction-diffusion input-output-PDE with 
@@ -56,13 +56,11 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_ReactionDiffusion_DDDN(GUI,params) % MM
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding DJ - 08/02/2024
-% MMP, 11/21/2026: Changes since PIETOOLS 2025: second output st, the
-%   recommended settings of the H-infinity gain test; Hinf_gain_form = 'P'
-%   set in the base workspace; help revised, license added.
-% MMP, 12/02/2026: help reduced to the interface and the model with its
-%   reference (public release); notes on tests and development removed.
-% MMP, 12/02/2026: estimated memory requirement of the stated settings.
-% function [PDE_t] = PIETOOLS_PDE_Ex_2D_ReactionDiffusion_DDDN(GUI,params)  % MMP, 11/21/2026 (was)
+% MMP, 12/11/2026: Changes since PIETOOLS 2025: second output st, the
+%   recommended settings of the H-infinity gain test, with an estimate of
+%   the memory they need; Hinf_gain_form = 'P' set in the base workspace;
+%   help revised, license added.
+% function [PDE_t] = PIETOOLS_PDE_Ex_2D_ReactionDiffusion_DDDN(GUI,params)  % MMP, 12/11/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -74,7 +72,7 @@ pvar s1 s2
 
 %%% Executive Function:
 evalin('base','Hinf_gain = 1;');
-evalin('base','Hinf_gain_form = ''P'';');  % form of the gain test          % MMP, 11/21/2026
+evalin('base','Hinf_gain_form = ''P'';');  % form of the gain test          % MMP, 12/11/2026
 %evalin('base','Hinf_gain_dual = 1;');
 
 % Default parameters, overridden by the assignment strings in params
@@ -126,14 +124,14 @@ PDE_t = [diff(x,'t')==r*x+nu*(diff(x,s1,2)+diff(x,s2,2))+w;
 % PDE_t.BC{2}.term{1}.loc = [a,s2];      PDE_t.BC{4}.term{1}.loc = [b,s2];
 
 
-% Example-specific settings                                                 % MMP, 11/21/2026
+% Example-specific settings                                                 % MMP, 12/11/2026
 % (heavy tier; storage on the 2-D space with theta-lengths [2 2] for the
 % multiplier and [1 0] for the integral, so no integral in s2; slack
 % weight raise of the gain LPI 1)
-% Estimated memory requirement: about 1 GB.                                 % MMP, 12/02/2026
-st = lpisettings('heavy');                                                  % MMP, 11/21/2026
-st.lpi.pos.len_sos{2} = [2 2;1 0;0 0];                                      % MMP, 11/21/2026
-st.sop.dw_P = 1;                                                            % MMP, 11/21/2026
+% Estimated memory requirement: about 1 GB.                                 % MMP, 12/11/2026
+st = lpisettings('heavy');                                                  % MMP, 12/11/2026
+st.lpi.pos.len_sos{2} = [2 2;1 0;0 0];                                      % MMP, 12/11/2026
+st.sop.dw_P = 1;                                                            % MMP, 12/11/2026
 
 % No GUI representation of this system
 if GUI~=0

@@ -1,4 +1,4 @@
-function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Heat_Eq_with_ODE_Das(GUI,params) % MMP, 11/21/2026
+function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Heat_Eq_with_ODE_Das(GUI,params) % MMP, 12/11/2026
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% PIETOOLS PDE Examples
 % INPUT
@@ -12,17 +12,17 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Heat_Eq_with_ODE_Das(GUI,params) % M
 %               format.
 % - PDE_b:      PDE structure defining the example system in the batch
 %               format.
-% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
+% - st:         recommended settings (lpisettings structure).               % MMP, 12/11/2026
 %
 % %---------------------------------------------------------------------% %
 % % Heat Equation coupled with ODE from Das (Example 2):
-% % ODE        xo_{t} = A * xo - Bxr * x_{s}(s=a)                           % MMP, 11/21/2026
+% % ODE        xo_{t} = A * xo - Bxr * x_{s}(s=a)                           % MMP, 12/11/2026
 % % PDE        x_{t} = lam * x + x_{ss} + Bpv * xo
 % % with BCs   x(s=a) = 0
 % %            x(s=b) = 0
 % %
 % % Parameters lam, a and b (domain) can be set.
-% % Stable for lam < 9.7946 (the sign of Bxr differs from the paper).       % MMP, 12/02/2026
+% % Stable for lam < 9.7946 (the sign of Bxr differs from the paper).       % MMP, 12/11/2026
 % %---------------------------------------------------------------------% %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -51,15 +51,13 @@ function [PDE_t,PDE_b,st] = PIETOOLS_PDE_Ex_Heat_Eq_with_ODE_Das(GUI,params) % M
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding DJ - 08/20/2022
-% MMP, 11/21/2026: Changes since PIETOOLS 2025: the ODE takes the input
+% MMP, 12/11/2026: Changes since PIETOOLS 2025: the ODE takes the input
 %   -Bxr*x_{s}(a) in place of +Bxr*x_{s}(a), in both formats and in the GUI
 %   save file (the sign of the paper is taken as a typo), so that the
 %   system is stable for lam < 9.7946; new output st, the recommended
 %   settings of the stability tests; stability_form = 'Q' set in the base
 %   workspace; help and comments revised.
-% MMP, 12/02/2026: help reduced to the interface and the model with its
-%   reference (public release); notes on tests and development removed.
-% function [PDE_t,PDE_b] = PIETOOLS_PDE_Ex_Heat_Eq_with_ODE_Das(GUI,params) % MMP, 11/21/2026 (was)
+% function [PDE_t,PDE_b] = PIETOOLS_PDE_Ex_Heat_Eq_with_ODE_Das(GUI,params) % MMP, 12/11/2026 (was)
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -71,7 +69,7 @@ pvar s
 %%% Executive Function:
 evalin('base','stability = 1;');
 evalin('base','stability_dual = 1;')
-evalin('base','stability_form = ''Q'';');  % form of the stability tests    % MMP, 11/21/2026
+evalin('base','stability_form = ''Q'';');  % form of the stability tests    % MMP, 12/11/2026
 
 % Default parameters, overridden by the assignment strings in params
 lam = pi^2-1;  a = 0;  b = 1;
@@ -96,8 +94,8 @@ PDE_b.A = [-1.2142,  1.9649,  0.2232,  0.5616;
     -0.2898,  0.7381, -1.7606,  0.8294;
     -0.9417, -5.3399, -1.0704, -0.7590];
 % PDE state to ODE dynamics
-%PDE_b.E0 = [-1.5368 0;0 0.8871;1.0656 0;1.1882 0] * [zeros(PDE_b.n2) zeros(PDE_b.n2) eye(PDE_b.n2) zeros(PDE_b.n2)]; % MMP, 11/21/2026 (was)
-PDE_b.E0 = -[-1.5368 0;0 0.8871;1.0656 0;1.1882 0] * [zeros(PDE_b.n2) zeros(PDE_b.n2) eye(PDE_b.n2) zeros(PDE_b.n2)]; % MMP, 11/21/2026
+%PDE_b.E0 = [-1.5368 0;0 0.8871;1.0656 0;1.1882 0] * [zeros(PDE_b.n2) zeros(PDE_b.n2) eye(PDE_b.n2) zeros(PDE_b.n2)]; % MMP, 12/11/2026 (was)
+PDE_b.E0 = -[-1.5368 0;0 0.8871;1.0656 0;1.1882 0] * [zeros(PDE_b.n2) zeros(PDE_b.n2) eye(PDE_b.n2) zeros(PDE_b.n2)]; % MMP, 12/11/2026
 
 % PDE
 % PDE dynamics
@@ -123,12 +121,12 @@ PDE_t.x{1}.term{1}.C = [-1.2142,  1.9649,  0.2232,  0.5616;
     -0.2898,  0.7381, -1.7606,  0.8294;
     -0.9417, -5.3399, -1.0704, -0.7590];
 
-% ODE: xo_{t} = ... - Bxr * x_{s}(s=0)                                      % MMP, 11/21/2026
+% ODE: xo_{t} = ... - Bxr * x_{s}(s=0)                                      % MMP, 12/11/2026
 PDE_t.x{1}.term{2}.x = 2;
 PDE_t.x{1}.term{2}.D = 1;
 PDE_t.x{1}.term{2}.loc = 0;
-%PDE_t.x{1}.term{2}.C = [-1.5368 0;0 0.8871;1.0656 0;1.1882 0];             % MMP, 11/21/2026 (was)
-PDE_t.x{1}.term{2}.C = -[-1.5368 0;0 0.8871;1.0656 0;1.1882 0];             % MMP, 11/21/2026
+%PDE_t.x{1}.term{2}.C = [-1.5368 0;0 0.8871;1.0656 0;1.1882 0];             % MMP, 12/11/2026 (was)
+PDE_t.x{1}.term{2}.C = -[-1.5368 0;0 0.8871;1.0656 0;1.1882 0];             % MMP, 12/11/2026
 
 % PDE: x_{t} = lam * x
 PDE_t.x{2}.term{1}.x = 2;
@@ -154,16 +152,16 @@ PDE_t.BC{2}.term{1}.C = eye(2);
 % command-line format
 % PDE_c=sys();
 % xo=state('ode');x=state('pde');
-% % eq_ODEPDE=[diff(xo,t) == A*xo+Bxr*subs(diff(x,s),s,a)                   % MMP, 11/21/2026 (was)
-% eq_ODEPDE=[diff(xo,t) == A*xo-Bxr*subs(diff(x,s),s,a)                     % MMP, 11/21/2026
+% % eq_ODEPDE=[diff(xo,t) == A*xo+Bxr*subs(diff(x,s),s,a)                   % MMP, 12/11/2026 (was)
+% eq_ODEPDE=[diff(xo,t) == A*xo-Bxr*subs(diff(x,s),s,a)                     % MMP, 12/11/2026
 %                         diff(x,t) == lam*x+diff(x,s,2)+Bpv*xo];
 % eq_BCs=[subs(x,s,a)==0;subs(x,s,b)==0];
 % PDE_c=addequation(PDE_c,[eq_ODEPDE;eq_BCs]);
-% Example-specific settings                                                 % MMP, 11/21/2026
+% Example-specific settings                                                 % MMP, 12/11/2026
 % (stripped tier; Q of degree 2 in the multiplier and 1 in the integral
 % kernels)
-st = lpisettings('stripped');                                               % MMP, 11/21/2026
-st.sop.deg_Q{1} = [2 1 1];                                                  % MMP, 11/21/2026
+st = lpisettings('stripped');                                               % MMP, 12/11/2026
+st.sop.deg_Q{1} = [2 1 1];                                                  % MMP, 12/11/2026
 
 if GUI
     %%% Associated GUI save file

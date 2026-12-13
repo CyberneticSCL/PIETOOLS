@@ -10,7 +10,7 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_3D_Transport_Reaction_Eq(GUI,params)
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based
 %               format.
-% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
+% - st:         recommended settings (lpisettings structure).
 %
 % %---------------------------------------------------------------------% %
 % % 3D transport equation with reaction:
@@ -18,8 +18,8 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_3D_Transport_Reaction_Eq(GUI,params)
 % % OUT         z       = int_{[0,1]^3} x ds
 % % With BCs    x(s1=0) = 0;   x(s2=0) = 0;   x(s3=0) = 0   (zero inflow).
 % %
-% % Parameter lam can be set (default 1/4).                                 % MMP, 12/02/2026
-% % Stable for every lam: every solution leaves the cube within unit time.  % MMP, 12/02/2026
+% % Parameter lam can be set (default 1/4).
+% % Stable for every lam: every solution leaves the cube within unit time.
 % %---------------------------------------------------------------------% %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -46,22 +46,16 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_3D_Transport_Reaction_Eq(GUI,params)
 % authorship, and a brief description of modifications
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding MMP - 11/30/2026
-% MMP, 12/02/2026: help reduced to the interface and the model with its
-%   reference (public release); notes on tests and development removed.
-% MMP, 12/02/2026: estimated memory requirement of the stated settings; run
-%                times, sizes and node of the storage-form note removed.
 
 % Initialize variables
 pvar s1 s2 s3
 
 %%% Executive Function:
 evalin('base','stability = 1;');
-evalin('base','stability_form = ''Q'';');   % form of the stability test    % MMP, 12/02/2026
-% evalin('base','Hinf_gain = 1;');                                          % MMP, 12/02/2026
-% evalin('base','Hinf_gain_form = ''P'';');
+evalin('base','stability_form = ''Q'';');   % form of the stability test
 
 % Default parameters, overridden by the assignment strings in params
-lam = 0.25;                                                                 % MMP, 12/02/2026
+lam = 0.25;
 npars = length(params);
 if npars~=0
     %%% Specify potential parameters
@@ -82,8 +76,8 @@ PDE_t = [diff(x,'t')==-(diff(x,s1)+diff(x,s2)+diff(x,s3)) + lam*x + w;
          subs(x,s1,0)==0;   subs(x,s2,0)==0;   subs(x,s3,0)==0];
 
 
-% Example-specific settings: the light tier.                                % MMP, 12/02/2026
-% Estimated memory requirement: about 1 GB.                                 % MMP, 12/02/2026
+% Example-specific settings: the light tier.
+% Estimated memory requirement: about 1 GB.
 st = lpisettings('light');
 
 % No GUI representation of this system

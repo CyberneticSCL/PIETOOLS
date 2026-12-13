@@ -10,18 +10,18 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Wave_Eq_Disturbance(GUI,params)
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based
 %               format.
-% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
+% - st:         recommended settings (lpisettings structure).
 %
 % %---------------------------------------------------------------------% %
-% % 2D damped wave equation, first-order form (the undamped wave is         % MMP, 12/02/2026
-% % Example 1 of M. M. Peet, arXiv:2603.17536, 2026):                       % MMP, 12/02/2026
+% % 2D damped wave equation, first-order form (the undamped wave is
+% % Example 1 of M. M. Peet, arXiv:2603.17536, 2026):
 % % PDE         x1_{t}  = x2
 % %             x2_{t}  = c^2*(x1_{s1s1} + x1_{s2s2}) - 2*a*x2 + w
 % % OUT         z       = int_{[0,1]^2} x1 ds
 % % With BCs    x1 = 0 on every edge of [0,1]^2.
 % %
 % % Parameters c (wave speed) and a (damping) can be set.
-% % Exponentially stable if and only if a > 0; gamma = 0.0937 for a = c = 1. % MMP, 12/02/2026
+% % Exponentially stable if and only if a > 0; gamma = 0.0937 for a = c = 1.
 % %---------------------------------------------------------------------% %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -48,19 +48,13 @@ function [PDE_t,st] = PIETOOLS_PDE_Ex_2D_Wave_Eq_Disturbance(GUI,params)
 % authorship, and a brief description of modifications
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding MMP - 12/01/2026
-% MMP, 12/02/2026: help reduced to the interface and the model with its
-%   reference (public release); notes on tests and development removed.
-% MMP, 12/02/2026: estimated memory requirement of the stated settings;
-%                'on the workstation' removed.
-% MMP, 12/03/2026: slack lift degree dD = 2 (the tier has 1), with which the
-%   gain test certifies; memory estimate of these settings.
 
 % Initialize variables
 pvar s1 s2
 
 %%% Executive Function:
 evalin('base','stability = 1;');
-evalin('base','stability_form = ''Q'';');   % form of the stability test    % MMP, 12/02/2026
+evalin('base','stability_form = ''Q'';');   % form of the stability test
 evalin('base','Hinf_gain = 1;');
 evalin('base','Hinf_gain_form = ''Q'';');   % the direct form of the gain test
 
@@ -90,10 +84,10 @@ PDE_t = [diff(x1,'t')==x2;
          subs(x1,s2,0)==0;   subs(x1,s2,1)==0];
 
 
-% Example-specific settings: the light tier.                                % MMP, 12/02/2026
-% Estimated memory requirement: about 14 GB.                                % MMP, 12/03/2026
+% Example-specific settings: the light tier.
+% Estimated memory requirement: about 14 GB.
 st = lpisettings('light');
-st.lpi.ineq.dD = 2;                     % slack lift degree Dmin + 2        % MMP, 12/03/2026
+st.lpi.ineq.dD = 2;                     % slack lift degree Dmin + 2
 
 % No GUI representation of this system
 if GUI~=0

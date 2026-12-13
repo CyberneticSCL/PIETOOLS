@@ -10,7 +10,7 @@ function [PDE_t, st] = PIETOOLS_PDE_Ex_Transport_Edge_Diffusion(GUI,params)
 % OUTPUT
 % - PDE_t:      PDE structure defining the example system in the term-based
 %               format.
-% - st:         recommended settings (lpisettings structure).               % MMP, 12/02/2026
+% - st:         recommended settings (lpisettings structure).
 %
 % %---------------------------------------------------------------------% %
 % % Transport on an edge driving a diffusion in the normal direction:
@@ -20,7 +20,7 @@ function [PDE_t, st] = PIETOOLS_PDE_Ex_Transport_Edge_Diffusion(GUI,params)
 % %             x2(t,s1,s2=0) = x1(t,s1);   x2(t,s1,s2=1) = 0.
 % %
 % % Parameter r2 can be set; default r2 = 0.9*r2*.
-% % Exponentially stable if and only if r2 < r2* = pi^2.                    % MMP, 12/02/2026
+% % Exponentially stable if and only if r2 < r2* = pi^2.
 % %---------------------------------------------------------------------% %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -49,9 +49,6 @@ function [PDE_t, st] = PIETOOLS_PDE_Ex_Transport_Edge_Diffusion(GUI,params)
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding MMP - 11/17/2026
-% MMP, 12/02/2026: help reduced to the interface and the model with its
-%   reference (public release); notes on tests and development removed.
-% MMP, 12/02/2026: estimated memory requirement of the stated settings.
 
 % Determine the location of this example file <-- DO NOT MOVE THE FILE
 loc = mfilename('fullpath');
@@ -87,8 +84,9 @@ PDE_t = [diff(x1,'t')==-diff(x1,s1);
 
 
 % Example-specific settings (second output only): the light tier, with
+% the changes below
+% Estimated memory requirement: about 2 GB.
 if nargout>1
-% Estimated memory requirement: about 2 GB.                                 % MMP, 12/02/2026
     st = lpisettings('light');
     st.lpi.ineq.dD = 0;             % slack lift degree at its minimum Dmin
     st.sop.deg_Q{2} = 2;            % Q of degree 2
