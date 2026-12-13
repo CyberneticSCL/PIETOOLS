@@ -112,17 +112,11 @@ function PIE = piess(Top,Aop,Bop,Cop,Dop)
 %
 % DJ, 12/20/2024: Initial coding;
 % DJ, 12/30/2024: Suppress feedthrough warning if Dop is empty;
-% DJ, 10/29/2026: Update to new pie_struct structure;
-% DJ (CC), 10/30/2026: Build the PIE from 'copvar' operators, the type of
-%                   the operators of a pie_struct. The construction from
-%                   'opvar' and 'opvar2d' operators moved to piess_opvar;
-% MMP, 11/19/2026: Release comment pass (comment-only).
-% MMP, 11/22/2026: the branch for opvar and opvar2d operators without a
-%                   copvar operator removed (maintainer, 11/22/2026;
-%                   the opvar classes are retired).
-% DJ, 11/23/2026: Pass the variables of all copvar operators to the PIE;
-% DJ, 11/25/2026: Do not accept the retired 'opvar' and 'opvar2d' classes,
-%                   and ask for 'copvar' operators in the error messages;
+% DJ, MMP, 12/11/2026: Changes since PIETOOLS 2025: builds the 'pie_struct'
+%   from 'opvar' operators (containers of 'sopvar' blocks), passing the
+%   variables of all operators to the PIE; 'opvar2d' operators are not
+%   accepted, and the error messages ask for 'opvar' operators; help and
+%   comments revised.
 
 
 % % % Process the inputs
@@ -153,8 +147,8 @@ elseif nargin>5
 end
 
 % % Extract operators defining the PIE.
-% Types of object accepted as operator ('opvar' is the default).           % DJ (CC), 10/30/2026
-is_op = @(P) isa(P,'opvar') || isa(P,'polynomial') || isa(P,'double');      % DJ, 11/25/2026
+% Types of object accepted as operator ('opvar' is the default).            % DJ, MMP, 12/11/2026
+is_op = @(P) isa(P,'opvar') || isa(P,'polynomial') || isa(P,'double');      % DJ, MMP, 12/11/2026
 % Operators Top s.t u = Top*v + Twop*w + Tuop*u
 Twop = [];      Tuop = [];
 if isa(Top,'cell')
@@ -173,20 +167,20 @@ if isa(Top,'cell')
 end
 if isequal(Top,0) || isempty(Top)
     Top = [];
-%   elseif ~isa(Top,'opvar') && ~isa(Top,'opvar2d') && ~isa(Top,'polynomial') && ~isa(Top,'double')  % DJ (CC), 10/30/2026 (was)
-elseif ~is_op(Top)                                                          % DJ (CC), 10/30/2026
+%   elseif ~isa(Top,'opvar') && ~isa(Top,'opvar2d') && ~isa(Top,'polynomial') && ~isa(Top,'double') % DJ, MMP, 12/11/2026 (was)
+elseif ~is_op(Top)                                                          % DJ, MMP, 12/11/2026
     error("Operators Top defining the fundamental map should be defined as a single 'opvar' object or 1x3 cell {Top,Twop,Tuop} of 'opvar' objects.")
 end
 if (isa(Twop,'double') && isequal(Twop,0)) || isempty(Twop)
     Twop = [];
-%   elseif ~isa(Twop,'opvar') && ~isa(Twop,'opvar2d') && ~isa(Twop,'polynomial') && ~isa(Twop,'double')  % DJ (CC), 10/30/2026 (was)
-elseif ~is_op(Twop)                                                         % DJ (CC), 10/30/2026
+%   elseif ~isa(Twop,'opvar') && ~isa(Twop,'opvar2d') && ~isa(Twop,'polynomial') && ~isa(Twop,'double') % DJ, MMP, 12/11/2026 (was)
+elseif ~is_op(Twop)                                                         % DJ, MMP, 12/11/2026
     error("Operators Top defining the fundamental map should be defined as a single 'opvar' object or 1x3 cell {Top,Twop,Tuop} of 'opvar' objects.")
 end
 if (isa(Tuop,'double') && isequal(Tuop,0)) || isempty(Tuop)
     Tuop = [];
-%   elseif ~isa(Tuop,'opvar') && ~isa(Tuop,'opvar2d') && ~isa(Tuop,'polynomial') && ~isa(Tuop,'double')  % DJ (CC), 10/30/2026 (was)
-elseif ~is_op(Tuop)                                                         % DJ (CC), 10/30/2026
+%   elseif ~isa(Tuop,'opvar') && ~isa(Tuop,'opvar2d') && ~isa(Tuop,'polynomial') && ~isa(Tuop,'double') % DJ, MMP, 12/11/2026 (was)
+elseif ~is_op(Tuop)                                                         % DJ, MMP, 12/11/2026
     error("Operators Top defining the fundamental map should be defined as a single 'opvar' object or 1x3 cell {Top,Twop,Tuop} of 'opvar' objects.")
 end
 % Operator Aop
@@ -199,8 +193,8 @@ if isa(Aop,'cell')
 end
 if (isa(Aop,'double') && isequal(Aop,0)) || isempty(Aop)
     Aop = [];
-%   elseif ~isa(Aop,'opvar') && ~isa(Aop,'opvar2d') && ~isa(Aop,'polynomial') && ~isa(Aop,'double')  % DJ (CC), 10/30/2026 (was)
-elseif ~is_op(Aop)                                                          % DJ (CC), 10/30/2026
+%   elseif ~isa(Aop,'opvar') && ~isa(Aop,'opvar2d') && ~isa(Aop,'polynomial') && ~isa(Aop,'double') % DJ, MMP, 12/11/2026 (was)
+elseif ~is_op(Aop)                                                          % DJ, MMP, 12/11/2026
     error("Operator Aop defining the PIE dynamics should be defined as a single 'opvar' object.")
 end
 % Operator Bop
@@ -217,14 +211,14 @@ if isa(Bop,'cell')
 end
 if (isa(Bwop,'double') && isequal(Bwop,0)) || isempty(Bwop)
     Bwop = [];
-%   elseif ~isa(Bwop,'opvar') && ~isa(Bwop,'opvar2d') && ~isa(Bwop,'polynomial') && ~isa(Bwop,'double')  % DJ (CC), 10/30/2026 (was)
-elseif ~is_op(Bwop)                                                         % DJ (CC), 10/30/2026
+%   elseif ~isa(Bwop,'opvar') && ~isa(Bwop,'opvar2d') && ~isa(Bwop,'polynomial') && ~isa(Bwop,'double') % DJ, MMP, 12/11/2026 (was)
+elseif ~is_op(Bwop)                                                         % DJ, MMP, 12/11/2026
     error("Input operators Bop should be defined as a single 'opvar' object Bwop or 1x2 cell {Bwop,Buop} of 'opvar' objects.")
 end
 if (isa(Buop,'double') && isequal(Buop,0)) || isempty(Buop)
     Buop = [];
-%   elseif ~isa(Buop,'opvar') && ~isa(Buop,'opvar2d') && ~isa(Buop,'polynomial') && ~isa(Buop,'double')  % DJ (CC), 10/30/2026 (was)
-elseif ~is_op(Buop)                                                         % DJ (CC), 10/30/2026
+%   elseif ~isa(Buop,'opvar') && ~isa(Buop,'opvar2d') && ~isa(Buop,'polynomial') && ~isa(Buop,'double') % DJ, MMP, 12/11/2026 (was)
+elseif ~is_op(Buop)                                                         % DJ, MMP, 12/11/2026
     error("Input operators Bop should be defined as a single 'opvar' object Bwop or 1x2 cell {Bwop,Buop} of 'opvar' objects.")
 end
 % Operator Cop
@@ -241,14 +235,14 @@ if isa(Cop,'cell')
 end
 if (isa(Czop,'double') && isequal(Czop,0)) || isempty(Czop)
     Czop = [];
-%   elseif ~isa(Czop,'opvar') && ~isa(Czop,'opvar2d') && ~isa(Czop,'polynomial') && ~isa(Czop,'double')  % DJ (CC), 10/30/2026 (was)
-elseif ~is_op(Czop)                                                         % DJ (CC), 10/30/2026
+%   elseif ~isa(Czop,'opvar') && ~isa(Czop,'opvar2d') && ~isa(Czop,'polynomial') && ~isa(Czop,'double') % DJ, MMP, 12/11/2026 (was)
+elseif ~is_op(Czop)                                                         % DJ, MMP, 12/11/2026
     error("Output operators Cop should be defined as a single 'opvar' object Czop or 2x1 cell {Czop;Cyop} of 'opvar' objects.")
 end
 if (isa(Cyop,'double') && isequal(Cyop,0)) || isempty(Cyop)
     Cyop = [];
-%   elseif ~isa(Cyop,'opvar') && ~isa(Cyop,'opvar2d') && ~isa(Cyop,'polynomial') && ~isa(Cyop,'double')  % DJ (CC), 10/30/2026 (was)
-elseif ~is_op(Cyop)                                                         % DJ (CC), 10/30/2026
+%   elseif ~isa(Cyop,'opvar') && ~isa(Cyop,'opvar2d') && ~isa(Cyop,'polynomial') && ~isa(Cyop,'double') % DJ, MMP, 12/11/2026 (was)
+elseif ~is_op(Cyop)                                                         % DJ, MMP, 12/11/2026
     error("Output operators Cop should be defined as a single 'opvar' object Czop or 2x1 cell {Czop;Cyop} of 'opvar' objects.")
 end
 % Operator Dop
@@ -267,8 +261,8 @@ if isa(Dop,'cell')
     else
         error("Feedthrough operators Dop should be declared as a single 'opvar' object Dzwop or 2x2 cell {Dzwop,Dzuop;Dywop,Dyuop} of 'opvar' objects.")
     end
-%   elseif isa(Dop,'opvar') || isa(Dop,'opvar2d') || isa(Dop,'double') || isa(Dop,'polynomial')  % DJ (CC), 10/30/2026 (was)
-elseif is_op(Dop)                                                           % DJ (CC), 10/30/2026
+%   elseif isa(Dop,'opvar') || isa(Dop,'opvar2d') || isa(Dop,'double') || isa(Dop,'polynomial') % DJ, MMP, 12/11/2026 (was)
+elseif is_op(Dop)                                                           % DJ, MMP, 12/11/2026
     % If a single operator is specified, check if only a single input or
     % output operator is specified as well.
     if isempty(Bwop) && ~isempty(Buop)
@@ -295,38 +289,37 @@ else
 end
 if isa(Dzwop,'double') && (isempty(Dzwop) || isequal(Dzwop,0))
     Dzwop = [];
-%   elseif ~(isa(Dzwop,'opvar') || isa(Dzwop,'opvar2d') || isa(Dzwop,'double') || isa(Dzwop,'polynomial'))  % DJ (CC), 10/30/2026 (was)
-elseif ~is_op(Dzwop)                                                        % DJ (CC), 10/30/2026
+%   elseif ~(isa(Dzwop,'opvar') || isa(Dzwop,'opvar2d') || isa(Dzwop,'double') || isa(Dzwop,'polynomial')) % DJ, MMP, 12/11/2026 (was)
+elseif ~is_op(Dzwop)                                                        % DJ, MMP, 12/11/2026
     error("Feedthrough operators Dop should be declared as a single 'opvar' object Dzwop or 2x2 cell {Dzwop,Dzuop;Dywop,Dyuop} of 'opvar' objects.")
 end
 if isa(Dzuop,'double') && (isempty(Dzuop) || isequal(Dzuop,0))
     Dzuop = [];
-%   elseif ~(isa(Dzuop,'opvar') || isa(Dzuop,'opvar2d') || isa(Dzuop,'double') || isa(Dzuop,'polynomial'))  % DJ (CC), 10/30/2026 (was)
-elseif ~is_op(Dzuop)                                                        % DJ (CC), 10/30/2026
+%   elseif ~(isa(Dzuop,'opvar') || isa(Dzuop,'opvar2d') || isa(Dzuop,'double') || isa(Dzuop,'polynomial')) % DJ, MMP, 12/11/2026 (was)
+elseif ~is_op(Dzuop)                                                        % DJ, MMP, 12/11/2026
     error("Feedthrough operators Dop should be declared as a single 'opvar' object Dzwop or 2x2 cell {Dzwop,Dzuop;Dywop,Dyuop} of 'opvar' objects.")
 end
 if isa(Dywop,'double') && (isempty(Dywop) || isequal(Dywop,0))
     Dywop = [];
-%   elseif ~(isa(Dywop,'opvar') || isa(Dywop,'opvar2d') || isa(Dywop,'double') || isa(Dywop,'polynomial'))  % DJ (CC), 10/30/2026 (was)
-elseif ~is_op(Dywop)                                                        % DJ (CC), 10/30/2026
+%   elseif ~(isa(Dywop,'opvar') || isa(Dywop,'opvar2d') || isa(Dywop,'double') || isa(Dywop,'polynomial')) % DJ, MMP, 12/11/2026 (was)
+elseif ~is_op(Dywop)                                                        % DJ, MMP, 12/11/2026
     error("Feedthrough operators Dop should be declared as a single 'opvar' object Dzwop or 2x2 cell {Dzwop,Dzuop;Dywop,Dyuop} of 'opvar' objects.")
 end
 if isa(Dyuop,'double') && (isempty(Dyuop) ||  isequal(Dyuop,0))
     Dyuop = [];
-%   elseif ~(isa(Dyuop,'opvar') || isa(Dyuop,'opvar2d') || isa(Dyuop,'double') || isa(Dyuop,'polynomial'))  % DJ (CC), 10/30/2026 (was)
-elseif ~is_op(Dyuop)                                                        % DJ (CC), 10/30/2026
+%   elseif ~(isa(Dyuop,'opvar') || isa(Dyuop,'opvar2d') || isa(Dyuop,'double') || isa(Dyuop,'polynomial')) % DJ, MMP, 12/11/2026 (was)
+elseif ~is_op(Dyuop)                                                        % DJ, MMP, 12/11/2026
     error("Feedthrough operators Dop should be declared as a single 'opvar' object Dzwop or 2x2 cell {Dzwop,Dzuop;Dywop,Dyuop} of 'opvar' objects.")
 end
 
-% % % The operators, and which of them are opvar objects (the branch for   % MMP, 11/22/2026
-% 2025 opvar operators without an opvar one, DJ (CC), 10/30/2026, removed)  % MMP, 11/22/2026
-Pops = {Top,Twop,Tuop; Aop,Bwop,Buop; Czop,Dzwop,Dzuop; Cyop,Dywop,Dyuop};  % DJ (CC), 10/30/2026
-is_cop = cellfun(@(P) isa(P,'opvar'),Pops);                                 % DJ (CC), 10/30/2026
+% % % The operators, and which of them are 'opvar' objects                  % DJ, MMP, 12/11/2026
+Pops = {Top,Twop,Tuop; Aop,Bwop,Buop; Czop,Dzwop,Dzuop; Cyop,Dywop,Dyuop};  % DJ, MMP, 12/11/2026
+is_cop = cellfun(@(P) isa(P,'opvar'),Pops);                                 % DJ, MMP, 12/11/2026
 
-% % % BEGIN construction from opvar operators, DJ (CC), 10/30/2026
-% The construction from 2025 opvar operators that was here (DJ, 12/20/2024 -
-% 10/29/2026) was removed with the 2025 opvar classes. The PIE is now built from
-% the operators as they are; initialize checks the spaces.
+% DJ, MMP, 12/11/2026: BEGIN construction of the PIE from 'opvar' operators
+% The construction from the operators of the 2025 'opvar' and 'opvar2d'
+% classes is removed; the PIE is built from the operators as they are, and
+% initialize checks the spaces.
 fnames = {'T','Tw','Tu'; 'A','Bw','Bu'; 'Cz','Dzw','Dzu'; 'Cy','Dyw','Dyu'};
 % Type of component in the rows (x,x,z,y) and columns (x,w,u) of Pops.
 rtype = repmat([1;1;2;3],1,3);
@@ -365,8 +358,8 @@ for k = 1:numel(Pops)
 end
 % The variables of all operators, as an input or output may depend on a
 % variable on which no state component depends
-PIE.space.vars = meta.vars;     PIE.space.dom = meta.dom;                   % DJ, 11/23/2026
+PIE.space.vars = meta.vars;     PIE.space.dom = meta.dom;                   % DJ, MMP, 12/11/2026
 PIE = initialize(PIE);
-% % % END construction from opvar operators, DJ (CC), 10/30/2026
+% DJ, MMP, 12/11/2026: END construction of the PIE from 'opvar' operators
 
 end

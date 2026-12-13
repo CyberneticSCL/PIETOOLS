@@ -1,4 +1,4 @@
-classdef (InferiorClasses={?state,?terms,?sopvar,?opvar,?dpvar,?polynomial}) pde_struct % DJ, 11/25/2026
+classdef (InferiorClasses={?state,?terms,?sopvar,?opvar,?dpvar,?polynomial}) pde_struct % DJ, DB, MMP, 12/11/2026
 % pde_struct is a class of objects used to describe PDE systems in
 % PIETOOLS 2022a. It has the following fields:
 %
@@ -79,12 +79,11 @@ classdef (InferiorClasses={?state,?terms,?sopvar,?opvar,?dpvar,?polynomial}) pde
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 %
 % Initial coding DJ - 07/08/2022
-% DJ, 02/17/2026: Add "is_nonlinear" field;
-% DJ (CC), 11/13/2026: Copy the field tau of a struct to tau (was dom);
-% MMP, 11/19/2026: Release comment pass (comment-only).
-% DJ, 11/22/2026: Make 'sopvar' and 'copvar' inferior, for C*PDE;
-% DJ, 11/25/2026: Drop the retired 'opvar' and 'opvar2d' classes from
-%                   InferiorClasses;
+% DJ, DB, MMP, 12/11/2026: Changes since PIETOOLS 2025: properties
+%   is_nonlinear and constraint_ID (the IDs of the outputs that are static
+%   constraints); a field tau of a struct input is copied to tau, not to
+%   dom; InferiorClasses include 'sopvar' (for C*PDE), not 'opvar2d'; help
+%   and comments revised.
 
     
 properties
@@ -120,7 +119,7 @@ properties (Hidden)
     has_delay = false;      % Does the system involve any delayed states/inputs?
     has_hotd = false;       % Does the system involve any higher-order temporal derivatives?
     is_nonlinear = false;   % Is the PDE nonlinear?
-    constraint_ID = [];     % IDs of the outputs z that are static constraints 0=E(s) (DB 11/07/2026)
+    constraint_ID = [];     % IDs of the outputs z that are static constraints 0=E(s)
 end
 properties (Dependent)
     % Dimension of the system

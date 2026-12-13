@@ -287,7 +287,7 @@ for obj_type={'x','w','u'}
     if isempty(Tops.(obj_type{1}))
         continue
     end
-    T_rows = cellfun(@(c) get_blocks(c{1}),Tops.(obj_type{1}),'UniformOutput',false);   % DJ, DB, MMP, 12/10/2026
+    T_rows = cellfun(@(c) get_blocks(c{1}),Tops.(obj_type{1}),'UniformOutput',false); % DJ, DB, MMP, 12/10/2026
     op_blocks.T.(obj_type{1}) = vertcat(T_rows{:});
 end
 % The maps to the derivatives, and from wf to the PDE inputs, for the terms
@@ -396,7 +396,7 @@ for obj={'T','x','z','y'}
             end
         end
         try
-            PIE.(op_names.(obj{1}){xwu_idx}) = cell2op(blocks_new(rows_kept,:));   % DJ, DB, MMP, 12/10/2026
+            PIE.(op_names.(obj{1}){xwu_idx}) = cell2op(blocks_new(rows_kept,:)); % DJ, DB, MMP, 12/10/2026
         catch ME
             error("convert_PIETOOLS_PDE:operator","Could not construct the operator %s: %s",op_names.(obj{1}){xwu_idx},ME.message)
         end
@@ -539,7 +539,7 @@ PIE.pde2pie = pde2pie_s;
 % % % outputs are the same, and the inputs not in the BCs are PIE inputs
 pie2pde_s = PIE.pie2pde;
 % X: from the rows of T to the PDE states (zero rows for algebraic states)
-pie2pde_s.X = op_matrix(spaces_pde(1:nx0),blocks(dyn_rows),dyn_rows==main_idcs(1:nx0),@(k,b) identity_op(spaces_pde(k)));   % DJ, DB, MMP, 12/10/2026
+pie2pde_s.X = op_matrix(spaces_pde(1:nx0),blocks(dyn_rows),dyn_rows==main_idcs(1:nx0),@(k,b) identity_op(spaces_pde(k))); % DJ, DB, MMP, 12/10/2026
 % T, Tw, Tu: from xf, wf, uf to all PDE states; the empty default is kept
 % where zero
 Tnames = struct('x','T','w','Tw','u','Tu');

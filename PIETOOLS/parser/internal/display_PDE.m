@@ -53,20 +53,18 @@ function [] = display_PDE(PDE,name)
 %
 % DJ, 07/08/2022: Initial coding;
 % DJ, 12/30/2024: Bugfix for display of equation number i in C_{i,j};
-% DJ, 02/17/2026: Add support for nonlinear terms;
-% DJ, 11/06/2026: Get the names, subscripts and limits of integrals from
-%                   'varname2display' (the dummy variable is gamma instead
-%                   of phi), display the time derivative as d_t unless
-%                   'use_unicode', and call coefficients C_ij, C_ijk;
-% MMP, 11/19/2026: Release comment pass (comment-only).
-% DJ, 11/20/2026: Do not display d/dt x = 0 for states without an equation;
-% DJ, 11/23/2026: Name the variable in the hint on extracting C_ij, and
-%                   give C{i,j,k} only if C_ijk is displayed;
+% DJ, DB, MMP, 12/11/2026: Changes since PIETOOLS 2025: nonlinear terms
+%   displayed; static constraints 0=E(s) displayed as equations, not as
+%   outputs or boundary conditions; no d/dt x = 0 for states without an
+%   equation; the dummy variable of integration is gamma (was phi); the
+%   time derivative is displayed as d_t unless 'use_unicode'; coefficients
+%   C_ij (C_ijk for factor k of a product), with a hint name.C{i,j} or
+%   name.C{i,j,k} on extracting them; help and comments revised.
 
 % Name of the variable in the hint "name.C{i,j}"; a struct or 'sys' input
 % has no field C to call
-if nargin<2 || isempty(name),   name = inputname(1);    end                 % DJ, 11/23/2026
-if isempty(name) || ~isa(PDE,'pde_struct'),     name = 'PDE';   end         % DJ, 11/23/2026
+if nargin<2 || isempty(name),   name = inputname(1);    end                 % DJ, DB, MMP, 12/11/2026
+if isempty(name) || ~isa(PDE,'pde_struct'),     name = 'PDE';   end         % DJ, DB, MMP, 12/11/2026
 
 % Initialize the system
 if isa(PDE,'sys')
@@ -88,8 +86,8 @@ end
 
 %fprintf([name,' = \n']);
 
-% DB 11/07/2026: static constraints 0=E(s) are displayed as equations
-% (not as outputs, and they are not boundary conditions)
+% Static constraints 0=E(s) are displayed as equations (not as outputs,
+% and they are not boundary conditions)
 PDE = static_constraints(PDE);
 
 % Maximal number of characters we allow on a single line in the command 
@@ -168,7 +166,7 @@ var_list = [var1_list, var2_list, sub_var1_list, sub_var2_list, sup_var1_list, l
 % If the coefficients in the terms are too big, they will be displayed as
 % "C_{ij}" instead. We use "use_Cij" to keep track of whether or not this
 % is done at all, for C_ij (single factor) and C_ijk (product term).
-use_Cij = false(1,2);                                                       % DJ, 11/23/2026
+use_Cij = false(1,2);                                                       % DJ, DB, MMP, 12/11/2026
 
 % % % Display the equations of each type, starting with state equations,
 % % % observed outputs, regulated outputs, and then BCs
@@ -184,7 +182,7 @@ for kk=1:numel(eq_types)
     end
     for eq_num=1:numel(PDE.(eq_type_kk))
         % A state without an equation (tdiff=nan) has no dynamics to display
-        if kk==1 && isfield(PDE.x{eq_num},'tdiff') && isnan(PDE.x{eq_num}.tdiff)   % DJ, 11/20/2026
+        if kk==1 && isfield(PDE.x{eq_num},'tdiff') && isnan(PDE.x{eq_num}.tdiff) % DJ, DB, MMP, 12/11/2026
             continue
         end
         fprintf("\n  ");
@@ -280,13 +278,13 @@ for kk=1:numel(eq_types)
         for trm = 1:numel(LHS_comp.term)
             C_row_idx = eq_num_strt+eq_num;
             term_str = '';
-            i_C = 1 + ~isscalar(LHS_comp.term{trm});    % C_ij, or C_ijk    % DJ, 11/23/2026
+            i_C = 1 + ~isscalar(LHS_comp.term{trm});    % C_ij, or C_ijk    % DJ, DB, MMP, 12/11/2026
             for fctr = 1:numel(LHS_comp.term{trm})
                 [term_str_ii,use_Cij_ii] = construct_term(PDE,LHS_comp,C_row_idx,eq_info,trm,fctr,var_list,tau_list);
-                use_Cij(i_C) = use_Cij(i_C) || use_Cij_ii;                  % DJ, 11/23/2026
+                use_Cij(i_C) = use_Cij(i_C) || use_Cij_ii;                  % DJ, DB, MMP, 12/11/2026
                 term_str = [term_str,term_str_ii];
             end
-            % Deleted: repeat of the update above, for the last factor      % DJ, 11/23/2026
+            % Deleted: repeat of the update above, for the last factor      % DJ, DB, MMP, 12/11/2026
             eq_kk_new = [eq_kk, term_str];
             
             % If the size of the equation becomes too large, start a new line.
@@ -310,7 +308,7 @@ end
 
 
 % Calls for the numbers of indices displayed
-if any(use_Cij)                                                             % DJ, 11/23/2026
+if any(use_Cij)                                                             % DJ, DB, MMP, 12/11/2026
     calls = {['"',name,'.C{i,j}"'],['"',name,'.C{i,j,k}"']};
     coeffs = {['C',sub_i,sub_j],['C',sub_i,sub_j,sub_k]};
     fprintf('\n Call %s to see the value of coefficients %s as in the displayed equations.\n',strjoin(calls(use_Cij),' or '),strjoin(coeffs(use_Cij),', '));

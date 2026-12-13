@@ -225,16 +225,14 @@ function [PDE,Gvar_order] = initialize(PDE,suppress_summary)
 % DJ, 06/23/2024: Add support (or lack thereoff) for free terms;
 % DJ, 01/03/2025: Account for "is_zero" field;
 % DJ, 01/15/2025: Allow for field 'loc' in terms with input as well;
-% DJ, 02/17/2026: Add support for nonlinear terms;
-% DJ, 10/28/2026: Set tdiff=nan for states without equation (no terms,
-%                   no declared zero equation) so boundary value problems 
-%                   can be represented;
-% DJ, 11/08/2026: Bugfix in case a state depends on all spatial variables
-%                   but lists them in incorrect order;
-% MMP, 11/19/2026: Release comment pass (comment-only).
-% DJ, 11/23/2026: Accept a dummy variable of an integral of an input,
-%                   replacing it with the dummy variable of the PDE;
-% DJ, 11/25/2026: Error for a PDE without state variables;
+% DJ, DB, MMP, 12/11/2026: Changes since PIETOOLS 2025: support for
+%   nonlinear terms; states without an equation get tdiff=nan, so that
+%   boundary value problems can be represented; equations 0=E(s) on the
+%   whole domain are static constraints, stored as outputs z listed in
+%   PDE.constraint_ID (new local function extract_static_constraints); a
+%   dummy variable of an integral of an input is accepted; an error for a
+%   PDE without states; fixed: a state listing all spatial variables in
+%   another order; help and comments revised.
 
 
 % % % --------------------------------------------------------------- % % %
@@ -261,7 +259,7 @@ if ~isempty(PDE.free)
         end
     end
 end
-if isempty(PDE.x)                                                           % DJ, 11/25/2026
+if isempty(PDE.x)                                                           % DJ, DB, MMP, 12/11/2026
     error("Initialization is not supported: the PDE has no state variables. Declare at least one state, e.g. x = pde_var(s,[0,1]), with an equation or boundary conditions.")
 end
 ncomps_x = length(PDE.x);
@@ -356,11 +354,10 @@ PDE.vars = global_vars;
 [PDE,dom_list_z,var_list_z,comp_list_z] = extract_vars(PDE,'z');
 [PDE,dom_list_y,var_list_y,comp_list_y] = extract_vars(PDE,'y');
 
-% DB 11/07/2026: equations 0=E(s) that hold on the whole domain are static
-% constraints, not boundary conditions: they are stored as outputs z flagged
-% in PDE.constraint_ID. This is done after
-% the variables of the states have been set, since the states may be declared
-% without them.
+% Equations 0=E(s) that hold on the whole domain are static constraints,
+% not boundary conditions: they are stored as outputs z flagged in
+% PDE.constraint_ID. This is done after the variables of the states have
+% been set, since the states may be declared without them.
 n_z = numel(PDE.z);
 PDE = extract_static_constraints(PDE);
 if numel(PDE.z)>n_z
@@ -708,14 +705,15 @@ end
 % % inputs, outputs, and BCs were encountered, what their sizes are, and on
 % % what variables they depend.
 if ~suppress_summary
-    PDE_sum = static_constraints(PDE,'drop');   % DB 11/07/2026: summarized apart from the outputs
+    % The static constraints are summarized apart from the outputs
+    PDE_sum = static_constraints(PDE,'drop');                               % DJ, DB, MMP, 12/11/2026
     print_initialization_summary(PDE_sum,'x',ncomps_x);
     print_initialization_summary(PDE_sum,'u');
     print_initialization_summary(PDE_sum,'w');
     print_initialization_summary(PDE_sum,'y');
     print_initialization_summary(PDE_sum,'z');
     print_initialization_summary(PDE_sum,'BC');
-    print_initialization_summary(static_constraints(PDE,'only'),'BC',[],'static constraint');   % DB 11/07/2026
+    print_initialization_summary(static_constraints(PDE,'only'),'BC',[],'static constraint'); % DJ, DB, MMP, 12/11/2026
 end
 
 % Keep track of whether the PDE is nonlinear
@@ -1028,7 +1026,7 @@ for ii=1:numel(PDE.(obj))
         elseif size(PDE.x{ii}.diff,1)~=1
             error(['The order of differentiability "x{',num2str(ii),'}.diff" is not appropriately specified;',...
                     ' the field should be specified as a 1xp array indicating the order of the derivative in each of the p variables on which the considered state "x{',num2str(ii),'}" depends.'])
-        elseif size(PDE.x{ii}.diff,2)==nvars && ~(nvars_Lstate==nvars && ~isequal(PDE.x{ii}.var_order,1:nvars_Lstate)) % DJ, 11/08/2026
+        elseif size(PDE.x{ii}.diff,2)==nvars && ~(nvars_Lstate==nvars && ~isequal(PDE.x{ii}.var_order,1:nvars_Lstate)) % DJ, DB, MMP, 12/11/2026
             % Orders of differentiation have been specified with respect to
             % all of the global variables, and in the same order as the
             % global variables.
@@ -1063,7 +1061,7 @@ for ii=1:numel(PDE.(obj))
     if ~isfield(PDE.(obj){ii},'term')
         % A state without equation is allowed (BVP);
         % outputs and BCs without terms still warrant a warning.
-        if ~strcmp(obj,'x')                                                 % DJ, 10/28/2026
+        if ~strcmp(obj,'x')                                                 % DJ, DB, MMP, 12/11/2026
             warning(['No equation has been specified for ',obj,'{',num2str(ii),'};',...
                         ' to specify terms in the differential equation for this component, use the field ',obj,'{',num2str(ii),'}.term']);
         end
@@ -1168,7 +1166,7 @@ for ii=1:numel(PDE.(obj))
                     error(['The order of differentiation "',obj,'{',num2str(ii),'}.term{',num2str(jj),'}.D" is not appropriately specified;',...
                             ' derivative orders must be specified as a type "double" array of nonnegative integers.']);
                 end
-                if size(term_ll.D,2)==nvars && ~(nvars_Rcomp==nvars && any(any(Rvar_order~=repmat(1:nvars_Rcomp,size(Rvar_order,1),1)))) % DJ, 11/08/2026
+                if size(term_ll.D,2)==nvars && ~(nvars_Rcomp==nvars && any(any(Rvar_order~=repmat(1:nvars_Rcomp,size(Rvar_order,1),1)))) % DJ, DB, MMP, 12/11/2026
                     % Derivatives have been specified with respect to all of
                     % the global variables, and in the correct order for
                     % the global variables.
@@ -1278,7 +1276,7 @@ for ii=1:numel(PDE.(obj))
                     vars_R = PDE.vars(has_vars_Rcomp,:);
                     is_dum = arrayfun(@(k) ispvar(loc_R(k)) && ~ismember(loc_R(k).varname{1},PDE.vars.varname),1:nvars_Rcomp);
                     if any(is_dum)
-                        PDE.(obj){ii}.term{jj}(ll).C = subs(polynomial(term_ll.C),loc_R(is_dum),vars_R(is_dum,2)); % DJ, 11/23/2026
+                        PDE.(obj){ii}.term{jj}(ll).C = subs(polynomial(term_ll.C),loc_R(is_dum),vars_R(is_dum,2)); % DJ, DB, MMP, 12/11/2026
                         loc_R(is_dum) = vars_R(is_dum,2);
                         term_ll.loc(Rvar_order) = loc_R;
                     end
@@ -1448,7 +1446,7 @@ while ii<=n_eqs
         if ~isfield(PDE.x{ii},'tdiff')
             % No terms and no declared zero equation: no equation for x,
             % so no temporal derivative is defined (tdiff=nan, BVP).
-            is_zero_x = isfield(PDE.x{ii},'is_zero') && PDE.x{ii}.is_zero;  % DJ, 10/28/2026
+            is_zero_x = isfield(PDE.x{ii},'is_zero') && PDE.x{ii}.is_zero;  % DJ, DB, MMP, 12/11/2026
             if isempty(PDE.x{ii}.term) && ~is_zero_x  
                 PDE.x{ii}.tdiff = nan;   
             else
@@ -1802,12 +1800,12 @@ while ii<=n_eqs
                     is_int_var(kk) = true;  % Indicate that we are integrating along this spatial direction.
                     % Replace dummy variable with primary variable for full
                     % integral.
-                    if must_int_var(kk)                                         % DJ, 01/15/2025: Re-introduces field 'loc' when integrating inputs...
+                    if must_int_var(kk)                                     % DJ, DB, MMP, 12/11/2026
                         PDE.(obj){ii}.term{jj}(fctr_num).loc(kk) = Rvars(kk,1);
                     end
                     % Conversely, replace primary variable with dummy variable
                     % for partial integral.
-                    if ~all(isequal(Ival_kk,Rdom(kk,:))) && ~use_dummy_var(kk)  % DJ, 01/15/2025: Re-introduces field 'loc' when integrating inputs...
+                    if ~all(isequal(Ival_kk,Rdom(kk,:))) && ~use_dummy_var(kk) % DJ, DB, MMP, 12/11/2026
                         PDE.(obj){ii}.term{jj}(fctr_num).loc(kk) = Rvars(kk,2);
                     end
                 end
@@ -2486,7 +2484,7 @@ elseif strcmp(obj,'BC')
     object_name = 'boundary condition';
 end
 if nargin>=4 && ~isempty(name_override)
-    object_name = name_override;     % DB 11/07/2026
+    object_name = name_override;                                            % DJ, DB, MMP, 12/11/2026
 end
 % If there are multiple components of the object, we add an 's' at the end.
 num_comps = numel(PDE.(obj));
@@ -2658,9 +2656,7 @@ function PDE = extract_static_constraints(PDE)
 % - PDE:    the same PDE, with the static constraints moved from PDE.BC to
 %           PDE.z (BC_tab, z_tab and constraint_ID updated).
 %
-% DB 11/07/2026: Initial coding;
-% DB 11/08/2026: Called after the variables of the states are set; skip
-%               terms on several states, or on states without variables;
+% Initial coding DB - 11/07/2026
 is_int = false(numel(PDE.BC),1);
 iszeropoly = @(d) ~any(any(full(polynomial(d).coefficient)));
 for ii=1:numel(PDE.BC)

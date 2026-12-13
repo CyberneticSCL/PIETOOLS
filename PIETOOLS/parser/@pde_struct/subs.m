@@ -50,11 +50,10 @@ function PDE_out = subs(PDE_in,vars,locs)
 % DJ, 12/16/2024: Add support for temporal delay;
 % DJ, 01/03/2025: Update to assume a loose PDE variable is specified as a
 %                   single free term, see also update to "pde_var";
-% DJ, 02/18/2026: Add support for substitution of nonlinear terms;
-% MMP, 11/19/2026: Release comment pass (comment-only).
-% DJ, 11/22/2026: Replace substituted variables in vars; fix limits check;
-% DJ, 11/23/2026: Reject time advances; remove a term whose integral gets
-%                   equal limits;
+% DJ, MMP, 12/11/2026: Changes since PIETOOLS 2025: substitution in
+%   nonlinear terms; substituted variables replaced in vars; the check of
+%   the limits fixed; time advances rejected; a term whose integral gets
+%   equal limits removed; help and comments revised.
 
 
 % % % Process the inputs
@@ -117,7 +116,7 @@ is_fixed_loc = true(nvars,1);       % Keep track of which variables are replaced
 for kk=1:nvars
     if is_t_subs(kk)                                                        % DJ, 12/16/2024
         if ~isa(locs(kk),'polynomial') || isdouble(locs(kk)) || ~isdouble(pvar('t')-locs(kk)) ||...
-                double(pvar('t')-locs(kk))<0                                % DJ, 11/23/2026
+                double(pvar('t')-locs(kk))<0                                % DJ, MMP, 12/11/2026
             error("Temporal delay should be specified as 'subs(x,t,t-a)' for scalar a>=0; an advance subs(x,t,t+a) is not supported.")
         else
             % Store the value of the delay in locs
@@ -153,7 +152,7 @@ for ii=1:numel(PDE_out.free)
             error("Substitution of temporal variable is not supported for nonlinear terms.")
         end
         % In case of nonlinear term, loop over all factors in the term
-        for fctr_num=1:numel(term_jj)                                       % DJ, 02/18/2026
+        for fctr_num=1:numel(term_jj)                                       % DJ, MMP, 12/11/2026
             fctr_jj = term_jj(fctr_num);
             % Check what kind of object the factor corresponds to.
             if isfield(fctr_jj,'x') && ~isempty(fctr_jj.x)
@@ -208,11 +207,11 @@ for ii=1:numel(PDE_out.free)
                     % If partial integral is performed, replace that variable
                     % too.
                     if isfield(fctr_jj,'I') && numel(fctr_jj.I)>=var_idx 
-                        if ~isempty(fctr_jj.I{var_idx}) && isa(fctr_jj.I{var_idx},'polynomial') % DJ, 11/22/2026
+                        if ~isempty(fctr_jj.I{var_idx}) && isa(fctr_jj.I{var_idx},'polynomial') % DJ, MMP, 12/11/2026
                             fctr_jj.I{var_idx} = subs(fctr_jj.I{var_idx},vars(ll),locs(ll));
                             % An integral over [c,c] is zero
                             if isequal(fctr_jj.I{var_idx}(1),fctr_jj.I{var_idx}(2))
-                                rm_term = true;                             % DJ, 11/23/2026
+                                rm_term = true;                             % DJ, MMP, 12/11/2026
                                 break
                             end
                         end
@@ -242,11 +241,11 @@ for ii=1:numel(PDE_out.free)
         vars_ii = PDE_out.free{ii}.vars;
         vnames_ii = arrayfun(@(l) vars_ii(l).varname{1},1:size(vars_ii,1),'UniformOutput',false);
         vnames_subs = arrayfun(@(k) vars(k).varname{1},1:nvars,'UniformOutput',false);
-        [is_subs_var,idcs] = ismember(vnames_ii,vnames_subs);               % DJ, 11/22/2026
+        [is_subs_var,idcs] = ismember(vnames_ii,vnames_subs);               % DJ, MMP, 12/11/2026
         vnames_new = vnames_ii(~is_subs_var);
         for l=find(is_subs_var)
             if ~is_fixed_loc(idcs(l)) && ~is_t_subs(idcs(l))
-                vnames_new = [vnames_new, locs(idcs(l)).varname];           % DJ, 11/22/2026
+                vnames_new = [vnames_new, locs(idcs(l)).varname];           % DJ, MMP, 12/11/2026
             end
         end
         if isempty(vnames_new)

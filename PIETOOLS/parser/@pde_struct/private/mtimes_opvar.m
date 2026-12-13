@@ -252,6 +252,8 @@ for k=1:numel(P.params)
         vars_dum = cellfun(@pvar,vnames_dum(idcs)','UniformOutput',false);
         vars_dum = vertcat(vars_dum{:});
         is_subs = ismember(vnames_int,vnames_PDE);
+        % Terms partially integrated along these variables are not
+        % supported
         check_integrated(PDE_in,vnames_int(is_subs));
         PDE_k = PDE_in;
         if any(is_subs)
@@ -261,6 +263,7 @@ for k=1:numel(P.params)
         U = cellfun(@polynomial,U,'UniformOutput',false);
         PDE_k = int(K{k}*PDE_k,vars_dum,vertcat(L{:}),vertcat(U{:}));
     end
+    % Add the terms of parameter k
     if isempty(PDE_out)
         PDE_out = PDE_k;
     else
@@ -296,6 +299,8 @@ for ii=1:numel(PDE_in.free)
                 if ~isfield(trm(f),objs{kk}) || isempty(trm(f).(objs{kk}))
                     continue
                 end
+                % An integral with a variable limit along one of vnames,
+                % in the variables of the state or input of the factor
                 obj_vars = PDE_in.(objs{kk}){trm(f).(objs{kk})}.vars;
                 for l=1:numel(trm(f).I)
                     if ~isempty(trm(f).I{l}) && ~isdouble(polynomial(trm(f).I{l})) ...

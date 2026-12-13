@@ -14,7 +14,7 @@ function DDE_out=initialize_PIETOOLS_DDE(DDE)
 % coefficients are set to zero, defined ones are checked against them.
 %
 % input: DDE - a partially-defined DDE data structure: 'struct' with the
-%        field tau (1 x K 'double', delays >= 0; required), the 'double'
+%        field tau (1 x K 'double', K >= 1, delays >= 0; required), the 'double'
 %        matrices A0, B1, B2, C1, C2, D11, D12, D21, D22, cells of at
 %        most K 'double' matrices Ai, B1i, ..., D22i and of 'double' or
 %        'polynomial' kernels Adi, B1di, ..., D22di (empty or missing
@@ -50,12 +50,9 @@ function DDE_out=initialize_PIETOOLS_DDE(DDE)
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding MMP - 7_01_2020
 % MMP, 5_30_2021; added new data structure and made script a function
-% MMP, 11/21/2026: Changes since PIETOOLS 2025: the number of disturbances nw
-%   is also read off B1di; help and comments revised.
-% MMP, 11/24/2026: an empty tau is an error with a message; it was the
-%   error 'Unrecognized function or variable Ai' at the output, since the
-%   zero defaults of the cells loop over the delays. The DDE converters
-%   need a delay (minimize_PIETOOLS_DDE2DDF errors without one).
+% MMP, 12/11/2026: Changes since PIETOOLS 2025: the number of disturbances nw
+%   is also read off B1di; an empty tau is an error with a message; help
+%   and comments revised.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % checking to make sure the delays are defined.
@@ -66,11 +63,10 @@ else
     tau=DDE.tau;
 end
 nK=length(tau);    % the specified number of delays
-% No delay: an error here (the zero defaults of the cells below loop over   % MMP, 11/24/2026
-% the delays, so Ai was undefined at the output)                            % MMP, 11/24/2026
-if nK==0                                                                    % MMP, 11/24/2026
-    error('The DDE has no delays (tau is empty). Define at least one delay.') % MMP, 11/24/2026
-end                                                                         % MMP, 11/24/2026
+% No delay: an error (the zero defaults of the cells loop over the delays)  % MMP, 12/11/2026
+if nK==0                                                                    % MMP, 12/11/2026
+    error('The DDE has no delays (tau is empty). Define at least one delay.') % MMP, 12/11/2026
+end                                                                         % MMP, 12/11/2026
 
 for i=1:nK
     if tau(i)<0
@@ -79,7 +75,7 @@ for i=1:nK
 end
 
 %%%%%%%%%%%%%%%%%%%%%%%%%
-% Dumping the data structure to the workspace, because we are bad (lazy) coders.
+% Copy each field of DDE to a variable of the same name
 names=fieldnames(DDE);
 for i=1:numel(names)
     eval([names{i},'=DDE.',names{i},';'])
@@ -303,9 +299,9 @@ end
 
 % scanning for the number of disturbance inputs
 if ~exist('nw','var')
-    % Any disturbance coefficient defined, B1di included                    % MMP, 11/21/2026
-%   if exist('B1','var')||exist('B1i','var')||exist('Bdi','var')||exist('D11','var')||exist('D11i','var')||exist('D11di','var')||exist('D21','var')||exist('D21i','var')||exist('D21di','var') % MMP, 11/21/2026 (was)
-    if exist('B1','var')||exist('B1i','var')||exist('B1di','var')||exist('D11','var')||exist('D11i','var')||exist('D11di','var')||exist('D21','var')||exist('D21i','var')||exist('D21di','var') % MMP, 11/21/2026
+    % Any disturbance coefficient defined, B1di included                    % MMP, 12/11/2026
+%   if exist('B1','var')||exist('B1i','var')||exist('Bdi','var')||exist('D11','var')||exist('D11i','var')||exist('D11di','var')||exist('D21','var')||exist('D21i','var')||exist('D21di','var') % MMP, 12/11/2026 (was)
+    if exist('B1','var')||exist('B1i','var')||exist('B1di','var')||exist('D11','var')||exist('D11i','var')||exist('D11di','var')||exist('D21','var')||exist('D21i','var')||exist('D21di','var') % MMP, 12/11/2026
         % nw: columns of B1, D11 or D21, the first one defined
         if exist('B1')
             nw=size(B1,2);

@@ -58,13 +58,11 @@ function PDE_out = diff(PDE_in,vars,dval)
 % DJ, 06/23/2024: Initial coding;
 % DJ, 01/09/2025: Add support for temporal differentiation of vectors of
 %                   state variables;
-% DJ, 02/18/2026: Add support for nonlinear terms;
-% MMP, 11/09/2026: Inlining pass (maintainer, 11/09/2026): the local
-%                   polydiff (one caller) inlined into the coefficient
-%                   derivative loop;
-% MMP, 11/19/2026: Release comment pass (comment-only).
-% DJ, 11/22/2026: Differentiate evaluated, integrated terms (Leibniz rule)
-%                   and coefficients of inputs; fix the vars of the result;
+% DJ, MMP, 12/11/2026: Changes since PIETOOLS 2025: support for nonlinear
+%   terms; terms evaluated at a position or integrated are differentiated
+%   (partial integrals with the Leibniz rule), and coefficients of inputs;
+%   the vars of the result fixed; the local function polydiff inlined; help
+%   and comments revised.
 
 % % % Process the inputs
 
@@ -233,7 +231,7 @@ end
 vnames_diff = arrayfun(@(k) vars(k).varname{1},1:nvars,'UniformOutput',false);
 % A partial integral along a variable of differentiation is differentiated
 % with the Leibniz rule, taking one first-order derivative at a time.
-if nvars>1 || any(dval>1)                                                   % DJ, 11/22/2026
+if nvars>1 || any(dval>1)                                                   % DJ, MMP, 12/11/2026
     for ii=1:numel(PDE_in.free)
         for jj=1:numel(PDE_in.free{ii}.term)
             for f=1:numel(PDE_in.free{ii}.term{jj})
@@ -242,7 +240,7 @@ if nvars>1 || any(dval>1)                                                   % DJ
                     PDE_out = PDE_in;
                     for kk=1:nvars
                         for l=1:dval(kk)
-                            PDE_out = diff(PDE_out,vars(kk),1);             % DJ, 11/22/2026
+                            PDE_out = diff(PDE_out,vars(kk),1);             % DJ, MMP, 12/11/2026
                         end
                     end
                     return
@@ -254,7 +252,7 @@ end
 % % Loop over all equations, and take the derivative.
 for ii=1:numel(PDE_out.free)
     PDE_out.free{ii}.term = {};
-    vars_ii = [];                                                           % DJ, 11/22/2026
+    vars_ii = [];                                                           % DJ, MMP, 12/11/2026
     n_trms = numel(PDE_in.free{ii}.term);
     % % Loop over all the terms, taking the desired derivative.
     for jj=1:n_trms
@@ -276,7 +274,7 @@ for ii=1:numel(PDE_out.free)
         is_leibniz = false;
         for f=1:numel(term_jj)
             [~,~,vnames_obj_f,~,is_partial_f] = factor_vars(term_jj(f),PDE_in);
-            idx_f = find(strcmp(vnames_obj_f,vnames_diff{1}) & is_partial_f,1); % DJ, 11/22/2026
+            idx_f = find(strcmp(vnames_obj_f,vnames_diff{1}) & is_partial_f,1); % DJ, MMP, 12/11/2026
             if isempty(idx_f)
                 continue
             elseif numel(term_jj)>1
@@ -289,10 +287,10 @@ for ii=1:numel(PDE_out.free)
             trm_bnd = term_jj;
             trm_bnd.loc(idx_f) = vars;
             trm_bnd.I{idx_f} = [];
-            trm_bnd.C = (1-2*isequal(lims(1),vars))*subs(Cf,dum_var,vars);  % DJ, 11/22/2026
+            trm_bnd.C = (1-2*isequal(lims(1),vars))*subs(Cf,dum_var,vars);  % DJ, MMP, 12/11/2026
             % Integral of the derivative of the kernel.
             trm_dif = term_jj;
-            trm_dif.C = diff(Cf,vars);                                      % DJ, 11/22/2026
+            trm_dif.C = diff(Cf,vars);                                      % DJ, MMP, 12/11/2026
             % Add the nonzero terms, and the variables they depend on.
             new_terms = {trm_bnd, trm_dif};
             new_terms = new_terms([~all(all(isequal(trm_bnd.C,0))), ~all(all(isequal(trm_dif.C,0)))]);
@@ -354,20 +352,20 @@ for ii=1:numel(PDE_out.free)
                 % evaluated at a position and along which it is not
                 % integrated; along other variables, only the coefficients
                 % vary.
-                [obj_f,vars_obj,~,vnames_eff] = factor_vars(fctr,PDE_in);   % DJ, 11/22/2026
-                is_direct = ismember(vnames_diff,vnames_eff);               % DJ, 11/22/2026
+                [obj_f,vars_obj,~,vnames_eff] = factor_vars(fctr,PDE_in);   % DJ, MMP, 12/11/2026
+                is_direct = ismember(vnames_diff,vnames_eff);               % DJ, MMP, 12/11/2026
                 % Make sure derivative is only taken of state variables, not inputs.
-                if ~strcmp(obj_f,'x') && any(dval_jj>0 & is_direct)         % DJ, 11/22/2026
+                if ~strcmp(obj_f,'x') && any(dval_jj>0 & is_direct)         % DJ, MMP, 12/11/2026
                     error('Differentiation of input signals is currently not supported.')
                 end
 
                 % Check if the coefficients depend on the variables with which to
                 % differentiate.
                 Cjj = polynomial(fctr.C);
-                if ~any(ismember(vnames_diff(dval_jj>0),Cjj.varname))       % DJ, 11/22/2026
+                if ~any(ismember(vnames_diff(dval_jj>0),Cjj.varname))       % DJ, MMP, 12/11/2026
                     % The coefficients need not be differentiated
                     % --> just take derivative of the state.
-                    if any(dval_jj>0 & ~is_direct)                          % DJ, 11/22/2026
+                    if any(dval_jj>0 & ~is_direct)                          % DJ, MMP, 12/11/2026
                         % The state does not vary along one of the variables
                         % --> differentiation will return zero.
                         rm_term = true;
@@ -386,12 +384,12 @@ for ii=1:numel(PDE_out.free)
                     % First, get rid of variables on which the state does not
                     % depend:
                     vars_jj = vars;
-                    if any(dval_jj>0 & ~is_direct)                          % DJ, 11/22/2026
+                    if any(dval_jj>0 & ~is_direct)                          % DJ, MMP, 12/11/2026
                         % If the state does not depend on certain variables,
                         % but C does, only the derivative of C wrt this
                         % variable will be nonzero in the product rule.
                         for kk=1:nvars
-                            if ~is_direct(kk)                               % DJ, 11/22/2026
+                            if ~is_direct(kk)                               % DJ, MMP, 12/11/2026
                                 % The object does not depend on variable kk
                                 for ll=1:dval_jj(kk)
                                     % Have to perform differentiation of
@@ -427,7 +425,7 @@ for ii=1:numel(PDE_out.free)
                     % First account for term C*D^(dval)x
                     dval_obj = compute_d_obj(vars_obj,vars_jj,dval_jj);
                     new_terms{trm_num}(fctr_num) = fctr;
-                    if any(dval_obj)                                        % DJ, 11/22/2026
+                    if any(dval_obj)                                        % DJ, MMP, 12/11/2026
                         new_terms{trm_num}(fctr_num).D = fctr.D +dval_obj;
                     end
 
@@ -441,15 +439,15 @@ for ii=1:numel(PDE_out.free)
                         dval_C = cell2mat(dval_C(1:end-1)) - 1;
         
                         % Differentiate coefficients with the variable.
-%                       Cll = polydiff(Cjj,vars_obj,dval_C);                % MMP, 11/09/2026 (was)
-                        % Cll: Cjj differentiated dval_C(iv) times with each % MMP, 11/09/2026
-                        % variable vars_obj(iv) (the former local POLYDIFF) % MMP, 11/09/2026
-                        Cll = Cjj;                                          % MMP, 11/09/2026
-                        for iv=1:length(vars_obj)                           % MMP, 11/09/2026
-                            for jd=1:dval_C(iv)                             % MMP, 11/09/2026
-                                Cll = diff(Cll,vars_obj(iv));               % MMP, 11/09/2026
-                            end                                             % MMP, 11/09/2026
-                        end                                                 % MMP, 11/09/2026
+%                       Cll = polydiff(Cjj,vars_obj,dval_C);                % DJ, MMP, 12/11/2026 (was)
+                        % Cll: Cjj differentiated dval_C(iv) times with each % DJ, MMP, 12/11/2026
+                        % variable vars_obj(iv)                             % DJ, MMP, 12/11/2026
+                        Cll = Cjj;                                          % DJ, MMP, 12/11/2026
+                        for iv=1:length(vars_obj)                           % DJ, MMP, 12/11/2026
+                            for jd=1:dval_C(iv)                             % DJ, MMP, 12/11/2026
+                                Cll = diff(Cll,vars_obj(iv));               % DJ, MMP, 12/11/2026
+                            end                                             % DJ, MMP, 12/11/2026
+                        end                                                 % DJ, MMP, 12/11/2026
                         if all(isequal(Cll,0))
                             % Don't add a zero term to the PDE...
                             continue
@@ -491,7 +489,7 @@ for ii=1:numel(PDE_out.free)
         % Keep track of the variables on which the new terms depend.
         for kk=1:numel(new_terms)
             for f=1:numel(new_terms{kk})
-                [~,~,~,~,~,vnames_kk] = factor_vars(new_terms{kk}(f),PDE_in); % DJ, 11/22/2026
+                [~,~,~,~,~,vnames_kk] = factor_vars(new_terms{kk}(f),PDE_in); % DJ, MMP, 12/11/2026
                 vars_ii = unique([vars_ii; vnames_kk]);
             end
         end

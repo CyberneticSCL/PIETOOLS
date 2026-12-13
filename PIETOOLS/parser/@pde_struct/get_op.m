@@ -124,6 +124,7 @@ else
     else
         error("The output space should be specified as list of variables, cell with a list of variables per free equation, or 'pde_struct' object.")
     end
+    % The variable names of each list, from pvars or text
     for ii=1:M
         list_ii = space_cell{ii};
         if isa(list_ii,'polynomial')
@@ -174,16 +175,19 @@ for ii=1:M
 end
 
 % % % Assemble the containers.
+% space_out_mask(ii,:): the variables of the output space of equation ii
 space_out_mask = false(M,numel(vnames_reg));
 for ii=1:M
     space_out_mask(ii,:) = ismember(vnames_reg,vnames_out{ii});
 end
+% One 'opvar' per type of component x, w, u ([] if there is none)
 Pops = cell(1,3);
 for kk=1:numel(objs)
     comps = PDE.(objs{kk});
     if isempty(comps)
         continue
     end
+    % The input space of each component: its variables and size
     N = numel(comps);
     space_in_mask = false(N,numel(vnames_reg));
     dim_in = zeros(N,1);
@@ -193,6 +197,7 @@ for kk=1:numel(objs)
         space_in_mask(jj,:) = ismember(vnames_reg,vnames_jj);
         dim_in(jj) = comps{jj}.size;
     end
+    % The container of the blocks, between these spaces
     meta = struct('vars',{vnames_reg},'dom',dom_reg,'space_out',space_out_mask, ...
                   'space_in',space_in_mask,'dim_out',dim_out,'dim_in',dim_in);
     Pops{kk} = opvar(blocks.(objs{kk}),meta);
@@ -229,6 +234,7 @@ if numel(trm)>1
 elseif is_LHS_term(trm)
     error("Outputs and temporal derivatives of states have no operator representation.")
 end
+% The type obj and index Ridx of the component, its variables and domain
 obj = '';
 for obj_k = {'x','w','u'}
     if isfield(trm,obj_k{1}) && ~isempty(trm.(obj_k{1}))
@@ -240,6 +246,7 @@ comp = PDE.(obj){Ridx};
 vnames_in = arrayfun(@(k) comp.vars(k,1).varname{1},1:size(comp.vars,1),'UniformOutput',false);
 dom_in = comp.dom;
 N = numel(vnames_in);
+% Derivatives and delays are not PI operators on the component
 if isfield(trm,'D') && any(trm.D)
     error("Derivatives of states are not PI operators on the states.")
 elseif isfield(trm,'delay') && ~isempty(trm.delay) && any(double(trm.delay)~=0)
@@ -250,6 +257,8 @@ end
 % component: multiplier [s,s], partial integral [a,s] or [s,b], or full
 % integral [a,b]; the dummy variable becomes s_dum for a variable of the
 % output space, and s itself for an input-only variable.
+% C: the coefficients, the q x p identity if unset, a scalar times the
+% identity if scalar
 if ~isfield(trm,'C') || isempty(trm.C),   C = polynomial(eye(q,comp.size));
 else,                                     C = polynomial(trm.C);   end
 if all(size(C)==1) && comp.size>1
@@ -257,6 +266,8 @@ if all(size(C)==1) && comp.size>1
 end
 int_dom = cell(N,2);
 for k=1:N
+    % The position loc_k at which the term takes variable k (a variable,
+    % not a value)
     vname = vnames_in{k};
     is_out = ismember(vname,vnames_out);
     if isfield(trm,'loc') && length(trm.loc)>=k
@@ -268,6 +279,7 @@ for k=1:N
         error("Evaluation at a position is not a PI operator on the states.")
     end
     has_int = isfield(trm,'I') && numel(trm.I)>=k && ~isempty(trm.I{k});
+    % No integral: a multiplier, along a variable of the output space
     if ~has_int
         if ~strcmp(loc_k.varname{1},vname)
             error("The term evaluates the state or input at '%s' in place of '%s', without an integral over '%s'.",loc_k.varname{1},vname,loc_k.varname{1})
@@ -277,6 +289,8 @@ for k=1:N
         int_dom(k,:) = {vname,vname};
         continue
     end
+    % Integral: full [a,b], or partial [a,s] or [s,b] with s in the output
+    % space
     lims = polynomial(trm.I{k});
     if isdouble(lims)
         int_dom(k,:) = {double(lims(1)),double(lims(2))};

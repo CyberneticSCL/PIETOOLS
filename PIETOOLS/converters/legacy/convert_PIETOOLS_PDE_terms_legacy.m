@@ -424,7 +424,7 @@ PIE_out.T = Top;   PIE_out.Tw = Twop;   PIE_out.Tu = Tuop;
 PIE_out.A = Aop;   PIE_out.B1 = B1op;   PIE_out.B2 = B2op;
 PIE_out.C1 = C1op; PIE_out.D11 = D11op; PIE_out.D12 = D12op;
 PIE_out.C2 = C2op; PIE_out.D21 = D21op; PIE_out.D22 = D22op;
-% Spaces and maps from the opvar operators                                 % MMP, 11/21/2026
+% Spaces and maps from the opvar operators                                  % MMP, 11/21/2026
 PIE_out = initialize(PIE_out);                                              % MMP, 11/21/2026
 
 % %remove temporary opvars

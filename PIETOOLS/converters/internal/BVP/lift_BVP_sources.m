@@ -43,8 +43,8 @@ function [PDE_out,src] = lift_BVP_sources(PDE)
 %   variables are at least those of the other state, and higher in one.
 %   E.g. x3(1,s2)=x1(-1,s2) for the history state x3(s1,s2) (orders
 %   (1,0)) of the delayed trace x1(t-tau,-1,s2) of x1 (orders (2,2)):
-%   compose_Tmaps cannot couple states of different orders in another
-%   direction, and the trace is the data of the BC of x3.
+%   the composition of the 1D solutions cannot couple states of different
+%   orders in another direction, and the trace is the data of the BC of x3.
 % - A term that fixes several variables of its state (a corner value, or
 %   an integral over the full domain in several variables) cannot be a
 %   condition along a single direction, so it is lifted

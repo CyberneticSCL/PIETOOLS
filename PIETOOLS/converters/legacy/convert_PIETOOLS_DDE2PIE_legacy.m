@@ -159,7 +159,7 @@ nxb=(nx+nw+nu)*nK; % number of infinite-dimensional states
 % MMP, 11/21/2026: BEGIN the operators as 'opvar' containers
 % Each operator [P, Q1; Q2, R]: R^p0 x L2^p1[s1] -> R^q0 x L2^q1[s1], R the % MMP, 11/21/2026
 % multiplier R0 plus the integrals of R1 on [-1,s1] and R2 on [s1,0], as a  % MMP, 11/21/2026
-% 'opvar' container; arguments P, Q1, Q2, {R0,R1,R2}, [q0 p0; q1 p1]; the  % MMP, 11/21/2026
+% 'opvar' container; arguments P, Q1, Q2, {R0,R1,R2}, [q0 p0; q1 p1]; the   % MMP, 11/21/2026
 % u channel has nu columns in D12, D22 and TB2                              % MMP, 11/21/2026
 I1 = [-1 0];                       % domain of s1                           % MMP, 11/21/2026
 Top   = pi4_opvar(eye(nx),zeros(nx,nxb),Tb0,{zeros(nxb),Tba,Tbb},...

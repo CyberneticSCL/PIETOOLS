@@ -1,4 +1,4 @@
-classdef (InferiorClasses={?dpvar,?polynomial}) pie_struct                  % DJ, 11/25/2026
+classdef (InferiorClasses={?dpvar,?polynomial}) pie_struct                  % DB, DJ, MMP, 12/11/2026
 % pie_struct is a class of objects used to describe linear PIE systems in
 % PIETOOLS, taking the form
 %
@@ -149,8 +149,8 @@ classdef (InferiorClasses={?dpvar,?polynomial}) pie_struct                  % DJ
 % D22 (aliases for Bw, ..., Dyu), vars, dom, dim, and x_tab, w_tab, u_tab,
 % y_tab, z_tab can still be used to extract (and set) the associated
 % information in the format of earlier versions, computed from PIE.space
-% and PIE.pde2pie. The operator F for 1D periodic BCs is no longer a field,
-% but part of pde2pie.x.C.
+% and PIE.pde2pie. The operator F for 1D periodic BCs is part of
+% pde2pie.x.C.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % PIETOOLS - pie_struct
@@ -180,16 +180,12 @@ classdef (InferiorClasses={?dpvar,?polynomial}) pie_struct                  % DJ
 %
 % Initial coding SS, DJ - 08/12/2022
 % DJ, 06/25/2025: Add "misc" field for additional data.
-% DB, 10/27/2026: Add optional F and K fields for 1D generalized Periodic
-%                   Boundary Conditions treated in [Jagt, 2025];
-% DJ, 10/29/2026: New format with separate fields for the function spaces
-%                   (space, space_pde), the maps between PDE and PIE
-%                   (pie2pde, pde2pie), and the operators;
-% DJ, 11/03/2026: Convert an npie_struct, using npie2pie_struct;
-% MMP, 11/19/2026: Release comment pass (comment-only).
-% DJ, 11/20/2026: pie2pde fields X, T, Tw, Tu, W, U, Y, Z (were x, w, u,
-%                   y, z), with T, Tw, Tu the maps to the PDE state;
-% DJ, 11/25/2026: Drop the retired 'opvar2d' class from InferiorClasses;
+% DB, DJ, MMP, 12/11/2026: Changes since PIETOOLS 2025: new format with
+%   fields for the function spaces (space, space_pde), the maps between PDE
+%   and PIE (pie2pde with X, T, Tw, Tu, W, U, Y, Z, and pde2pie), the
+%   operators Bw, ..., Dyu (B1, ..., D22 kept as hidden aliases) and the
+%   algebraic constraint K, Kw, Ku; an 'npie_struct' input is converted;
+%   'opvar2d' removed from InferiorClasses; help and comments revised.
 
 properties
     % The dynamics
@@ -252,7 +248,7 @@ function obj = pie_struct(varargin)
 
     % Declare the fields of the function spaces and the maps between the
     % PIE and PDE, without any components.
-    obj.space = empty_space(false);                                         % DJ, 10/29/2026
+    obj.space = empty_space(false);                                         % DB, DJ, MMP, 12/11/2026
     obj.space_pde = empty_space(true);
     obj.pie2pde = empty_pie2pde();
     obj.pde2pie = empty_pde2pie();
@@ -265,7 +261,7 @@ function obj = pie_struct(varargin)
             end
         elseif isa(varargin{1},'pie_struct')
             obj = varargin{1};
-        elseif isa(varargin{1},'npie_struct')                               % DJ, 11/03/2026
+        elseif isa(varargin{1},'npie_struct')                               % DB, DJ, MMP, 12/11/2026
             % Convert an 'npie_struct' to a 'pie_struct' using
             % npie2pie_struct, which gives an error if the PIE is nonlinear.
             obj = npie2pie_struct(varargin{1});
@@ -421,7 +417,7 @@ function m = empty_pie2pde()
 % header of pie_struct).
 % INPUT: none. OUTPUT: m, 'struct' with empty 0 x 1 cell fields.
 m = struct('X',{cell(0,1)},'T',{cell(0,1)},'Tw',{cell(0,1)},'Tu',{cell(0,1)},...
-           'W',{cell(0,1)},'U',{cell(0,1)},'Y',{cell(0,1)},'Z',{cell(0,1)});   % DJ, 11/20/2026
+           'W',{cell(0,1)},'U',{cell(0,1)},'Y',{cell(0,1)},'Z',{cell(0,1)}); % DB, DJ, MMP, 12/11/2026
 end
 % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % %
 

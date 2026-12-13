@@ -48,8 +48,6 @@ function PDE_new = squash_eqs(PDE,sz_eqs)
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 %
 % DJ, 01/06/2025: Initial coding;
-% DJ, 11/24/2026: Move from eq.m to be shared with plus; also squash
-%                   nonlinear terms;
 
 % Initialize a new object with just 1 vector-valued equation
 PDE_new = PDE;

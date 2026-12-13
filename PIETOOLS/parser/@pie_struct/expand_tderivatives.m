@@ -82,14 +82,11 @@ function [PIE,tdiff_tab] = expand_tderivatives(PIE,tdiff_list,suppress_summary)
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 %
 % Initial coding DJ, 06/18/2025;
-% DJ, 10/29/2026: Update to new pie_struct structure (expansion of copvar
-%                   operators, extension of the maps between PDE and PIE,
-%                   and no support for PIEs with an algebraic constraint);
-% DJ, 11/02/2026: Major overhaul to support ND PIEs and algebraic
-%                   constraints;
-% MMP, 11/19/2026: Release comment pass (comment-only).
-% DJ, 11/20/2026: Use pie2pde.X (was x), and adjust pie2pde.T;
-% DJ, 11/23/2026: Error for a map pde2pie.x.C with off-diagonal blocks;
+% DJ, MMP, 12/11/2026: Changes since PIETOOLS 2025: rewritten for the
+%   'pie_struct' with 'opvar' operators, any number of spatial variables
+%   and a constraint K*x=0; pie2pde.X and pie2pde.T are adjusted so that
+%   they still give the PDE state; a map pde2pie.x.C with off-diagonal
+%   blocks is an error; help and comments revised.
 
 % % % Check the inputs
 if nargin<2
@@ -142,7 +139,7 @@ end
 % the single PDE component pde2pie.x.idx
 Cmap = PIE.pde2pie.x.C;
 if isa(Cmap,'opvar') && size(Cmap.C,1)==nb &&...
-        any(any(nz_blocks(Cmap) & ~eye(size(Cmap.C))))                      % DJ, 11/23/2026
+        any(any(nz_blocks(Cmap) & ~eye(size(Cmap.C))))                      % DJ, MMP, 12/11/2026
     error("expand_tderivatives:mapOffDiagonal","Expansion of higher-order temporal derivatives is not supported for a map pde2pie.x.C with blocks outside the diagonal.")
 end
 
@@ -294,7 +291,7 @@ if isa(X_old,'opvar') && size(X_old.C,2)==nb
 end
 % The map T_pde acts on the components x_{c,0} = first(c), as Cz and Cy
 P = pie2pde_s.T;
-if isa(P,'opvar') && size(P.C,2)==nb                                        % DJ, 11/20/2026
+if isa(P,'opvar') && size(P.C,2)==nb                                        % DJ, MMP, 12/11/2026
     blocks_new = cell(size(P.C,1),nnew);
     blocks_new(:,first) = P.C;
     pie2pde_s.T = opvar(blocks_new,meta_subset(P,1:size(P.C,1),parent_idx));

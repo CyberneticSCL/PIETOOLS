@@ -88,9 +88,6 @@ function PIE = initialize(PIE)
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 %
 % DJ, 10/29/2026: Initial coding;
-% DJ, 11/20/2026: Check the spaces of the pie2pde fields X, T, Tw, Tu, W,
-%                   U, Y, Z;
-% DJ, 12/05/2026: Support a PIE without dynamics (e.g. from a BVP);
 
 % Names of the operators, with the output (row) space of the operator
 % specified by the row type, and the input (column) space by the column.
@@ -120,7 +117,7 @@ end
 is_BVP = all(all(cellfun(@(n) is_unset(PIE.(n)),opnames(2:4,:)))) &&...
             any(cellfun(@(n) ~is_unset(PIE.(n)),opnames(5,:)));
 if is_BVP
-    row_type{1} = 'p';                                                      % DJ, 12/05/2026
+    row_type{1} = 'p';
 end
 
 % % % Check that the operators are specified, and convert them to tensopmat
@@ -130,7 +127,7 @@ for k=1:numel(opnames)
     fname = opnames{k};
     Pop = PIE.(fname);
     if is_unset(Pop)
-        if strcmp(fname,'T') || (strcmp(fname,'f') && ~is_BVP)              % DJ, 12/05/2026
+        if strcmp(fname,'T') || (strcmp(fname,'f') && ~is_BVP)
             error(['PIE.',fname,' is a mandatory element of PIE structure and cannot be defaulted to zero']);
         end
     elseif any(strcmp(fname,poly_names))
@@ -174,7 +171,7 @@ end
 % spaces of all the operators involving this component, in the form of a
 % depmat indicating on which variables each space depends, and the number of
 % components in the space.
-spaces = struct('x',[],'w',[],'u',[],'z',[],'y',[],'k',[],'p',[]);          % DJ, 12/05/2026
+spaces = struct('x',[],'w',[],'u',[],'z',[],'y',[],'k',[],'p',[]);
 for ii=1:numel(opnames)
     fname = opnames{ii};
     Pop = PIE.(fname);
@@ -364,17 +361,19 @@ end
 % PIE.space, type of its rows in PIE.space_pde), if specified; the columns
 % of X are the rows of T, those of x for an 'npie_struct', or those of the
 % space 'p' (as T) for a PIE without dynamics
-p2p_maps = {'X','x','x'; 'T','x','x'; 'Tw','w','x'; 'Tu','u','x';           % DJ, 11/20/2026
+p2p_maps = {'X','x','x'; 'T','x','x'; 'Tw','w','x'; 'Tu','u','x';
             'W','w','w'; 'U','u','u'; 'Y','y','y'; 'Z','z','z'};
 sp_in = PIE.space;
 sp_in.p = spaces.p;
 if is_BVP
     p2p_maps{1,2} = 'p';
 end
+% The input spaces must match PIE.space, the output spaces PIE.space_pde
+% (where set)
 for m = 1:size(p2p_maps,1)
     [fname,col_ty,row_ty] = p2p_maps{m,:};
     P_pde = PIE.pie2pde.(fname);
-    if ~isempty(P_pde.ops) && ~isequal(P_pde.dims.in(:),sp_in.(col_ty).dims(:))  % DJ, 12/05/2026
+    if ~isempty(P_pde.ops) && ~isequal(P_pde.dims.in(:),sp_in.(col_ty).dims(:))
         error(['The input space of PIE.pie2pde.',fname,' does not match the components in PIE.space.',col_ty,'.'])
     elseif ~isempty(P_pde.ops) && ~isempty(PIE.space_pde.(row_ty).dims) && ~isequal(P_pde.dims.out(:),PIE.space_pde.(row_ty).dims(:))
         error(['The output space of PIE.pie2pde.',fname,' does not match the components in PIE.space_pde.',row_ty,'.'])

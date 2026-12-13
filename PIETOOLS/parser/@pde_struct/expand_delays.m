@@ -77,19 +77,14 @@ function [PDE,del_state_tab] = expand_delays(PDE,suppress_summary)
 % authorship, and a brief description of modifications
 %
 % Initial coding DJ - 10/13/2022
-% DJ, 02/21/2026: Check for nonlinear terms;
-% DJ, 10/28/2026: Correct sign convention in the comments: write v(t+s)
-%                   instead of v(t-s);
-% DJ, 10/29/2026: Return the evaluation positions in del_state_tab as -1
-%                   (lower boundary), 0 (interior) and 1 (upper boundary),
-%                   instead of {0,1,2};
-% DJ, 11/09/2026: Support nonlinear PDEs with delay in linear terms;
-% DJ, 11/09/2026: Support delayed factors in nonlinear terms;
-% DJ (CC), 11/13/2026: Replace a term of a single factor as a whole,
-%                   fixing delayed inputs;
-% MMP, 11/19/2026: Release comment pass (comment-only).
-% DJ, 11/23/2026: Map the integrals of a delayed object to the variables of
-%                   the new state, also if evaluated at a boundary;
+% DJ, MMP, 12/11/2026: Changes since PIETOOLS 2025: delays supported in
+%   nonlinear PDEs, in linear terms and in factors of nonlinear terms; the
+%   evaluation positions in del_state_tab are -1 (lower boundary), 0
+%   (interior) and 1 (upper boundary), not 0, 1, 2; a term of a single
+%   factor is replaced as a whole (delayed inputs fixed); integrals of a
+%   delayed object are mapped to the variables of the new state, also at a
+%   boundary; the comments write v(t+s), not v(t-s); help and comments
+%   revised.
 
 if nargin==1
     suppress_summary = false;
@@ -186,7 +181,7 @@ end
 % Return the evaluation positions in the format used in the PIE conversion:
 % -1 for the lower boundary, 0 for the interior, 1 for the upper boundary
 % (internally, these are coded as 1, 0, 2).
-del_state_tab(:,3:2+nvars) = (del_state_tab(:,3:2+nvars)==2) - (del_state_tab(:,3:2+nvars)==1);  % DJ, 10/29/2026
+del_state_tab(:,3:2+nvars) = (del_state_tab(:,3:2+nvars)==2) - (del_state_tab(:,3:2+nvars)==1); % DJ, MMP, 12/11/2026
 
 % Normalize domain to reduce the number of spatial variables.
 PDE = combine_vars(PDE);
@@ -252,7 +247,7 @@ for ii=1:ncomps
     nfctrs = reshape(cellfun(@numel,PDE.(Lobj){ii}.term),1,[]);
     jj_list = repelem(1:nterms,nfctrs);
     fctr_list = cell2mat(arrayfun(@(n) 1:n,nfctrs,'UniformOutput',false));
-    for ll=1:numel(jj_list)                                                 % DJ, 11/09/2026
+    for ll=1:numel(jj_list)                                                 % DJ, MMP, 12/11/2026
         jj = jj_list(ll);   fctr_idx = fctr_list(ll);
         term_jj = PDE.(Lobj){ii}.term{jj}(fctr_idx);
 
@@ -301,7 +296,7 @@ for ii=1:ncomps
             state_idx = Rindx + nx + numel(PDE.w);  % u inputs are assigned indices nx+nw+1 through nx+nw+nu
         end
         % Variables of the delayed object, one per element of term_jj.I
-        has_vars_R = logical(PDE.([Robj,'_tab'])(Rindx,3:2+nvars));         % DJ, 11/23/2026
+        has_vars_R = logical(PDE.([Robj,'_tab'])(Rindx,3:2+nvars));         % DJ, MMP, 12/11/2026
 
         % Distinguish case where delay is a fixed real value, and where
         % delay is distributed.
@@ -334,7 +329,7 @@ for ii=1:ncomps
                     % Integrals on the variables of the new state, which
                     % lacks those at which the object is at a boundary
                     I_new = cell(nvars,1);      I_new(has_vars_R) = term_jj.I;
-                    term_jj.I = I_new(has_vars_delay_state);                % DJ, 11/23/2026
+                    term_jj.I = I_new(has_vars_delay_state);                % DJ, MMP, 12/11/2026
                     term_jj.delay = 0;
                 else
                     % The combination of Robj and delay does not occur yet,
@@ -356,7 +351,7 @@ for ii=1:ncomps
                     new_loc(tau_idx) = -delay;  % Evaluate at s=-delay
                     term_jj.loc = new_loc(has_vars_delay_state);
                     I_new = cell(nvars,1);      I_new(has_vars_R) = term_jj.I;
-                    term_jj.I = I_new(has_vars_delay_state);                % DJ, 11/23/2026
+                    term_jj.I = I_new(has_vars_delay_state);                % DJ, MMP, 12/11/2026
                     term_jj.delay = 0;
                 end
             else
@@ -399,7 +394,7 @@ for ii=1:ncomps
                 new_loc(tau_idx) = -delay;  % Evaluate at s=-delay
                 term_jj.loc = new_loc(has_vars_delay_state);
                 I_new = cell(nvars,1);      I_new(has_vars_R) = term_jj.I;
-                term_jj.I = I_new(has_vars_delay_state);                    % DJ, 11/23/2026
+                term_jj.I = I_new(has_vars_delay_state);                    % DJ, MMP, 12/11/2026
                 term_jj.delay = 0;
             end
         else
@@ -425,7 +420,7 @@ for ii=1:ncomps
                 % Define the new integral.
                 new_int = cell(nvars,1);
                 new_int{tau_idx} = [-delay,0];
-                new_int(has_vars_R) = term_jj.I;                            % DJ, 11/23/2026
+                new_int(has_vars_R) = term_jj.I;                            % DJ, MMP, 12/11/2026
                 
                 % Set the new term: 
                 % int_{-delay}^{0} d/dr Robj(t+s) ds = int_{-delay}^{0} xnew(t,s) ds
@@ -452,7 +447,7 @@ for ii=1:ncomps
                 % Define the new integral.
                 new_int = cell(nvars,1);
                 new_int{tau_idx} = [-delay,0];
-                new_int(has_vars_R) = term_jj.I;                            % DJ, 11/23/2026
+                new_int(has_vars_R) = term_jj.I;                            % DJ, MMP, 12/11/2026
                 
                 % Set the new term:
                 % int_{-delay}^{0} d/dr Robj(t+s,r) ds = int_{-delay}^{0} xnew(t,s,r) ds
@@ -467,10 +462,10 @@ for ii=1:ncomps
         % A delayed input becomes a state, whose factor has other fields
         % than that of the input, so a single factor (as for any input,
         % which only appears linearly) replaces the whole term
-        if isscalar(PDE.(Lobj){ii}.term{jj})                                % DJ (CC), 11/13/2026
+        if isscalar(PDE.(Lobj){ii}.term{jj})                                % DJ, MMP, 12/11/2026
             PDE.(Lobj){ii}.term{jj} = term_jj;
         else
-            PDE.(Lobj){ii}.term{jj}(fctr_idx) = term_jj;                    % DJ, 11/09/2026
+            PDE.(Lobj){ii}.term{jj}(fctr_idx) = term_jj;                    % DJ, MMP, 12/11/2026
         end
     end
 end

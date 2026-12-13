@@ -100,13 +100,13 @@ function PIE_lft = pielft(PIE1,PIE2)
 %
 % DJ, 12/22/2024: Initial coding;
 % DJ, 12/30/2024: Add support for nonzero feedthrough;
-% DJ, 10/29/2026: Update to new pie_struct structure, throw an error for
-%                   PIEs with an algebraic constraint, and correct the
-%                   operators of PIE2 that are swapped if the regulated
-%                   output of PIE2 is the interconnection signal;
-% MMP, 11/19/2026: Release comment pass (comment-only).
-% DJ, 11/20/2026: Match the spaces of a PIE without spatial variables to
-%                   those of a PIE with;
+% DJ, MMP, 12/11/2026: Changes since PIETOOLS 2025: for the 'pie_struct'
+%   with 'opvar' operators and function spaces (new local function
+%   same_space compares the spaces, also of a PIE without spatial
+%   variables with one with); a PIE with an algebraic constraint is an
+%   error; fixed: the operators of PIE2 when its regulated output is the
+%   interconnection signal (those of PIE1 were used); help and comments
+%   revised.
 
 % % Right now, support only exactly two arguments.
 if nargin~=2
@@ -120,7 +120,7 @@ if ~isa(PIE1,'pie_struct') || ~isa(PIE2,'pie_struct')
 end
 % Make sure PIEs are properly specified.
 try 
-    if ~PIE1.is_initialized                                                 % DJ, 10/29/2026
+    if ~PIE1.is_initialized                                                 % DJ, MMP, 12/11/2026
         PIE1 = initialize(PIE1);
     end
     if ~PIE2.is_initialized
@@ -131,12 +131,12 @@ catch
 end
 % The inputs of the constraint Ku*u+Kw*w+K*x=0 would be substituted by the
 % interconnection, which is not supported for now.
-if size(PIE1.K,1)>0 || size(PIE2.K,1)>0                                     % DJ, 10/29/2026
+if size(PIE1.K,1)>0 || size(PIE2.K,1)>0                                     % DJ, MMP, 12/11/2026
     error("LFT is not supported for PIEs with an algebraic constraint.")
 end              
 % Make sure the variables and domains match. A finite-dimensional PIE does
 % not involve any spatial variables, so these only have to match if both PIEs
-% involve spatial variables.                                                 % DJ, 10/29/2026
+% involve spatial variables.                                                % DJ, MMP, 12/11/2026
 uses_vars = @(P) any(any([P.space.x.depmat; P.space.w.depmat; P.space.u.depmat;...
                           P.space.z.depmat; P.space.y.depmat]));
 PIE_vars = PIE1;
@@ -210,9 +210,9 @@ if use_z1
 end
 if use_z2
     % Suppose y2 = z2, and set z2 = [];
-    Czop2_new = Cyop2;      Cyop2 = Czop2;      Czop2 = Czop2_new;         % DJ, 10/29/2026 (was Cyop1)
-    Dzwop2_new = Dywop2;    Dywop2 = Dzwop2;    Dzwop2 = Dzwop2_new;       % DJ, 10/29/2026 (was Dywop1)
-    Dzuop2_new = Dyuop2;    Dyuop2 = Dzuop2;    Dzuop2 = Dzuop2_new;       % DJ, 10/29/2026 (was Dyuop1)
+    Czop2_new = Cyop2;      Cyop2 = Czop2;      Czop2 = Czop2_new;          % DJ, MMP, 12/11/2026
+    Dzwop2_new = Dywop2;    Dywop2 = Dzwop2;    Dzwop2 = Dzwop2_new;        % DJ, MMP, 12/11/2026
+    Dzuop2_new = Dyuop2;    Dyuop2 = Dzuop2;    Dzuop2 = Dzuop2_new;        % DJ, MMP, 12/11/2026
 end
 if ~(Dyuop1==0) && ~(Dyuop2==0)
     error("LFT for PIEs with feedthrough from controlled input to observed output is not supported.")
@@ -221,10 +221,8 @@ end
 
 % % Construct the actual LFT PIE
 PIE_lft = pie_struct();
-%   PIE_lft.dom = PIE_vars.dom;                                             % DJ, 10/29/2026 (was)
-%   PIE_lft.vars = PIE_vars.vars;                                           % DJ, 10/29/2026 (was)
-PIE_lft.space.vars = PIE_vars.space.vars;                                   % DJ, 10/29/2026
-PIE_lft.space.dom = PIE_vars.space.dom;                                     % DJ, 10/29/2026
+PIE_lft.space.vars = PIE_vars.space.vars;                                   % DJ, MMP, 12/11/2026
+PIE_lft.space.dom = PIE_vars.space.dom;                                     % DJ, MMP, 12/11/2026
 PIE_lft.T = [Top1+Tuop1*Dyuop2*Cyop1,Tuop1*Cyop2;     
              Tuop2*Cyop1,Top2+Tuop2*Dyuop1*Cyop2];            
 PIE_lft.Tw = [Twop1+Tuop1*Dyuop2*Dywop1,Tuop1*Dywop2;
@@ -260,10 +258,10 @@ function logval = same_space(sp1,sp2)
 % OUTPUT
 % - logval:     logical, true if the spaces are the same.
 %
-% DJ, 10/29/2026: Initial coding;
+% Initial coding DJ - 10/29/2026
 % A PIE without spatial variables has a depmat without columns: pad with
 % false columns, as its components are finite-dimensional
-nvars = max(size(sp1.depmat,2),size(sp2.depmat,2));                         % DJ, 11/20/2026
+nvars = max(size(sp1.depmat,2),size(sp2.depmat,2));                         % DJ, MMP, 12/11/2026
 dep1 = [sp1.depmat,false(size(sp1.depmat,1),nvars-size(sp1.depmat,2))];
 dep2 = [sp2.depmat,false(size(sp2.depmat,1),nvars-size(sp2.depmat,2))];
 logval = true;

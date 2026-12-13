@@ -51,25 +51,26 @@ function display(PDE,name)
 % If you modify this code, document all changes carefully and include date
 % authorship, and a brief description of modifications
 %
+% For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding DJ - 07/08/2022
 % DJ, 06/10/2024:  Allow crude display of non-initialized PDE structures;
 % DJ, 01/03/2025: Update to assume a loose PDE variable is specified as a
 %                   single free term, see also update to "pde_var";
-% MMP, 11/19/2026: Release comment pass (comment-only).
-% DJ, 11/23/2026: Pass the variable name, to name it in the hint on
-%                   extracting coefficients C_ij;
+% MMP, DJ, 12/11/2026: Changes since PIETOOLS 2025: name defaults to the
+%   name of the input variable and names it in the hint on extracting
+%   coefficients C_ij, also in the crude display; help and comments revised.
 
 % Name of the PDE, used in the hint "name.C{i,j}"
 if nargin<2
     name = '';
 end
-if isempty(name),   name = inputname(1);    end                             % DJ, 11/23/2026
+if isempty(name),   name = inputname(1);    end                             % MMP, DJ, 12/11/2026
 
 % Full display of an initialized PDE, crude display otherwise
 if PDE.is_initialized
     display_PDE(PDE,name);
 else
-    display_PDE_crude(PDE,name);                                            % DJ, 11/23/2026
+    display_PDE_crude(PDE,name);                                            % MMP, DJ, 12/11/2026
 % else
 %     try PDE = initialize(PDE,true);
 %         display_PDE(PDE,name);

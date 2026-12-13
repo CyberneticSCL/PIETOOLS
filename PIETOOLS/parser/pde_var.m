@@ -84,9 +84,10 @@ function [out_var,varargout] = pde_var(varargin)
 % DJ, 12/28/2024: Allow length to be omitted as input;
 % DJ, 01/03/2025: Declare a "free" term representing the output variable;
 % DJ, 01/04/2025: Allow order of differentiability to be set for states;
-% MMP, 11/19/2026: Release comment pass (comment-only).
-% DJ, 11/25/2026: Reject the time variable t as a spatial variable;
-% DJ, 11/29/2026: Allow multiple outputs, [x1,...,xm] = pde_var(...);
+% MMP, DJ, 12/11/2026: Changes since PIETOOLS 2025: several outputs,
+%   [x1,...,xm] = pde_var(...), declare separate variables (OPTION 3); the
+%   time variable t is rejected as a spatial variable; help and comments
+%   revised.
 
 % % % Deal with the case the function is used as e.g.
 % % %   pde_var x1 x2 x3 input w1 w2
@@ -114,7 +115,7 @@ if nargout==0
     return
 elseif nargout>1
     % Declare each output as a separate variable, with its own ID.
-    out_var = pde_var(varargin{:});                                         % DJ, 11/29/2026
+    out_var = pde_var(varargin{:});                                         % MMP, DJ, 12/11/2026
     varargout = cell(1,nargout-1);
     for ii=1:nargout-1
         varargout{ii} = pde_var(varargin{:});
@@ -217,7 +218,7 @@ if ~isempty(vars) && ~any(size(vars)==1)
 else
     vars = vars(:);
 end
-if ismember('t',vars.varname)                                               % DJ, 11/25/2026
+if ismember('t',vars.varname)                                               % MMP, DJ, 12/11/2026
     error("Variable 't' is the time, and cannot be a spatial variable; use another name.")
 end
 nvars = size(vars,1);

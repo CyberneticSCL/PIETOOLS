@@ -65,12 +65,13 @@ function val = subsref(PDE,prop)
 % DJ, 01/03/2025: Update to assume a loose PDE variable is specified as a
 %                   single free term, see also update to "pde_var";
 % DJ, 01/04/2025: Allow order of differentiability of state to be extracted;
-% DJ, 10/28/2026: Do not copy tdiff=nan (state without equation) to the
-%                   extracted term;
-% MMP, 11/19/2026: Release comment pass (comment-only).
-% DJ, 11/23/2026: Evaluate PDE variables and terms as x(t-1,s1_dum,s2);
-% DJ, 11/24/2026: Numeric x(idx) on a PDE variable returns components
-%                   I(idx,:)*x, not the term idx;
+% DJ, MMP, 12/11/2026: Changes since PIETOOLS 2025: PDE variables and
+%   terms are evaluated as x(t-1,s1_dum,s2) (new local function
+%   eval_pde); numeric x(idx) on a PDE variable returns the components
+%   I(idx,:)*x, not the term idx; coefficients of factor k of a nonlinear
+%   term are extracted as PDE.C{i,j,k}; tdiff=nan (a state without an
+%   equation) is not copied to an extracted term; help and comments
+%   revised.
 
 
 % % % If the object is a single PDE variable, we have a separate case for
@@ -81,16 +82,16 @@ function val = subsref(PDE,prop)
 % features such as '()' type subsasgn may be introduced in later updates.
 if strcmp(prop(1).type,'{}')
     error("''{}'' type subsref is currently not supported for 'pde_struct' class objects.")
-elseif strcmp(prop(1).type,'()') && any(cellfun(@(r) isa(r,'polynomial'),prop(1).subs)) % DJ, 11/23/2026
+elseif strcmp(prop(1).type,'()') && any(cellfun(@(r) isa(r,'polynomial'),prop(1).subs)) % DJ, MMP, 12/11/2026
     % % Evaluate a PDE variable, or terms in a single list of variables, at
     % % the given positions or variables: x(s1_dum,s2) substitutes s1_dum
     % % for s1.
-    val = eval_pde(PDE,prop(1).subs,is_var,obj);                            % DJ, 11/23/2026
+    val = eval_pde(PDE,prop(1).subs,is_var,obj);                            % DJ, MMP, 12/11/2026
     % Perform remaining subsref.
     if numel(prop)>1
         val = subsref(val,prop(2:end));
     end
-elseif strcmp(prop(1).type,'()') && is_var && ~isempty(prop(1).subs) && all(cellfun(@isnumeric,prop(1).subs)) % DJ, 11/24/2026
+elseif strcmp(prop(1).type,'()') && is_var && ~isempty(prop(1).subs) && all(cellfun(@isnumeric,prop(1).subs)) % DJ, MMP, 12/11/2026
     % % Extract components x(idx) = I(idx,:)*x of a PDE variable of size n.
     n = PDE.(obj){1}.size;      idcs = prop(1).subs{1};
     if ~isscalar(prop(1).subs)
@@ -102,7 +103,7 @@ elseif strcmp(prop(1).type,'()') && is_var && ~isempty(prop(1).subs) && all(cell
         val = PDE;
     else
         I = eye(n);
-        val = I(idcs,:)*PDE;                                                % DJ, 11/24/2026
+        val = I(idcs,:)*PDE;                                                % DJ, MMP, 12/11/2026
     end
     % Perform remaining subsref.
     if numel(prop)>1
@@ -205,7 +206,7 @@ elseif strcmp(prop(1).type,'()')
                     % state.
                     free_tmp{ii}.term{1}.(obj) = eq_num;
                     free_tmp{ii}.term{1}.C = eye(PDE.(obj){eq_num}.size);
-                    if isfield(eq_struct,'tdiff') && ~isnan(eq_struct.tdiff) % DJ, 10/28/2026
+                    if isfield(eq_struct,'tdiff') && ~isnan(eq_struct.tdiff) % DJ, MMP, 12/11/2026
                         free_tmp{ii}.term{1}.tdiff = eq_struct.tdiff;
                     end
                 end

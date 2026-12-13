@@ -71,22 +71,10 @@ function PIE = initialize(PIE)
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 %
 % Initial coding SS - 08/01/2022
-% Adjust and add as class file function, DJ - 11/01/2022
-% DJ, 12/07/2024: Use new default vars (s1,s2) and (s1_dum,s2_dum);
-% DJ, 10/29/2026: Update to new pie_struct structure: operators converted
-%                   to copvar, spaces and maps between PDE and PIE checked;
-% DJ, 11/08/2026: Keep a specified PIE.space for a component (output) that
-%                   is just zero;
-% DJ, 11/11/2026: Support a PIE without dynamics (only T and K operators
-%                   specified), as converted from a BVP;
-% DJ, 11/18/2026: Account for updated `size` function.
-% MMP, 11/19/2026: Release comment pass (comment-only).
-% DJ, 11/25/2026: Remove the conversion of the retired 'opvar' and
-%                   'opvar2d' classes;
 
 % Names of the operators, with the output (row) space of the operator
 % specified by the row type, and the input (column) space by the column.
-opnames = {'T', 'Tw', 'Tu';                                                 % DJ, 10/29/2026
+opnames = {'T', 'Tw', 'Tu';
            'A', 'Bw', 'Bu';
            'Cz','Dzw','Dzu';
            'Cy','Dyw','Dyu';
@@ -117,7 +105,7 @@ end
 T = PIE.T;
 if is_unset(T)
     error("PIE.T is a mandatory element of PIE structure and cannot be defaulted to zero");
-elseif isa(T,'opvar')                                                       % DJ, 11/25/2026
+elseif isa(T,'opvar')
     if isempty(PIE.space.vars)
         PIE.space.vars = T.vars;
         PIE.space.dom = T.dom;
@@ -147,11 +135,11 @@ for k = 1:numel(opnames)
     Pop = PIE.(fname);
     if is_unset(Pop)
         % The operator has not been specified.
-        if strcmp(fname,'T') || (strcmp(fname,'A') && ~is_BVP)              % DJ, 11/11/2026
+        if strcmp(fname,'T') || (strcmp(fname,'A') && ~is_BVP)
             error(['PIE.',fname,' is a mandatory element of PIE structure and cannot be defaulted to zero']);
         end
         continue
-    elseif isa(Pop,'opvar')                                                 % DJ, 11/25/2026
+    elseif isa(Pop,'opvar')
         op_vars = Pop.vars;
         op_dom = Pop.dom;
     else
@@ -174,7 +162,7 @@ end
 % spaces of all the operators involving this component, in the form of a
 % depmat indicating on which variables each space depends, and the number of
 % components in the space.
-spaces = struct('x',[],'w',[],'u',[],'z',[],'y',[],'k',[],'p',[]);          % DJ, 11/11/2026
+spaces = struct('x',[],'w',[],'u',[],'z',[],'y',[],'k',[],'p',[]);
 for ii=1:numel(opnames)
     fname = opnames{ii};
     if is_unset(PIE.(fname))
@@ -283,7 +271,7 @@ for obj_type = {'x','w','u','z','y'}
         % but size(opvar,1) is its total row dimension.
         map_k = PIE.pde2pie.(obj).(field{1});
         nrows = size(map_k,1);
-        if isa(map_k,'opvar'),     nrows = size(map_k,1,'block');      end % DJ, 11/18/2026
+        if isa(map_k,'opvar'),     nrows = size(map_k,1,'block');      end
         if ~isempty(map_k) && nrows~=ncomps
             error(['The number of rows of PIE.pde2pie.',obj,'.',field{1},' does not match the number of components in PIE.space.',obj,'.'])
         end

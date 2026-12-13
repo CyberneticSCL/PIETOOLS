@@ -8,6 +8,8 @@ function PDE_out = minus(PDE_1,PDE_2)
 %               terms to be used to declare an equation.
 % - PDE_2:      'pde_struct' object representing a set of free terms to 
 %               subtract from the equations or terms specified by PDE_1. 
+%               If PDE_1 is a set of free terms T, PDE_2 may be a set of
+%               equations L==R, giving L==R+T.
 %
 % OUTPUT
 % - PDE_out:    'pde_struct' object representing either the same equations
@@ -41,8 +43,8 @@ function PDE_out = minus(PDE_1,PDE_2)
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 %
 % Initial coding DJ - 06/23/2024
-% MMP, 11/19/2026: Release comment pass (comment-only).
-% DJ, 11/23/2026: Terms minus an equation L==R give L==R+T;
+% MMP, DJ, 12/11/2026: Changes since PIETOOLS 2025: free terms T minus
+%   equations L==R give L==R+T; help and comments revised.
 
 % % Check that the first input is of suitable type.
 if isa(PDE_1,'state')
@@ -76,7 +78,7 @@ if isnumeric(PDE_2) && all(all(PDE_2==0))
 elseif isa(PDE_2,'pde_struct') && isa(PDE_1,'pde_struct') && is_pde_term(PDE_1) && ~is_pde_term(PDE_2)
     % Terms T minus an equation L==R: T-L==-R, i.e. L==R+T, adding the
     % terms to the right-hand side
-    PDE_out = plus(PDE_2,PDE_1);                                            % DJ, 11/23/2026
+    PDE_out = plus(PDE_2,PDE_1);                                            % MMP, DJ, 12/11/2026
     return
 elseif isa(PDE_2,'pde_struct')
     % % Replace PDE_2 with -PDE_2, by changing the sign of all the 

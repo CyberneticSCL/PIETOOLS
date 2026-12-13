@@ -1,7 +1,7 @@
 function [PIE,var_map] = rescalePIE(PIE,dom_new,flag)
 % [PIE_NEW,VAR_MAP] = RESCALEPIE(PIE,DOM_NEW) poses the PIE on the box
 % DOM_NEW, by the change of variables s_k = offset_k + scale_k*sbar_k
-% (get_var_map) that maps DOM_NEW onto PIE.dom. Every function x of the
+% that maps DOM_NEW onto PIE.dom. Every function x of the
 % spatial variables (a state, input or output) is replaced by
 %
 %       xbar(sbar) = (V*x)(sbar) := x(offset + scale*sbar),
@@ -20,7 +20,7 @@ function [PIE,var_map] = rescalePIE(PIE,dom_new,flag)
 % - PIE:        'pie_struct' or 'npie_struct' object;
 % - dom_new:    (optional) nv x 2 array, row k the new interval [c,d] of
 %               the variable PIE.space.vars{k}, or 1 x 2 array, the
-%               interval of every variable (see get_var_map). The lower
+%               interval of every variable. The lower
 %               limit of the current interval maps to c and the upper to
 %               d, so that d<c reverses the variable. Defaults to [-1,1],
 %               also when empty;
@@ -35,7 +35,7 @@ function [PIE,var_map] = rescalePIE(PIE,dom_new,flag)
 %               PIE.space.dom, the maps PIE.pie2pde and PIE.pde2pie, and
 %               the domains in PIE.space_pde of the variables that are also
 %               variables of PIE.space;
-% - var_map:    struct with fields (as returned by get_var_map)
+% - var_map:    struct with fields
 %       vars:   1 x nv cellstr, the spatial variables PIE.space.vars;
 %       dom:    nv x 2 array, the domain of PIE;
 %    dom_new:   nv x 2 array, the domain of PIE_NEW;
@@ -187,6 +187,8 @@ if ismember('verbose',flag)
         end
         subs{j} = [subs{j},','];
     end
+    % One line per variable: name, substitution, new interval, in columns
+    % of the widths of the longest name and substitution
     fprintf('\nThe following spatial variables have been rescaled to exist on a new domain, substituting in the PIE:\n');
     len_name = max(cellfun(@numel,names));      len_sub = max(cellfun(@numel,subs));
     for j=1:numel(idcs_mapped)
@@ -211,8 +213,8 @@ function P = map_op(P,var_map,blk_fac)
 % - P:       'opvar', 'tensopmat', 'polyopvar', 'tensopvar', 'sopvar' or
 %            'intop' object, or a 'double' array (returned as is); an
 %            empty cell is returned as is;
-% - var_map: struct as returned by get_var_map, for the variables of the
-%            PIE;
+% - var_map: struct with fields vars, dom, dom_new, offset, scale (as in
+%            the OUTPUT of RESCALEPIE), for the variables of the PIE;
 % - blk_fac: [] (no factor), or an array with a factor per column-block
 %            of an 'opvar' or 'tensopmat' object;
 %
@@ -233,6 +235,7 @@ if isa(P,'opvar')
 else
     blks = P.ops;
 end
+% One factor per column-block
 if numel(blk_fac)~=size(blks,2)
     error("PIE.pde2pie.(x,w,u).C must have a column-block for each component.")
 end
@@ -242,6 +245,7 @@ for k=1:numel(blks)
         blks{k} = blk_fac(j)*blks{k};
     end
 end
+% Rebuild the object from the scaled blocks
 if isa(P,'opvar')
     P = opvar(blks,metadata(P));
 else

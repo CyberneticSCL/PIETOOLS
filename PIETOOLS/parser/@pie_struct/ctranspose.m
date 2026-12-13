@@ -43,9 +43,11 @@ function out_pie = ctranspose(in_pie)
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 %
 % Initial coding SS  - 9_7_2023
-% DJ, 10/29/2026: Update to new pie_struct structure (copvar operators, and
-%                   no dual for PIEs with an algebraic constraint);
-% MMP, 11/19/2026: Release comment pass (comment-only).
+% DJ, MMP, 12/11/2026: Changes since PIETOOLS 2025: for the 'pie_struct'
+%   with operators Bw, Cz, Dzw (were B1, C1, D11) as 'opvar' objects
+%   (containers of 'sopvar' blocks), and the function spaces of w and z
+%   exchanged; a PIE with an algebraic constraint is an error; help and
+%   comments revised.
 
 
 % The operators are opvar objects, so the PIE must be initialized, and the

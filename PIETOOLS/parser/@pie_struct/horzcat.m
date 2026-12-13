@@ -73,11 +73,10 @@ function PIE_cat = horzcat(varargin)
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 %
 % DJ, 12/21/2024: Initial coding;
-% DJ, 10/29/2026: Update to new pie_struct structure (copvar operators,
-%                   function spaces, and algebraic constraints K, Kw, and
-%                   Ku);
-% MMP, 11/19/2026: Release comment pass (comment-only).
-% DJ, 11/23/2026: Keep the spatial variables and domain of the PIEs;
+% DJ, MMP, 12/11/2026: Changes since PIETOOLS 2025: for the 'pie_struct'
+%   with 'opvar' operators, function spaces and algebraic constraints K,
+%   Kw, Ku; the spatial variables and domain of the PIEs are kept; help and
+%   comments revised.
 
 % Extract the inputs
 if nargin==1
@@ -89,7 +88,7 @@ PIE2 = varargin{2};
 
 
 % Make sure PIEs are properly specified.
-try if ~PIE1.is_initialized                                                 % DJ, 10/29/2026
+try if ~PIE1.is_initialized                                                 % DJ, MMP, 12/11/2026
         PIE1 = initialize(PIE1);    
     end
     if ~PIE2.is_initialized
@@ -137,13 +136,13 @@ PIE_cat.Dyw = [PIE1.Dyw,PIE2.Dyw];
 PIE_cat.Dyu = [PIE1.Dyu,PIE2.Dyu];
 
 % Algebraic constraints on the separate states, inputs, and actuators.
-PIE_cat.K = blkdiag(PIE1.K,PIE2.K);                                         % DJ, 10/29/2026
+PIE_cat.K = blkdiag(PIE1.K,PIE2.K);                                         % DJ, MMP, 12/11/2026
 PIE_cat.Kw = blkdiag(PIE1.Kw,PIE2.Kw);
 PIE_cat.Ku = blkdiag(PIE1.Ku,PIE2.Ku);
 
 % Concatenate the components of the state and inputs; the outputs remain
 % the same.
-for type = {'x','w','u'}                                                    % DJ, 10/29/2026
+for type = {'x','w','u'}                                                    % DJ, MMP, 12/11/2026
     PIE_cat.space.(type{1}) = struct(...
         'dims',[PIE1.space.(type{1}).dims; PIE2.space.(type{1}).dims],...
         'depmat',[PIE1.space.(type{1}).depmat; PIE2.space.(type{1}).depmat]);
@@ -151,7 +150,7 @@ end
 PIE_cat.space.z = PIE1.space.z;
 PIE_cat.space.y = PIE1.space.y;
 % The variables, in the order of the columns of the depmat fields
-PIE_cat.space.vars = PIE1.space.vars;   PIE_cat.space.dom = PIE1.space.dom; % DJ, 11/23/2026
+PIE_cat.space.vars = PIE1.space.vars;   PIE_cat.space.dom = PIE1.space.dom; % DJ, MMP, 12/11/2026
 
 % Perform remaining concatenations.
 if nargin>2

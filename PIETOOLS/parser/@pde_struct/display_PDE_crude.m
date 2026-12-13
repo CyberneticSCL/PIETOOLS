@@ -40,12 +40,11 @@ function [] = display_PDE_crude(PDE,name)
 % DJ, 06/23/2024: Initial coding;
 % DJ, 01/03/2025: Display zero equation for x, y, or z as well, but only if
 %                   explicitly declared using 'is_zero' field;
-% DJ, 11/06/2026: Get the subscripts and variable names from
-%                   'varname2display', display the time derivative as d_t
-%                   unless 'use_unicode', and call coefficients C_ij;
-% MMP, 11/19/2026: Release comment pass (comment-only).
-% DJ, 11/23/2026: Give the hint on extracting C_ij for coefficients in any
-%                   term or factor, as name.C{i,j} or name.C{i,j,k};
+% DJ, MMP, 12/11/2026: Changes since PIETOOLS 2025: optional input name,
+%   used in the hint name.C{i,j} or name.C{i,j,k} on extracting
+%   coefficients, given for coefficients in any term or factor (C_ij, or
+%   C_ijk for factor k of a product); the time derivative is displayed as
+%   d_t unless 'use_unicode'; help and comments revised.
 
 % % % Declare some UNICODE char symbols to display temporal derivatives of
 % % % state components for the left-hand side of the equation. The names,
@@ -61,14 +60,14 @@ if ~use_unicode()
 end
 partial = char(8706);
 % Name of the variable in the hint on extracting coefficients
-if nargin<2 || isempty(name),   name = 'PDE';   end                         % DJ, 11/23/2026
+if nargin<2 || isempty(name),   name = 'PDE';   end                         % DJ, MMP, 12/11/2026
 
 
 % % % Loop over all types of equations in the PDE, displaying them line by
 % % % line.
 % Whether coefficients C_ij (single factor) and C_ijk (factor k of a
 % product term) are displayed
-use_C = false(1,2);                                                         % DJ, 11/23/2026
+use_C = false(1,2);                                                         % DJ, MMP, 12/11/2026
 eq_types = {'free';'x';'y';'z';'BC'};
 % If free terms are available, assume there are actual full equations
 if numel(PDE.free)>0
@@ -182,15 +181,15 @@ for kk=1:numel(eq_types)
         end
         % The factors of the first term joined by the product sign, the
         % sign of the term, and whether any factor uses C_ij
-        [term_str,term_sign,use_C1] = display_term(PDE,eq_struct.term{1}(1),C_idx,use_ID);    % DJ, 11/23/2026
+        [term_str,term_sign,use_C1] = display_term(PDE,eq_struct.term{1}(1),C_idx,use_ID); % DJ, MMP, 12/11/2026
         for k=2:numel(eq_struct.term{1})
             [term_str_k,term_sign_k,use_Ck] = display_term(PDE,eq_struct.term{1}(k),[ii+n_eqs_tot,1,k],use_ID);
             term_sign = term_sign*term_sign_k;
             term_str = [term_str,prod_str,term_str_k];
-            use_C1 = use_C1 || use_Ck;                                      % DJ, 11/23/2026
+            use_C1 = use_C1 || use_Ck;                                      % DJ, MMP, 12/11/2026
         end
         % C_idx has 2 indices (C_ij) or 3 (C_ijk)
-        use_C(numel(C_idx)-1) = use_C(numel(C_idx)-1) || use_C1;            % DJ, 11/23/2026
+        use_C(numel(C_idx)-1) = use_C(numel(C_idx)-1) || use_C1;            % DJ, MMP, 12/11/2026
         if term_sign==-1
             fprintf(['- ',term_str]);
         else
@@ -210,14 +209,14 @@ for kk=1:numel(eq_types)
                 [term_str_k,term_sign_k,use_Ck] = display_term(PDE,eq_struct.term{jj}(k),[ii+n_eqs_tot,jj,k],use_ID);
                 term_sign = term_sign*term_sign_k;
                 term_str = [term_str,prod_str,term_str_k];
-                use_Cjj = use_Cjj || use_Ck;                                % DJ, 11/23/2026
+                use_Cjj = use_Cjj || use_Ck;                                % DJ, MMP, 12/11/2026
             end
             if term_sign==-1
                 fprintf([' - ',term_str]);
             else
                 fprintf([' + ',term_str]);
             end
-            use_C(numel(C_idx)-1) = use_C(numel(C_idx)-1) || use_Cjj;       % DJ, 11/23/2026
+            use_C(numel(C_idx)-1) = use_C(numel(C_idx)-1) || use_Cjj;       % DJ, MMP, 12/11/2026
         end
         fprintf(';');
     end
@@ -226,7 +225,7 @@ end
 
 % % Inform users on how to extract coefficients, if applicable, with the
 % % calls for the numbers of indices displayed.
-if any(use_C)                                                               % DJ, 11/23/2026
+if any(use_C)                                                               % DJ, MMP, 12/11/2026
     [~,sub_k] = varname2display('k');
     calls = {['"',name,'.C{i,j}"'],['"',name,'.C{i,j,k}"']};
     coeffs = {['C',sub_i,sub_j],['C',sub_i,sub_j,sub_k]};

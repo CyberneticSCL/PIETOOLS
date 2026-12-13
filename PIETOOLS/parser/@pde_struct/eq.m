@@ -46,14 +46,13 @@ function PDE_out = eq(LHS,RHS)
 % DJ, 01/06/2025: Expand support for equating vector-valued terms;
 % DJ, 08/22/2025: Allow equations x==0 or 0==x to be set, adjusting size of
 %                   0 to match that of x;
-% DJ, 02/17/2026: Add support for nonlinear terms;
-% MMP, 11/19/2026: Release comment pass (comment-only).
-% DJ, 11/23/2026: Name the variables in the error for mismatched variables;
-% DJ, 11/24/2026: Move subroutine squash_eqs to a private function, which
-%                   also squashes nonlinear terms;
-% DJ, 11/25/2026: Explain in the row-mismatch error that equations for
-%                   single components are not supported;
-% DJ, 11/25/2026: Remove equations without terms, e.g. 0*x(0)==0, as 0==0;
+% DJ, MMP, 12/11/2026: Changes since PIETOOLS 2025: support for nonlinear
+%   terms; equations without terms (e.g. 0*x(0)==0) are removed as 0==0;
+%   the error for mismatched variables names them, the error for
+%   mismatched rows states that equations for single components are not
+%   supported; the local function squash_eqs removed (now a private
+%   function, which also squashes nonlinear terms); help and comments
+%   revised.
 
 % % % Process the inputs
 
@@ -161,7 +160,7 @@ end
 % % % Loop over all equations
 PDE_out = RHS;
 for ii=1:numel(RHS.free)
-    if isempty(RHS.free{ii}) || ~isfield(RHS.free{ii},'term') || isempty(RHS.free{ii}.term) % DJ, 11/25/2026
+    if isempty(RHS.free{ii}) || ~isfield(RHS.free{ii},'term') || isempty(RHS.free{ii}.term) % DJ, MMP, 12/11/2026
         % Remove equations 0==0, also if the terms have been removed, as in
         % 0*x(0)==0
         continue
@@ -182,13 +181,13 @@ for ii=1:numel(RHS.free)
         
         % Check that the size of the terms makes sense for the object.
         if PDE_out.(obj){eq_num}.size~=RHS.free{ii}.size
-            error("The number of rows in the PDE terms to equate do not match. Equations for single components of a state or output, as in diff(x(1),t)==..., are not supported: declare one equation for the full variable, as in diff(x,t)==[...;...].") % DJ, 11/25/2026
+            error("The number of rows in the PDE terms to equate do not match. Equations for single components of a state or output, as in diff(x(1),t)==..., are not supported: declare one equation for the full variable, as in diff(x,t)==[...;...].") % DJ, MMP, 12/11/2026
         end
         % Check that the variables appearing in the terms make sense for
         % the object.
         vnames_extra = setdiff(RHS.free{ii}.vars.varname,PDE_out.(obj){eq_num}.vars.varname);
         if ~isempty(vnames_extra)
-            error("The equation cannot be set: the right-hand side depends on the variable(s) %s, on which the left-hand side does not depend. Integrate over these variables, or evaluate at a boundary.",strjoin(vnames_extra,', ')) % DJ, 11/23/2026
+            error("The equation cannot be set: the right-hand side depends on the variable(s) %s, on which the left-hand side does not depend. Integrate over these variables, or evaluate at a boundary.",strjoin(vnames_extra,', ')) % DJ, MMP, 12/11/2026
         end
 
         % For state variables, include the order of the temporal
@@ -210,7 +209,7 @@ for ii=1:numel(RHS.free)
                     error("Factors on the left-hand side of the PDE are not supported in nonlinear case.")
                 end
                 if isfield(PDE_out.(obj){eq_num}.term{jj}(1),'C')
-                    PDE_out.(obj){eq_num,1}.term{jj}(1).C = -inv(C_LHS)*PDE_out.(obj){eq_num}.term{jj}(1).C;    % DJ, 12/29/2024
+                    PDE_out.(obj){eq_num,1}.term{jj}(1).C = -inv(C_LHS)*PDE_out.(obj){eq_num}.term{jj}(1).C; % DJ, MMP, 12/11/2026
                 else
                     PDE_out.(obj){eq_num,1}.term{jj}(1).C = -1;
                 end

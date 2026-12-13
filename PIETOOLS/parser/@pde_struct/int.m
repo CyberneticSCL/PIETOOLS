@@ -67,13 +67,12 @@ function PDE_out = int(PDE_in,vars,L,U)
 % DJ, 06/23/2024: Initial coding;
 % DJ, 01/03/2025: Update to assume a loose PDE variable is specified as a
 %                   single free term, see also update to "pde_var";
-% DJ, 02/28/2026: Prohibit integration of nonlinear terms;
-% MMP, 11/19/2026: Release comment pass (comment-only).
-% DJ, 11/22/2026: Use a dummy variable for full integrals too, so C is the
-%                   kernel; update vars for integration variables and limits;
-% DJ, 11/22/2026: Allow domains [a,s,b] (nx3, or cell) that keep s in vars;
-% DJ, 11/23/2026: Allow integration of a partial integral over its variable
-%                   limit, and reversed limits, one variable at a time;
+% DJ, MMP, 12/11/2026: Changes since PIETOOLS 2025: integration of
+%   nonlinear terms is an error; full integrals also use a dummy variable,
+%   so that C is the kernel; vars updated for the variables of integration
+%   and the limits; domains [a,s,b] (n x 3, or cell) keep s in vars; a
+%   partial integral can be integrated over its variable limit, and limits
+%   may be reversed, one variable at a time; help and comments revised.
 
 
 % % % Process the inputs
@@ -115,8 +114,8 @@ end
 % % Check that the location at which to evaluate is properly specified.
 % A domain [L,s,U] integrates s over [L,U], keeping s as a variable of the
 % result.
-is_keep_var = false(nvars,1);                                               % DJ, 11/22/2026
-if nargin<=3 && iscell(L)                                                   % DJ, 11/22/2026
+is_keep_var = false(nvars,1);                                               % DJ, MMP, 12/11/2026
+if nargin<=3 && iscell(L)                                                   % DJ, MMP, 12/11/2026
     % Cell of domains [L,U] or [L,s,U], one per variable.
     if numel(L)~=nvars
         error("The number of domains of integration should match the number of variables to integrate with.")
@@ -132,7 +131,7 @@ if nargin<=3 && iscell(L)                                                   % DJ
         is_keep_var(kk) = size(dom_kk,2)==3;
     end
     L = vertcat(L{:});      U = vertcat(U{:});      M = vertcat(M{:});
-elseif nargin<=3 && size(L,2)==3                                            % DJ, 11/22/2026
+elseif nargin<=3 && size(L,2)==3                                            % DJ, MMP, 12/11/2026
     % Allow domain of integration to be specified as [L,s,U].
     M = L(:,2);     U = L(:,3);     L = L(:,1);
     is_keep_var = true(nvars,1);
@@ -166,9 +165,9 @@ for kk=find(is_keep_var)'
     end
 end
 % Names of the variables kept by a domain [L,s,U].
-vnames_keep = arrayfun(@(k) vars(k).varname{1},find(is_keep_var),'UniformOutput',false); % DJ, 11/22/2026
+vnames_keep = arrayfun(@(k) vars(k).varname{1},find(is_keep_var),'UniformOutput',false); % DJ, MMP, 12/11/2026
 % Keep track of which variables of integration are also a limit.
-is_lim_var = false(nvars,1);                                                % DJ, 11/22/2026
+is_lim_var = false(nvars,1);                                                % DJ, MMP, 12/11/2026
 for kk=1:nvars
     if (~isdouble(L(kk)) && ~ispvar(L(kk))) || (~isdouble(U(kk)) && ~ispvar(U(kk)))
         error("Upper and lower limits of integrals should correspond to real values or single variables ('pvar' objects).")
@@ -180,8 +179,8 @@ for kk=1:nvars
     if ispvar(L(kk)) || ispvar(U(kk))
         % If one of the limits is a variable, this is a partial integral.
         % Check if that limit is the variable of integration itself.
-        lim_names = [L(kk).varname;U(kk).varname];                          % DJ, 11/22/2026
-        is_lim_var(kk) = ismember(vars(kk).varname{1},lim_names);           % DJ, 11/22/2026
+        lim_names = [L(kk).varname;U(kk).varname];                          % DJ, MMP, 12/11/2026
+        is_lim_var(kk) = ismember(vars(kk).varname{1},lim_names);           % DJ, MMP, 12/11/2026
     end
 end
 % Also check no integration is performed of temporal variable.
@@ -197,7 +196,7 @@ if nvars>1
         if is_keep_var(kk)
             dom_kk = [L(kk),vars(kk),U(kk)];
         end
-        PDE_out = int(PDE_out,vars(kk),dom_kk);                             % DJ, 11/23/2026
+        PDE_out = int(PDE_out,vars(kk),dom_kk);                             % DJ, MMP, 12/11/2026
     end
     return
 end
@@ -222,7 +221,7 @@ else
                 (isdouble(L) && double(L)==dom_s(1,2)));
 end
 if is_rev
-    [L,U] = deal(U,L);                                                      % DJ, 11/23/2026
+    [L,U] = deal(U,L);                                                      % DJ, MMP, 12/11/2026
 end
 
 % % % Perform the actual integration.
@@ -243,7 +242,7 @@ for ii=1:numel(PDE_out.free)
             error("Integration of outputs or temporal derivatives of state variables is not supported.")
         end
         % Also check that the term is not nonlinear
-        if numel(term_jj)>1                                                 % DJ, 02/28/2026
+        if numel(term_jj)>1                                                 % DJ, MMP, 12/11/2026
             error("Integration of nonlinear terms is not supported.")
         end
         % Check what kind of object the term does correspond to.
@@ -289,7 +288,7 @@ for ii=1:numel(PDE_out.free)
                 % input take a dummy variable for partial integrals only.
                 is_partial = ispvar(L(ll)) || ispvar(U(ll));
                 if strcmp(vars(ll).varname{1},obj_vars(is_term_var).varname{1}) ...
-                        && (strcmp(obj_jj,'x') || is_partial)                    % DJ, 11/22/2026
+                        && (strcmp(obj_jj,'x') || is_partial)               % DJ, MMP, 12/11/2026
                     % Generate a dummy variable.
                     varname_ll = vars(ll).varname{1};
                     dumvar = polynomial({[varname_ll,'_d']});
@@ -321,7 +320,7 @@ for ii=1:numel(PDE_out.free)
                 %           + int_s^b [int_a^s C(r,th) dr] x(th) dth.
                 is_lim = cellfun(@(I) ismember(vars(ll).varname{1},...
                             polynomial(I).varname),term_jj.I);
-                k_lim = find(is_lim,1);                                     % DJ, 11/23/2026
+                k_lim = find(is_lim,1);                                     % DJ, MMP, 12/11/2026
                 if ~isempty(k_lim)
                     I_k = polynomial(term_jj.I{k_lim});
                     th = polynomial(term_jj.loc(k_lim));
@@ -354,11 +353,11 @@ for ii=1:numel(PDE_out.free)
                     terms_q = cell(1,numel(I_new));
                     for q=1:numel(I_new)
                         terms_q{q} = term_jj;
-                        terms_q{q}.C = int(C,r,r_lims{q}(1),r_lims{q}(2));  % DJ, 11/23/2026
-                        terms_q{q}.I{k_lim} = I_new{q};                     % DJ, 11/23/2026
+                        terms_q{q}.C = int(C,r,r_lims{q}(1),r_lims{q}(2));  % DJ, MMP, 12/11/2026
+                        terms_q{q}.I{k_lim} = I_new{q};                     % DJ, MMP, 12/11/2026
                     end
                     term_jj = terms_q{1};
-                    new_terms = [new_terms,terms_q(2:end)];                 % DJ, 11/23/2026
+                    new_terms = [new_terms,terms_q(2:end)];                 % DJ, MMP, 12/11/2026
                 elseif isfield(term_jj,'C')
                     term_jj.C = int(term_jj.C,vars(ll),L(ll),U(ll));
                 else
@@ -370,12 +369,12 @@ for ii=1:numel(PDE_out.free)
         PDE_out.free{ii}.term{jj} = term_jj;
     end
     % Terms split off when swapping the order of integration
-    PDE_out.free{ii}.term = [PDE_out.free{ii}.term, new_terms];             % DJ, 11/23/2026
+    PDE_out.free{ii}.term = [PDE_out.free{ii}.term, new_terms];             % DJ, MMP, 12/11/2026
     % Reversed limits: negate the coefficients of all terms
     if is_rev
         for jj=1:numel(PDE_out.free{ii}.term)
             if isfield(PDE_out.free{ii}.term{jj},'C')
-                C_jj = -polynomial(PDE_out.free{ii}.term{jj}.C);            % DJ, 11/23/2026
+                C_jj = -polynomial(PDE_out.free{ii}.term{jj}.C);            % DJ, MMP, 12/11/2026
             else
                 C_jj = polynomial(-1);
             end
@@ -389,7 +388,7 @@ for ii=1:numel(PDE_out.free)
         for ll=1:size(vars_ii,1)
             % Check if integration is performed with variable vars_ii(ll); 
             is_int_var = isequal(vars_ii(ll),vars);
-            if any(is_int_var) && ~is_lim_var(is_int_var)                   % DJ, 11/22/2026
+            if any(is_int_var) && ~is_lim_var(is_int_var)                   % DJ, MMP, 12/11/2026
                 % Integration removes dependence on the variable, unless
                 % it is also a limit, as in int(x,s,0,s). This includes
                 % a dummy variable integrated partially, as in
@@ -400,10 +399,10 @@ for ii=1:numel(PDE_out.free)
         PDE_out.free{ii}.vars = vars_ii(retain_vars);
         % A variable limit of the integral is a variable of the result, as
         % is a variable kept with a domain [L,s,U].
-        vnames_lim = [L.varname; U.varname; vnames_keep(:)];                % DJ, 11/22/2026
+        vnames_lim = [L.varname; U.varname; vnames_keep(:)];                % DJ, MMP, 12/11/2026
         if ~isempty(vnames_lim)
             vnames_ii = [PDE_out.free{ii}.vars.varname; vnames_lim(:)];
-            PDE_out.free{ii}.vars = polynomial(unique(vnames_ii));          % DJ, 11/22/2026
+            PDE_out.free{ii}.vars = polynomial(unique(vnames_ii));          % DJ, MMP, 12/11/2026
         end
     end
 end

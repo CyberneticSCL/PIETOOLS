@@ -1,8 +1,8 @@
 function [PDE_out] = terms2pde_struct(terms_in)
 % PDE_OUT = TERMS2PDE_STRUCT(TERMS_IN) converted an object of type 'terms'
 % to an object of type 'pde_struct'. The 'terms' objects are built on the
-% retired 'opvar' class, so the conversion is no longer supported, and the
-% function throws an error.
+% 'opvar' class of PIETOOLS 2025, so the conversion is no longer supported,
+% and the function throws an error.
 %
 % INPUT
 % - terms_in:   'terms' class object;
@@ -35,10 +35,6 @@ function [PDE_out] = terms2pde_struct(terms_in)
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 %
 % Initial coding DJ - 06/30/2024
-% MMP, 11/19/2026: Release comment pass (comment-only).
-% DJ, 11/25/2026: Throw an error, as 'terms' objects are built on the
-%                   retired 'opvar' class; the conversion (DJ, 06/30/2024),
-%                   and its subroutine is_LHS_term, are removed;
 
 error("Objects of type 'terms' (a legacy input format) are no longer supported. Declare the PDE using 'pde_var' instead.")
 

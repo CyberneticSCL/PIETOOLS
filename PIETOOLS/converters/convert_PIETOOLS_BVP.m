@@ -141,8 +141,6 @@ function [Tops,Kops,Dmap,info] = convert_PIETOOLS_BVP(PDE,diffs,opts)
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % DJ, 11/02/2026: Initial coding;
-% DJ, 11/23/2026: sourceConstrained error also names boundary values
-%   of states of higher order, which lift_BVP_sources now lifts too;
 
 % % % Check the inputs
 msg = "Options should be specified as 'no_decouple', 'all_inputs', 'blocks' or 'nonlinear'.";
@@ -352,7 +350,7 @@ for g=1:numel(PDEs)
             % A source may also be the boundary value of a state of higher
             % order in the other variables, as data of the BC of the other
             % state, which then has a surplus condition
-            error('convert_PIETOOLS_BVP:sourceConstrained',"Boundary conditions with a state of lower dimension (e.g. an ODE state), or with a boundary value of a state of higher order in the other variables, are not supported if the state they constrain then has more conditions than its order. Such a term is taken as data of the boundary condition of the state of lower dimension or order, not as a condition on its own state.")  % DJ, 11/23/2026
+            error('convert_PIETOOLS_BVP:sourceConstrained',"Boundary conditions with a state of lower dimension (e.g. an ODE state), or with a boundary value of a state of higher order in the other variables, are not supported if the state they constrain then has more conditions than its order. Such a term is taken as data of the boundary condition of the state of lower dimension or order, not as a condition on its own state.")
         end
         rethrow(ME)
     end
@@ -558,19 +556,26 @@ if any(multi)
     % (nonzero blocks only, as input blocks exist for every state once a BC
     % has inputs), and the input terms in_terms{r}, added once all inputs
     % are fundamental
+    % nz_in(P): true if the block row P has a nonzero block
     nz_in = @(P) ~isempty(P) && any(cellfun(@(B) ~isempty(B) && any(cellfun(@nnz,B.params(:))),P.B(:)));
     has_in = false(nm,1);       in_terms = repmat({zeros(1,0)},nm,1);
     Rin = struct('w',{cell(nm,numel(info.inputs.w))},'u',{cell(nm,numel(info.inputs.u))});
     for r=1:nm
+        % The variables and size of BC r
         BC = PDE_full.BC{idx_m(r)};
         vars_m{r} = vars_pde(logical(PDE_full.BC_tab(idx_m(r),3:2+N)));
         sz_m(r) = BC.size;
         for j=1:numel(BC.term)
+            % Input terms are set aside in in_terms
             if any(isfield(BC.term{j},{'w','u'}))
                 in_terms{r}(end+1) = j;     has_in(r) = true;
                 continue
             end
+            % The state term as a block row on xf, wf, uf, through the maps
+            % of the states
             Pblk = convert_PDE_term(BC.term{j},Tops_m,PDE_full,struct('nonlinear',false,'outvars',{vars_m{r}}));
+            % Input parts are allowed in algebraic constraints only, and
+            % summed in Rin
             if nz_in(Pblk.w) || nz_in(Pblk.u)
                 if ~is_alg(idx_m(r))
                     error('convert_PIETOOLS_BVP:multiInput',msg_multi)
@@ -1017,6 +1022,8 @@ for ty={'w','u'}
     % input parts of their state terms (the first columns, the fundamental
     % inputs of the BCs), and their input terms, through info.Iw (Iu)
     if info.K_inputs && ~isempty(sp.dims)
+        % Kb: the blocks of the zero map; Tops_in: only the maps Iw, Iu
+        % from the fundamental inputs to the inputs (empty if absent)
         Kb = Kops.(ty{1}).C;
         Iin = struct('Iw',{{}},'Iu',{{}});
         for fn={'Iw','Iu'}
@@ -1024,6 +1031,8 @@ for ty={'w','u'}
         end
         Tops_in = struct('x',[],'w',[],'u',[],'Iw',{Iin.Iw},'Iu',{Iin.Iu});
         for q=1:numel(alg_in.pos)
+            % row: the input parts of the state terms of constraint r,
+            % plus its input terms through Tops_in
             r = alg_in.cond(q);     row = cell(1,numel(sp.dims));
             row(1:size(alg_in.Rin.(ty{1}),2)) = alg_in.Rin.(ty{1})(r,:);
             BC = PDE_full.BC{alg_in.idx(r)};
@@ -1035,12 +1044,14 @@ for ty={'w','u'}
                     else, row{c} = row{c}+Pblk.(ty{1}).B{c}; end
                 end
             end
+            % Place the nonzero blocks in row alg_in.pos(q) of Kb
             for c=find(~cellfun(@isempty,row))
                 Kb{alg_in.pos(q),c} = row{c};
             end
         end
         Kops.(ty{1}) = opvar(Kb);
     end
+    % Tops.w (Tops.u) computed: done; otherwise a zero map
     if ~isempty(Tops.(ty{1}))
         continue
     end

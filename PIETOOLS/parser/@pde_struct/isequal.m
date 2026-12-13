@@ -40,6 +40,7 @@ function logval = isequal(PDE1,PDE2,varargin)
 %
 % DJ, 11/24/2026: Initial coding;
 
+% Compare PDE1 with each other input, up to the first difference
 logval = is_equal(PDE1,PDE2);
 for k=1:numel(varargin)
     if ~logval,     return;     end
@@ -96,6 +97,7 @@ elseif isstruct(A) || isstruct(B)
         end
     end
 elseif iscell(A) || iscell(B)
+    % Cells of the same size, with equal elements
     logval = iscell(A) && iscell(B) && isequal(size(A),size(B));
     for ii=1:numel(A)*logval
         logval = is_equal(A{ii},B{ii});

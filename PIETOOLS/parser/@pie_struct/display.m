@@ -72,20 +72,6 @@ function display(PIE,name,width_max,expand)
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 %
 % Initial coding DJ - 08/30/2022
-% DJ, 06/25/2025: Add display of 'misc' field;
-% DB, 10/27/2026: Display optional PI operators F/K in case the null
-% space of the derivative operator is non-trivial.
-% DJ, 10/30/2026: Update to new pie_struct structure (display the function
-%                   spaces, and constraint operators if specified);
-% DJ, 11/06/2026: Define the operators as actual operators, if small, and
-%                   display the spaces of the state, inputs and outputs;
-% DJ, 11/06/2026: Get the names of PIE states and the subscripts from
-%                   'varname2display';
-% DJ, 11/06/2026: Display the time derivative as d_t, unless 'use_unicode';
-% DJ, 11/12/2026: Display only T and K operators in case of no dynamics
-%                   (converted BVP);
-% MMP, 11/19/2026: Release comment pass (comment-only).
-% DJ, 11/20/2026: Use the renamed fields pie2pde.W, U, Y, Z;
 
 if nargin<2 || isempty(name)
     name = inputname(1);
@@ -134,7 +120,7 @@ for sig = {'w','u','y','z'}
     is_specified = false;       is_pde_id = false;
     try
         is_specified = prod(size(PIE.pie2pde.(upper(sig{1}))))>0;   % an empty cell, or 0 x 0 tensopmat, if not
-        is_pde_id = is_specified && is_id_op(PIE.pie2pde.(upper(sig{1})));  % DJ, 11/20/2026
+        is_pde_id = is_specified && is_id_op(PIE.pie2pde.(upper(sig{1})));
     catch
     end
     if is_pde_id && any(strcmp(sig{1},{'w','u'}))
@@ -186,7 +172,7 @@ eq_shown = [true, ~isempty(PIE.space.z.dims), ~isempty(PIE.space.y.dims), ~isemp
 
 % Without dynamics or outputs, the first equation is 
 %   x = T x^ + Tw w^ + Tu u^,
-is_BVP = ~is_nl && ~any(any(is_used(2:4,:)));                               % DJ, 11/12/2026
+is_BVP = ~is_nl && ~any(any(is_used(2:4,:)));
 if is_BVP
     eq_lhs{1} = [varname2display('x'),' ='];
     eq_terms{2} = eq_terms{1};
@@ -200,7 +186,7 @@ pie_type = 'linear';
 if is_nl
     pie_type = 'nonlinear';
 end
-% Specify what "type" of PIE it is                                          % DJ, 11/12/2026
+% Specify what "type" of PIE it is
 if is_BVP
     fprintf('\n  %s has no dynamics:\n\n',name);
 else

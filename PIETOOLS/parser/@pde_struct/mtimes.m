@@ -44,15 +44,11 @@ function PDE_out = mtimes(C,PDE_in)
 % DJ, 06/23/2024: Initial coding;
 % DJ, 01/03/2025: Update to assume a loose PDE variable is specified as a
 %                   single free term, see also update to "pde_var";
-% DJ, 02/17/2025: Add support for multiplication of PDE terms;
-% DJ, 02/18/2026: Prohibit matrix-multiplication with nonlinear terms;
-% MMP, 11/19/2026: Release comment pass (comment-only).
-% DJ, 11/22/2026: Add multiplication with 'sopvar' and 'copvar' objects;
-% DJ, 11/23/2026: Support matrix coefficients of nonlinear terms (the entry
-%                   of 02/18/2026 no longer applies) and x*c for scalar c;
-% DJ, 11/24/2026: Split a non-square matrix such as [1;0] times a nonlinear
-%                   term over its columns, also if it equals c*eye(m,n);
-% DJ, 11/25/2026: Remove multiplication with the retired 'opvar' class;
+% DJ, MMP, 12/11/2026: Changes since PIETOOLS 2025: multiplication of PDE
+%   terms (products of states); a PI operator C is an 'opvar' (container
+%   of 'sopvar' blocks) or 'sopvar' object; matrix coefficients of
+%   nonlinear terms, a non-square matrix such as [1;0] split over its
+%   columns; x*c for scalar c; help and comments revised.
 
 % % % Process the inputs
 
@@ -63,7 +59,7 @@ if isa(C,'pde_struct') && (isa(PDE_in,'double') || isa(PDE_in,'polynomial'))
     if ~isequal(size(PDE_in),[1,1])
         error("Right-multiplication of a PDE term is only supported with a scalar; write C*x for a matrix C.")
     end
-    PDE_out = mtimes(PDE_in,C);                                             % DJ, 11/23/2026
+    PDE_out = mtimes(PDE_in,C);                                             % DJ, MMP, 12/11/2026
     return
 end
 % Make sure the input is a pde_struct object.
@@ -79,9 +75,9 @@ if isa(C,'pde_struct')
     end
     PDE_out = times_pdes(C,PDE_in);
     return
-elseif ~isa(C,'double') && ~isa(C,'polynomial') && ~isa(C,'sopvar') && ~isa(C,'opvar') % DJ, 11/25/2026
-    error("The first factor in the product should be of type 'pde_struct', 'double', 'polynomial', 'sopvar' or 'opvar'.") % DJ, 11/22/2026
-elseif isa(C,'double') || isa(C,'polynomial')                               % DJ, 11/22/2026
+elseif ~isa(C,'double') && ~isa(C,'polynomial') && ~isa(C,'sopvar') && ~isa(C,'opvar') % DJ, MMP, 12/11/2026
+    error("The first factor in the product should be of type 'pde_struct', 'double', 'polynomial', 'sopvar' or 'opvar'.") % DJ, MMP, 12/11/2026
+elseif isa(C,'double') || isa(C,'polynomial')                               % DJ, MMP, 12/11/2026
     C = polynomial(C);
 end
 
@@ -98,8 +94,8 @@ PDE_out = PDE_in;
 
 % % % Deal with the case that the factor is a PI operator, requiring
 % % % (partial) integrals to be taken.
-if isa(C,'sopvar') || isa(C,'opvar')                                        % DJ, 11/25/2026
-    PDE_out = mtimes_opvar(C,PDE_in);                                       % DJ, 11/22/2026
+if isa(C,'sopvar') || isa(C,'opvar')                                        % DJ, MMP, 12/11/2026
+    PDE_out = mtimes_opvar(C,PDE_in);                                       % DJ, MMP, 12/11/2026
     return
 end
 
@@ -236,7 +232,7 @@ for ii=1:numel(PDE_out.free)
                 % Add a standard term, with coefficients multiplied with
                 % Cik;
                 trm = eq_kk.term{jj};
-                if numel(trm)>1 && (size(Cik,1)~=size(Cik,2) || any(any(~isequal(Cik-Cik(1,1)*eye(size(Cik)),0)))) % DJ, 11/24/2026
+                if numel(trm)>1 && (size(Cik,1)~=size(Cik,2) || any(any(~isequal(Cik-Cik(1,1)*eye(size(Cik)),0)))) % DJ, MMP, 12/11/2026
                     % A matrix M=Cik times a nonlinear term, the elementwise
                     % product of factors C_k*x_k, is a sum over the columns
                     % j of M of the terms M(:,j)*prod_k C_k(j,:)*x_k, with
@@ -249,7 +245,7 @@ for ii=1:numel(PDE_out.free)
                                 Cf = polynomial(trm(f).C);
                             end
                             if f==1
-                                trm_j(f).C = Cik(:,j)*Cf(j,:);              % DJ, 11/23/2026
+                                trm_j(f).C = Cik(:,j)*Cf(j,:);              % DJ, MMP, 12/11/2026
                             else
                                 trm_j(f).C = ones(size(Cik,1),1)*Cf(j,:);
                             end

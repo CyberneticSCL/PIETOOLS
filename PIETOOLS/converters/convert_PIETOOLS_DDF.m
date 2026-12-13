@@ -187,7 +187,7 @@ Cb21=DDF.D2v*Tbai;
 % DJ, MMP, 11/21/2026: BEGIN the operators as 'opvar' containers
 % Each operator [P, Q1; Q2, R]: R^p0 x L2^p1[s1] -> R^q0 x L2^q1[s1], R the % DJ, MMP, 11/21/2026
 % multiplier R0 plus the integrals of R1 on [-1,s1] and R2 on [s1,0], as a  % DJ, MMP, 11/21/2026
-% 'opvar' container; arguments P, Q1, Q2, {R0,R1,R2}, [q0 p0; q1 p1]       % DJ, MMP, 11/21/2026
+% 'opvar' container; arguments P, Q1, Q2, {R0,R1,R2}, [q0 p0; q1 p1]        % DJ, MMP, 11/21/2026
 I1 = [-1 0];                       % domain of s1                           % DJ, MMP, 11/21/2026
 Top   = pi4_opvar(eye(nx),zeros(nx,nxb),Tb0,{zeros(nxb),Tba,Tbb},...
                        [nx nx; nxb nxb],s1,s1_dum,I1);                      % DJ, MMP, 11/21/2026

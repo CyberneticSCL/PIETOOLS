@@ -43,10 +43,9 @@ function PDE_out = uminus(PDE_in)
 % DJ, 06/23/2024: Initial coding;
 % DJ, 01/03/2025: Update to assume a loose PDE variable is specified as a
 %                   single free term, see also update to "pde_var";
-% DJ, 02/17/2026: Allow for nonlinear terms;
-% MMP, 11/19/2026: Release comment pass (comment-only).
-% DJ, 11/23/2026: Negate only free terms, not the right-hand side of an
-%                   equation;
+% DJ, MMP, 12/11/2026: Changes since PIETOOLS 2025: nonlinear terms
+%   supported; only free terms are negated, an equation is returned
+%   unchanged; help and comments revised.
 
 % % Process the input.
 % Check that the input is indeed of suitable type.
@@ -59,7 +58,7 @@ end
 % % left-hand side is not stored as a term, so that negating the terms
 % % would give L==-R.
 PDE_out = PDE_in;
-eq_types = {'free'};                                                        % DJ, 11/23/2026
+eq_types = {'free'};                                                        % DJ, MMP, 12/11/2026
 for kk=1:numel(eq_types)
     eq_type = eq_types{kk};
     for ii=1:numel(PDE_out.(eq_type))

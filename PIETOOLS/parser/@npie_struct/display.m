@@ -69,7 +69,6 @@ function display(PIE,name,width_max,expand)
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 %
 % DJ, 10/30/2026: Initial coding;
-% DJ, 11/20/2026: Use the renamed fields pie2pde.W, U, Y, Z;
 
 % Default inputs: the name of the variable, the width of the command
 % window, and the operators defined
@@ -121,7 +120,7 @@ for sig = {'w','u','y','z'}
     is_specified = false;       is_pde_id = false;
     try
         is_specified = prod(size(PIE.pie2pde.(upper(sig{1}))))>0;   % an empty cell, or 0 x 0 tensopmat, if not
-        is_pde_id = is_specified && is_id_op(PIE.pie2pde.(upper(sig{1})));  % DJ, 11/20/2026
+        is_pde_id = is_specified && is_id_op(PIE.pie2pde.(upper(sig{1})));
     catch
     end
     if is_pde_id && any(strcmp(sig{1},{'w','u'}))

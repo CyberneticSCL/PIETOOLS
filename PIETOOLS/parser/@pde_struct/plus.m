@@ -49,11 +49,10 @@ function [PDE_out] = plus(PDE_1,PDE_2)
 %                   single free term, see also update to "pde_var".
 %                   Also account for added "is_zero" field;
 % DJ, 01/04/2025: Bugfix for empty terms;
-% MMP, 11/19/2026: Release comment pass (comment-only).
-% DJ, 11/23/2026: Return the sum for terms plus an equation;
-% DJ, 11/24/2026: Add rows of terms of different sizes but equal total
-%                   size, also with a row of zeros, as single vector-valued
-%                   rows;
+% MMP, DJ, 12/11/2026: Changes since PIETOOLS 2025: free terms plus an
+%   equation give the sum; rows of terms of different sizes but equal
+%   total size, also with a row of zeros, are added as single
+%   vector-valued rows; help and comments revised.
 
 
 % % % Process the inputs
@@ -103,7 +102,7 @@ elseif ~is_pde_term(PDE_2)
     % Trying to add terms on left-hand side of PDE
     % --> move to right-hand side
     PDE_out = plus(PDE_2,-1*PDE_1);
-    return                                                                  % DJ, 11/23/2026
+    return                                                                  % MMP, DJ, 12/11/2026
 end
 % % Rows of terms of different sizes but equal total size, as in
 % % x+[x(2);x(1)], are added as single vector-valued rows. The size of a
@@ -119,7 +118,7 @@ if is_pde_term(PDE_1)
         sz_2(isnan(sz_2)) = sum(sz_1)-sum(sz_2,'omitnan');
     end
     if all([sz_1;sz_2]>0) && ~isequal(sz_1,sz_2) && sum(sz_1)==sum(sz_2)
-        PDE_out = plus(squash_eqs(PDE_1,sz_1),squash_eqs(PDE_2,sz_2));      % DJ, 11/24/2026
+        PDE_out = plus(squash_eqs(PDE_1,sz_1),squash_eqs(PDE_2,sz_2));      % MMP, DJ, 12/11/2026
         return
     end
 end
