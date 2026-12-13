@@ -20,7 +20,9 @@ function Cop = initialize(Cop)
 % - Empty blocks Cop.ops{i,j} represent zero operators, but each block row
 %   and block column needs a nonempty block to infer the dimensions.
 %   Alternatively, if dims.in, vars.in, dom.in and depmat.in are set for
-%   all columns, a column without blocks keeps its input space from these.
+%   all columns, a column without blocks keeps its input space from these;
+%   likewise a row without blocks keeps its output space if dims.out,
+%   vars.out, dom.out and depmat.out are set for all rows.
 % - Blocks of type 'sopvar' are converted to 'tensopvar' objects in
 %   Cop.ops.
 % - An error is thrown if the blocks in a block row or block column do not
@@ -106,7 +108,21 @@ end
 dims_out = zeros(p,1);   vars_out = cell(1,0);    dom_out = zeros(0,2);
 vars_rows = cell(p,1);      % output variables of each row
 is_nat_row = any(is_nat,2) & ~any(~is_nat & ~cellfun('isempty',Cop.ops),2);
+% A row without blocks (a zero row) takes its output space from the fields
+% of Cop, if set for all p rows, as a column without blocks does
+is_empty_row = ~any(~cellfun('isempty',Cop.ops),2) & d>0;
+nvars_out = numel(Cop.vars.out);
+has_stored_out = numel(Cop.dims.out)==p && size(Cop.dom.out,1)==nvars_out ...
+    && isequal(size(Cop.depmat.out),[p,nvars_out]);
 for i=1:p
+    if is_empty_row(i) && has_stored_out
+        dims_out(i) = Cop.dims.out(i);
+        is_dep = Cop.depmat.out(i,:)>0;
+        [vars_out,idcs1_out] = unique([vars_out,Cop.vars.out(is_dep)]);
+        dom_out_full = [dom_out; Cop.dom.out(is_dep,:)];
+        dom_out = dom_out_full(idcs1_out,:);
+        continue
+    end
     if is_nat_row(i)
         % Row of blocks of type double/polynomial/dpvar only: the output variables are those
         % appearing in the blocks, with domains from elsewhere
@@ -237,6 +253,12 @@ for j=find(is_empty_col)
     is_dep = Cop.depmat.in(j,:)>0;
     [~,idcs_dep] = ismember(Cop.vars.in(is_dep),vars_in);
     depmat_in(j,idcs_dep) = Cop.depmat.in(j,is_dep);
+end
+% Degrees of the rows without blocks, from the fields of Cop
+for i=reshape(find(is_empty_row),1,[])
+    is_dep = Cop.depmat.out(i,:)>0;
+    [~,idcs_dep] = ismember(Cop.vars.out(is_dep),vars_out);
+    depmat_out(i,idcs_dep) = Cop.depmat.out(i,is_dep);
 end
 
 % Set the input and output domains of the operators

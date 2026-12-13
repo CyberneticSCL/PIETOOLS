@@ -98,8 +98,9 @@ if isa(A,'double') && ~all(size(A)==1) && isa(B,'tensopmat')
             if isempty(Cj)
                 Cj = term;
             elseif is_native_op(Cj) || is_native_op(term)
-                % Matrices of type double/polynomial/dpvar are added to each other, or to a tensopvar
-                % acting on a constant monomial, converted to a polynomial
+                % Matrices of type double/polynomial/dpvar are added to 
+                % each other, or to a tensopvar or intop acting on a 
+                % constant monomial, converted to a polynomial
                 if ~is_native_op(Cj)
                     [Cj,is_ok] = tensopvar2polynomial(Cj);
                 elseif ~is_native_op(term)

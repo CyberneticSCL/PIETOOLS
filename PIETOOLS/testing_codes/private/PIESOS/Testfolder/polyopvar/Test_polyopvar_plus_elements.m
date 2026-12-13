@@ -82,9 +82,7 @@ chk_error(@() initialize(C3),'ambiguous');
 
 %% 6. In an SOS program: min gam s.t. gam + int(P) >= 0 for
 % P = 2*x1^2 + 2*x2^2 + x1*(x2-2) + x2*(x1+2), whose minimum is -2
-% (x1 = 1, x2 = -1), so gam = 2 on s in [0,1]. P has no constant term:
-% if int(P) had one, an 'intop' on the constant monomial, gam + int(P)
-% would error (@tensopmat/plus cannot add it to a 'dpvar' block)
+% (x1 = 1, x2 = -1), so gam = 2 on s in [0,1].
 z = polyopvar({'x1';'x2'},{'s'},[0,1],[1;1]);
 dpvar gam
 P = 2*z(1)^2 + 2*z(2)^2 + z(1)*(z(2)-2) + z(2)*(z(1)+2);

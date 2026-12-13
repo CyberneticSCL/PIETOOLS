@@ -80,16 +80,16 @@ end
 
 Cop.ops = ops;
 
-% Drop any input/output variable no block structurally depends on
+% Drop any input/output variable no block structurally depends on.
 rtn_vars_out = any(Cop.depmat.out,1);
 if ~all(rtn_vars_out)
-    Cop.vars.out = Cop.vars.out(rtn_vars_out);
+    Cop.vars.out = reshape(Cop.vars.out(rtn_vars_out),1,[]);
     Cop.dom.out = Cop.dom.out(rtn_vars_out,:);
     Cop.depmat.out = Cop.depmat.out(:,rtn_vars_out);
 end
 rtn_vars_in = any(Cop.depmat.in,1);
 if ~all(rtn_vars_in)
-    Cop.vars.in = Cop.vars.in(rtn_vars_in);
+    Cop.vars.in = reshape(Cop.vars.in(rtn_vars_in),1,[]);
     Cop.dom.in = Cop.dom.in(rtn_vars_in,:);
     Cop.depmat.in = Cop.depmat.in(:,rtn_vars_in);
 end

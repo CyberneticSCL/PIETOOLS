@@ -85,7 +85,7 @@ function Test_piesos_ineq()
 tests ={@case_input_errors, @case_sweep_1var, @case_certificate_values, ...
          @case_nonlocal_kernel, @case_user_options, @case_zero_basis, ...
          @case_constants, @case_psatz, @case_two_states, @case_mixed_dependence, ...
-         @case_two_variables, @case_uncombined_f, ...
+         @case_two_variables, @case_uncombined_f, @case_constant_f, ...
          @case_mixed_basis, @case_mixed_bounds, @case_kernel_degrees, @case_option_types, ...
          @case_psatz_degree, @case_symbolic_f, @case_vector_states, ...
          @case_unused_states, @case_deg_renamed};                           % DJ (CC), 11/07/2026
@@ -396,6 +396,25 @@ check_ineq(f2+2,x,true,'int x^2 + 2');
 check_ineq(f2-2,x,false,'int x^2 - 2');
 check_ineq(f2+innerprod(x.*x,x.*x)+1,x,true,'int x^2 + int x^4 + 1');
 check_ineq(f2-innerprod(x.*x,x.*x)+1,x,false,'int x^2 - int x^4 + 1');
+end
+
+function case_constant_f()
+% A functional that is only a constant (no states left after cleaning):
+% f>=0 is the scalar constraint c>=0, with g=f
+pvar s
+[~,x] = new_prog({'s'});
+c4 = subs(innerprod(x,x),x,2);      % int_0^1 2^2 ds = 4
+check_ineq(c4,x,true,'subs(int x^2,x,2)');
+check_ineq(c4-5,x,false,'subs(int x^2,x,2) - 5');
+check_ineq(innerprod(x,x)-innerprod(x,x)+1,x,true,'int x^2 - int x^2 + 1');
+% With a decision variable: the smallest gam with gam - 4 >= 0
+dpvar gam
+prog = piesos_program(x,gam);
+prog = piesos_setobj(prog,gam);
+prog = piesos_ineq(prog,gam-c4);
+evalc('prog_sol = piesos_solve(prog,struct(''solver'',''sedumi'',''simplify'',true));');
+gval = double(piesos_getsol(prog_sol,gam));
+assert(abs(gval-4)<1e-6,'min gam s.t. gam - 4 >= 0 gives gam = %g, not 4.',gval);
 end
 
 function case_psatz()

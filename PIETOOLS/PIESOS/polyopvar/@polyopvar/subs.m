@@ -152,7 +152,7 @@ elseif isa(var,'polyopvar')
     [isa_pvar,var_names] = ispvar(var);
     if ~isa_pvar
         error("Variables to substitute should be specified as array of individual states.")
-    elseif numel(var_names)~=numel(var.varname)
+    elseif numel(unique(var_names))~=numel(var_names)
         error("Variables to substitute should be unique.")
     end
     var = var_names;
@@ -414,8 +414,8 @@ fnew = combine_terms(fnew);
 % monomial an 'intop' coefficient without input variables, which just
 % multiplies by its kernel Kc{1}. An 'intop' has no output variables, so
 % Kc{1} does not depend on any spatial variable. Store Kc{1} as other
-% constants are stored, as a 'dpvar' block or a
-% 'tensopvar' multiplier, as only these can be added to a 'dpvar'
+% constants are stored, as a 'dpvar' block or a 'tensopvar' multiplier, so 
+% that it merges with these into one constant term.
 for k=find(~any(fnew.Z,2))'
     for i=1:size(fnew.C.ops,1)
         Kop = fnew.C.ops{i,k};

@@ -14,7 +14,9 @@
 %       variables, compared with apply_op;
 %   (4) nested operators, and pointwise columns;
 %   (5) operators that cannot be converted: IS_OK is false and P empty, or
-%       an error without the output IS_OK.
+%       an error without the output IS_OK;
+%   (6) an 'intop' without integrals: its kernel, a 'double' if constant,
+%       also a 'dpvar'.
 %
 % DJ (CC), 10/15/2026: Initial coding;
 
@@ -131,6 +133,28 @@ for k=1:size(cases5,1)
     end
     ncases = ncases+1;
 end
+
+%% (6) An 'intop' without integrals: its kernel, also with decision variables
+assert_close(tensopvar2polynomial(intop([1,2;3,4])),[1,2;3,4],tol,'(6.1)');
+u = polyopvar('x',s1,dom1);
+F = int(u+1);           % constant term int_0^1 1 ds1 = 1, an 'intop'
+op = F.C.ops{1,~any(F.Z,2)};
+if ~isa(op,'intop')
+    error("Test_tensopvar2polynomial (6.2): the constant of int(u+1) is a '%s', not an 'intop'; the case no longer tests the conversion.",class(op))
+end
+assert_close(tensopvar2polynomial(op),1,tol,'(6.2)');
+% a constant kernel is returned as 'double', as dpvar + polynomial merges
+% the decision variable lists of the dpvar (O(q log q) in their number)
+if ~isa(tensopvar2polynomial(op),'double')
+    error("Test_tensopvar2polynomial failed (6.2): the constant kernel of int(u+1) is returned as a '%s', not as a 'double'.",class(tensopvar2polynomial(op)))
+end
+dpvar gam
+[P,is_ok] = tensopvar2polynomial(intop(2*gam));
+D = P - 2*gam;
+if ~is_ok || ~isa(P,'dpvar') || any(D.C(:))
+    error("Test_tensopvar2polynomial failed (6.3): an 'intop' with a 'dpvar' kernel is not converted to that kernel.")
+end
+ncases = ncases+3;
 
 fprintf('Test_tensopvar2polynomial passed (%d cases).\n',ncases)
 

@@ -80,4 +80,24 @@ end
 
 end
 
+% A row without blocks (a zero row) keeps the output space stored in the
+% fields of Cop, as a column without blocks keeps its input space; it can be
+% lifted, also from a scalar to a vector
+Cop = tensopmat({mat2tensopvar(1); mat2tensopvar([1;1])});
+Cop.ops{2,1} = [];                  % dims.out(2)=2 is now only stored
+Cop = initialize(Cop);
+if ~isequal(Cop.dims.out,[1;2]) || ~isequal(size(Cop.depmat.out),[2,0])
+    error("Test_tensopmat_initialize failed: a row without blocks does not keep its stored output space.")
+end
+Cop = lift_output(Cop,{'s1'},[0,1]);
+if ~isequal(Cop.dims.out,[1;2]) || ~isequal(Cop.vars.out,{'s1'}) || ~isequal(Cop.depmat.out,[1;1])
+    error("Test_tensopmat_initialize failed: lift_output of a row without blocks.")
+end
+Cop = tensopmat({mat2tensopvar(1); mat2tensopvar(1)});
+Cop.ops{2,1} = [];
+Cop = lift_output(initialize(Cop),{'s1'},[0,1],[1;3]);
+if ~isequal(Cop.dims.out,[1;3])
+    error("Test_tensopmat_initialize failed: lift_output of a scalar row without blocks to a vector gives dims.out %s, not [1;3].",mat2str(Cop.dims.out))
+end
+
 disp('Test_tensopmat_initialize passed.')

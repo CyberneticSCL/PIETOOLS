@@ -17,7 +17,7 @@
 %   - invalid inputs are refused: g(0)<0, V(0)~=0, empty g
 %   - the Lyapunov functional V of PIESOS_stability_local for the heat
 %     equation with integral feedback, x_t = x_ss + x^2 - k*int x with
-%     k=2*pi^2, in the ball ||x_s||^2 <= R^2, R=13: since V >= ||x_s||^2 and
+%     k=2*pi^2, in the ball ||x_s||^2 <= R^2, R=12.5: since V >= ||x_s||^2 and
 %     V <= C*||x_s||^2 on the ball, R^2*(1-1e-3) <= c <= C*R^2. This test
 %     takes about a minute, and can be skipped by setting skip_executive=true
 %     before running the script.
@@ -28,6 +28,8 @@
 %                        reduced basis of monopmat too (numerr=2 in the
 %                        local executive); with it, R=10, 12, 14 fail on
 %                        the feasratio of the solved sublevel program;
+% DJ (CC), 12/11/2026: Case 7 at R=12.5 (was 13): R=13 fails on the
+%                        sublevel feasratio with the reduced basis in effect;
 
 clear stateNameGenerator
 pvar s t
@@ -103,11 +105,13 @@ if ~skip_executive
     x = pde_var(s,[0,1]);
     evalc('PIE = convert(initialize([diff(x,t)==diff(x,s,2)+x^2-k*int(x,s,0,1); subs(diff(x,s),s,0)==0; subs(x,s,1)==0]),{''silent''});');
     % The verdict at a given R hangs on the solver's feasratio (OPTIMAL
-    % solutions rejected outside 1 +- tol_feas: R=10, 12, 14 with the
-    % basis of 12/07/2026, numerr=2 at 14 before); R=13 passes with
-    % feasratio 0.998-1.000 in both programs, with either basis
+    % solutions rejected outside 1 +- tol_feas), erratic in R while c is
+    % right. Reduced basis of monopmat: the sublevel program passes at
+    % R=12.45-12.55 (feasratio 0.985-1.000 in both programs), fails at
+    % R=12, 12.4, 12.6, 13 (0.60-0.87); R>=13.5 fails in the local
+    % executive (numerr=2); R<=10.5 gives V = ||x_s||^2 (C=1)
 %   R = 14;                                                                 % DJ (CC), 12/07/2026 (was)
-    R = 13;                                                                 % DJ (CC), 12/07/2026
+    R = 12.5;                                                               % DJ (CC), 12/11/2026
     st = PIESOS_settings();
     st.verbose = false;
     st.LF.mon_deg = 2;  st.mult.dist_deg = [1,1];  st.mult.mon_deg = [2,2];

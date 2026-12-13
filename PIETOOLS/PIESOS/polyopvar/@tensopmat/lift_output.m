@@ -171,7 +171,9 @@ for i=1:p
     end
 end
 
-% Update the dimensions, variables, domains and degrees
+% Update the dimensions, variables, domains and degrees. A row without
+% blocks keeps the stored dimension in 'initialize', so set it first.
+Cop_out.dims.out = dims_out;
 Cop_out.chkval = false;
 Cop_out = initialize(Cop_out);
 % Set the output space to that specified. For the row-blocks consisting

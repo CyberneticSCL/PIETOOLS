@@ -48,6 +48,9 @@ function [prog,g,Qmat,Zop,Z] = piesos_ineq(prog,f,opts)
 %   Zop acts on the variables of its state. If no
 %   monomials remain in half the Newton polytope of F, F=0 is imposed,
 %   with g=0 and Qmat, Zop, Z empty.
+% - A constant F (no states after removing zero terms) is imposed as the
+%   scalar constraint F>=0 using `sosineq`, with g=F and Qmat, Zop, Z
+%   empty.
 % - The degrees d (of the dummy variables in Zop, the same in each
 %   factor) and p (of the primary variables, in Qmat) follow from the
 %   exponents of the monomials in the dummy variables of the kernels of
@@ -148,6 +151,22 @@ else
 end
 % Merge duplicate rows, drop zero rows, and remove unused variables
 f = clean_poly(f,tol);
+% A constant functional, f(x) = c for all x is nonnegative iff c>=0. We
+% impose this with sosineq, with g=f and Qmat, Zop, Z empty.
+if ~any(f.Z(:))
+    [~,c] = split_constant(f);
+    if ~isempty(c)
+        if isnumeric(c)
+            c = polynomial(c);
+        end
+        prog = sosineq(prog,c);
+    end
+    g = f;
+    Qmat = cell(0,0);
+    Zop = tensopmat();
+    Z = polyopvar();
+    return
+end
 % Type of output of Zop: by default from the structure of f ('auto',
 % resolved by get_ineq_opts). An otype in opts.L or opts.R still applies
 % to that operator

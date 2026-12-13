@@ -20,7 +20,7 @@ function C = plus(A,B)
 %   'dpvar', which are merged.
 % - A block of type 'double', 'polynomial' or 'dpvar' can be added to a
 %   block of such a type, or to a 'tensopvar' block acting on a constant
-%   monomial, which is converted to a 'polynomial'.
+%   monomial or an 'intop' without integrals.
 %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -92,11 +92,11 @@ end
 if ~isequal(A.dims,B.dims)
     error("Matrix dimensions of the operators must match.")
 end
-% Blocks of type double/polynomial/dpvar are added to each other, or to a tensopvar that
-% acts on a constant monomial, converted to a polynomial (tensopvar2polynomial). Rows
-% with only such blocks map to the variables appearing in them, so express
-% A, B in terms of the same variables, and merge the output spaces of such
-% rows, as for a sum of polynomials (p(s)+2)
+% Blocks of type double/polynomial/dpvar are added to each other, or to a 
+% tensopvar that acts on a constant monomial or an intop without integrals. 
+% Rows with only such blocks map to the variables appearing in them, so
+% express A, B in terms of the same variables, and merge the output spaces
+% of such rows.
 is_nat_A = native_mask(A.ops);    is_nat_B = native_mask(B.ops);
 if any(is_nat_A(:)) || any(is_nat_B(:))
     for k=find(is_nat_A(:) & ~cellfun('isempty',B.ops(:)) & ~is_nat_B(:))'

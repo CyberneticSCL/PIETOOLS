@@ -2,7 +2,8 @@
 % vector-valued state variables (dims.in(i)>1) are handled correctly by
 % plus/times/mtimes/vertcat/combine_terms, numerically via apply_poly --
 % not just structurally -- and that objects of 3 or more states with
-% mixed (some scalar, some vector) sizes work as well.
+% mixed (some scalar, some vector) sizes work as well. Part 4: subs on rows
+% z(i) of a vector of an ODE and a PDE state.
 %
 % DJ (CC), 10/15/2026: Initial coding;
 %
@@ -139,5 +140,36 @@ for trial = 1:20
     end
 end
 disp('Test_polyopvar_vector_states Part 3 (3+ mixed-size states) passed.')
+
+%% Part 4: subs on rows z(i) of a vector of an ODE and a PDE state
+% A row z(i) keeps all states of z, zero terms in the other states, and the
+% output variable s1 at degree 0. Oracle: subs(F,var,val) at the state
+% values equals F at the substituted values (apply_poly, not subs)
+s1 = pvar('s1');    s2 = pvar('s2');
+z = polyopvar({'x0';'u'},{'s1'},[0,1],[0;1]);
+v = polyopvar({'y0';'v'},{'s1','s2'},[0,1;0,1],[0 0;1 1]);
+vals = struct('x0',0.7,'u',1+2*s1-s1^2,'y0',0.7,'v',1+s1*s2);
+% {F, var, val, substituted state values}
+cases4 = {int(z(2).^2)+z(1)^2,          z(1), 3,       struct('x0',3);
+          z(1)^2+z(1),                  z(1), 3,       struct('x0',3);
+          int(z(2).^2)+z(1)^2,          z(2), 2,       struct('u',2);
+          int(z(2).^2)+z(1)*int(z(2)),  z(2), z(2)+1,  struct('u',vals.u+1);
+          z(1)^2+int(z(2)),             z(1), z(1)+1,  struct('x0',vals.x0+1);
+          int(v(2).^2)+v(1)^2,          v(2), v(2)+1,  struct('v',vals.v+1)};
+for k=1:size(cases4,1)
+    [F,var,val,sub] = cases4{k,:};
+    G = subs(F,var,val);
+    vals_sub = vals;
+    for fn = fieldnames(sub)'
+        vals_sub.(fn{1}) = sub.(fn{1});
+    end
+    Y = apply_poly(G,cellfun(@(n) vals.(n),G.varname,'UniformOutput',false));
+    Y0 = apply_poly(F,cellfun(@(n) vals_sub.(n),F.varname,'UniformOutput',false));
+    err = cleanpoly(polynomial(Y)-polynomial(Y0),1e-10);
+    if max(max(abs(err.C)))>tol
+        error("Test_polyopvar_vector_states failed: subs on a row of a vector of states gives a wrong value (Part 4, case %d).",k)
+    end
+end
+disp('Test_polyopvar_vector_states Part 4 (subs on rows of a vector of states) passed.')
 
 disp('Test_polyopvar_vector_states passed.')

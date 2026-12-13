@@ -10,12 +10,14 @@ function Test_tensopmat_clean_op()
 %                           structurally depends on (an entirely-zero
 %                           column of depmat.in/depmat.out), leaving every
 %                           used
+%   case_single_dead_var    that a single unused variable leaves a 1 x 0
+%                           (not 0 x 0) list, which isvalid accepts
 %
 % DJ (CC), 10/15/2026: Initial coding;
 % DJ (CC), 10/23/2026: Merge Test_tensopmat_clean_op_dead_vars into this
 %   test, as cases;
 
-cases = {@case_basic, @case_dead_vars};
+cases = {@case_basic, @case_dead_vars, @case_single_dead_var};
 nfail = 0;
 for i=1:numel(cases)
     tstart = tic;
@@ -227,4 +229,26 @@ function case_dead_vars()
     end
 
     disp('case_dead_vars passed.')
+end
+
+%% --------------------------------------------------------------------------
+function case_single_dead_var()
+% Dropping the only output variable must leave a 1 x 0 cellstr: indexing a
+% 1 x 1 cell with false gives 0 x 0, which isvalid rejects once chkval is
+% unset (as after assigning a block)
+z = polyopvar({'x0';'u'},{'s1'},[0,1],[0;1]);
+C = z(1).C;             % the row of the ODE state x0: s1 at degree 0
+if ~isequal(C.vars.out,{'s1'}) || any(C.depmat.out)
+    error("case_single_dead_var: test setup, expected output variable s1 at degree 0.")
+end
+C = clean_op(C);
+if ~isequal(size(C.vars.out),[1,0])
+    error("case_single_dead_var failed: vars.out is %s, not 1 x 0.",mat2str(size(C.vars.out)))
+end
+C.chkval = false;
+[logval,errmsg] = isvalid(C);
+if ~logval
+    error("case_single_dead_var failed: isvalid rejects the cleaned operator: %s",errmsg)
+end
+disp('case_single_dead_var passed.')
 end

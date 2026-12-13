@@ -5,7 +5,7 @@ function [P,is_ok] = tensopvar2polynomial(Top)
 % L2^m[S] that it maps to.
 %
 % INPUTS
-% - Top:    m x n 'tensopvar' object (or 'sopvar') acting on R, i.e.
+% - Top:    m x n 'tensopvar', 'intop', or 'sopvar' acting on R, i.e.
 %           without input variables, all of whose factors are multipliers
 %           from R;
 %
@@ -32,6 +32,9 @@ function [P,is_ok] = tensopvar2polynomial(Top)
 %   depend on the same spatial variable is a function of several copies
 %   of that variable, which a 'polynomial' cannot represent: TOP is not
 %   converted.
+% - An 'intop' without integrals (e.g. the constant term of int(u+1)) is
+%   converted to its kernel, which may be a 'dpvar', or a 'double' if it
+%   is constant.
 %
 % EXAMPLE
 %   pvar s
@@ -78,19 +81,33 @@ if ~is_ok
 end
 
 end
+% % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % %
 
 
+
+%% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% 
 function [P,msg] = convert_op(Top)
 % Recursive conversion: msg is empty if P is the polynomial matrix of Top,
 % else the reason it is not
 %
 % INPUTS
-% - Top:  'tensopvar' or 'sopvar' object;
+% - Top:  'tensopvar', 'sopvar', or 'intop' object;
 %
 % OUTPUTS
 % - P:    'polynomial' matrix of Top, or [] if it cannot be converted;
 % - msg:  char or string, empty, or the reason Top cannot be converted.
+
 P = [];     msg = '';
+% An 'intop' without integrals acts on R as multiplication by its single
+% kernel, which has no variables
+if isa(Top,'intop') && isempty(Top.vars.in)
+    Kc = Top.kernels;
+    P = Kc{1};
+    if isa(P,'polynomial') && ~any(P.degmat(:))
+        P = double(P);
+    end
+    return
+end
 % Express a 'sopvar' as a 'tensopvar'; only an operator on R converts
 if isa(Top,'sopvar')
     Top = sopvar2tensopvar(Top);
@@ -153,8 +170,11 @@ end
 P = Psum;
 
 end
+% % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % %
 
 
+
+%% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% 
 function C = combine_matrices(A,B,type)
 % Product of two polynomial matrices A, B of the factors of a tensor-PI
 % operator: pointwise (type(1)=1) or Kronecker (type(1)=2) along the rows,
@@ -197,8 +217,11 @@ end
 C = A(ridcsA,cidcsA).*B(ridcsB,cidcsB);
 
 end
+% % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % %
 
 
+
+%% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% %% 
 function vars = used_vars(P)
 % Names of the variables that appear in a term of the polynomial P with a
 % nonzero coefficient
@@ -212,3 +235,4 @@ mons = find(any(P.coefficient,2));
 vars = reshape(P.varname(any(full(P.degmat(mons,:))>0,1)),1,[]);
 
 end
+% % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % %
