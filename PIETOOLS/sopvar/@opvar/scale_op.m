@@ -2,23 +2,28 @@ function [P_new,norm_fac,var_map] = scale_op(P,varargin)
 % [P_NEW,NORM_FAC,VAR_MAP] = SCALE_OP(P,VARS,DOM_NEW) poses the 'opvar'
 % container P on a new domain, with each variable s_k in VARS on the
 % interval DOM_NEW(k,:). With s_k = offset_k + scale_k*sbar_k the change
-% of variables that maps the new interval onto the old one (get_var_map),
-% and V the map
+% of variables that maps the new interval onto the old one, and V the map
 %
 %       (V*u)(sbar) = u(offset + scale*sbar)
 %
-% on functions u of the spatial variables, P_NEW = V*P*inv(V): each block
-% P.C{i,j} is rescaled by SCALE_OP of 'sopvar', with the same map.
+% on functions u of the spatial variables, P_NEW = V*P*inv(V): in the
+% kernels of each block P.C{i,j}, s_k becomes offset_k + scale_k*sbar_k,
+% and each integral along s_k gains the factor |scale_k|.
 %
-% INPUT (VARS, DOM_NEW as the inputs SEL, DOM_NEW, VAR_MAP_IN of
-% get_var_map, and as for SCALE_OP of 'sopvar')
+% INPUT
 % - P:          M x N 'opvar' container;
-% - vars:       (optional) the names of the variables to rescale, or a
-%               change of variables VAR_MAP. Defaults to all variables of
-%               P, those of P.vars;
-% - dom_new:    (optional) the new interval of each variable in VARS. With
-%               VARS omitted, of each variable of P.vars. Defaults to
-%               [-1,1];
+% - vars:       (optional) char, string, cellstr or 'polynomial' array of
+%               pvars, the names of the variables to rescale (names not in
+%               P.vars are ignored), or, with DOM_NEW omitted, a change of
+%               variables VAR_MAP: struct with fields vars, offset, scale
+%               (and optionally dom, dom_new, which must agree with P.dom
+%               and offset, scale), s_k = offset(k) + scale(k)*sbar_k for
+%               variable vars{k}. Defaults to all variables of P, those of
+%               P.vars;
+% - dom_new:    (optional) ns x 2 array, the new interval [c,d] (c~=d) of
+%               each of the ns variables in VARS, or 1 x 2 array, that of
+%               every variable; d<c reverses the variable. With VARS
+%               omitted, of each variable of P.vars. Defaults to [-1,1];
 %
 % OUTPUT
 % - P_new:      'opvar' container, with the spaces and dimensions of P, on
@@ -28,8 +33,11 @@ function [P_new,norm_fac,var_map] = scale_op(P,varargin)
 %               the variables of input space j (P.space_in(j,:)), or of
 %               output space j: ||V*u|| = norm_fac.in(j)*||u|| for u in
 %               input space j;
-% - var_map:    struct as returned by get_var_map, for the variables
-%               P.vars.
+% - var_map:    struct describing the change of variables, for the nv
+%               variables P.vars: vars (1 x nv cellstr), dom and dom_new
+%               (nv x 2 arrays, the intervals in P and in P_new), offset
+%               and scale (nv x 1 arrays; 0 and 1 for a variable not
+%               rescaled).
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 
@@ -59,6 +67,7 @@ function [P_new,norm_fac,var_map] = scale_op(P,varargin)
 %
 % DJ, 12/10/2026: Initial coding;
 
+% Check the operator
 if ~isa(P,'opvar')
     error("Operator must be specified as object of type 'opvar'.")
 end
@@ -81,6 +90,7 @@ for k=1:numel(C)
         C{k} = scale_op(C{k},var_map);
     end
 end
+% The container of the new blocks, on the new domain
 meta = metadata(P);
 meta.dom = var_map.dom_new;
 P_new = opvar(C,meta);

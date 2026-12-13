@@ -6,8 +6,8 @@ function var_map = get_var_map(vars,dom,varargin)
 % of each spatial variable VARS{k}, on its current interval DOM(k,:), that
 % maps its new interval onto the current one. Posing an operator or a PIE
 % on the new domain replaces each function u of s by
-% (V*u)(sbar) = u(offset + scale*sbar). The remaining inputs are those of
-% the scale_op methods:
+% (V*u)(sbar) = u(offset + scale*sbar). The remaining inputs select the
+% variables and their new intervals:
 %
 %   GET_VAR_MAP(VARS,DOM)               every variable on [-1,1];
 %   GET_VAR_MAP(VARS,DOM,DOM_NEW)       variable VARS{k} on DOM_NEW(k,:);
@@ -91,6 +91,7 @@ nvars = numel(vars);
 if numel(unique(vars))~=nvars
     error("Variable names must be unique.")
 end
+% The current intervals: a real nv x 2 array, 0 x 2 without variables
 if nvars==0 && isempty(dom)
     dom = zeros(0,2);
 end
@@ -98,6 +99,7 @@ if ~isnumeric(dom) || ~isreal(dom) || ~isequal(size(dom),[nvars,2])
     error("The current domain must be a %d x 2 array, with a row for each variable.",nvars)
 end
 dom = double(dom);
+% At most two inputs after VARS and DOM
 if nargin>4
     error("Too many input arguments.")
 end
@@ -124,6 +126,8 @@ else
         dom_new = varargin{1};
     end
 end
+% The new intervals: [-1,1] if none are given; a single row for all
+% variables of SEL, or one row each
 nsel = numel(sel);
 if isnumeric(dom_new) && isempty(dom_new)
     dom_new = [-1,1];
@@ -172,6 +176,7 @@ function var_map = apply_map(vars,dom,map_in)
 if ~isscalar(map_in) || ~all(isfield(map_in,{'vars','offset','scale'}))
     error("A change of variables must be specified as a struct with fields 'vars', 'offset' and 'scale', as the output var_map.")
 end
+% The variables of the map: distinct names
 vars_in = map_in.vars;
 if ischar(vars_in) || isstring(vars_in)
     vars_in = cellstr(vars_in);
@@ -179,6 +184,7 @@ end
 if ~iscellstr(vars_in) || numel(unique(vars_in))~=numel(vars_in)
     error("The field 'vars' of the change of variables must be a cellstr of distinct names.")
 end
+% Offset and scale: a real, finite element per variable, scale nonzero
 nin = numel(vars_in);
 offset_in = map_in.offset(:);       scale_in = map_in.scale(:);
 if ~isnumeric(offset_in) || ~isnumeric(scale_in) || ~isreal(offset_in) || ~isreal(scale_in) ...
@@ -211,6 +217,7 @@ for fname = intersect({'dom','dom_new'},fieldnames(map_in))'
               fname{1},vars_in{idcs(k)},dom_given(k,1),dom_given(k,2),dom_ref.(fname{1})(k,1),dom_ref.(fname{1})(k,2))
     end
 end
+% A new interval given in the map is used as is
 if isfield(map_in,'dom_new')
     dom_new = map_in.dom_new(idcs,:);
 end
@@ -259,6 +266,8 @@ function names = get_names(sel)
 %
 % OUTPUTS
 % - names:  n x 1 cellstr.
+
+% The name of each element of SEL
 if ischar(sel) || isstring(sel)
     names = cellstr(sel);
 elseif isa(sel,'polynomial')
@@ -275,6 +284,7 @@ elseif iscellstr(sel)
 else
     error("Variables must be specified as char, cellstr, or 'polynomial' array of pvars.")
 end
+% A column of distinct names
 names = names(:);
 if numel(unique(names))~=numel(names)
     error("Variable names must be unique.")

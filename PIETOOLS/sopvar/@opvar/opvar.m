@@ -128,8 +128,8 @@ classdef (InferiorClasses={?polynomial,?sopvar,?sdopvar,?dpvar}) opvar
             % 'sopvar' blocks, deriving and validating all metadata. [] is a
             % zero block.
             %
-            % P = OPVAR(C,meta) trusts 'meta' and skips validation, used by
-            % the class methods, which already know their result's metadata.
+            % P = OPVAR(C,meta) trusts 'meta', a 'struct' with the fields of
+            % METADATA(P), and skips validation.
             %
             % OPVAR P1 P2 declares empty containers in the caller.
 
@@ -164,6 +164,9 @@ classdef (InferiorClasses={?polynomial,?sopvar,?sdopvar,?dpvar}) opvar
         function meta = metadata(P)
             % META = METADATA(P) returns the validated metadata of P, for
             % handing to the two-argument constructor.
+            % INPUT  P: 'opvar' container.
+            % OUTPUT meta: 'struct' with fields vars, dom, space_out,
+            %        space_in, dim_out and dim_in, those of P.
             meta = struct('vars',{P.vars},'dom',P.dom,...
                 'space_out',P.space_out,'space_in',P.space_in,...
                 'dim_out',P.dim_out,'dim_in',P.dim_in);

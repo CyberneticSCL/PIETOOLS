@@ -8,11 +8,12 @@ function varargout = size(P,dim)
 % INPUT
 % - P:      'sopvar' object;
 % - dim:    (optional) 1 or 2, or a vector of them, the dimensions to
-%           return.
+%           return; any other value is an error.
 %
 % OUTPUT
 % - varargout: with one output and no DIM the 1 x 2 vector [q,p]; with two
-%           outputs q and p; with DIM the requested entries of [q,p].
+%           outputs q and p; with DIM the requested entries of [q,p], as
+%           one vector for one output.
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % or S. Shivakumar at sshivak8@asu.edu
@@ -43,9 +44,6 @@ function varargout = size(P,dim)
 % authorship, and a brief description of modifications
 %
 % Initial coding AT -- 01/28/2026
-% AT, 11/25/2026: With one output, SIZE(P,DIM) returns all requested
-%                 entries as one vector (SIZE(P,[1 2]) returned only q);
-%                 an error for DIM other than 1, 2 or [1,2].
 
 % The input must be a 'sopvar' object
 if ~isa(P,'sopvar')

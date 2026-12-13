@@ -58,7 +58,7 @@ if nargin==1
 end
 
 % Zero out coefficients below tolerance in A and B of every parameter cell
-% (vec C(d) = A + B'*d, sopvar.pdf Sec. 8), and track whether EVERY cell is
+% (vec C(d) = A + B'*d), and track whether EVERY cell is
 % zero up to tolerance (Pop represents the zero operator). Zeroing values
 % keeps the canonical multiplier form, so the parameters are written
 % directly, without the constructor.

@@ -6,6 +6,9 @@ function check_reserved_names(vars)
 % INPUT
 % - vars:   cellstr of spatial variable names;
 %
+% OUTPUT
+% - none; errors on the first reserved name found.
+%
 % NOTES
 % The suffixes '_int' and '_dum' appended to s_d name the integration
 % variable theta_d and the input dummy s'_d of positive operators. They are

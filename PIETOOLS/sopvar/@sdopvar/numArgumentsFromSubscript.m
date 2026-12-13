@@ -19,7 +19,7 @@ function n = numArgumentsFromSubscript(obj,s,ctx)
 % - obj:    'sdopvar' object being indexed;
 % - s:      struct array describing the indexing expression, with fields
 %           'type' ('.', '()' or '{}') and 'subs', as passed by MATLAB;
-% - ctx:    'matlab.indexing.IndexingContext' of the expression (assignment
+% - ctx:    'matlab.mixin.util.IndexingContext' of the expression (assignment
 %           or not);
 %
 % OUTPUTS

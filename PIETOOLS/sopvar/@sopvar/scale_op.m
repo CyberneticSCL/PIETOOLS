@@ -3,7 +3,7 @@ function [P_new,norm_fac,var_map] = scale_op(P,varargin)
 % operator P (a 'sopvar' object) on a new domain, with each variable s_k
 % in VARS on the interval DOM_NEW(k,:). With s_k = offset_k +
 % scale_k*sbar_k the change of variables that maps the new interval onto
-% the old one (get_var_map), and V the map
+% the old one, and V the map
 %
 %       (V*u)(sbar) = u(offset + scale*sbar)
 %
@@ -11,8 +11,7 @@ function [P_new,norm_fac,var_map] = scale_op(P,varargin)
 % P_NEW*(V*u) = V*(P*u). In the kernels of P, s_k becomes offset_k +
 % scale_k*sbar_k, and each integral along s_k gains the factor |scale_k|.
 %
-% INPUT (VARS, DOM_NEW as the inputs SEL, DOM_NEW, VAR_MAP_IN of
-% get_var_map)
+% INPUT
 % - P:          q x p 'sopvar' object;
 % - vars:       (optional) char, string, cellstr, or 'polynomial' array of
 %               pvars (with nv elements), listing the names of the 
@@ -28,7 +27,7 @@ function [P_new,norm_fac,var_map] = scale_op(P,varargin)
 %               variable k of VARS, or 1 x 2 array, the new interval of
 %               every variable. The lower limit of the current interval
 %               maps to c and the upper limit to d, so that d<c reverses
-%               the direction of the variable (c~=d; see get_var_map).
+%               the direction of the variable (c~=d).
 %               With VARS omitted, a 1 x 2 array or an N x 2 array, row k
 %               the new interval of variable k of the N variables of P in
 %               sorted order, union(P.vars.out,P.vars.in).
@@ -46,8 +45,8 @@ function [P_new,norm_fac,var_map] = scale_op(P,varargin)
 %               space of P, ||V*y|| = norm_fac.out*||y|| for y in the
 %               output space. Hence
 %               ||P_new|| = (norm_fac.out/norm_fac.in)*||P||;
-% - var_map:    struct with the fields of the output of get_var_map, for
-%               the variables of P in sorted order:
+% - var_map:    struct describing the change of variables, for the
+%               variables of P in sorted order:
 %       vars:   1 x N cellstr, the variables of P;
 %       dom:    N x 2 array, the interval of each variable in P;
 %    dom_new:   N x 2 array, the interval of each variable in P_new;
@@ -109,7 +108,7 @@ dom_P(is_out,:) = P.dom.out(idcs(is_out),:);
 
 
 % % % The change of variables s = offset + scale*sbar of each variable of
-% % % P, from the inputs after P (get_var_map)
+% % % P, from the inputs after P
 var_map = get_var_map(vars_P,dom_P,varargin{:});
 % ... and of the output and input sides; ||V*u|| = prod_k
 % |scale_k|^(-1/2)*||u||, over the variables u depends on

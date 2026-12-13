@@ -8,7 +8,7 @@ function n = numArgumentsFromSubscript(P,s,ctx)
 % P:    'opvar' object
 % s:    'struct' array of subscripts (fields 'type' and 'subs') of the
 %       indexing expression, as passed by MATLAB
-% ctx:  'matlab.indexing.IndexingContext' of the expression (statement,
+% ctx:  'matlab.mixin.util.IndexingContext' of the expression (statement,
 %       expression or assignment)
 %
 % OUTPUT

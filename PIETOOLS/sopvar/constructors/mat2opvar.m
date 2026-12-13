@@ -53,8 +53,7 @@ function Pop = mat2opvar(Mat,dims,spaces,dom,options)
 % the coefficients of the dpvar; O(nnz(Mat.C)) once for a dpvar. Nothing is
 % O(number of decision variables) beyond that.
 %
-% See also EYE_OPVAR, ZEROS_OPVAR, MAT2OPVAR, LPIVAR,
-%          MAT2OPVAR_GRID.
+% See also EYE_OPVAR, ZEROS_OPVAR, LPIVAR, MAT2OPVAR_GRID.
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 

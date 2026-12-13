@@ -42,8 +42,8 @@ function [Pinv,info] = inv(P,opts)
 %
 % INPUTS
 % - P:      'opvar', square: the same spaces and dimensions in and out; in
-%           one spatial variable at most one R^k and one L2[s] space, in
-%           several any spaces, P separable;
+%           one spatial variable at most one R^k and one L2[s] space unless
+%           P is separable, in several any spaces, P separable;
 % - opts:   (optional) 'struct': in one variable the options of the inverse
 %           of the L2 block, N (RK4 nodes, 101), tol (1e-8), deg0 (4),
 %           degmax (16), deg (one fixed degree) and tol_rank (relative SVD
@@ -105,10 +105,6 @@ function [Pinv,info] = inv(P,opts)
 % authorship, and a brief description of modifications
 %
 % Initial coding MMP, 10/09/2026.
-% DB 12/09/2026: One variable: the separable (Woodbury, Peet 2019 Thm. 9)
-%   inverse for a P with R1 = R2 in every block (option inv1d: 'auto',
-%   'sep', 'gk'); constant multipliers: the factors fitted at their exact
-%   degree, so the separable inverse is exact (info.exact).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 % Default options; check that P is a square container
@@ -124,7 +120,7 @@ if numel(P.vars)>1
     return
 end
 % One variable, separable P (R1 = R2 in every block): the Woodbury inverse
-% of Peet 2019, Thm. 9, for any spaces (DB, 12/09/2026)
+% of Peet 2019, Thm. 9, for any spaces
 mode1 = 'auto';
 if isfield(opts,'inv1d') && ~isempty(opts.inv1d),   mode1 = lower(opts.inv1d);  end
 if ~any(strcmp(mode1,{'auto','sep','gk'}))
@@ -201,7 +197,7 @@ end
 
 function [Pinv,info] = inv_sep(P,opts)
 % [PINV,INFO] = INV_SEP(P,OPTS) the inverse of a square separable 'opvar'
-% P = M + L H R in two or more spatial variables, by the Woodbury identity
+% P = M + L H R in any number of spatial variables, by the Woodbury identity
 %   P^{-1} = M^{-1} + M^{-1} L Hh R M^{-1},  Hh = -H (I + K H)^{-1},
 %   K = R M^{-1} L.
 % INPUT  P: 'opvar', square, separable: multipliers only in the diagonal
@@ -210,7 +206,7 @@ function [Pinv,info] = inv_sep(P,opts)
 %        optional fields tol (1e-8), deg0 (4), degmax (14), deg (one fixed
 %        degree), nq (40) and septol (1e-10).
 % OUTPUT Pinv: 'opvar' over the spaces of P; info: 'struct' with fields
-%        method, d, relrms, condIKH, Kdiff, nF and note.
+%        method, d, relrms, condIKH, Kdiff, nF, exact and note.
 
 % Options and their defaults
 o = struct('tol',1e-8,'deg0',4,'degmax',14,'nq',40,'septol',1e-10);
@@ -271,7 +267,7 @@ for i = 1:nsp
         error('opvar:inv:multiplier','Block (%d,%d) has no multiplier: the separable inverse needs an invertible M.',i,i);
     end
 end
-% Constant multipliers (DB, 12/09/2026): M^{-1} [I, L] and R M^{-1} are
+% Constant multipliers: M^{-1} [I, L] and R M^{-1} are
 % polynomials of the degree of the factors, so fit them at that degree
 % (exact); a degree set by the user is kept
 constM = true;   dF = 0;
@@ -504,7 +500,7 @@ end
 function tf = is_sep1d(P,septol)
 % TF = IS_SEP1D(P,SEPTOL) true if every block of the one-variable 'opvar' P
 % that integrates in its variable has equal lower and upper kernels,
-% params{2} = params{3} to SEPTOL relative to the block (DB, 12/09/2026).
+% params{2} = params{3} to SEPTOL relative to the block.
 % INPUT  P: 'opvar' in one variable; septol: 'double'.
 % OUTPUT tf: logical.
 tf = true;
@@ -519,7 +515,7 @@ end
 
 function dg = totdeg(Zc)
 % DG = TOTDEG(ZC) the total degree of each monomial of kron_v x_v.^ZC{v}
-% (the order of ZEVAL), a column; 0 for no variable (DB, 12/09/2026).
+% (the order of ZEVAL), a column; 0 for no variable.
 % INPUT  Zc: 'cell' of exponent columns. OUTPUT dg: column 'double'.
 dg = 0;
 for v = 1:numel(Zc)

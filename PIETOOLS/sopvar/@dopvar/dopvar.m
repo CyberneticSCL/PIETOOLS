@@ -124,9 +124,9 @@ classdef (InferiorClasses={?polynomial,?sopvar,?sdopvar,?opvar,?dpvar}) dopvar
             % P = DOPVAR(Q) promotes an 'opvar' Q, keeping its blocks and
             % metadata and leaving Zd empty.
             %
-            % P = DOPVAR(C,meta) trusts 'meta' and skips validation, used
-            % by the class methods, which already know their result's
-            % metadata and must not repeat the O(M*N*q) Zd check.
+            % P = DOPVAR(C,meta) trusts 'meta', a 'struct' with the fields
+            % of METADATA(P), and skips validation, the O(M*N*q) Zd check
+            % included.
             %
             % DOPVAR P1 P2 declares empty containers in the caller.
 
@@ -176,6 +176,9 @@ classdef (InferiorClasses={?polynomial,?sopvar,?sdopvar,?opvar,?dpvar}) dopvar
         function meta = metadata(P)
             % META = METADATA(P) returns the validated metadata of P, for
             % handing to the two-argument constructor.
+            % INPUT  P: 'dopvar' container.
+            % OUTPUT meta: 'struct' with fields vars, dom, space_out,
+            %        space_in, dim_out, dim_in and Zd, those of P.
             meta = struct('vars',{P.vars},'dom',P.dom,...
                 'space_out',P.space_out,'space_in',P.space_in,...
                 'dim_out',P.dim_out,'dim_in',P.dim_in,'Zd',{P.Zd});

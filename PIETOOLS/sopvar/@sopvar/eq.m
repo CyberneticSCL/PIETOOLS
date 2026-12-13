@@ -12,7 +12,8 @@ function logval = eq(P1,P2,tol)
 %
 % OUTPUT
 % - logval: logical, true if P1 and P2 represent the same operator to the
-%           tolerance, false otherwise (also when the dimensions differ).
+%           tolerance, false otherwise (also when the dimensions, spatial
+%           variables or domains differ).
 %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -42,9 +43,6 @@ function logval = eq(P1,P2,tol)
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 %
 % AT, 01/21/2026: Initial coding
-% AT, 11/25/2026: Return false for operators on different spatial variables
-%                 or domains (before: printed a message, then errored in
-%                 'plus'); variables and domains compared with 'isequal'.
 
 % Default tolerance
 if nargin<3
@@ -80,7 +78,7 @@ end
 
 % Operators on different domains are not equal ('plus' below would reject
 % them). The variables agree here, so the domain arrays have equal sizes;
-% a NaN placeholder domain matches NaN, as in 'canonical_var_order'.
+% a NaN placeholder domain matches NaN.
 if ~isequaln(P1.dom_1,P2.dom_1) || ~isequaln(P1.dom_2,P2.dom_2) || ~isequaln(P1.dom_3,P2.dom_3)
     disp('Operators have different intervals and hence cannot be equal');
     logval = false;
