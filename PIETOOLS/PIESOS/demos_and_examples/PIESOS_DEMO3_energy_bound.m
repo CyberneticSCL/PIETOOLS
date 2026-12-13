@@ -3,17 +3,14 @@
 % This document illustrates how PIESOS can be used to bound a nonconvex
 % functional from below. Specifically, we bound the Ginzburg-Landau energy
 %   E(u) = int_0^1 u_{s}^2 - r*u^2 + u^4/2 ds,       u(0) = u(1) = 0,
-% from below, over all functions u. This is the energy of the Allen-Cahn
-% equation u_{t} = u_{ss} + r*u - u^3, for which dE/dt = -2*||u_{t}||^2.
-% No PDE is solved, and no Lyapunov functional is sought: we only enforce
+% from below, over all functions u. To find this bound, we enforce
 %   E(u) - gam >= 0   for all u,
-% as a distributed sum of squares (SOS) constraint, for the largest gam.
+% as a distributed sum of squares (SOS) constraint, maximizing gam.
 % For r <= pi^2, E >= 0 by the Poincare inequality, and E(0) = 0, so that
 % the minimum is 0. For r > pi^2, the minimum is attained by the positive
 % solution u* of u_{ss} + r*u - u^3 = 0, with minimum 
 %   E(u*) = -||u*||_4^4/2.
-% The bound from the SOS constraint, for which gam is found by bisection,
-% is printed with this exact minimum for r = 12.
+% We consider r = 12, and find a maximal bound on gam through bisection.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % PIETOOLS - PIESOS_DEMO3_energy_bound

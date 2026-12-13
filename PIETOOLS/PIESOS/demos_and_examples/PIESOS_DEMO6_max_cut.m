@@ -2,18 +2,12 @@
 %
 % This document illustrates how PIESOS can be used to bound the maximum of
 % a quadratic functional over functions that take only the values -1 and
-% 1, a continuous analogue of the MAX CUT problem. Specifically, consider
-% infinitely many nodes s in [0,1], and let -k(s,t) be the weight of the
-% edge between nodes s and t. We assign to each node a value x(s) in
-% {-1,1}, partitioning the domain [0,1] into the sets
-%   S_{-}:={s in [0,1] | x(s)=-1}   and   S_{+}:={s in [0,1] | x(s)=1}.
-% Then, we look for the choice of x that maximizes the total weight cut(x)
-% of the edges between S_{-} and S_{+},
-%   cut(x) := -int_{S_{-}} int_{S_{+}} k(s,t) dt ds
-%           = 0.25*(<x, K*x> - int_0^1 int_0^1 k(s,t) dt ds),
-% where (K*x)(s) = int_0^1 k(s,t)*x(t) dt. Maximizing the cut thus amounts
-% to maximizing <x, K*x>, i.e. finding the smallest gam such that
+% 1. Specifically, for (K*x)(s) = int_0^1 k(s,t)*x(t) dt, we find the
+% smallest gam such that
 %   <x, K*x> <= gam     for all x satisfying x(s)^2=1 on [0,1].
+% This is a continuous analogue of the MAX CUT problem: x partitions the
+% nodes s in [0,1] into two sets, and, for edge weights -k(s,t), the weight
+% of the cut is 0.25*(<x,K*x> - int_0^1 int_0^1 k(s,t) dt ds).
 %
 % To solve this problem, we introduce a (distributed polynomial) slack 
 % variable M(w,x) which is linear in w, so that M(x^2-1,x)=0 whenever 

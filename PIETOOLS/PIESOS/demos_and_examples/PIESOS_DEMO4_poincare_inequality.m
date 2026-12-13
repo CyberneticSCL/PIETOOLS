@@ -19,9 +19,7 @@
 %
 % The exact constant is c = 2*L/pi_p, with
 %   pi_p = 2*pi*(p-1)^(1/p)/(p*sin(pi/p)),      (pi_2 = pi),
-% attained by a quarter period of the p-sine function. By reflection about
-% s=L, this is also the Poincare constant for Dirichlet conditions
-% u(0) = u(2L) = 0 on [0,2L], whose extremal is symmetric about s=L.
+% attained by a quarter period of the p-sine function.
 %
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

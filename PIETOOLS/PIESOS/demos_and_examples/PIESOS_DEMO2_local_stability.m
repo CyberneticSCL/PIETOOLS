@@ -4,8 +4,7 @@
 % stability of a nonlinear PDE on a ball in the L2 norm. Specifically, we
 % consider the Fisher equation:
 %   u_{t}(t,s) = u_{ss}(t,s) + r*u(t,s) + u(t,s)^2,     s in [0,1];
-%       u(t,0) = u(t,1) = 0,
-% which is the Fisher-KPP equation v_{t} = v_{ss} + r*v*(1-v) for v=-u/r.
+%       u(t,0) = u(t,1) = 0.
 % The zero solution is stable if and only if r <= pi^2 = 9.8696, but not
 % globally: for r < pi^2 the PDE has an unstable steady state u*, with
 % u*_{ss} + r*u* + u*^2 = 0, whose L2 norm ||u*|| shrinks to zero as r goes
