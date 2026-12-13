@@ -13,8 +13,7 @@
 % value x(0)), so its constant C solves the LPI
 %       min C   s.t.   (quadratic form of operators with C) >= 0.
 % The library holds 15 inequalities: Poincare-type (1-5), trace (6-9),
-% Hardy (10), operator norms (11-14) and an eigenvalue bound (15); the
-% table of contents is in its help (help examples_FI_library_PIETOOLS).
+% Hardy (10), operator norms (11-14) and an eigenvalue bound (15).
 %
 % INPUT
 % - none; Step 1 selects example 1, the Wirtinger inequality
@@ -49,9 +48,7 @@
 % authorship, and a brief description of modifications
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
-% Initial coding MMP, 11/22/2026: the entry script of the functional-
-%   inequality library, as PIETOOLS_PDE, PIETOOLS_DDE and PIETOOLS_DDF are
-%   of the other three libraries.
+% Initial coding MMP - 11/22/2026
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 close all; clc; clear;
@@ -59,7 +56,7 @@ close all; clc; clear;
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Step 1: Choose an inequality and its options
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% The index of the inequality, 1 through 15 (help examples_FI_library_PIETOOLS)
+% The index of the inequality, 1 through 15
 example = 1;
 % Options, each a 'name=value' string: b (the interval [0,b], default 1);
 % dD, dw (degrees of the diagonal and off-diagonal parts of the

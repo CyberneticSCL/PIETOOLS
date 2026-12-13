@@ -69,7 +69,7 @@
 % authorship, and a brief description of modifications
 %
 % Initial coding PIETOOLS Team (PIETOOLS 2021b; in the repository since 12/31/2021)
-% YP, DB, MMP, 11/21/2026: Changes since PIETOOLS 2025: the LPIs are solved
+% YP, DB, MMP, 12/11/2026: Changes since PIETOOLS 2025: the LPIs are solved
 %   by the container executives, with the settings of the 'light' tier or
 %   the settings st of a library example that sets them; stability_form =
 %   'P' and Hinf_gain_form = 'Q' set the forms of the stability and
@@ -82,8 +82,8 @@ clc;
 stability=0; stability_dual=0; 
 Hinf_gain=0; Hinf_gain_dual=0; H2_norm=0; H2_norm_dual=0;
 Hinf_control=0; Hinf_estimator=0; H2_control=0; H2_estimator=0;
-stability_form='P';     % storage form; a library block may set 'Q'         % YP, DB, MMP, 11/21/2026
-Hinf_gain_form='Q';     % gain form; a library block may set 'P'            % YP, DB, MMP, 11/21/2026
+stability_form='P';     % storage form; a library block may set 'Q'         % YP, DB, MMP, 12/11/2026
+Hinf_gain_form='Q';     % gain form; a library block may set 'P'            % YP, DB, MMP, 12/11/2026
 
 DDE_minimal_rep=1;
 % sosineq_on=1; 
@@ -251,8 +251,8 @@ if strcmp(simulate,'on')
 
 
 sosineq_on=0; % binary variable indicating whether to use ineqaulity or equality constraint
-% settings = lpisettings('light');                                          % YP, DB, MMP, 11/21/2026 (was)
-settings = lpisettings('light');      % tiers of the container executives   % YP, DB, MMP, 11/21/2026
+% settings = lpisettings('light');                                          % YP, DB, MMP, 12/11/2026 (was)
+settings = lpisettings('light');      % tiers of the container executives   % YP, DB, MMP, 12/11/2026
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -272,8 +272,8 @@ settings = lpisettings('light');      % tiers of the container executives   % YP
 settings.eppos = 1e-4;      % Positivity of Lyapunov Function with respect to real-valued states
 settings.eppos2 = 0*1e-4;   % Positivity of Lyapunov Function with respect to spatially distributed states
 settings.epneg = 0*1e-5;    % Negativity of Derivative of Lyapunov Function 
-% The settings st of the library example, if it sets them, replace these    % YP, DB, MMP, 11/21/2026
-if exist('st','var'),   settings = st;  end                                 % YP, DB, MMP, 11/21/2026
+% The settings st of the library example, if it sets them, replace these    % YP, DB, MMP, 12/11/2026
+if exist('st','var'),   settings = st;  end                                 % YP, DB, MMP, 12/11/2026
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -295,47 +295,47 @@ end
 
 
 %%% Construct and solve the LPI corresponding to the problem you specified earlier
-% The container executives (PIETOOLS_*) take the opvar PIE that both   % YP, DB, MMP, 11/21/2026
-% converters return; outputs as named below, then an info struct            % YP, DB, MMP, 11/21/2026
+% The container executives (PIETOOLS_*) take the opvar PIE that both        % YP, DB, MMP, 12/11/2026
+% converters return; outputs as named below, then an info struct            % YP, DB, MMP, 12/11/2026
 if stability==1
-%   [prog, P] = PIETOOLS_PIE2PDEstability(PIE,settings);                    % YP, DB, MMP, 11/21/2026 (was)
-    [prog, P] = PIETOOLS_stability(PIE,settings,stability_form);            % YP, DB, MMP, 11/21/2026
+%   [prog, P] = PIETOOLS_PIE2PDEstability(PIE,settings);                    % YP, DB, MMP, 12/11/2026 (was)
+    [prog, P] = PIETOOLS_stability(PIE,settings,stability_form);            % YP, DB, MMP, 12/11/2026
 end
 if stability_dual==1
-%   [prog, P] = PIETOOLS_PIE2PDEstability_dual(PIE,settings);               % YP, DB, MMP, 11/21/2026 (was)
-    [prog, P] = PIETOOLS_stability(PIE,settings,[stability_form 'd']);      % YP, DB, MMP, 11/21/2026
+%   [prog, P] = PIETOOLS_PIE2PDEstability_dual(PIE,settings);               % YP, DB, MMP, 12/11/2026 (was)
+    [prog, P] = PIETOOLS_stability(PIE,settings,[stability_form 'd']);      % YP, DB, MMP, 12/11/2026
 end
 if Hinf_gain==1
-%   [prog, P, gamma] = PIETOOLS_Hinf_gain(PIE,settings);                    % YP, DB, MMP, 11/21/2026 (was)
-    [prog, P, gamma] = PIETOOLS_Hinf_gain(PIE,settings,Hinf_gain_form); % YP, DB, MMP, 11/21/2026
+%   [prog, P, gamma] = PIETOOLS_Hinf_gain(PIE,settings);                    % YP, DB, MMP, 12/11/2026 (was)
+    [prog, P, gamma] = PIETOOLS_Hinf_gain(PIE,settings,Hinf_gain_form);     % YP, DB, MMP, 12/11/2026
 end
 if Hinf_gain_dual==1
-%   [prog, P, gamma] = PIETOOLS_Hinf_gain_dual(PIE,settings);               % YP, DB, MMP, 11/21/2026 (was)
-    [prog, P, gamma] = PIETOOLS_Hinf_gain(PIE,settings,[Hinf_gain_form 'd']); % YP, DB, MMP, 11/21/2026
+%   [prog, P, gamma] = PIETOOLS_Hinf_gain_dual(PIE,settings);               % YP, DB, MMP, 12/11/2026 (was)
+    [prog, P, gamma] = PIETOOLS_Hinf_gain(PIE,settings,[Hinf_gain_form 'd']); % YP, DB, MMP, 12/11/2026
 end
 if Hinf_control==1
-%   [prog, K, gamma, P, Z] = PIETOOLS_Hinf_control(PIE,settings);           % YP, DB, MMP, 11/21/2026 (was)
-    [prog, K, gamma, P, Z] = PIETOOLS_Hinf_control(PIE,settings);           % YP, DB, MMP, 11/21/2026
+%   [prog, K, gamma, P, Z] = PIETOOLS_Hinf_control(PIE,settings);           % YP, DB, MMP, 12/11/2026 (was)
+    [prog, K, gamma, P, Z] = PIETOOLS_Hinf_control(PIE,settings);           % YP, DB, MMP, 12/11/2026
 end
 if Hinf_estimator==1
-%   [prog, L, gamma, P, Z] = PIETOOLS_Hinf_estimator(PIE,settings);         % YP, DB, MMP, 11/21/2026 (was)
-    [prog, L, gamma, P, Z] = PIETOOLS_Hinf_estimator(PIE,settings);         % YP, DB, MMP, 11/21/2026
+%   [prog, L, gamma, P, Z] = PIETOOLS_Hinf_estimator(PIE,settings);         % YP, DB, MMP, 12/11/2026 (was)
+    [prog, L, gamma, P, Z] = PIETOOLS_Hinf_estimator(PIE,settings);         % YP, DB, MMP, 12/11/2026
 end
 if H2_norm==1
-%   [prog, W, gamma, R, Q] = PIETOOLS_H2_norm_o(PIE,settings);              % YP, DB, MMP, 11/21/2026 (was)
-    [prog, W, gamma, R, Q] = PIETOOLS_H2_norm(PIE,settings,'o');            % YP, DB, MMP, 11/21/2026
+%   [prog, W, gamma, R, Q] = PIETOOLS_H2_norm_o(PIE,settings);              % YP, DB, MMP, 12/11/2026 (was)
+    [prog, W, gamma, R, Q] = PIETOOLS_H2_norm(PIE,settings,'o');            % YP, DB, MMP, 12/11/2026
 end
 if H2_norm_dual==1
-%   [prog, W, gamma, R, Q] = PIETOOLS_H2_norm_c(PIE,settings);              % YP, DB, MMP, 11/21/2026 (was)
-    [prog, W, gamma, R, Q] = PIETOOLS_H2_norm(PIE,settings,'c');            % YP, DB, MMP, 11/21/2026
+%   [prog, W, gamma, R, Q] = PIETOOLS_H2_norm_c(PIE,settings);              % YP, DB, MMP, 12/11/2026 (was)
+    [prog, W, gamma, R, Q] = PIETOOLS_H2_norm(PIE,settings,'c');            % YP, DB, MMP, 12/11/2026
 end
 if H2_control==1
-%   [prog, K, gamma, P, Z] = PIETOOLS_H2_controller(PIE,settings);          % YP, DB, MMP, 11/21/2026 (was)
-    [prog, K, gamma, P, Z] = PIETOOLS_H2_control(PIE,settings);             % YP, DB, MMP, 11/21/2026
+%   [prog, K, gamma, P, Z] = PIETOOLS_H2_controller(PIE,settings);          % YP, DB, MMP, 12/11/2026 (was)
+    [prog, K, gamma, P, Z] = PIETOOLS_H2_control(PIE,settings);             % YP, DB, MMP, 12/11/2026
 end
 if H2_estimator==1
-%   [prog, L, gamma, P, Z] = PIETOOLS_H2_estimator(PIE,settings);           % YP, DB, MMP, 11/21/2026 (was)
-    [prog, L, gamma, P, Z] = PIETOOLS_H2_estimator(PIE,settings);           % YP, DB, MMP, 11/21/2026
+%   [prog, L, gamma, P, Z] = PIETOOLS_H2_estimator(PIE,settings);           % YP, DB, MMP, 12/11/2026 (was)
+    [prog, L, gamma, P, Z] = PIETOOLS_H2_estimator(PIE,settings);           % YP, DB, MMP, 12/11/2026
 end
 
 

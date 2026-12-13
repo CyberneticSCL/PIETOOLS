@@ -56,13 +56,14 @@
 % DB, 12/29/2024: Use pde_var objects instead of sys and state
 % DJ, 12/30/2024: Remove 'ndiff' input to PIESIM;
 % DJ, 05/18/2025: Declare no particular SDP solver by default;
-% YP, DJ, MMP, 11/21/2026: Changes since PIETOOLS 2025: x is declared before
+% YP, DJ, MMP, 12/11/2026: Changes since PIETOOLS 2025: x is declared before
 %   phi; PIESIM takes the initial values of x and phi as one vector
 %   uinput.ic and returns them in solution.timedep.primary{1} and
 %   primary{2}, the output in regulated{1}; the LPI is declared by
-%   lpiprogram(pie.vars,pie.dom), P = poscopvar(prog,T,2) +
-%   1e-4*eye_copvar_sop(P) and lpi_ineq_sop, in place of poslpivar and
-%   lpi_ineq; the predefined test is lpiscript_sop; help text revised.
+%   lpiprogram(pie.vars,pie.dom), P = poslpivar(prog,T,2) +
+%   1e-4*eye_opvar(P) on the spaces of T and lpi_ineq with its default
+%   options, in place of lpiprogram(s,[0,1]), poslpivar(prog,[1;2]) + 1e-4
+%   and opts.psatz = 1; help text revised.
 
 % Clear the workspace and figures; print each line as it runs
 clear; clc; close all; clear stateNameGenerator
@@ -122,17 +123,17 @@ wval = subs(uinput.w,st,tval);
 % === Declare the LPI
 
 % % Initialize LPI program
-prog = lpiprogram(pie.vars,pie.dom);                                        % YP, DJ, MMP, 11/21/2026
+prog = lpiprogram(pie.vars,pie.dom);                                        % YP, DJ, MMP, 12/11/2026
 
 % % Declare decision variables:
 % %   P: R x L2^2 --> R x L2^2,    P>0
-[prog,P] = poslpivar(prog,T,2);         % P on the output spaces of T       % YP, DJ, MMP, 11/21/2026
-P = P + 1e-4*eye_opvar(P);              % enforce P>=1e-4                   % YP, DJ, MMP, 11/21/2026
+[prog,P] = poslpivar(prog,T,2);         % P on the output spaces of T       % YP, DJ, MMP, 12/11/2026
+P = P + 1e-4*eye_opvar(P);              % enforce P>=1e-4                   % YP, DJ, MMP, 12/11/2026
 
 % % Set inequality constraints:
 % %   A'*P*T + T'*P*A <= 0
 Q = A'*P*T + T'*P*A;
-prog = lpi_ineq(prog,-Q);            % by default, allow Q>=0 outside domain % YP, DJ, MMP, 11/21/2026
+prog = lpi_ineq(prog,-Q);            % by default, allow Q>=0 outside domain % YP, DJ, MMP, 12/11/2026
 
 % % Solve and retrieve the solution
 % solve_opts.solver = 'sedumi';   % uncomment to declare SDP solver         % DJ, 05/18/2025
@@ -140,7 +141,7 @@ solve_opts.simplify = true;     % simplify SDP before solving
 prog = lpisolve(prog,solve_opts);
 
 % % Alternatively, uncomment to use pre-defined stability test
-% lpiscript(pie,'stability','light')                                    % YP, DJ, MMP, 11/21/2026
+% lpiscript(pie,'stability','light')                                        % YP, DJ, MMP, 12/11/2026
 
 
 echo off

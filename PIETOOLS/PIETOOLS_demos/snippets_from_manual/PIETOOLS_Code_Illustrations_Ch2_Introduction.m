@@ -3,14 +3,14 @@
 %
 % For this example, we consider the damped wave equation with dynamic 
 % boundary input,
-%                xi_{tt}=c xi_{ss}-b xi_{t}+sw(t),
+%                xi_{tt}=c^2 xi_{ss}-b xi_{t}+sw(t),
 % and with regulated output
 %               r(t) = int_0^1 xi_{s} ds = xi(s=1)-xi(s=0).
 % Introducing the state phi=(phi1,phi2) with phi1=xi_{s} and phi2=xi_{t},
 % this wave equation can be expressed as an ODE-PDE system
 %  ODE                 x_{t} = -x + u(t) 
 %  PDEs:            phi1_{t} = phi2_{s}
-%                   phi2_{t} = c phi1_{s} - b phi2+sw(t)
+%                   phi2_{t} = c^2 phi1_{s} - b phi2+sw(t)
 %  With BCs        phi2(s=0) = 0
 %                  phi1(s=1) = x = exp(-t)x(t=0)+ int_{0}^{t} exp(-t+tau) u(tau) d tau
 %  and outputs         z1(t) = int_{0}^{1} phi1(t,s) ds
@@ -55,12 +55,13 @@
 % DJ, 12/28/2024: Initial coding;
 % DB, 12/29/2024: Use pde_var objects instead of sys and state;
 % DJ, 12/30/2024: Remove 'ndiff' input to PIESIM;
-% YP, DJ, DB, MMP, 11/21/2026: Changes since PIETOOLS 2025: x is declared
-%   before phi; PIESIM takes the initial values of x, phi1, phi2 as one
-%   vector uinput.ic, no ndiff, and returns the physical grid itself and the
-%   states and outputs in solution.timedep.primary{2} and regulated{1};
-%   lpiscript_sop runs the executives, with lpisettings_sop('heavy') for
-%   stability and the L2-gain; help text revised.
+% YP, DJ, DB, MMP, 12/11/2026: Changes since PIETOOLS 2025: x is declared
+%   before phi; the wave speed enters as c^2; PIESIM takes the initial
+%   values of x, phi1, phi2 as one vector uinput.ic, no ndiff, and returns
+%   the physical grid itself and the states and outputs in
+%   solution.timedep.primary{2} and regulated{1}; the H-infinity controller
+%   is computed with the settings lpisettings('heavy'), in place of
+%   'light'; help text revised.
 
 % Clear the workspace
 clear
@@ -82,7 +83,7 @@ c=1;    b=.01;
 % Declare ODE-PDE equations
 %   d/dt      x(t) = -x(t) + u(t);
 %   d/dt phi1(t,s) = phi2_{s}(t,s);
-%   d/dt phi2(t,s) = c*phi1_{s}(t,s) + s*w(t) -b*phi2(t,s);
+%   d/dt phi2(t,s) = c^2*phi1_{s}(t,s) + s*w(t) -b*phi2(t,s);
 eq_dyn = [diff(x,t,1)==-x+u
           diff(phi,t,1)==[0 1; c^2 0]*diff(phi,s,1)+[0;s]*w+[0 0;0 -b]*phi];
 % Declare output equations
@@ -164,21 +165,21 @@ ax2.YLim = [-0.6,0.8];
 PIE = convert(odepde,'pie');
 
 % Verify stability of the system by runnig the stability executive.
-% settings = lpisettings('heavy');    % use heavy settings: more expensive but less conservative % YP, DJ, DB, MMP, 11/21/2026 (was)
-settings = lpisettings('heavy');      % heavy: more expensive, less conservative % YP, DJ, DB, MMP, 11/21/2026
-%   lpiscript(PIE,'stability',settings);                                    % YP, DJ, DB, MMP, 11/21/2026 (was)
-lpiscript(PIE,'stability',settings);                                        % YP, DJ, DB, MMP, 11/21/2026
+% settings = lpisettings('heavy');    % use heavy settings: more expensive but less conservative % YP, DJ, DB, MMP, 12/11/2026 (was)
+settings = lpisettings('heavy');      % heavy: more expensive, less conservative % YP, DJ, DB, MMP, 12/11/2026
+%   lpiscript(PIE,'stability',settings);                                    % YP, DJ, DB, MMP, 12/11/2026 (was)
+lpiscript(PIE,'stability',settings);                                        % YP, DJ, DB, MMP, 12/11/2026
 
 % Compute an upper bound gam on the H_infty norm or L2-gain of the system,
 % so that ||z(.)||_{L2} <= gam*||w(.)||_{L2}.
-%   [~,~, gam] = lpiscript(PIE,'l2gain',settings);                          % YP, DJ, DB, MMP, 11/21/2026 (was)
-[~,~, gam] = lpiscript(PIE,'l2gain',settings);                              % YP, DJ, DB, MMP, 11/21/2026
+%   [~,~, gam] = lpiscript(PIE,'l2gain',settings);                          % YP, DJ, DB, MMP, 12/11/2026 (was)
+[~,~, gam] = lpiscript(PIE,'l2gain',settings);                              % YP, DJ, DB, MMP, 12/11/2026
 
 % Compute a feedback gain operator K that minimizes the H_infty norm of the
 % closed-loop system with state feedback u = K*v, for fundamental (PIE)
 % state v.
-%   [~, Kval, gam_CL] = lpiscript(PIE,'hinf-controller','light');           % YP, DJ, DB, MMP, 11/21/2026 (was)
-[~, Kval, gam_CL] = lpiscript(PIE,'hinf-controller',settings);               % YP, DJ, DB, MMP, 11/21/2026
+%   [~, Kval, gam_CL] = lpiscript(PIE,'hinf-controller','light');           % YP, DJ, DB, MMP, 12/11/2026 (was)
+[~, Kval, gam_CL] = lpiscript(PIE,'hinf-controller',settings);              % YP, DJ, DB, MMP, 12/11/2026
 
 % Now, we construct the closed-loop system using the controller obtained by
 % solving the above LPI and then re-runs the simulations to see if there

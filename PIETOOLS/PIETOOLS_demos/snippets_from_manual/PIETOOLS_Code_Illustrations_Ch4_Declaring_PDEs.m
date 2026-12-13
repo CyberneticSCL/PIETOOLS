@@ -34,7 +34,7 @@
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % DJ, 12/30/2024: Initial coding;
 % DJ, 12/11/2025: Add wave equation example;
-% DJ, MMP, 11/28/2026: Changes since PIETOOLS 2025: the observed output of
+% DJ, MMP, 12/11/2026: Changes since PIETOOLS 2025: the observed output of
 %   4.1.1 is y = X(1), in place of X(0), which the boundary condition
 %   X(0) = 0 made identically zero; the regulated output of 4.1.2 is the
 %   integral of x4; added the 3D reaction-diffusion equation of 4.1.3, and

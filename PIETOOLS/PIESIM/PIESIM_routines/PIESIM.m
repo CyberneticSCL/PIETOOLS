@@ -165,15 +165,15 @@
 % Batch format and old terms format can still be used, in which case
 % opts.type is PDE_t or PDE_b.
 % VJ 11/16/2025 - added support for cylindrical coordinate examples
-% YP, DJ, MMP, 11/21/2026: Changes since PIETOOLS 2025: output time removed;
+% YP, DJ, MMP, 12/11/2026: Changes since PIETOOLS 2025: output time removed;
 %   grid is the primary-state grid, an (N+1)x1 array in 1D, a 2x1 cell
-%   {x grid; y grid} in 2D; a 'pie_struct' PIE is converted to structs of
-%   its kernels (no operator class); infinite-dimensional inputs and outputs
-%   are no longer an error; a field uinput.weight = k multiplies T, Tu, Tw
-%   by s^k (new local function weightPIE; error with ODE states; maps in
-%   PIE.misc.Tmap, Tumap, Twmap; was uinput.weighted, with T, Tw, B2 and
-%   PIE.misc.T0, Tu, Tw); in 2D the weight is ignored with a warning; work
-%   with the updated rescalePIE function.
+%   {x grid; y grid} in 2D; the PIE must be a 'pie_struct', rescaled to
+%   [-1,1]^d with PIE.dom kept and converted to structs of its kernels (no
+%   operator class); infinite-dimensional inputs and outputs are no longer
+%   an error; a field uinput.weight = k multiplies T, Tu, Tw by s^k, s the
+%   variable of the PDE (new local function weightPIE; error with ODE
+%   states; maps in PIE.misc.Tmap, Tumap, Twmap; was uinput.weighted, on T,
+%   Tw, B2); in 2D the weight is ignored with a warning.
 
 function [solution, grid]=PIESIM(varargin)
 
@@ -193,8 +193,8 @@ function [solution, grid]=PIESIM(varargin)
         % Convert PDE to PIE
         PIE = convert_PIETOOLS_PDE(PDE,'pie');
         PIE_s = PIE;    % the pie_struct, rescaled below
-        % Convert pie_struct to structs of its kernels, as used below       % YP, DJ, MMP, 11/21/2026
-        if isa(PIE,'pie_struct'), PIE = pie2piesim(PIE); end                % YP, DJ, MMP, 11/21/2026
+        % Convert pie_struct to structs of its kernels, as used below       % YP, DJ, MMP, 12/11/2026
+        if isa(PIE,'pie_struct'), PIE = pie2piesim(PIE); end                % YP, DJ, MMP, 12/11/2026
 
     elseif strcmp(opts.type,'DDE')
         DDE=varargin{1};
@@ -204,8 +204,8 @@ function [solution, grid]=PIESIM(varargin)
         DDF = convert_PIETOOLS_DDE(DDE,'ddf');
         PIE = convert_PIETOOLS_DDF(DDF,'pie');
         PIE_s = PIE;    % the pie_struct, rescaled below
-        % Convert pie_struct to structs of its kernels, as used below       % YP, DJ, MMP, 11/21/2026
-        if isa(PIE,'pie_struct'), PIE = pie2piesim(PIE); end                % YP, DJ, MMP, 11/21/2026
+        % Convert pie_struct to structs of its kernels, as used below       % YP, DJ, MMP, 12/11/2026
+        if isa(PIE,'pie_struct'), PIE = pie2piesim(PIE); end                % YP, DJ, MMP, 12/11/2026
 
         % Check the inputs and define problem size
         [PIE,uinput,opts,psize]=PIESIM_input_check(PIE,uinput,opts);
@@ -213,15 +213,14 @@ function [solution, grid]=PIESIM(varargin)
     elseif strcmp(opts.type,'PIE')
         PIE=varargin{1};
         PIE_s = PIE;    % the pie_struct, rescaled below
-        % Convert pie_struct to structs of its kernels, as used below       % YP, DJ, MMP, 11/21/2026
-        if isa(PIE,'pie_struct'), PIE = pie2piesim(PIE); end                % YP, DJ, MMP, 11/21/2026
+        % Convert pie_struct to structs of its kernels, as used below       % YP, DJ, MMP, 12/11/2026
+        if isa(PIE,'pie_struct'), PIE = pie2piesim(PIE); end                % YP, DJ, MMP, 12/11/2026
         % Check the inputs and define problem size
         [PIE,uinput,opts,psize]=PIESIM_input_check(PIE,uinput,opts);
     end  
     
     % Rescale all the PIE operators to be in domain [-1,1]^d. PIE.dom stays 
-    % the domain of the PDE, on which uinput is defined (read by 
-    % PIESIM_initial_setup).
+    % the domain of the PDE, on which uinput is defined.
     if ~isa(PIE_s,'pie_struct')
         error("The PIE must be specified as a 'pie_struct' object.")
     end
@@ -291,7 +290,7 @@ end
 
 end
 
-% YP, DJ, MMP, 11/21/2026: BEGIN local function weightPIE
+% YP, DJ, MMP, 12/11/2026: BEGIN local function weightPIE
 function PIE = weightPIE(PIE,k,var_map)
 % Multiplies the left-hand side of the PIE equation by s^k and modifies the
 % corresponding T, Tu, Tw and mapping operators.
@@ -300,8 +299,8 @@ function PIE = weightPIE(PIE,k,var_map)
 %    of kernels (fields dim, Q2, R.R0, R.R1, R.R2) in the spatial variable
 %    s1, with no ODE state (T.dim(1,1) = 0, else an error is thrown)
 % 2) k - weight
-% 3) var_map - struct returned by rescalePIE: the variable of the PDE is
-%    s = var_map.offset + var_map.scale*s1
+% 3) var_map - 'struct' with fields offset and scale: the variable of the
+%    PDE is s = var_map.offset + var_map.scale*s1
 % All inputs are REQUIRED
 % Outputs: PIE - a PIE with the left-hand side weighted by s^k, such that
 % s^k T dot(x_f) + s^k Tw dot(w) + s^k Tu dot(u) = A x_f + B1 w + B2 u
@@ -342,4 +341,4 @@ pvar s1;
             PIE.(op{1}) = X;
         end
 end
-% YP, DJ, MMP, 11/21/2026: END local function weightPIE
+% YP, DJ, MMP, 12/11/2026: END local function weightPIE

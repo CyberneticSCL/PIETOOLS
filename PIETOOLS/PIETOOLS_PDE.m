@@ -47,7 +47,7 @@ close all; clc; clear; clear stateNameGenerator
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding PIETOOLS Team (PIETOOLS 2021b; in the repository since 12/31/2021)
-% YP, MMP, DB, 11/21/2026: Changes since PIETOOLS 2025: Step 1 loads library
+% YP, MMP, DB, 12/11/2026: Changes since PIETOOLS 2025: Step 1 loads library
 %   example 17; Step 3 takes the 'heavy' settings of the container
 %   executives and lists these executives; Step 4 passes the initial
 %   conditions as one vector uinput.ic, sized from PIE.space (for PIESIM of
@@ -100,8 +100,8 @@ PIE = convert_PIETOOLS_PDE(PDE);
 
 % % --- Specify settings ---
 %settings = settings_PIETOOLS_heavy;
-% settings = lpisettings('heavy');                                          % YP, MMP, DB, 11/21/2026 (was)
-settings = lpisettings('heavy');      % tiers of the container executives   % YP, MMP, DB, 11/21/2026
+% settings = lpisettings('heavy');                                          % YP, MMP, DB, 12/11/2026 (was)
+settings = lpisettings('heavy');      % tiers of the container executives   % YP, MMP, DB, 12/11/2026
 settings.eppos = 1e-2;                % Positivity of Lyapunov Function with respect to real-valued states
 settings.eppos2 = 1*1e-6;             % Positivity of Lyapunov Function with respect to spatially distributed states
 settings.epneg = 0;                   % Negativity of Derivative of Lyapunov Function in both ODE and PDE state -  >0 if exponential stability desired
@@ -110,36 +110,36 @@ settings.epneg = 0;                   % Negativity of Derivative of Lyapunov Fun
 settings.sos_opts.solver='sedumi';  % one of 'sedumi', 'mosek', 'sdpnalplus', or 'sdpt3'
 
 % % --- Prompt for settings and choose executive automatically based on the example ---
-% PIETOOLS_auto_execute                                                     % YP, MMP, DB, 11/21/2026 (was)
-% PIETOOLS_auto_execute                                                 % YP, MMP, DB, 11/21/2026
+% PIETOOLS_auto_execute                                                     % YP, MMP, DB, 12/11/2026 (was)
+% PIETOOLS_auto_execute                                                     % YP, MMP, DB, 12/11/2026
 
 % % --- Manually run desired executives ---
-% The container executives (PIETOOLS_*) take the opvar PIE that        % YP, MMP, DB, 11/21/2026
-% convert_PIETOOLS_PDE returns and return the outputs named, then an info   % YP, MMP, DB, 11/21/2026
-% struct; the third argument is the form ('Q', 'Qd': PIE2PDE forms; 'o',    % YP, MMP, DB, 11/21/2026
-% 'c': observability and controllability H2 norms).                         % YP, MMP, DB, 11/21/2026
-% [prog,P] = lpiscript(PIE,'hinf-observer',settings);                       % YP, MMP, DB, 11/21/2026 (was)
-% [prog,P] = lpiscript(PIE,'hinf-observer',settings);                   % YP, MMP, DB, 11/21/2026
-% [prog, P] = PIETOOLS_PIE2PDEstability(PIE,settings);                      % YP, MMP, DB, 11/21/2026 (was)
-% [prog, P] = PIETOOLS_stability(PIE,settings,'Q');                     % YP, MMP, DB, 11/21/2026
-% [prog, P] = PIETOOLS_PIE2PDEstability_dual(PIE,settings);                 % YP, MMP, DB, 11/21/2026 (was)
-% [prog, P] = PIETOOLS_stability(PIE,settings,'Qd');                    % YP, MMP, DB, 11/21/2026
-% [prog, P, gamma] = PIETOOLS_Hinf_gain(PIE,settings);                      % YP, MMP, DB, 11/21/2026 (was)
-% [prog, P, gamma] = PIETOOLS_Hinf_gain(PIE,settings,'Q');              % YP, MMP, DB, 11/21/2026
-% [prog, P, gamma] = PIETOOLS_Hinf_gain_dual(PIE,settings);                 % YP, MMP, DB, 11/21/2026 (was)
-% [prog, P, gamma] = PIETOOLS_Hinf_gain(PIE,settings,'Qd');             % YP, MMP, DB, 11/21/2026
-% [prog, K_control, gamma, P, Z] = PIETOOLS_Hinf_control(PIE,settings);     % YP, MMP, DB, 11/21/2026 (was)
-% [prog, K_control, gamma, P, Z] = PIETOOLS_Hinf_control(PIE,settings); % YP, MMP, DB, 11/21/2026
-% [prog, L_estimator, gamma, P, Z] = PIETOOLS_Hinf_estimator(PIE,settings); % YP, MMP, DB, 11/21/2026 (was)
-% [prog, L_estimator, gamma, P, Z] = PIETOOLS_Hinf_estimator(PIE,settings); % YP, MMP, DB, 11/21/2026
-% [prog, Wo, gamma] = PIETOOLS_H2_norm_o(PIE,settings);                     % YP, MMP, DB, 11/21/2026 (was)
-% [prog, Wo, gamma] = PIETOOLS_H2_norm(PIE,settings,'o');               % YP, MMP, DB, 11/21/2026
-% [prog, Wc, gamma] = PIETOOLS_H2_norm_c(PIE,settings);                     % YP, MMP, DB, 11/21/2026 (was)
-% [prog, Wc, gamma] = PIETOOLS_H2_norm(PIE,settings,'c');               % YP, MMP, DB, 11/21/2026
-% [prog, K_control, gamma, P, Z, W] = PIETOOLS_H2_control(PIE,settings);    % YP, MMP, DB, 11/21/2026 (was)
-% [prog, K_control, gamma, P, Z, W] = PIETOOLS_H2_control(PIE,settings); % YP, MMP, DB, 11/21/2026
-% [prog, L_estimator, gamma, P, Z, W] = PIETOOLS_H2_estimator(PIE,settings); % YP, MMP, DB, 11/21/2026 (was)
-% [prog, L_estimator, gamma, P, Z, W] = PIETOOLS_H2_estimator(PIE,settings); % YP, MMP, DB, 11/21/2026
+% The container executives (PIETOOLS_*) take the opvar PIE that             % YP, MMP, DB, 12/11/2026
+% convert_PIETOOLS_PDE returns and return the outputs named, then an info   % YP, MMP, DB, 12/11/2026
+% struct; the third argument is the form ('Q', 'Qd': PIE2PDE forms; 'o',    % YP, MMP, DB, 12/11/2026
+% 'c': observability and controllability H2 norms).                         % YP, MMP, DB, 12/11/2026
+% [prog,P] = lpiscript(PIE,'hinf-observer',settings);                       % YP, MMP, DB, 12/11/2026 (was)
+% [prog,P] = lpiscript(PIE,'hinf-observer',settings);                       % YP, MMP, DB, 12/11/2026
+% [prog, P] = PIETOOLS_PIE2PDEstability(PIE,settings);                      % YP, MMP, DB, 12/11/2026 (was)
+% [prog, P] = PIETOOLS_stability(PIE,settings,'Q');                         % YP, MMP, DB, 12/11/2026
+% [prog, P] = PIETOOLS_PIE2PDEstability_dual(PIE,settings);                 % YP, MMP, DB, 12/11/2026 (was)
+% [prog, P] = PIETOOLS_stability(PIE,settings,'Qd');                        % YP, MMP, DB, 12/11/2026
+% [prog, P, gamma] = PIETOOLS_Hinf_gain(PIE,settings);                      % YP, MMP, DB, 12/11/2026 (was)
+% [prog, P, gamma] = PIETOOLS_Hinf_gain(PIE,settings,'Q');                  % YP, MMP, DB, 12/11/2026
+% [prog, P, gamma] = PIETOOLS_Hinf_gain_dual(PIE,settings);                 % YP, MMP, DB, 12/11/2026 (was)
+% [prog, P, gamma] = PIETOOLS_Hinf_gain(PIE,settings,'Qd');                 % YP, MMP, DB, 12/11/2026
+% [prog, K_control, gamma, P, Z] = PIETOOLS_Hinf_control(PIE,settings);     % YP, MMP, DB, 12/11/2026 (was)
+% [prog, K_control, gamma, P, Z] = PIETOOLS_Hinf_control(PIE,settings);     % YP, MMP, DB, 12/11/2026
+% [prog, L_estimator, gamma, P, Z] = PIETOOLS_Hinf_estimator(PIE,settings); % YP, MMP, DB, 12/11/2026 (was)
+% [prog, L_estimator, gamma, P, Z] = PIETOOLS_Hinf_estimator(PIE,settings); % YP, MMP, DB, 12/11/2026
+% [prog, Wo, gamma] = PIETOOLS_H2_norm_o(PIE,settings);                     % YP, MMP, DB, 12/11/2026 (was)
+% [prog, Wo, gamma] = PIETOOLS_H2_norm(PIE,settings,'o');                   % YP, MMP, DB, 12/11/2026
+% [prog, Wc, gamma] = PIETOOLS_H2_norm_c(PIE,settings);                     % YP, MMP, DB, 12/11/2026 (was)
+% [prog, Wc, gamma] = PIETOOLS_H2_norm(PIE,settings,'c');                   % YP, MMP, DB, 12/11/2026
+% [prog, K_control, gamma, P, Z, W] = PIETOOLS_H2_control(PIE,settings);    % YP, MMP, DB, 12/11/2026 (was)
+% [prog, K_control, gamma, P, Z, W] = PIETOOLS_H2_control(PIE,settings);    % YP, MMP, DB, 12/11/2026
+% [prog, L_estimator, gamma, P, Z, W] = PIETOOLS_H2_estimator(PIE,settings); % YP, MMP, DB, 12/11/2026 (was)
+% [prog, L_estimator, gamma, P, Z, W] = PIETOOLS_H2_estimator(PIE,settings); % YP, MMP, DB, 12/11/2026
 
 % % Construct the closed-loop PIE representation, if applicable
 if exist('K_control','var')
@@ -158,35 +158,35 @@ opts.tf=10;
 opts.dt = 0.05;
 opts.plot='yes';
 % Declare initial conditions for PIE state
-% Component sizes and spatial dependence of the PIE state, from PIE.space;  % YP, MMP, DB, 11/21/2026
-% an uninitialized PIE (legacy terms format) is initialized in a copy       % YP, MMP, DB, 11/21/2026
-PIE_init = PIE;                                                             % YP, MMP, DB, 11/21/2026
-if ~PIE_init.is_initialized,    PIE_init = initialize(PIE_init);    end     % YP, MMP, DB, 11/21/2026
-xdims = PIE_init.space.x.dims;  xdep = PIE_init.space.x.depmat;             % YP, MMP, DB, 11/21/2026
+% Component sizes and spatial dependence of the PIE state, from PIE.space;  % YP, MMP, DB, 12/11/2026
+% an uninitialized PIE (legacy terms format) is initialized in a copy       % YP, MMP, DB, 12/11/2026
+PIE_init = PIE;                                                             % YP, MMP, DB, 12/11/2026
+if ~PIE_init.is_initialized,    PIE_init = initialize(PIE_init);    end     % YP, MMP, DB, 12/11/2026
+xdims = PIE_init.space.x.dims;  xdep = PIE_init.space.x.depmat;             % YP, MMP, DB, 12/11/2026
 if PIE.dim<=1
     syms sx
-    uinput.ic = [ones(1,sum(xdims(~any(xdep,2)))),ones(1,sum(xdims(any(xdep,2))))*sin(sym(pi)*sx)]; % YP, MMP, DB, 11/21/2026
+    uinput.ic = [ones(1,sum(xdims(~any(xdep,2)))),ones(1,sum(xdims(any(xdep,2))))*sin(sym(pi)*sx)]; % YP, MMP, DB, 12/11/2026
 else
     syms sx sy
-    uinput.ic = ones(1,sum(xdims(~any(xdep,2))));                           % YP, MMP, DB, 11/21/2026
-    uinput.ic = [uinput.ic,ones(1,sum(xdims(xdep(:,1) & ~xdep(:,2))))*sin(sym(pi)*sx)]; % YP, MMP, DB, 11/21/2026
-    uinput.ic = [uinput.ic,ones(1,sum(xdims(~xdep(:,1) & xdep(:,2))))*sin(sym(pi)*sy)]; % YP, MMP, DB, 11/21/2026
-    uinput.ic = [uinput.ic,ones(1,sum(xdims(xdep(:,1) & xdep(:,2))))*sin(sym(pi)*sx)*sin(sym(pi)*sy)]; % YP, MMP, DB, 11/21/2026
+    uinput.ic = ones(1,sum(xdims(~any(xdep,2))));                           % YP, MMP, DB, 12/11/2026
+    uinput.ic = [uinput.ic,ones(1,sum(xdims(xdep(:,1) & ~xdep(:,2))))*sin(sym(pi)*sx)]; % YP, MMP, DB, 12/11/2026
+    uinput.ic = [uinput.ic,ones(1,sum(xdims(~xdep(:,1) & xdep(:,2))))*sin(sym(pi)*sy)]; % YP, MMP, DB, 12/11/2026
+    uinput.ic = [uinput.ic,ones(1,sum(xdims(xdep(:,1) & xdep(:,2))))*sin(sym(pi)*sx)*sin(sym(pi)*sy)]; % YP, MMP, DB, 12/11/2026
 end
-% PIESIM(PDE,...) below reads one entry per scalar state component of the   % YP, MMP, DB, 11/21/2026
-% PDE, in the order of PDE.x_tab (size in column 2, dependence on each      % YP, MMP, DB, 11/21/2026
-% variable in columns 3:2+dim); the other PDE formats and the PIE keep the  % YP, MMP, DB, 11/21/2026
-% layout above, by kind                                                     % YP, MMP, DB, 11/21/2026
-if isa(PDE,'pde_struct') && ~exist('PIE_CL','var')                          % YP, MMP, DB, 11/21/2026
-    PDE_init = PDE;                                                         % YP, MMP, DB, 11/21/2026
-    if ~PDE_init.is_initialized,    PDE_init = initialize(PDE_init,true);   end % YP, MMP, DB, 11/21/2026
-    syms sx sy                                                              % YP, MMP, DB, 11/21/2026
-    % The entry of each kind 1-4: R, L2[s1], L2[s2], L2[s1,s2]              % YP, MMP, DB, 11/21/2026
-    ic_kind = [sym(1),sin(sym(pi)*sx),sin(sym(pi)*sy),sin(sym(pi)*sx)*sin(sym(pi)*sy)]; % YP, MMP, DB, 11/21/2026
-    nd = min(PDE_init.dim,2);   dep = false(size(PDE_init.x_tab,1),2);      % YP, MMP, DB, 11/21/2026
-    dep(:,1:nd) = PDE_init.x_tab(:,3:2+nd)~=0;                              % YP, MMP, DB, 11/21/2026
-    uinput.ic = ic_kind(repelem(1+dep(:,1)+2*dep(:,2),PDE_init.x_tab(:,2))); % YP, MMP, DB, 11/21/2026
-end                                                                         % YP, MMP, DB, 11/21/2026
+% PIESIM(PDE,...) below reads one entry per scalar state component of the   % YP, MMP, DB, 12/11/2026
+% PDE, in the order of PDE.x_tab (size in column 2, dependence on each      % YP, MMP, DB, 12/11/2026
+% variable in columns 3:2+dim); the other PDE formats and the PIE keep the  % YP, MMP, DB, 12/11/2026
+% layout above, by kind                                                     % YP, MMP, DB, 12/11/2026
+if isa(PDE,'pde_struct') && ~exist('PIE_CL','var')                          % YP, MMP, DB, 12/11/2026
+    PDE_init = PDE;                                                         % YP, MMP, DB, 12/11/2026
+    if ~PDE_init.is_initialized,    PDE_init = initialize(PDE_init,true);   end % YP, MMP, DB, 12/11/2026
+    syms sx sy                                                              % YP, MMP, DB, 12/11/2026
+    % The entry of each kind 1-4: R, L2[s1], L2[s2], L2[s1,s2]              % YP, MMP, DB, 12/11/2026
+    ic_kind = [sym(1),sin(sym(pi)*sx),sin(sym(pi)*sy),sin(sym(pi)*sx)*sin(sym(pi)*sy)]; % YP, MMP, DB, 12/11/2026
+    nd = min(PDE_init.dim,2);   dep = false(size(PDE_init.x_tab,1),2);      % YP, MMP, DB, 12/11/2026
+    dep(:,1:nd) = PDE_init.x_tab(:,3:2+nd)~=0;                              % YP, MMP, DB, 12/11/2026
+    uinput.ic = ic_kind(repelem(1+dep(:,1)+2*dep(:,2),PDE_init.x_tab(:,2))); % YP, MMP, DB, 12/11/2026
+end                                                                         % YP, MMP, DB, 12/11/2026
 
 if ~exist('PIE_CL','var')
     % Simulate the open-loop PDE solution in PDE representation
@@ -217,7 +217,7 @@ if ~strcmp(opts.plot,'yes') && any(ismember(fieldnames(solution),'timedep'))
     if PIE.dim ~=2
     pde_sol = solution.timedep.primary{2};
     else
-        solution.timedep.pde=solution.timedep.primary([2,4]);  % s1, 2-D    % YP, MMP, DB, 11/21/2026
+        solution.timedep.pde=solution.timedep.primary([2,4]);  % s1, 2-D    % YP, MMP, DB, 12/11/2026
         if ~isempty(solution.timedep.pde{1})
     n=size(solution.timedep.pde{1});
     n1=n(2);
@@ -225,20 +225,20 @@ if ~strcmp(opts.plot,'yes') && any(ismember(fieldnames(solution),'timedep'))
         end
         if (length(solution.timedep.pde)==2)
         if ~isempty(solution.timedep.pde{2})
-    k=floor(length(grid{2})/2)+1;  % middle node of the s2 grid             % YP, MMP, DB, 11/21/2026
+    k=floor(length(grid{2})/2)+1;  % middle node of the s2 grid             % YP, MMP, DB, 12/11/2026
     n=size(solution.timedep.pde{2});
     pde_sol(1:n(1),n1+1:n1+n(3),1:n(4)) = solution.timedep.pde{2}(1:n(1),k,1:n(3),1:n(4));
         end
         end
     end
-    if iscell(grid), sgrid=grid{1}; else, sgrid=grid(:,1); end  % s1 grid   % YP, MMP, DB, 11/21/2026
+    if iscell(grid), sgrid=grid{1}; else, sgrid=grid(:,1); end  % s1 grid   % YP, MMP, DB, 12/11/2026
     % One surface plot over (t,s) per state component
     t = repmat(t,size(pde_sol,1),1);
     figure;
     for i=1:size(pde_sol,2)
         Z = squeeze(pde_sol(:,i,:));
         ax(i)=subplot(size(pde_sol,2),1,i);
-        surf(t,sgrid,Z,'FaceAlpha',0.75,'Linestyle','--','FaceColor','interp','MeshStyle','row'); % YP, MMP, DB, 11/21/2026
+        surf(t,sgrid,Z,'FaceAlpha',0.75,'Linestyle','--','FaceColor','interp','MeshStyle','row'); % YP, MMP, DB, 12/11/2026
         h=colorbar ;
         colormap jet
         box on
@@ -272,15 +272,15 @@ if exist('PIE_CL','var')
     % applicable
     if exist('L_estimator','var')
         % Set initial estimate of state to 0.
-%       uinput.ic.ODE = [uinput.ic.ODE,0*uinput.ic.ODE];                    % YP, MMP, DB, 11/21/2026 (was)
-%       uinput.ic.PDE = [uinput.ic.PDE,0*uinput.ic.PDE];                    % YP, MMP, DB, 11/21/2026 (was)
-        % uinput.ic is one vector, the kinds of space in turn (Step 4); in  % YP, MMP, DB, 11/21/2026
-        % each kind the closed-loop state [x;xhat] has x, then xhat.        % YP, MMP, DB, 11/21/2026
-        kinds = 1 + any(xdep,2);                            % R, L2         % YP, MMP, DB, 11/21/2026
-        if PIE.dim>1,   kinds = 1 + xdep(:,1) + 2*xdep(:,2);    end         % YP, MMP, DB, 11/21/2026
-        ick = mat2cell(uinput.ic,1,accumarray(kinds,xdims,[2+2*(PIE.dim>1),1])'); % YP, MMP, DB, 11/21/2026
-        uinput.ic = [ick; cellfun(@(c) 0*c,ick,'UniformOutput',false)];     % YP, MMP, DB, 11/21/2026
-        uinput.ic = [uinput.ic{:}];                                         % YP, MMP, DB, 11/21/2026
+%       uinput.ic.ODE = [uinput.ic.ODE,0*uinput.ic.ODE];                    % YP, MMP, DB, 12/11/2026 (was)
+%       uinput.ic.PDE = [uinput.ic.PDE,0*uinput.ic.PDE];                    % YP, MMP, DB, 12/11/2026 (was)
+        % uinput.ic is one vector, the kinds of space in turn (Step 4); in  % YP, MMP, DB, 12/11/2026
+        % each kind the closed-loop state [x;xhat] has x, then xhat.        % YP, MMP, DB, 12/11/2026
+        kinds = 1 + any(xdep,2);                            % R, L2         % YP, MMP, DB, 12/11/2026
+        if PIE.dim>1,   kinds = 1 + xdep(:,1) + 2*xdep(:,2);    end         % YP, MMP, DB, 12/11/2026
+        ick = mat2cell(uinput.ic,1,accumarray(kinds,xdims,[2+2*(PIE.dim>1),1])'); % YP, MMP, DB, 12/11/2026
+        uinput.ic = [ick; cellfun(@(c) 0*c,ick,'UniformOutput',false)];     % YP, MMP, DB, 12/11/2026
+        uinput.ic = [uinput.ic{:}];                                         % YP, MMP, DB, 12/11/2026
     end
 
     % Simulate the closed-loop response

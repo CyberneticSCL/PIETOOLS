@@ -74,15 +74,14 @@
 % DJ, 12/15/2024: Use PIESIM_plotsolution to plot simulation results;
 % DJ, 12/22/2024: Use piess and pielft;
 % DB, 12/29/2024: Use pde_var objects instead of sys and state;
-% YP, DJ, MMP, 11/21/2026: Changes since PIETOOLS 2025: the LPI is declared
-%   by lpiprogram(PIE.vars,PIE.dom), P = poscopvar(prog,T,4,popts) with
-%   independent lower and upper kernels (popts.sep = 0), Z =
-%   lpivar_cdopvar(prog,C2',4) and lpi_ineq_sop, in place of poslpivar
-%   (sep = 1), lpivar and lpi_ineq; lpigetsol_sop reads the solution and
-%   getObserver_sop computes L by quadratic programming; the estimator is
-%   a pie_struct; the predefined alternative is lpiscript_sop; PIESIM takes
-%   uinput.ic as one vector, no ndiff, and returns solution.timedep.primary
-%   and regulated as cells; help text revised.
+% YP, DJ, MMP, 12/11/2026: Changes since PIETOOLS 2025: the LPI is declared
+%   by lpiprogram(PIE.vars,PIE.dom), P = poslpivar(prog,T,4,popts) with
+%   independent lower and upper kernels (popts.sep = 0) and Z =
+%   lpivar(prog,C2',4), in place of poslpivar on T.dim with opts.sep = 1
+%   and lpivar on [0,1;1,0]; getObserver computes L by quadratic
+%   programming; the estimator is a pie_struct; PIESIM takes uinput.ic as
+%   one vector, no ndiff, and returns solution.timedep.primary and
+%   regulated as cells; help text revised.
 
 % Clear the workspace and figures; print each line as it runs
 clear; clc; close all; clear stateNameGenerator
@@ -119,7 +118,7 @@ B1 = PIE.B1;    D11 = PIE.D11;  D21 = PIE.D21;
 % === Declare the LPI
 
 % % Initialize LPI program
-prog = lpiprogram(PIE.vars,PIE.dom);                                        % YP, DJ, MMP, 11/21/2026
+prog = lpiprogram(PIE.vars,PIE.dom);                                        % YP, DJ, MMP, 12/11/2026
 
 % % Declare decision variables:
 % %   gam \in \R,     P:L2-->L2,    Z:\R-->L2
@@ -127,16 +126,16 @@ prog = lpiprogram(PIE.vars,PIE.dom);                                        % YP
 [prog,gam] = lpidecvar(prog,'gam');
 % Positive operator variable P>=0
 popts.sep = 0;                  % lower and upper kernels independent
-[prog,P] = poslpivar(prog,T,4,popts);   % P on the output spaces of T       % YP, DJ, MMP, 11/21/2026
+[prog,P] = poslpivar(prog,T,4,popts);   % P on the output spaces of T       % YP, DJ, MMP, 12/11/2026
 % Indefinite operator variable Z: \R-->L2
-[prog,Z] = lpivar(prog,C2',4);          % Z with the spaces of C2'          % YP, DJ, MMP, 11/21/2026
+[prog,Z] = lpivar(prog,C2',4);          % Z with the spaces of C2'          % YP, DJ, MMP, 12/11/2026
 
 % % Set inequality constraints:
 % %   Q <= 0
 Q = [-gam,              -D11',        -(P*B1+Z*D21)'*T;
      -D11,              -gam,         C1;
      -T'*(P*B1+Z*D21),  C1',          (P*A+Z*C2)'*T+T'*(P*A+Z*C2)];
-prog = lpi_ineq(prog,-Q);                                                   % YP, DJ, MMP, 11/21/2026
+prog = lpi_ineq(prog,-Q);                                                   % YP, DJ, MMP, 12/11/2026
 
 % % Set objective function:
 % %   min gam
@@ -145,25 +144,25 @@ prog = lpisetobj(prog, gam);
 % % Solve and retrieve the solution
 prog_sol = lpisolve(prog);
 % Extract solved value of decision variables
-gam_val = double(lpigetsol(prog_sol,gam));                                  % YP, DJ, MMP, 11/21/2026
-Pval = lpigetsol(prog_sol,P);                                               % YP, DJ, MMP, 11/21/2026
-Zval = lpigetsol(prog_sol,Z);                                               % YP, DJ, MMP, 11/21/2026
+gam_val = double(lpigetsol(prog_sol,gam));                                  % YP, DJ, MMP, 12/11/2026
+Pval = lpigetsol(prog_sol,P);                                               % YP, DJ, MMP, 12/11/2026
+Zval = lpigetsol(prog_sol,Z);                                               % YP, DJ, MMP, 12/11/2026
 % Build optimal observer operator L
-opts.method='qp';                                                           % YP, DJ, MMP, 11/21/2026
-[Lval,~,~] = getObserver(Pval,Zval,opts);                                   % YP, DJ, MMP, 11/21/2026
+opts.method='qp';                                                           % YP, DJ, MMP, 12/11/2026
+[Lval,~,~] = getObserver(Pval,Zval,opts);                                   % YP, DJ, MMP, 12/11/2026
 
 % % Construct the closed-loop PIE system
 % Declare Luenberger estimator with input y
 %   d/dt T*vhat(t,s) = (A+L*C2)*vhat(t,s) - Ly(t,s);
 %            zhat(t) = C1*vhat(t);
 % and take LFT with PIE
-PIE_est = pie_struct();                                                     % YP, DJ, MMP, 11/21/2026
-PIE_est.T = T;     PIE_est.A = A+Lval*C2;      PIE_est.Bw = -Lval;     PIE_est.Cz = C1; % YP, DJ, MMP, 11/21/2026
-PIE_est = initialize(PIE_est);                                              % YP, DJ, MMP, 11/21/2026
+PIE_est = pie_struct();                                                     % YP, DJ, MMP, 12/11/2026
+PIE_est.T = T;     PIE_est.A = A+Lval*C2;      PIE_est.Bw = -Lval;     PIE_est.Cz = C1; % YP, DJ, MMP, 12/11/2026
+PIE_est = initialize(PIE_est);                                              % YP, DJ, MMP, 12/11/2026
 PIE_CL = pielft(PIE,PIE_est);
 
 % % Alternatively, uncomment to use pre-defined functions
-% [prog, Lval, gam_val] = lpiscript(PIE,'hinf-observer','heavy');       % YP, DJ, MMP, 11/21/2026
+% [prog, Lval, gam_val] = lpiscript(PIE,'hinf-observer','heavy');           % YP, DJ, MMP, 12/11/2026
 % PIE_CL = closedLoopPIE(PIE,Lval,'observer');
 
 

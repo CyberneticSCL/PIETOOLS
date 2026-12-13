@@ -36,13 +36,6 @@
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % DJ, 12/30/2024: Initial coding;
-% DJ, MMP, 11/28/2026: Changes since PIETOOLS 2025: the operators, in any
-%   number of spatial variables, are 'opvar' objects, each extracted with
-%   get_op from the PDE terms that it produces when applied to PDE
-%   variables; the 2D sections are replaced by ND sections and renumbered;
-%   added the output space of get_op (3.1.2), the functions eye_opvar,
-%   mat2opvar, zeros_opvar and int2opvar (3.3), and pi4_opvar at the end;
-%   help text and comments revised.
 
 % Clear the workspace
 clear

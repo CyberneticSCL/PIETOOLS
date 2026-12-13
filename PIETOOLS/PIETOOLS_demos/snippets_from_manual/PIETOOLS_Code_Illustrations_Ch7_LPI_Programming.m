@@ -69,7 +69,7 @@
 % DJ, 12/28/2024: Initial coding;
 % DB, 12/29/2024: Use pde_var objects instead of sys and state;
 % DJ, 01/05/2025: Use 2D example;
-% DB, MMP, DJ, 11/28/2026: Changes since PIETOOLS 2025: the operators of
+% DB, MMP, DJ, 12/11/2026: Changes since PIETOOLS 2025: the operators of
 %   the PIE and the LPI are 'opvar' and 'dopvar' objects; P is declared on
 %   the output space of T by poslpivar(prog,T,...) (multiplier term only,
 %   by the option include), Z with the spaces of C2' by lpivar(prog,C2',...),

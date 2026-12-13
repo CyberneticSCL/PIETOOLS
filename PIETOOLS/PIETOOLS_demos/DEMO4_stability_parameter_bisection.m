@@ -47,11 +47,11 @@
 % DJ, 12/22/2024: Explicitly construct stability LPI;
 % DB, 12/29/2024: Use pde_var objects instead of sys and state;
 % DJ, 05/18/2025: Declare no particular SDP solver by default;
-% DJ, MMP, 11/21/2026: Changes since PIETOOLS 2025: the LPI of each bisection
+% DJ, MMP, 12/11/2026: Changes since PIETOOLS 2025: the LPI of each bisection
 %   step is declared by lpiprogram(PIE.vars,PIE.dom), P =
-%   poscopvar(prog,T,2) + 1e-4*eye_copvar_sop(P) and lpi_ineq_sop, in place
-%   of poslpivar and lpi_ineq; the predefined executive is lpiscript_sop;
-%   help text revised.
+%   poslpivar(prog,T,2) + 1e-4*eye_opvar(P) on the spaces of T and lpi_ineq
+%   with its default options, in place of lpiprogram(s,[0,1]),
+%   poslpivar(prog,T.dim) + 1e-4 and opts.psatz = 1; help text revised.
 
 % Clear the workspace; print each line as it runs
 clc; clear; clear stateNameGenerator;
@@ -87,17 +87,17 @@ for iter = 1:n_iters
     % === Declare the LPI
 
     % % Initialize LPI program
-    prog = lpiprogram(PIE.vars,PIE.dom);                                    % DJ, MMP, 11/21/2026
+    prog = lpiprogram(PIE.vars,PIE.dom);                                    % DJ, MMP, 12/11/2026
     
     % % Declare decision variables:
     % %   P:L2-->L2,    P>0
-    [prog,P] = poslpivar(prog,T,2);         % P on the output spaces of T   % DJ, MMP, 11/21/2026
-    P = P + 1e-4*eye_opvar(P);              % enforce P>=1e-4               % DJ, MMP, 11/21/2026
+    [prog,P] = poslpivar(prog,T,2);         % P on the output spaces of T   % DJ, MMP, 12/11/2026
+    P = P + 1e-4*eye_opvar(P);              % enforce P>=1e-4               % DJ, MMP, 12/11/2026
     
     % % Set inequality constraints:
     % %   A'*P*T + T'*P*A <= 0
     Q = A'*P*T + T'*P*A;
-    prog = lpi_ineq(prog,-Q);        % by default, allow Q>=0 outside domain % DJ, MMP, 11/21/2026
+    prog = lpi_ineq(prog,-Q);        % by default, allow Q>=0 outside domain % DJ, MMP, 12/11/2026
     
     % % Solve and retrieve the solution
     % solve_opts.solver = 'sedumi';   % uncomment to declare SDP solver     % DJ, 05/18/2025
@@ -106,7 +106,7 @@ for iter = 1:n_iters
     prog = lpisolve(prog,solve_opts);
 
     % % Alternatively, uncomment to run pre-defined stability executive
-    % prog = lpiscript(PIE,'stability',settings);                       % DJ, MMP, 11/21/2026
+    % prog = lpiscript(PIE,'stability',settings);                           % DJ, MMP, 12/11/2026
 
     % Check if the system is stable
     is_pinf = prog.solinfo.info.pinf;       % is primal feasible?

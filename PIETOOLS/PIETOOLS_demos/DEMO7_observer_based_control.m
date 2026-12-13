@@ -79,16 +79,11 @@
 % DJ, 12/15/2024: Use PIESIM_plotsolution to plot simulation results;
 % DJ, 12/22/2024: Use piess and pielft;
 % DB, 12/29/2024: Use pde_var objects instead of sys and state
-% YP, DJ, MMP, 11/21/2026: Changes since PIETOOLS 2025: K and L are computed
-%   by lpiscript_sop with the settings lpisettings_sop('heavy') and
-%   converted to copvar objects by op2copvar_sop; the estimator output zhat
-%   is the first output of C1, selected by a copvar matrix; PIESIM takes
-%   uinput.ic as an array, no ndiff, and returns solution.timedep.primary
-%   and regulated as cells; help text revised.
-% MMP, 11/26/2026: the call of op2copvar_sop on L and K deleted: lpiscript_sop
-%   returns containers, which op2copvar_sop returned unchanged, and the
-%   function is retired. "Converted to copvar objects by op2copvar_sop" in
-%   the entry of 11/21/2026 no longer holds.
+% YP, DJ, MMP, 12/11/2026: Changes since PIETOOLS 2025: the estimator output
+%   zhat is the first output of C1, selected by the constant 'opvar' Sel, in
+%   place of C1(1,:); PIESIM takes uinput.ic as an array, no ndiff, and
+%   returns solution.timedep.primary and regulated as cells; help text
+%   revised.
 
 % Clear the workspace and figures; print each line as it runs
 clear; clc; close all; clear stateNameGenerator
@@ -128,12 +123,12 @@ C2 = PIE.C2;    D21 = PIE.D21;  D22 = PIE.D22;
 % === Declare the LPI
 
 % % Use the predefined Hinf control and estimator functions.
-% settings = lpisettings('heavy');                                          % YP, DJ, MMP, 11/21/2026 (was)
-settings = lpisettings('heavy');                                            % YP, DJ, MMP, 11/21/2026
-%   [prog_k, Kval, gam_co_val] = lpiscript(PIE,'hinf-controller',settings); % YP, DJ, MMP, 11/21/2026 (was)
-[prog_k, Kval, gam_co_val] = lpiscript(PIE,'hinf-controller',settings); % YP, DJ, MMP, 11/21/2026
-%   [prog_l, Lval, gam_ob_val] = lpiscript(PIE,'hinf-observer',settings);   % YP, DJ, MMP, 11/21/2026 (was)
-[prog_l, Lval, gam_ob_val] = lpiscript(PIE,'hinf-observer',settings);       % YP, DJ, MMP, 11/21/2026
+% settings = lpisettings('heavy');                                          % YP, DJ, MMP, 12/11/2026 (was)
+settings = lpisettings('heavy');                                            % YP, DJ, MMP, 12/11/2026
+%   [prog_k, Kval, gam_co_val] = lpiscript(PIE,'hinf-controller',settings); % YP, DJ, MMP, 12/11/2026 (was)
+[prog_k, Kval, gam_co_val] = lpiscript(PIE,'hinf-controller',settings);     % YP, DJ, MMP, 12/11/2026
+%   [prog_l, Lval, gam_ob_val] = lpiscript(PIE,'hinf-observer',settings);   % YP, DJ, MMP, 12/11/2026 (was)
+[prog_l, Lval, gam_ob_val] = lpiscript(PIE,'hinf-observer',settings);       % YP, DJ, MMP, 12/11/2026
 
 % % Construct the closed-loop PIE system
 % Declare Luenberger estimator with input y and output u
@@ -141,11 +136,9 @@ settings = lpisettings('heavy');                                            % YP
 %            zhat(t) = C1*vhat(t);
 %               u(t) = K*vhat(t);
 % and take LFT with PIE
-% Lval = op2copvar_sop(Lval);     Kval = op2copvar_sop(Kval);     % the gains as containers % MMP, 11/26/2026 (was)
-% Lval and Kval are containers as lpiscript returns them                % MMP, 11/26/2026
-Sel = mat2opvar([1,0],struct('out',1,'in',2),struct('out',{{{}}},'in',{{{}}}),struct('vars',{C1.vars},'dom',C1.dom));        % first output % YP, DJ, MMP, 11/21/2026
-%   PIE_est = piess(T,A+Lval*C2,-Lval,{C1(1,:);Kval});                      % YP, DJ, MMP, 11/21/2026 (was)
-PIE_est = piess(T,A+Lval*C2,-Lval,{Sel*C1;Kval});                           % YP, DJ, MMP, 11/21/2026
+Sel = mat2opvar([1,0],struct('out',1,'in',2),struct('out',{{{}}},'in',{{{}}}),struct('vars',{C1.vars},'dom',C1.dom));        % first output % YP, DJ, MMP, 12/11/2026
+%   PIE_est = piess(T,A+Lval*C2,-Lval,{C1(1,:);Kval});                      % YP, DJ, MMP, 12/11/2026 (was)
+PIE_est = piess(T,A+Lval*C2,-Lval,{Sel*C1;Kval});                           % YP, DJ, MMP, 12/11/2026
 PIE_CL = pielft(PIE,PIE_est);
 
 

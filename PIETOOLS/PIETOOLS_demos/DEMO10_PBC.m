@@ -14,7 +14,7 @@
 % where the PIE state xf includes auxiliary states, and the second row of T
 % maps xf to the PDE state x. Letting S be the deviation from the mean,
 %   [S x](s) = x(s) - (1/2)int_{-1}^{1} x(r) dr, 
-% we then define Tt = S*T(2,:) and At = S*A, so that Tt*xf is the mean-free 
+% we then define Tt = S*T(2,:) and At = S*A(2,:), so that Tt*xf is the mean-free 
 % part of x. To certify that it decays at rate alpha, we solve the LPI
 %   find_{P,X}  P,X
 %   s.t.        P>=0,

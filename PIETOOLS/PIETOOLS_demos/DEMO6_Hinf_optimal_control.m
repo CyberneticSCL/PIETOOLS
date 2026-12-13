@@ -70,12 +70,11 @@
 % DJ, 12/15/2024: Use PIESIM_plotsolution to plot simulation results;
 % DJ, 12/22/2024: Use piess;
 % DB, 12/29/2024: Use pde_var objects instead of sys and state;
-% YP, DJ, MMP, 11/21/2026: Changes since PIETOOLS 2025: the LPI is declared
-%   by lpiprogram(PIE.vars,PIE.dom), P = poscopvar(prog,T',4) +
-%   1e-3*eye_copvar_sop(P), Z = lpivar_cdopvar(prog,B2',2) and
-%   lpi_ineq_sop, in place of poslpivar, lpivar and lpi_ineq; lpigetsol_sop
-%   reads the solution and getController_sop computes K; the closed loop is
-%   a pie_struct; the predefined alternative is lpiscript_sop; PIESIM takes
+% YP, DJ, MMP, 12/11/2026: Changes since PIETOOLS 2025: the LPI is declared
+%   by lpiprogram(PIE.vars,PIE.dom), P = poslpivar(prog,T',4) +
+%   1e-3*eye_opvar(P) and Z = lpivar(prog,B2',2), in place of poslpivar
+%   and lpivar on dimension arrays; getController computes K with its
+%   default tolerance; the closed loop is a pie_struct; PIESIM takes
 %   uinput.ic as an array, no ndiff, and returns solution.timedep.primary
 %   and regulated as cells; help text revised.
 
@@ -114,25 +113,25 @@ B1 = PIE.B1;    D11 = PIE.D11;  D12 = PIE.D12;
 % === Declare the LPI
 
 % % Initialize LPI program
-prog = lpiprogram(PIE.vars,PIE.dom);                                        % YP, DJ, MMP, 11/21/2026
+prog = lpiprogram(PIE.vars,PIE.dom);                                        % YP, DJ, MMP, 12/11/2026
 
 % % Declare decision variables:
 % %   gam \in \R,     P:L2-->L2,    Z:\R-->L2
 % Scalar decision variable
 [prog,gam] = lpidecvar(prog,'gam');
 % Positive operator variable P>=0
-[prog,P] = poslpivar(prog,T',4);        % P on the input spaces of T        % YP, DJ, MMP, 11/21/2026
+[prog,P] = poslpivar(prog,T',4);        % P on the input spaces of T        % YP, DJ, MMP, 12/11/2026
 % Enforce strict positivity P >= 1e-3
-P = P + 1e-3*eye_opvar(P);                                                  % YP, DJ, MMP, 11/21/2026
+P = P + 1e-3*eye_opvar(P);                                                  % YP, DJ, MMP, 12/11/2026
 % Indefinite operator variable Z: L2-->\R
-[prog,Z] = lpivar(prog,B2',2);          % Z with the spaces of B2'          % YP, DJ, MMP, 11/21/2026
+[prog,Z] = lpivar(prog,B2',2);          % Z with the spaces of B2'          % YP, DJ, MMP, 12/11/2026
 
 % % Set inequality constraints:
 % %   Q <= 0
 Q = [-gam*eye(2),       D11,    (C1*P+D12*Z)*(T');
      D11',              -gam,   B1';
      T*(C1*P+D12*Z)',   B1,     (A*P+B2*Z)*(T')+T*(A*P+B2*Z)'];
-prog = lpi_ineq(prog,-Q);                                                   % YP, DJ, MMP, 11/21/2026
+prog = lpi_ineq(prog,-Q);                                                   % YP, DJ, MMP, 12/11/2026
 
 % % Set objective function:
 % %   min gam
@@ -141,22 +140,22 @@ prog = lpisetobj(prog, gam);
 % % Solve and retrieve the solution
 prog_sol = lpisolve(prog);
 % Extract solved value of decision variables
-gam_val = double(lpigetsol(prog_sol,gam));                                  % YP, DJ, MMP, 11/21/2026
-Pval = lpigetsol(prog_sol,P);                                               % YP, DJ, MMP, 11/21/2026
-Zval = lpigetsol(prog_sol,Z);                                               % YP, DJ, MMP, 11/21/2026
+gam_val = double(lpigetsol(prog_sol,gam));                                  % YP, DJ, MMP, 12/11/2026
+Pval = lpigetsol(prog_sol,P);                                               % YP, DJ, MMP, 12/11/2026
+Zval = lpigetsol(prog_sol,Z);                                               % YP, DJ, MMP, 12/11/2026
 % Build the optimal control operator K.
-[Kval,~,~] = getController(Pval,Zval);                                      % YP, DJ, MMP, 11/21/2026
+[Kval,~,~] = getController(Pval,Zval);                                      % YP, DJ, MMP, 12/11/2026
 
 % % Construct the closed-loop PIE system
 %   d/dt T*v(t,s) = (A + B2*K)*v(t,s) + B1*w(t,s);
 %            z(t) = (C1 + D12*K)*v(t) + D11*w(t)
-PIE_CL = pie_struct();                                                      % YP, DJ, MMP, 11/21/2026
-PIE_CL.T = T;     PIE_CL.A = A+B2*Kval;     PIE_CL.Bw = B1;                 % YP, DJ, MMP, 11/21/2026
-PIE_CL.Cz = C1+D12*Kval;     PIE_CL.Dzw = D11;                              % YP, DJ, MMP, 11/21/2026
-PIE_CL = initialize(PIE_CL);                                                % YP, DJ, MMP, 11/21/2026
+PIE_CL = pie_struct();                                                      % YP, DJ, MMP, 12/11/2026
+PIE_CL.T = T;     PIE_CL.A = A+B2*Kval;     PIE_CL.Bw = B1;                 % YP, DJ, MMP, 12/11/2026
+PIE_CL.Cz = C1+D12*Kval;     PIE_CL.Dzw = D11;                              % YP, DJ, MMP, 12/11/2026
+PIE_CL = initialize(PIE_CL);                                                % YP, DJ, MMP, 12/11/2026
 
 % % Alternatively, uncomment to use pre-defined functions
-% [prog, Kval, gam_val] = lpiscript(PIE,'hinf-controller','heavy');     % YP, DJ, MMP, 11/21/2026
+% [prog, Kval, gam_val] = lpiscript(PIE,'hinf-controller','heavy');         % YP, DJ, MMP, 12/11/2026
 % PIE_CL = closedLoopPIE(PIE,Kval);
 
 

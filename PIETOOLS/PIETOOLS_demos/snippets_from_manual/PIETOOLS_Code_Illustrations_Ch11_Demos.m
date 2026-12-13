@@ -38,9 +38,11 @@
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % DJ, 12/30/2024: Initial coding;
-% YP, MMP, 11/21/2026: Changes since PIETOOLS 2025: the grids returned by
+% YP, MMP, DJ, 12/11/2026: Changes since PIETOOLS 2025: the grids returned by
 %   PIESIM (grid, grids) are plotted directly, the physical grid being the
-%   output itself rather than its field phys; help text revised.
+%   output itself rather than its field phys; the legends of the state plots
+%   take the lines of the axes, newest first, without the legend option
+%   'Direction'; help text revised.
 
 % Clear the workspace
 clear

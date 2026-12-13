@@ -21,8 +21,8 @@
 % The synthesis LPI is declared step by step: positive operators R, V with
 % the equalities T'*Q = R, T'*T*U = V, the free operators Q, U, An, Bn, Cn,
 % Dn, the KYP inequality in these variables and the coupling
-% [R T'*T; T'*T V] >= 0; the slack degree is raised until the solver
-% certifies a solution or the raise count of the settings is reached.
+% [R T'*T; T'*T V] >= 0, whose slacks take the degrees of R with the weight
+% degree raised by dw_Q + max_raise of the settings.
 % The controller operators are recovered from the solution by a change of
 % variables, with no operator inverse.
 %    Then, we
@@ -109,10 +109,10 @@ blk = arrayfun(@(k) w(k)*eye(dmi(k)),1:numel(spi),'UniformOutput',false);
 % mat2opvar(M,DM,SP,DOM): turns the numeric matrix M (block structure DM)
 %   into a constant 'opvar' on the spaces SP over DOM (blocks: multiplication by
 %   the matrix on that space). Here M = blkdiag(ep*I) is the margin operator
-%   added to R and V so that they are >= ep*I, not just >= 0, in the raise loop.
+%   added to R and V so that they are >= ep*I, not just >= 0.
 Ieps = mat2opvar(blkdiag(blk{:}),dmi,spi,dom);
 
-%% raise the slack degree until a feasible solution is found
+%% Declare and solve the synthesis LPI
 % The raise count and the weight raise of the settings hold one entry per
 % number of spatial variables: take the entry for the dimension of the PIE
 nvp = PIE.dim;
@@ -178,7 +178,7 @@ Km = [P11,  P12,   P13,        P14;
       P14', P24',  P34',       -(gamv*Iz)];
 Cp = [R, Tc;
          Tc', V];                          % coupling [R T'T; T'T V] >= 0
-% Slack options: degrees like R, weight raise dw_Q + dw, margin of the settings
+% Slack options: degrees like R, weight raise dw_Q + max_raise, margin of the settings
 o = struct('like',R,'dw',dw_Q+max_raise,'margin',settings.sop.margin,'cap',[]);
 prog = lpi_ineq(prog,-Km,o);                   % Km <= 0
 prog = lpi_ineq(prog,Cp,o);                    % Cp >= 0

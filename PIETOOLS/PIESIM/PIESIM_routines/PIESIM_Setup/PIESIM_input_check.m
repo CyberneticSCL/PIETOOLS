@@ -83,29 +83,15 @@ function [structure, uinput, opts, psize]=PIESIM_input_check(varargin)
 % DJ, 12/16/2024: Change default variables to (s1,s1_dum) in ODE case;
 % DJ, 12/28/2024: Add spatial domain to "uinput" in 2D case;
 % YP, 06/03/2025: Fixed sensing of observed and regulated outputs during coupling with PIE
-% YP, MMP, 11/21/2026: Changes since PIETOOLS 2025: new output opts
+% YP, MMP, 12/11/2026: Changes since PIETOOLS 2025: new output opts
 %   (opts.ifexact replaces uinput.ifexact; opts.N scalar in 1D, 1x2 in 2D);
 %   psize fields n0, nr0, no0 replace no, nro, noo; new fields nw0, nwx,
 %   nwy, nw2 (likewise nu, nr, no) count the inputs and outputs by domain;
 %   in 2D psize.n is the matrix by orders in x and y; initial conditions in
-%   the single list uinput.ic, missing ones zero (default zero, was
-%   sinusoidal), extra ones dropped; inputs are checked and split into
-%   temporal and spatial parts; DDE and PIE sizes are read from field dim.
-% MMP, 11/24/2026: batch format: the number of ODE states is no, else nx,
-%   else the count the PDE converter takes from A, E, Bx, ... (the first
-%   given); both no and nx are set to it, and no and nx that differ are an
-%   error. PIESIM read only no, the converter only nx (or A, E, ...), so a
-%   model giving one and not the other failed on a size mismatch in the
-%   time integration.
-% MMP, 11/30/2026: a PDE in 3 or more spatial variables is an error. PIESIM
-%   discretizes in 1 or 2 variables; such a PDE stopped on the undefined
-%   field psize.nx.
-% MMP, 11/30/2026: a PIE in 2D can be simulated. The PIE branch read the
-%   output counts from the field Q1, which a 2D kernel struct lacks, and
-%   set only 1D sizes; it now reads the R rows of dim and, in 2D, sets
-%   nx, ny, n from x_tab and the distributed outputs from rows 2-4 of dim,
-%   makes N 1x2 and sets uinput.dom = PIE.dom, as the PDE branch does; the
-%   local nx counts every PDE state (initial conditions, exact solution).
+%   the single list uinput.ic, missing ones zero (was sinusoidal), extra
+%   ones dropped; inputs split into temporal and spatial parts; DDE and PIE
+%   sizes from field dim, a PIE also in 2D; a PDE in 3 or more variables is
+%   an error; batch format: ODE states no, else nx, else from A, E, Bx, ...
 
 syms st sx sy;
 structure=varargin{1};
@@ -138,11 +124,11 @@ elseif strcmp(opts.type,'PDE')
     end
 
     PDE = initialize(structure);
-    % At most 2 spatial variables: the checks below and the discretization  % MMP, 11/30/2026
-    % cover 1-D and 2-D only (3 or more stopped on the undefined psize.nx)  % MMP, 11/30/2026
-    if PDE.dim>2                                                            % MMP, 11/30/2026
-        error('PIESIM simulates PDEs in at most 2 spatial variables; this PDE has %d.',PDE.dim); % MMP, 11/30/2026
-    end                                                                     % MMP, 11/30/2026
+    % At most 2 spatial variables: the checks below and the discretization  % YP, MMP, 12/11/2026
+    % cover 1-D and 2-D only                                                % YP, MMP, 12/11/2026
+    if PDE.dim>2                                                            % YP, MMP, 12/11/2026
+        error('PIESIM simulates PDEs in at most 2 spatial variables; this PDE has %d.',PDE.dim); % YP, MMP, 12/11/2026
+    end                                                                     % YP, MMP, 12/11/2026
     [PDE,x_order] = reorder_comps(PDE,'x'); % Reorder components in increasing order of differentiability
     x_order = vec_order2elem_order(x_order,PDE.x_tab(:,2)); % Adjust order to account for vector-valued state components;
 
@@ -330,7 +316,7 @@ end
         elseif (PDE.dim==2)
             uinput.ic(n0+1:n0+nx)=0;
             uinput.ic(n0+nx+1:n0+nx+ny)=0;
-            uinput.ic(n0+nx+ny+1:n0+ns)=0;  % n unset; ns = nx+ny+n2        % YP, MMP, 11/21/2026
+            uinput.ic(n0+nx+ny+1:n0+ns)=0;  % n unset; ns = nx+ny+n2        % YP, MMP, 12/11/2026
         end
    
     else
@@ -429,11 +415,11 @@ elseif (opts.type=='DDE')
 
     % Define problem size for discretization
     psize.dim = 1;      % DDE is 1D
-%   psize.nu=size(PIE.Tu,2);                                                % YP, MMP, 11/21/2026 (was)
-%   psize.nw=size(PIE.Tw,2);                                                % YP, MMP, 11/21/2026 (was)
-    % Sizes from dim: an operator is a struct of its kernels                % YP, MMP, 11/21/2026
-    psize.nu=sum(PIE.Tu.dim(:,2));                                          % YP, MMP, 11/21/2026
-    psize.nw=sum(PIE.Tw.dim(:,2));                                          % YP, MMP, 11/21/2026
+%   psize.nu=size(PIE.Tu,2);                                                % YP, MMP, 12/11/2026 (was)
+%   psize.nw=size(PIE.Tw,2);                                                % YP, MMP, 12/11/2026 (was)
+    % Sizes from dim: an operator is a struct of its kernels                % YP, MMP, 12/11/2026
+    psize.nu=sum(PIE.Tu.dim(:,2));                                          % YP, MMP, 12/11/2026
+    psize.nw=sum(PIE.Tw.dim(:,2));                                          % YP, MMP, 12/11/2026
     psize.n0=PIE.T.dim(1,1);
     nx = PIE.T.dim(2,1);
     psize.N=opts.N;
@@ -442,14 +428,14 @@ elseif (opts.type=='DDE')
     % Size of finite-dimensional and infinite-dimensional outputs
     psize.nr0 = size(PIE.C1.Q1,1);
     psize.no0 = size(PIE.C2.Q1,1); 
-    % Sizes from dim: an operator is a struct of its kernels                % YP, MMP, 11/21/2026
-    psize.nrx = sum(PIE.C1.dim(:,1))-psize.nr0;                             % YP, MMP, 11/21/2026
-    psize.nox = sum(PIE.C2.dim(:,1))-psize.no0;                             % YP, MMP, 11/21/2026
+    % Sizes from dim: an operator is a struct of its kernels                % YP, MMP, 12/11/2026
+    psize.nrx = sum(PIE.C1.dim(:,1))-psize.nr0;                             % YP, MMP, 12/11/2026
+    psize.nox = sum(PIE.C2.dim(:,1))-psize.no0;                             % YP, MMP, 12/11/2026
 
-%   psize.nu=size(PIE.Tu,2); % number of disturbances                       % YP, MMP, 11/21/2026 (was)
-%   psize.nw=size(PIE.Tw,2); % number of control inputs                     % YP, MMP, 11/21/2026 (was)
-    psize.nu=sum(PIE.Tu.dim(:,2)); % number of disturbances                 % YP, MMP, 11/21/2026
-    psize.nw=sum(PIE.Tw.dim(:,2)); % number of control inputs               % YP, MMP, 11/21/2026
+%   psize.nu=size(PIE.Tu,2); % number of disturbances                       % YP, MMP, 12/11/2026 (was)
+%   psize.nw=size(PIE.Tw,2); % number of control inputs                     % YP, MMP, 12/11/2026 (was)
+    psize.nu=sum(PIE.Tu.dim(:,2)); % number of disturbances                 % YP, MMP, 12/11/2026
+    psize.nw=sum(PIE.Tw.dim(:,2)); % number of control inputs               % YP, MMP, 12/11/2026
 
     % Check if the problem size is defined correctly
     if length(opts.N)>1
@@ -520,7 +506,7 @@ elseif (opts.type=='DDE')
     elseif(length(uinput.ic)>n0+nx)
          disp('Warning: Number of initial conditions on DDE states is greater than the number of DDE states');
          disp('Extra initial conditions will be ignored');
-         uinput.ic(n0+nx+1:length(uinput.ic))=[];  % keep n0+nx             % YP, MMP, 11/21/2026
+         uinput.ic(n0+nx+1:length(uinput.ic))=[];  % keep n0+nx             % YP, MMP, 12/11/2026
     end
 
         % ODE initial conditions must be constants (else zero)
@@ -540,7 +526,7 @@ elseif (opts.type=='DDE')
         if ~isfield(uinput,'exact')
             disp('Warning: exact solution is not provided. Defaulting opts.ifexact to false');
             opts.ifexact=false;
-        elseif (size(uinput.exact,2)~=psize.n0+nx)  % ns: PDE branch only   % YP, MMP, 11/21/2026
+        elseif (size(uinput.exact,2)~=psize.n0+nx)  % ns: PDE branch only   % YP, MMP, 12/11/2026
             disp('Warning: number of exact solutions provided does not match the number of PDE states');
             disp('Defaulting opts.ifexact to false');
             opts.ifexact=false;
@@ -566,8 +552,7 @@ elseif (opts.type=='PIE')
 
     % Define problem size for discretization
     psize.n0=PIE.T.dim(1,1);
-%   nx = PIE.T.dim(2,1);                                                    % MMP, 11/30/2026 (was)
-    nx = sum(PIE.T.dim(2:end,1));  % all PDE states; in 2D, of x, y, (x,y)  % MMP, 11/30/2026
+    nx = sum(PIE.T.dim(2:end,1));  % all PDE states; in 2D, of x, y, (x,y)  % YP, MMP, 12/11/2026
     psize.N=opts.N;
 
      % Get the number of PDE states differentiable up to each order
@@ -585,19 +570,17 @@ elseif (opts.type=='PIE')
 % nrx, nox counts infinite-dimensional outputs
 
     %------------------------
-%   psize.nr0 = size(PIE.C1.Q1,1);                                          % MMP, 11/30/2026 (was)
-%   psize.no0 = size(PIE.C2.Q1,1);                                          % MMP, 11/30/2026 (was)
-    % R rows of dim: a 2D kernel struct has no field Q1                     % MMP, 11/30/2026
-    psize.nr0 = PIE.C1.dim(1,1);                                            % MMP, 11/30/2026
-    psize.no0 = PIE.C2.dim(1,1);                                            % MMP, 11/30/2026
-    % Sizes from dim: an operator is a struct of its kernels                % YP, MMP, 11/21/2026
-    psize.nrx = sum(PIE.C1.dim(:,1))-psize.nr0;                             % YP, MMP, 11/21/2026
-    psize.nox = sum(PIE.C2.dim(:,1))-psize.no0;                             % YP, MMP, 11/21/2026
+    % R rows of dim: a 2D kernel struct has no field Q1                     % YP, MMP, 12/11/2026
+    psize.nr0 = PIE.C1.dim(1,1);                                            % YP, MMP, 12/11/2026
+    psize.no0 = PIE.C2.dim(1,1);                                            % YP, MMP, 12/11/2026
+    % Sizes from dim: an operator is a struct of its kernels                % YP, MMP, 12/11/2026
+    psize.nrx = sum(PIE.C1.dim(:,1))-psize.nr0;                             % YP, MMP, 12/11/2026
+    psize.nox = sum(PIE.C2.dim(:,1))-psize.no0;                             % YP, MMP, 12/11/2026
 
-%   psize.nu=size(PIE.Tu,2); % number of disturbances                       % YP, MMP, 11/21/2026 (was)
-%   psize.nw=size(PIE.Tw,2); % number of control inputs                     % YP, MMP, 11/21/2026 (was)
-    psize.nu=sum(PIE.Tu.dim(:,2)); % number of disturbances                 % YP, MMP, 11/21/2026
-    psize.nw=sum(PIE.Tw.dim(:,2)); % number of control inputs               % YP, MMP, 11/21/2026
+%   psize.nu=size(PIE.Tu,2); % number of disturbances                       % YP, MMP, 12/11/2026 (was)
+%   psize.nw=size(PIE.Tw,2); % number of control inputs                     % YP, MMP, 12/11/2026 (was)
+    psize.nu=sum(PIE.Tu.dim(:,2)); % number of disturbances                 % YP, MMP, 12/11/2026
+    psize.nw=sum(PIE.Tw.dim(:,2)); % number of control inputs               % YP, MMP, 12/11/2026
 
     % Determine which disturbances vary in either x, y, or both
 
@@ -620,7 +603,7 @@ elseif (opts.type=='PIE')
     psize.nw0 = psize.nw-(psize.nwx+psize.nwy+psize.nw2);
 
     % Control inputs likewise
-    if ~isempty(PIE.u_tab)   % u_tab: the control inputs                    % YP, MMP, 11/21/2026
+    if ~isempty(PIE.u_tab)   % u_tab: the control inputs                    % YP, MMP, 12/11/2026
     psize.nux = sum(PIE.u_tab(:,3) == 1);
     else
     psize.nux=0;
@@ -643,38 +626,38 @@ elseif (opts.type=='PIE')
     psize.nu2 = sum(PIE.u_tab(:,3) == 1 & PIE.u_tab(:,2+psize.dim) == 1);
     psize.nu0 = psize.nu-(psize.nux+psize.nuy+psize.nu2);
 
-    % MMP, 11/30/2026: BEGIN 2D sizes of the states and outputs, N and domain
-    % States from x_tab = [index, size, dependence on x, y, order in x, y], % MMP, 11/30/2026
-    % as in the PDE branch: nx, ny count the states of x only, of y only by % MMP, 11/30/2026
-    % order; n(i,j) counts the states of (x,y) of orders (i-1,j-1)          % MMP, 11/30/2026
-    xt = PIE.x_tab;                                                         % MMP, 11/30/2026
-    isx = xt(:,3)==1 & xt(:,4)==0;                                          % MMP, 11/30/2026
-    isy = xt(:,3)==0 & xt(:,4)==1;                                          % MMP, 11/30/2026
-    is2 = xt(:,3)==1 & xt(:,4)==1;                                          % MMP, 11/30/2026
-    kx = xt(isx,5)+1;  ky = xt(isy,6)+1;  k2 = xt(is2,5:6)+1;  % orders + 1 % MMP, 11/30/2026
-    psize.nx = accumarray(kx,xt(isx,2),[max([kx;0]),1])';                   % MMP, 11/30/2026
-    psize.ny = accumarray(ky,xt(isy,2),[max([ky;0]),1])';                   % MMP, 11/30/2026
-    psize.n = accumarray(k2,xt(is2,2),max([k2;0,0],[],1));                  % MMP, 11/30/2026
-    % Distributed outputs of x, of y, of (x,y): rows 2-4 of dim             % MMP, 11/30/2026
-    psize.nrx = PIE.C1.dim(2,1);                                            % MMP, 11/30/2026
-    psize.nry = PIE.C1.dim(3,1);                                            % MMP, 11/30/2026
-    psize.nr2 = PIE.C1.dim(4,1);                                            % MMP, 11/30/2026
-    psize.nox = PIE.C2.dim(2,1);                                            % MMP, 11/30/2026
-    psize.noy = PIE.C2.dim(3,1);                                            % MMP, 11/30/2026
-    psize.no2 = PIE.C2.dim(4,1);                                            % MMP, 11/30/2026
-    % One Chebyshev order per direction, and the domain of the grids        % MMP, 11/30/2026
-    if (length(opts.N)==1)                                                  % MMP, 11/30/2026
-        opts.N(2)=opts.N(1);                                                % MMP, 11/30/2026
-    elseif size(opts.N,1)>1                                                 % MMP, 11/30/2026
-        opts.N=opts.N';                                                     % MMP, 11/30/2026
-    end                                                                     % MMP, 11/30/2026
-    if ~isfield(uinput,'dom')                                               % MMP, 11/30/2026
-        uinput.dom = PIE.dom;                                               % MMP, 11/30/2026
-    end                                                                     % MMP, 11/30/2026
-    % MMP, 11/30/2026: END 2D sizes of the states and outputs, N and domain
+    % YP, MMP, 12/11/2026: BEGIN 2D sizes of the states and outputs, N and domain
+    % States from x_tab = [index, size, dependence on x, y, order in x, y], % YP, MMP, 12/11/2026
+    % as in the PDE branch: nx, ny count the states of x only, of y only by % YP, MMP, 12/11/2026
+    % order; n(i,j) counts the states of (x,y) of orders (i-1,j-1)          % YP, MMP, 12/11/2026
+    xt = PIE.x_tab;                                                         % YP, MMP, 12/11/2026
+    isx = xt(:,3)==1 & xt(:,4)==0;                                          % YP, MMP, 12/11/2026
+    isy = xt(:,3)==0 & xt(:,4)==1;                                          % YP, MMP, 12/11/2026
+    is2 = xt(:,3)==1 & xt(:,4)==1;                                          % YP, MMP, 12/11/2026
+    kx = xt(isx,5)+1;  ky = xt(isy,6)+1;  k2 = xt(is2,5:6)+1;  % orders + 1 % YP, MMP, 12/11/2026
+    psize.nx = accumarray(kx,xt(isx,2),[max([kx;0]),1])';                   % YP, MMP, 12/11/2026
+    psize.ny = accumarray(ky,xt(isy,2),[max([ky;0]),1])';                   % YP, MMP, 12/11/2026
+    psize.n = accumarray(k2,xt(is2,2),max([k2;0,0],[],1));                  % YP, MMP, 12/11/2026
+    % Distributed outputs of x, of y, of (x,y): rows 2-4 of dim             % YP, MMP, 12/11/2026
+    psize.nrx = PIE.C1.dim(2,1);                                            % YP, MMP, 12/11/2026
+    psize.nry = PIE.C1.dim(3,1);                                            % YP, MMP, 12/11/2026
+    psize.nr2 = PIE.C1.dim(4,1);                                            % YP, MMP, 12/11/2026
+    psize.nox = PIE.C2.dim(2,1);                                            % YP, MMP, 12/11/2026
+    psize.noy = PIE.C2.dim(3,1);                                            % YP, MMP, 12/11/2026
+    psize.no2 = PIE.C2.dim(4,1);                                            % YP, MMP, 12/11/2026
+    % One Chebyshev order per direction, and the domain of the grids        % YP, MMP, 12/11/2026
+    if (length(opts.N)==1)                                                  % YP, MMP, 12/11/2026
+        opts.N(2)=opts.N(1);                                                % YP, MMP, 12/11/2026
+    elseif size(opts.N,1)>1                                                 % YP, MMP, 12/11/2026
+        opts.N=opts.N';                                                     % YP, MMP, 12/11/2026
+    end                                                                     % YP, MMP, 12/11/2026
+    if ~isfield(uinput,'dom')                                               % YP, MMP, 12/11/2026
+        uinput.dom = PIE.dom;                                               % YP, MMP, 12/11/2026
+    end                                                                     % YP, MMP, 12/11/2026
+    % YP, MMP, 12/11/2026: END 2D sizes of the states and outputs, N and domain
 
      end % psize.dim
-    psize.N=opts.N;  % opts.N as checked above: 1D scalar, 2D 1x2           % MMP, 11/30/2026
+    psize.N=opts.N;  % opts.N as checked above: 1D scalar, 2D 1x2           % YP, MMP, 12/11/2026
 
     %------------------------
 
@@ -766,7 +749,7 @@ function [structure, uinput, opts, psize] = PIESIM_input_check_PDE_batch(varargi
 %   (fields n0, n1, n2, no, nw, nu, nb, nz, ny, missing ones 0; dom,
 %   default [-1,1]; optional Bw, B21_nonpol), uinput, opts. The number of
 %   ODE states is no, else nx, else the size of A, E, Bx, ... (the first
-%   given), as in the PDE converter; no and nx given must agree.
+%   given); no and nx given must agree.
 % OUTPUT: structure, the PDE with the defaults and nx = no; uinput with a,
 %   b, ic, w, u (cells) and Bpw_nonpol; opts (N scalar, ifexact); psize
 %   with fields n = [n0 n1 n2], nu, nw, n0, nr0, no0, N, dim = 1.
@@ -803,23 +786,23 @@ psize.n=[PDE.n0 PDE.n1 PDE.n2];
 ns = PDE.n0+PDE.n1+PDE.n2;
 
 % Numbers of ODE states and inputs (default 0)
-% ODE states: no here, nx in the PDE converter, which without nx counts     % MMP, 11/24/2026
-% them by the first given of A, E, Bx (columns), E0, Ea, Eb, Ec, B11, B12   % MMP, 11/24/2026
-if ~isfield(PDE,'no') && isfield(PDE,'nx'),  PDE.no = PDE.nx;  end          % MMP, 11/24/2026
-f = {'A','E','Bx','E0','Ea','Eb','Ec','B11','B12'};                         % MMP, 11/24/2026
-k = find(isfield(PDE,f),1);                                                 % MMP, 11/24/2026
-if ~isfield(PDE,'no') && ~isempty(k)                                        % MMP, 11/24/2026
-    PDE.no = size(PDE.(f{k}),1+ismember(k,[2 3]));                          % MMP, 11/24/2026
-end                                                                         % MMP, 11/24/2026
+% ODE states: no, else nx, else the size of the first given of A, E, Bx,    % YP, MMP, 12/11/2026
+% E0, Ea, Eb, Ec, B11, B12 (rows; columns of E, Bx)                         % YP, MMP, 12/11/2026
+if ~isfield(PDE,'no') && isfield(PDE,'nx'),  PDE.no = PDE.nx;  end          % YP, MMP, 12/11/2026
+f = {'A','E','Bx','E0','Ea','Eb','Ec','B11','B12'};                         % YP, MMP, 12/11/2026
+k = find(isfield(PDE,f),1);                                                 % YP, MMP, 12/11/2026
+if ~isfield(PDE,'no') && ~isempty(k)                                        % YP, MMP, 12/11/2026
+    PDE.no = size(PDE.(f{k}),1+ismember(k,[2 3]));                          % YP, MMP, 12/11/2026
+end                                                                         % YP, MMP, 12/11/2026
 if ~isfield(PDE,'no')
     disp('Warning: number of ODE states is not defined. Defaulting to zero');
     PDE.no=0;
 end
-% One count for both; no and nx given must agree                            % MMP, 11/24/2026
-if isfield(PDE,'nx') && PDE.nx~=PDE.no                                      % MMP, 11/24/2026
-    error('PDE.no = %d and PDE.nx = %d give different numbers of ODE states.',PDE.no,PDE.nx); % MMP, 11/24/2026
-end                                                                         % MMP, 11/24/2026
-PDE.nx = PDE.no;                                                            % MMP, 11/24/2026
+% One count for both; no and nx given must agree                            % YP, MMP, 12/11/2026
+if isfield(PDE,'nx') && PDE.nx~=PDE.no                                      % YP, MMP, 12/11/2026
+    error('PDE.no = %d and PDE.nx = %d give different numbers of ODE states.',PDE.no,PDE.nx); % YP, MMP, 12/11/2026
+end                                                                         % YP, MMP, 12/11/2026
+PDE.nx = PDE.no;                                                            % YP, MMP, 12/11/2026
 if ~isfield(PDE,'nw')
     disp('Warning: number of disturbances is not defined. Defaulting to zero');
     PDE.nw=0;
@@ -1143,7 +1126,7 @@ ns = sum(psize.n);
         if ~isfield(uinput,'exact')
             disp('Warning: exact solution is not provided. Defaulting opts.ifexact to false');
             opts.ifexact=false;
-        elseif (size(uinput.exact,2)~=psize.n0+ns)  % psize.n is a vector   % YP, MMP, 11/21/2026
+        elseif (size(uinput.exact,2)~=psize.n0+ns)  % psize.n is a vector   % YP, MMP, 12/11/2026
             disp('Warning: number of exact solutions provided does not match the number of PDE states');
             disp('Defaulting opts.ifexact to false');
             opts.ifexact=false;

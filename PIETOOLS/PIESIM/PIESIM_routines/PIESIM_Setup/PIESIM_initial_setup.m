@@ -64,19 +64,15 @@
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu,
 % or Y. Peet at ypeet@asu.edu
 % Initial coding YP  - 9_18_2021
-% YP, MMP, 11/21/2026: Changes since PIETOOLS 2025: new input PIE and output
+% YP, MMP, 12/11/2026: Changes since PIETOOLS 2025: new input PIE and output
 %   psize; initial conditions read from the single list uinput.ic (ODE
 %   states first), not uinput.ic.PDE; the temporal part of a separable input
 %   becomes a function handle of t (sym through matlabFunction, constant,
-%   or 2 x m samples [t; w] through a cubic spline, zero outside the sample
-%   times), a non-separable input stays sym; in 2D, corner values of
-%   boundary inputs become finite-dimensional inputs placed first (psize.nw,
-%   nw0, nu, nu0 updated) and the spatial parts of the inputs are
-%   differentiated as the states they enter.
-% MMP, 11/29/2026: the time derivative of an input given as samples [t; w]
-%   is the spline of the differentiated coefficients (mkpp, core MATLAB),
-%   built once, in place of fnder (Curve Fitting Toolbox), without which a
-%   sampled input entering a boundary condition stopped PIESIM.
+%   or 2 x m samples [t; w] through a cubic spline, differentiated without
+%   toolboxes, zero outside the sample times), a non-separable input stays
+%   sym; in 2D, corner values of boundary inputs become finite-dimensional
+%   inputs placed first (psize.nw, nw0, nu, nu0 updated) and the spatial
+%   parts of the inputs are differentiated as the states they enter.
 
 function [uinput,psize]=PIESIM_initial_setup(uinput,psize,PIE,type)
 % Symbolic time and space variables
@@ -190,10 +186,10 @@ for i=1:idx_shift
   if (uinput.wsep{idx_parent}) % corner value correponds to a separable disturbance
   corner_value=double(subs(uinput.wspace{i},sym_array(is_bval),PIE.dom(is_bval,1)));
   uinput.wspace{i}=[];
-  if (length(uinput.w{i})==1)  % sym or constant; else samples [t; w]       % YP, MMP, 11/21/2026
+  if (length(uinput.w{i})==1)  % sym or constant; else samples [t; w]       % YP, MMP, 12/11/2026
   uinput.w{i}=corner_value*uinput.w{i};
   else
-  uinput.w{i}(2,:)=corner_value*uinput.w{i}(2,:);  % row 1: the times       % YP, MMP, 11/21/2026
+  uinput.w{i}(2,:)=corner_value*uinput.w{i}(2,:);  % row 1: the times       % YP, MMP, 12/11/2026
   end
   else %corner value correponds to a non-separable disturbance
   uinput.w{i}=subs(uinput.w{i},sym_array(is_bval),PIE.dom(is_bval,1));
@@ -255,10 +251,10 @@ for i=1:idx_shift
   if (uinput.usep{idx_parent}) % corner value correponds to a separable disturbance
   corner_value=double(subs(uinput.uspace{i},sym_array(is_bval),PIE.dom(is_bval,1)));
   uinput.uspace{i}=[];
-  if (length(uinput.u{i})==1)  % sym or constant; else samples [t; u]       % YP, MMP, 11/21/2026
+  if (length(uinput.u{i})==1)  % sym or constant; else samples [t; u]       % YP, MMP, 12/11/2026
   uinput.u{i}=corner_value*uinput.u{i};
   else
-  uinput.u{i}(2,:)=corner_value*uinput.u{i}(2,:);  % row 1: the times       % YP, MMP, 11/21/2026
+  uinput.u{i}(2,:)=corner_value*uinput.u{i}(2,:);  % row 1: the times       % YP, MMP, 12/11/2026
   end
   else %corner value correponds to a non-separable disturbance
   uinput.u{i}=subs(uinput.u{i},sym_array(is_bval),PIE.dom(is_bval,1));
@@ -292,10 +288,9 @@ end % if not PIE
         tmin=min(uinput.w{k}(1,:));
         tmax=max(uinput.w{k}(1,:));
         uinput.w{k} = @(t) ppval(pp,t).* (t >= tmin & t<= tmax);
-%       uinput.wdot{k} = @(t) ppval(fnder(pp),t).*(t >= tmin & t<= tmax);   % MMP, 11/29/2026 (was)
-        % d/dt of the spline pieces; fnder needs the Curve Fitting Toolbox  % MMP, 11/29/2026
-        dpp = mkpp(pp.breaks,pp.coefs(:,1:end-1).*(pp.order-1:-1:1));       % MMP, 11/29/2026
-        uinput.wdot{k} = @(t) ppval(dpp,t).*(t >= tmin & t<= tmax);         % MMP, 11/29/2026
+        % d/dt of the spline: each cubic piece differentiated term by term  % YP, MMP, 12/11/2026
+        dpp = mkpp(pp.breaks,pp.coefs(:,1:end-1).*(pp.order-1:-1:1));       % YP, MMP, 12/11/2026
+        uinput.wdot{k} = @(t) ppval(dpp,t).*(t >= tmin & t<= tmax);         % YP, MMP, 12/11/2026
             end
         end
          else
@@ -327,10 +322,9 @@ end % if not PIE
         tmin=min(uinput.u{k}(1,:));
         tmax=max(uinput.u{k}(1,:));
         uinput.u{k} = @(t) ppval(pp,t).* (t >= tmin & t<= tmax);
-%       uinput.udot{k} = @(t) ppval(fnder(pp),t).*(t >= tmin & t<= tmax);   % MMP, 11/29/2026 (was)
-        % d/dt of the spline pieces; fnder needs the Curve Fitting Toolbox  % MMP, 11/29/2026
-        dpp = mkpp(pp.breaks,pp.coefs(:,1:end-1).*(pp.order-1:-1:1));       % MMP, 11/29/2026
-        uinput.udot{k} = @(t) ppval(dpp,t).*(t >= tmin & t<= tmax);         % MMP, 11/29/2026
+        % d/dt of the spline: each cubic piece differentiated term by term  % YP, MMP, 12/11/2026
+        dpp = mkpp(pp.breaks,pp.coefs(:,1:end-1).*(pp.order-1:-1:1));       % YP, MMP, 12/11/2026
+        uinput.udot{k} = @(t) ppval(dpp,t).*(t >= tmin & t<= tmax);         % YP, MMP, 12/11/2026
             end
         end
          else

@@ -46,11 +46,10 @@
 % DJ, 12/15/2024: Match structure to that of other demos;
 % DB, 12/27/2024: Replace sys() objects by pde_var();
 % DJ, 05/18/2025: Declare no particular SDP solver by default;
-% DJ, MMP, 11/21/2026: Changes since PIETOOLS 2025: the LPI is declared by
-%   lpiprogram(PIE.vars,PIE.dom), W = poscopvar(prog,T',3) and lpi_ineq_sop,
-%   with the trace of C1*W*C1' by trace_rn_sop, in place of poslpivar,
-%   lpi_ineq and trace(Aux.P); lpigetsol_sop reads the solution; help text
-%   revised.
+% DJ, MMP, 12/11/2026: Changes since PIETOOLS 2025: the LPI is declared by
+%   lpiprogram(PIE.vars,PIE.dom) and W = poslpivar(prog,T',3), in place of
+%   lpiprogram(s,[0,1]) and poslpivar(prog,[0;1]); the trace of C1*W*C1' is
+%   trace_rn(Aux), in place of trace(Aux.P); help text revised.
 
 
 % Clear the workspace and figures; print each line as it runs
@@ -84,25 +83,25 @@ B1 = PIE.B1;    C1 = PIE.C1;
 % === Declare the LPI
 
 % % Initialize LPI program
-prog = lpiprogram(PIE.vars,PIE.dom);                                        % DJ, MMP, 11/21/2026
+prog = lpiprogram(PIE.vars,PIE.dom);                                        % DJ, MMP, 12/11/2026
 
 % % Declare decision variables:
 % %   gam \in \R,     W:L2-->L2,    Z:\R-->L2
 % Scalar decision variable
 [prog,gam] = lpidecvar(prog,'gam');
 % Positive operator variable W>=0 with default polynomial degrees up to 3.
-[prog,W] = poslpivar(prog,T',3);        % W on the input spaces of T        % DJ, MMP, 11/21/2026
+[prog,W] = poslpivar(prog,T',3);        % W on the input spaces of T        % DJ, MMP, 12/11/2026
 
 % % Set inequality constraints:
 % %   A W T* + T W A* + B1 B1* <= 0
 % %   gam >= trace(C1 W C1*)
 % Operator inequality Dop<=0
 Dop =  A*W*T'+T*W*A'+B1*B1';
-prog = lpi_ineq(prog,-Dop);                                                 % DJ, MMP, 11/21/2026
+prog = lpi_ineq(prog,-Dop);                                                 % DJ, MMP, 12/11/2026
 % Scalar inequality gam >= trace(C1 W C1*)
 Aux = C1*W*C1';
-traceVal = trace_rn(Aux);                                                   % DJ, MMP, 11/21/2026
-prog = lpi_ineq(prog, gam-traceVal);                                        % DJ, MMP, 11/21/2026
+traceVal = trace_rn(Aux);                                                   % DJ, MMP, 12/11/2026
+prog = lpi_ineq(prog, gam-traceVal);                                        % DJ, MMP, 12/11/2026
 
 % % Set objective function:
 % %   min gam
@@ -111,8 +110,8 @@ prog = lpisetobj(prog, gam);
 % % Solve and retrieve the solution
 prog_sol = lpisolve(prog);
 % Extract solved value of decision variables
-gamd = sqrt(double(lpigetsol(prog_sol,gam)));                               % DJ, MMP, 11/21/2026
-Wc = lpigetsol(prog_sol,W);                                                 % DJ, MMP, 11/21/2026
+gamd = sqrt(double(lpigetsol(prog_sol,gam)));                               % DJ, MMP, 12/11/2026
+Wc = lpigetsol(prog_sol,W);                                                 % DJ, MMP, 12/11/2026
 
 
 echo off

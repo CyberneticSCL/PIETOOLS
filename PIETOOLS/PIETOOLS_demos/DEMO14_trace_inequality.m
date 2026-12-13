@@ -34,10 +34,9 @@
 % finite-element value and the bound of Barraza Martinez et al. Workspace:
 % H0op, H1op, E0op, E1op, the solved program prob, trace_constant. ECHO ON
 % prints each line as it runs.
-%                                                                           % MMP, 11/22/2026
-% Example 6 of examples_FI_library_PIETOOLS computes the same constant      % MMP, 11/22/2026
-% c on [0,b]; that library holds 15 functional inequalities, and            % MMP, 11/29/2026
-% PIETOOLS_FI.m runs any of them.                                           % MMP, 11/22/2026
+%
+% See also examples_FI_library_PIETOOLS (example 6, the same constant c on
+% [0,b]), PIETOOLS_FI.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % PIETOOLS - DEMO14
@@ -65,10 +64,6 @@
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % Initial coding, AT, 11/10/2026
-% MMP, 11/22/2026: help names example 6 of examples_FI_library_PIETOOLS,
-%   which computes the same constant, and PIETOOLS_FI.m;
-% MMP, 11/29/2026: help counts 15 inequalities in the FI library (was 17,
-%   MMP 11/22/2026), the number since AT, 11/25/2026.
 
 % Clear the workspace; print each line as it runs
 clc; clear; clear stateNameGenerator;
@@ -85,7 +80,7 @@ x = pde_var(s,[a,b],1);     % x in W^1[a,b]
 xa = pde_var('in',1);        % xa
 BVP = subs(x,s,a)==xa;
 
-% % Parameterize all x in H1:  x = Top*[w; xf],  xf = x_s
+% % Parameterize all x in H1:  x = H0op*[w; xf],  xf = x_s
 BVP_sol = convert(BVP);
 H0op = [BVP_sol.Tw, BVP_sol.T];     % (H0op*[w;xf]) = x
 H1op = diff(H0op,s);                % (H1op*[w;xf]) = x_{s}

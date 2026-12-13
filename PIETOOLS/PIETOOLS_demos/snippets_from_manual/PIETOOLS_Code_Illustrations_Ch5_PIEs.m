@@ -42,16 +42,15 @@
 % DJ, 12/30/2024: Initial coding;
 % DJ, 01/07/2025: Add some commenting;
 % DJ, 12/11/2025: Add wave equation;
-% DB, MMP, DJ, 11/28/2026: Changes since PIETOOLS 2025: the operators of
+% DB, MMP, DJ, 12/11/2026: Changes since PIETOOLS 2025: the operators of
 %   the PIEs of 5.6 are 'opvar' objects, extracted with get_op from the PDE
 %   terms that they produce when applied to a PDE variable v in L2[0,1], the
 %   constant and polynomial blocks included (B1 of PIE2; A, Tu, B1, D12, D22
 %   of PIE3); in 5.6.3-5.6.4, T has kernel -theta for theta < s and -s for
-%   theta > s, and B1 of PIE3 acts on the disturbance w; the sections are
-%   renumbered, the spatial variables and domain are printed
-%   from PIE.space, and the PDE of 5.4 is declared with pde_var('in') etc.;
-%   added the BVP of 5.2.2 and the PDE with an algebraic constraint of 5.5;
-%   help text revised.
+%   theta > s, and B1 of PIE3 acts on the disturbance w; the PDE of 5.4 is
+%   declared with pde_var('in') etc.; added the BVP of 5.2.2 and the PDE
+%   with an algebraic constraint of 5.5; sections renumbered; the spatial
+%   variables and domain printed from PIE.space; help text revised.
 
 % Clear the workspace
 clear

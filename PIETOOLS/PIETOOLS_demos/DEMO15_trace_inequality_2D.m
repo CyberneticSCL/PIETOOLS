@@ -1,6 +1,6 @@
 % DEMO15_trace_inequality_2D.m
 %
-% This document extends DEMO14 to a 2D domain: it illustrates how a trace
+% This document illustrates how a trace
 % (boundary value) inequality on the unit square can be verified, and its
 % constant found, using PIETOOLS. The trace constant is the smallest value
 % c such that
@@ -35,7 +35,7 @@
 %   min_{gam}   gam,
 %      s.t.     gam*(H0op'*H0op + H1op'*H1op + H2op'*H2op) - sum_k Ekop'*Ekop ≥ 0.
 %
-% The 1D version of this inequality (DEMO14) has the constant 2.164 on
+% The 1D version of this inequality has the constant 2.164 on
 % [0,1] for x(0)^2 + x(1)^2. The optimal constant on the unit square is
 %   c = sqrt(2)/tanh(1/(2*sqrt(2))) = 4.16529,
 % attained by x = cosh((s1-1/2)/sqrt(2))*cosh((s2-1/2)/sqrt(2)), which
@@ -43,6 +43,11 @@
 % outward normal). The same construction applies to more
 % variables, at a higher cost: the certificate grows quickly with the
 % number of variables and with the degrees dD, dw.
+%
+% The script solves the LPI for the option chosen below and prints the
+% bound gam next to the optimal constant. Workspace: H0op, H1op, H2op,
+% E1op, ..., E4op, the solved program prob, trace_constant. ECHO ON prints
+% each line as it runs.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % PIETOOLS - DEMO15
@@ -68,9 +73,8 @@
 % If you modify this code, document all changes carefully and include date
 % authorship, and a brief description of modifications
 %
-% Initial coding, AT, 11/10/2026: 2D extension of DEMO13_trace_inequality.
-% DJ, 11/11/2026: Use `convert` to solve the BVP;
-% DJ, 11/25/2026: Use ODE and PDE states to declare BVP;
+% For support, contact M. Peet, Arizona State University at mpeet@asu.edu
+% Initial coding, AT, 11/10/2026
 
 clc; clear; clear stateNameGenerator;
 echo on
@@ -81,12 +85,10 @@ echo on
 % % Choose the states of lower dimension declared with x, 'int' or 'subs':
 % %   'int'  - means of x; the fundamental state is
 % %            [int int x; int x_{s1} ds2; int x_{s2} ds1; x_{s1 s2}];
-% %            certificate degree dD = 0 suffices (about 18600 decision
-% %            variables, bound 4.1654)
+% %            certificate degree dD = 0 suffices
 % %   'subs' - edge values of x; the fundamental state is
 % %            [x(a,c); x_{s1}(s1,c); x_{s2}(a,s2); x_{s1 s2}];
-% %            needs dD = 1 (about 18600 decision variables, bound 4.1654;
-% %            dD = 0 gives 4.449)
+% %            needs dD = 1
 option = 'int';
 
 % % Declare the BVP
@@ -165,5 +167,5 @@ trace_constant = double(lpigetsol(prob,gam));
 
 echo off
 
-fprintf(['\n If successful, ',num2str(trace_constant,6),' is an upper bound on c in int_{bdry} x^2 <= c(||x||^2+||x_s1||^2+||x_s2||^2) on [0,1]^2.\n']) % DJ (CC), 11/25/2026
+fprintf(['\n If successful, ',num2str(trace_constant,6),' is an upper bound on c in int_{bdry} x^2 <= c(||x||^2+||x_s1||^2+||x_s2||^2) on [0,1]^2.\n'])
 fprintf([' The optimal value is sqrt(2)/tanh(1/(2*sqrt(2))) = 4.16529.\n']);

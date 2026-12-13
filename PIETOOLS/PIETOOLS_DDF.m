@@ -71,7 +71,7 @@
 % authorship, and a brief description of modifications
 %
 % Initial coding PIETOOLS Team (PIETOOLS 2021b; in the repository since 12/31/2021)
-% MMP, 11/21/2026: Changes since PIETOOLS 2025: the LPIs are solved by the
+% MMP, 12/11/2026: Changes since PIETOOLS 2025: the LPIs are solved by the
 %   container executives, with the settings of the 'light' tier or the
 %   settings st of a library example that sets them; stability_form = 'P'
 %   and Hinf_gain_form = 'Q' set the forms of the stability and H-infinity
@@ -89,8 +89,8 @@ clc;
 stability=0; stability_dual=0; 
 Hinf_gain=0; Hinf_gain_dual=0; H2_norm=0; H2_norm_dual=0;
 Hinf_control=0; Hinf_estimator=0; H2_control=0; H2_estimator=0;
-stability_form='P';     % storage form; a library block may set 'Q'         % MMP, 11/21/2026
-Hinf_gain_form='Q';     % gain form; a library block may set 'P'            % MMP, 11/21/2026
+stability_form='P';     % storage form; a library block may set 'Q'         % MMP, 12/11/2026
+Hinf_gain_form='Q';     % gain form; a library block may set 'P'            % MMP, 12/11/2026
 DDE2DDF=0;      DDF_min=1;
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -239,10 +239,10 @@ examples_NDSDDF_library_PIETOOLS
 % 'stripped' sacrifices accuracy
 %
 % 'extreme' is often infeasible
-% No sosineq_on: no executive reads it                                      % MMP, 11/21/2026
-% sosineq_on=0; % binary variable indicating whether to use ineqaulity or equality constraint % MMP, 11/21/2026 (was)
-% settings = lpisettings('light');                                          % MMP, 11/21/2026 (was)
-settings = lpisettings('light');      % tiers of the container executives   % MMP, 11/21/2026
+% No sosineq_on: no executive reads it                                      % MMP, 12/11/2026
+% sosineq_on=0; % binary variable indicating whether to use ineqaulity or equality constraint % MMP, 12/11/2026 (was)
+% settings = lpisettings('light');                                          % MMP, 12/11/2026 (was)
+settings = lpisettings('light');      % tiers of the container executives   % MMP, 12/11/2026
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -262,8 +262,8 @@ settings = lpisettings('light');      % tiers of the container executives   % MM
 settings.eppos = 1e-4;      % Positivity of Lyapunov Function with respect to real-valued states
 settings.eppos2 = 0*1e-4;   % Positivity of Lyapunov Function with respect to spatially distributed states
 settings.epneg = 0*1e-5;    % Negativity of Derivative of Lyapunov Function %%% Default Setttings: %%%%%%
-% The settings st of the library example, if it sets them, replace these    % MMP, 11/21/2026
-if exist('st','var'),   settings = st;  end                                 % MMP, 11/21/2026
+% The settings st of the library example, if it sets them, replace these    % MMP, 12/11/2026
+if exist('st','var'),   settings = st;  end                                 % MMP, 12/11/2026
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % END: Linear PI Inequality (LPI) solver settings:
@@ -275,18 +275,18 @@ if exist('NDS','var')
      NDS=initialize_PIETOOLS_NDS(NDS);
      DDF=convert_PIETOOLS_NDS2DDF(NDS);
 end
-% DDE input: the PIE of the DDE itself (DDF_min = 0) or of its minimal      % MMP, 11/21/2026
-% DDF (DDF_min = 1)                                                         % MMP, 11/21/2026
+% DDE input: the PIE of the DDE itself (DDF_min = 0) or of its minimal      % MMP, 12/11/2026
+% DDF (DDF_min = 1)                                                         % MMP, 12/11/2026
 if DDE2DDF==1
     if DDF_min==0
         DDE=initialize_PIETOOLS_DDE(DDE);
-%       PIE=convert_PIETOOLS_DDE2PIE(DDE);                                  % MMP, 11/21/2026 (was)
-        PIE=convert_PIETOOLS_DDE2PIE_legacy(DDE);                           % MMP, 11/21/2026
+%       PIE=convert_PIETOOLS_DDE2PIE(DDE);                                  % MMP, 12/11/2026 (was)
+        PIE=convert_PIETOOLS_DDE2PIE_legacy(DDE);                           % MMP, 12/11/2026
     else
         DDE=initialize_PIETOOLS_DDE(DDE);
         DDE=minimize_PIETOOLS_DDE2DDF(DDE);
-%       PIE=convert_PIETOOLS_DDE2PIE(DDE);                                  % MMP, 11/21/2026 (was)
-        PIE=convert_PIETOOLS_DDF(DDE,'pie');   % DDE holds the minimal DDF  % MMP, 11/21/2026
+%       PIE=convert_PIETOOLS_DDE2PIE(DDE);                                  % MMP, 12/11/2026 (was)
+        PIE=convert_PIETOOLS_DDF(DDE,'pie');   % DDE holds the minimal DDF  % MMP, 12/11/2026
     end
 else
     if DDF_min==1
@@ -305,40 +305,40 @@ end
 %%%%%%%%%%% Calling the Executives %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% Construct and solve the LPI corresponding to the problem you specified earlier
-% The container executives (PIETOOLS_*) take the opvar PIE of the      % MMP, 11/21/2026
-% conversion above; outputs as named below, then an info struct             % MMP, 11/21/2026
+% The container executives (PIETOOLS_*) take the opvar PIE of the           % MMP, 12/11/2026
+% conversion above; outputs as named below, then an info struct             % MMP, 12/11/2026
 if stability==1
-%   [prog, P] = PIETOOLS_stability(PIE,settings);                           % MMP, 11/21/2026 (was)
-    [prog, P] = PIETOOLS_stability(PIE,settings,stability_form);            % MMP, 11/21/2026
+%   [prog, P] = PIETOOLS_stability(PIE,settings);                           % MMP, 12/11/2026 (was)
+    [prog, P] = PIETOOLS_stability(PIE,settings,stability_form);            % MMP, 12/11/2026
 end
 if stability_dual==1
-%   [prog, P] = PIETOOLS_stability_dual(PIE,settings);                      % MMP, 11/21/2026 (was)
-    [prog, P] = PIETOOLS_stability(PIE,settings,[stability_form 'd']);      % MMP, 11/21/2026
+%   [prog, P] = PIETOOLS_stability_dual(PIE,settings);                      % MMP, 12/11/2026 (was)
+    [prog, P] = PIETOOLS_stability(PIE,settings,[stability_form 'd']);      % MMP, 12/11/2026
 end
 if Hinf_gain==1
-%   [prog, P, gamma] = PIETOOLS_Hinf_gain(PIE,settings);                    % MMP, 11/21/2026 (was)
-    [prog, P, gamma] = PIETOOLS_Hinf_gain(PIE,settings,Hinf_gain_form); % MMP, 11/21/2026
+%   [prog, P, gamma] = PIETOOLS_Hinf_gain(PIE,settings);                    % MMP, 12/11/2026 (was)
+    [prog, P, gamma] = PIETOOLS_Hinf_gain(PIE,settings,Hinf_gain_form);     % MMP, 12/11/2026
 end
 if Hinf_gain_dual==1
-%   [prog, P, gamma] = PIETOOLS_Hinf_gain_dual(PIE,settings);               % MMP, 11/21/2026 (was)
-    [prog, P, gamma] = PIETOOLS_Hinf_gain(PIE,settings,[Hinf_gain_form 'd']); % MMP, 11/21/2026
+%   [prog, P, gamma] = PIETOOLS_Hinf_gain_dual(PIE,settings);               % MMP, 12/11/2026 (was)
+    [prog, P, gamma] = PIETOOLS_Hinf_gain(PIE,settings,[Hinf_gain_form 'd']); % MMP, 12/11/2026
 end
 if Hinf_control==1
-%   settings.options1.sep = 1;  % Pop needs to separable in order to construct controller - SS,MP % MMP, 11/21/2026 (was)
-%   settings.options12.sep = 1;                                             % MMP, 11/21/2026 (was)
-    % P separable for the synthesis; a storage row (len_com) takes no sep   % MMP, 11/21/2026
-    if ~isfield(settings.lpi.pos,'len_com'), settings.lpi.pos.sep = 1; end  % MMP, 11/21/2026
+%   settings.options1.sep = 1;  % Pop needs to separable in order to construct controller - SS,MP % MMP, 12/11/2026 (was)
+%   settings.options12.sep = 1;                                             % MMP, 12/11/2026 (was)
+    % P separable for the synthesis; a storage row (len_com) takes no sep   % MMP, 12/11/2026
+    if ~isfield(settings.lpi.pos,'len_com'), settings.lpi.pos.sep = 1; end  % MMP, 12/11/2026
 
-%   [prog, K, gamma, P, Z] = PIETOOLS_Hinf_control(PIE,settings);           % MMP, 11/21/2026 (was)
-    [prog, K, gamma, P, Z] = PIETOOLS_Hinf_control(PIE,settings);           % MMP, 11/21/2026
+%   [prog, K, gamma, P, Z] = PIETOOLS_Hinf_control(PIE,settings);           % MMP, 12/11/2026 (was)
+    [prog, K, gamma, P, Z] = PIETOOLS_Hinf_control(PIE,settings);           % MMP, 12/11/2026
 end
 if Hinf_estimator==1
-%   settings.options1.sep = 1;  % Pop needs to separable in order to construct controller - SS,MP % MMP, 11/21/2026 (was)
-%   settings.options12.sep = 1;                                             % MMP, 11/21/2026 (was)
-    % P separable for the synthesis; a storage row (len_com) takes no sep   % MMP, 11/21/2026
-    if ~isfield(settings.lpi.pos,'len_com'), settings.lpi.pos.sep = 1; end  % MMP, 11/21/2026
-%   [prog, L, gamma, P, Z] = PIETOOLS_Hinf_estimator(PIE,settings);         % MMP, 11/21/2026 (was)
-    [prog, L, gamma, P, Z] = PIETOOLS_Hinf_estimator(PIE,settings);         % MMP, 11/21/2026
+%   settings.options1.sep = 1;  % Pop needs to separable in order to construct controller - SS,MP % MMP, 12/11/2026 (was)
+%   settings.options12.sep = 1;                                             % MMP, 12/11/2026 (was)
+    % P separable for the synthesis; a storage row (len_com) takes no sep   % MMP, 12/11/2026
+    if ~isfield(settings.lpi.pos,'len_com'), settings.lpi.pos.sep = 1; end  % MMP, 12/11/2026
+%   [prog, L, gamma, P, Z] = PIETOOLS_Hinf_estimator(PIE,settings);         % MMP, 12/11/2026 (was)
+    [prog, L, gamma, P, Z] = PIETOOLS_Hinf_estimator(PIE,settings);         % MMP, 12/11/2026
 end
 
 

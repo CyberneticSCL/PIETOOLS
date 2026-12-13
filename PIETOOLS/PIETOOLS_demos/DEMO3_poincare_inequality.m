@@ -30,10 +30,9 @@
 %
 % This example is also included in the paper (page 6, Demonstration 3)
 % link: https://arxiv.org/pdf/1910.01338.pdf
-%                                                                           % MMP, 11/22/2026
-% Example 1 of examples_FI_library_PIETOOLS computes c^2 for this           % MMP, 11/22/2026
-% inequality on [0,b]; that library holds 15 functional inequalities,       % MMP, 11/29/2026
-% and PIETOOLS_FI.m runs any of them.                                       % MMP, 11/22/2026
+%
+% See also examples_FI_library_PIETOOLS (example 1, c^2 on [0,b]),
+% PIETOOLS_FI.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % PIETOOLS - DEMO3
@@ -63,17 +62,13 @@
 % MP, SS, DJ, 2022: Initial coding;
 % DJ, 10/20/2024: Update to use new LPI programming functions;
 % DJ, 12/23/2024: Simplify demo (remove lines of code where possible);
-% DJ, MMP, AT, 11/21/2026: Changes since PIETOOLS 2025: H2op is the solution
+% DJ, MMP, AT, 12/11/2026: Changes since PIETOOLS 2025: H2op is the solution
 %   operator of the BVP x_{ss} = v, x(a) = x(b) = 0, returned by convert, and
 %   H1op = diff(H2op,s), in place of the operators T and C1 of the PIE of an
 %   auxiliary heat equation; the LPI is declared on the variables and domain
-%   of H2op and imposed by lpi_ineq_sop, which allows the inequality to fail
-%   outside [a,b] by default; the solution is read by lpigetsol_sop; help
+%   of H2op and imposed by lpi_ineq with its default options, which allow
+%   the inequality to fail outside [a,b], in place of opts.psatz = 1; help
 %   text revised.
-% MMP, 11/22/2026: help names example 1 of examples_FI_library_PIETOOLS,
-%   which computes c^2, and PIETOOLS_FI.m;
-% MMP, 11/29/2026: help counts 15 inequalities in the FI library (was 17,
-%   MMP 11/22/2026), the number since AT, 11/25/2026.
 
 % Clear the workspace; print each line as it runs
 clc; clear; clear stateNameGenerator;
@@ -110,7 +105,7 @@ prob = lpiprogram(H2op.vars,H2op.dom);
 % % Set inequality constraints:
 % %   gam*H1op'*H1op' - H2op'*H2op >= 0
 % % (by default, this is allowed to fail outside of [a,b])
-prob = lpi_ineq(prob,gam*(H1op'*H1op)-H2op'*H2op);                          % DJ, MMP, AT, 11/21/2026
+prob = lpi_ineq(prob,gam*(H1op'*H1op)-H2op'*H2op);                          % DJ, MMP, AT, 12/11/2026
 
 % % Set objective function:
 % %   min gam
@@ -118,7 +113,7 @@ prob = lpisetobj(prob, gam);
 
 % % Solve LPI and retrieve solution
 prob = lpisolve(prob);
-poincare_constant = sqrt(double(lpigetsol(prob,gam)));                      % DJ, MMP, AT, 11/21/2026
+poincare_constant = sqrt(double(lpigetsol(prob,gam)));                      % DJ, MMP, AT, 12/11/2026
 
 
 echo off

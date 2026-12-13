@@ -39,15 +39,14 @@
 %
 % For support, contact M. Peet, Arizona State University at mpeet@asu.edu
 % DJ, 01/01/2025: Initial coding;
-% YP, VJ, DJ, MMP, 11/21/2026: Changes since PIETOOLS 2025: Section 6.4.2
+% YP, VJ, DJ, MMP, 12/11/2026: Changes since PIETOOLS 2025: Section 6.4.2
 %   added (radial heat equation, 1D PIESIM library example 39), later
 %   sections renumbered; 6.4.3 uses 2D library example 10; PIESIM takes
 %   opts.ifexact, initial values as arrays uinput.ic, boundary inputs as
 %   cells uinput.w{k}, no ndiff, and returns the physical grid itself
 %   (grid{1}, grid{2} in 2D), the states in solution.timedep.primary and
 %   final.primary, the outputs in regulated{1}; the DDE and its closed loop
-%   start from x(0) = [1,1]; lpiscript_sop computes the controller; help
-%   text revised.
+%   start from x(0) = [1,1]; help text revised.
 
 % Clear the workspace and figures
 clc; clear; close all; clear stateNameGenerator
@@ -352,8 +351,8 @@ xlabel('$t$','FontSize',14,'Interpreter','latex');
 %% 6.4.5 PIE Simulation
 % Synthesize an optimal controller for the DDE in PIE representation
 PIE = convert_PIETOOLS_DDE(DDE,'pie');
-%   [~, K, gam] = lpiscript(PIE,'hinf-controller','light');                 % YP, VJ, DJ, MMP, 11/21/2026 (was)
-[~, K, gam] = lpiscript(PIE,'hinf-controller','light');                     % YP, VJ, DJ, MMP, 11/21/2026
+%   [~, K, gam] = lpiscript(PIE,'hinf-controller','light');                 % YP, VJ, DJ, MMP, 12/11/2026 (was)
+[~, K, gam] = lpiscript(PIE,'hinf-controller','light');                     % YP, VJ, DJ, MMP, 12/11/2026
 PIE_CL = closedLoopPIE(PIE,K);
 % Declare discretization and temporal integration options
 opts.plot = 'yes';
@@ -382,5 +381,5 @@ lgd2.Location = 'northeast';
 title('Simulated evolution of DDE states, $x$, with fundamental state feedback control','Interpreter','latex','FontSize',14);
 ylabel('$x_{1}(t)$, $x_{2}(t)$','Interpreter','latex','FontSize',14);
 xlabel('$t$','FontSize',14,'Interpreter','latex');
-ax.FontSize = 14;                                                           % YP, VJ, DJ, MMP, 11/21/2026
+ax.FontSize = 14;                                                           % YP, VJ, DJ, MMP, 12/11/2026
 %saveas(fig2,'Ch6_ExD_DDE_State','epsc');

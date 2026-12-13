@@ -97,7 +97,7 @@ function solution=PIESIM_transform_to_solution(psize, PIE, Dop, uinput, solcoeff
 % YP, 6/16/2022 - Added reconstruction of observed and regulated outputs.
 % Added a support of case when LHS PDE operator is not the same as the
 % state map operator. note: input arguments changed.
-% VJ, YP, MMP, 11/21/2026: Changes since PIETOOLS 2025: input grid removed;
+% VJ, YP, MMP, 12/11/2026: Changes since PIETOOLS 2025: input grid removed;
 %   solution fields ode, pde replaced by primary{1,2}, and observed,
 %   regulated are cells {1,2} (finite-dimensional outputs; outputs of s in
 %   physical space); the input terms enter through Dop.Tucheb_2PDEstate,
@@ -195,8 +195,8 @@ function solution=PIESIM_transform_to_solution(psize, PIE, Dop, uinput, solcoeff
      end
      else
          solution.final.primary{1}=[];
-%        if (ns>0)                                                          % VJ, YP, MMP, 11/21/2026 (was)
-         if (nx>0)  % nx, the number of PDE states (ns unset)               % VJ, YP, MMP, 11/21/2026
+%        if (ns>0)                                                          % VJ, YP, MMP, 12/11/2026 (was)
+         if (nx>0)  % nx, the number of PDE states (ns unset)               % VJ, YP, MMP, 12/11/2026
              solution.final.primary{2}=[];
          end
      end
@@ -327,8 +327,8 @@ if (opts.intScheme==1 & solution.tf~=0)
       % and disturbances 
      end % for n=1:ns
      else
-%    solution.timepde.pde=[];                                               % VJ, YP, MMP, 11/21/2026 (was)
-     solution.timedep.primary{2}=[];  % as final.primary{2} above           % VJ, YP, MMP, 11/21/2026
+%    solution.timepde.pde=[];                                               % VJ, YP, MMP, 12/11/2026 (was)
+     solution.timedep.primary{2}=[];  % as final.primary{2} above           % VJ, YP, MMP, 12/11/2026
      end % ~isnan(acheb_p)
 
 %   Reconstruction of regulated outputs
