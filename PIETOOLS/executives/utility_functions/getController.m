@@ -105,40 +105,46 @@ if nargin>=3 && isnumeric(opts) && ~isempty(opts)
         'no coefficient of K is truncated.']);
 end
 % Default options
-if nargin<3,    opts = struct();    end
+if nargin<3   
+    opts = struct();  
+end
 % The method: 'qp' (default) or 'inv'
 method = 'qp';
-if isfield(opts,'method'),  method = opts.method;   end
+if isfield(opts,'method')
+    method = opts.method;
+end
 if ~any(strcmpi(method,{'inv','qp'}))
     error('getController:method','opts.method must be ''inv'' or ''qp''.');
 end
 if strcmpi(method,'qp')
     % K = argmin ||Z - K*P||^2 over K of bounded degree. P is self-adjoint, so
-    % K' = argmin ||Z' - P K'||^2: for each column j of Z' (input R^nu) a least
-    % squares problem with A = P and B = Z' e_j, a B with one input. No
-    % inverse of P is formed. The degree of K is bounded by opts.qp_deg; the
-    % true K is not a polynomial, which limits the accuracy.
+    % K' = argmin ||Z' - P K'||^2: for each column j of Z' (considering finite-dimensional input in R^nu), 
+    % solves a least squares problem min ||B-Ax||^2 with A = P and B = Z' e_j.
+    % No inverse of P is computed, hence an upper bound for the degree of K can be set by opts.qp_deg.
     qo = struct();
     for f = {'deg','tol','deg0','degmax','basis','assembly','solver','lambda','verbose'}
-        if isfield(opts,['qp_' f{1}]),  qo.(f{1}) = opts.(['qp_' f{1}]);    end
+        if isfield(opts,['qp_' f{1}])
+            qo.(f{1}) = opts.(['qp_' f{1}]);  
+        end
     end
     nu = Z.dim_out(1);
     Zt = Z';
     Xt = [];    info = struct('qp',{cell(1,nu)});
     for j = 1:nu
         % column selector e_j: R^1 -> R^nu
-        % as a container on R, with the variable registry of Z
         Ej = mat2opvar(full(sparse(j,1,1,nu,1)),struct('out',nu,'in',1),...
                  struct('out',{{{}}},'in',{{{}}}),struct('vars',{Z.vars},'dom',Z.dom));
         [Xj,info.qp{j}] = qp_opvar(P,Zt*Ej,qo);
         info.qp{j}.H = [];   info.qp{j}.f = [];     % keep the diagnostics, not the n x n matrix
         Ejt = Ej';
-        if j==1,    Xt = Xj*Ejt;    else,   Xt = Xt + Xj*Ejt;   end
+        if j==1
+            Xt = Xj*Ejt;
+        else
+            Xt = Xt + Xj*Ejt;  
+        end
     end
     K = Xt';                                % K = (sum_j X_j e_j')'
 else
-    % In several variables the inverse exists for a separable P
-    % K = Z*P^{-1}
     [Pinv,info] = inv(P,opts);
     K = Z*Pinv;
 end

@@ -181,7 +181,10 @@ try
     P = Psol;      Z = Zsol;
     % GETCONTROLLER takes P self-adjoint (it solves P*K' = Z'); in 'Q',
     % K*Q = Z is Q'*K' = Z', so it gets Q' (given Q, it would fit K*Q' = Z)
-    Pg = Psol;  if isQ,     Pg = Psol';     end
+    Pg = Psol;  
+    if isQ  
+        Pg = Psol';  
+    end
     [Gc,~,iinv] = getController(Pg,Zsol);       K = Gc;
 catch ME
     if st.sop.verbose,  fprintf('  [%s] gain extraction: %s\n',label,ME.message);  end

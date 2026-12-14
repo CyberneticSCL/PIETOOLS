@@ -17,6 +17,8 @@ function ib_gain(name,outdir,cfgset,csvname)
 %   default, adaptive degree); qp_default is the old default, monomial deg 4;
 %   the warning qp_opvar:tol is recorded in the err column; gain_<name>.mat
 %   is saved for CFGSET 'all' only.
+% DB, 12/13/2026: config inv_gk removed (opts.inv1d no longer exists in
+%   @opvar/inv: a separable 1-D P always takes the separable inverse).
 
 if nargin<2 || isempty(outdir),  outdir = fullfile(fileparts(mfilename('fullpath')),'results');  end
 if nargin<3,    cfgset = 'all';     end
@@ -43,7 +45,6 @@ cfg = {};
 if dim==1
     cfg(end+1,:) = {'inv_ref',struct('method','inv','N',201,'tol',1e-10,'degmax',20)};
     cfg(end+1,:) = {'inv',struct('method','inv')};
-    cfg(end+1,:) = {'inv_gk',struct('method','inv','inv1d','gk')};     % Gohberg-Krein even for a separable P
     cfg(end+1,:) = {'inv_d4',struct('method','inv','deg',4)};
     cfg(end+1,:) = {'inv_d8',struct('method','inv','deg',8)};
     cfg(end+1,:) = {'qp_default',struct('method','qp','qp_basis','monomial','qp_deg',4)};   % the old default

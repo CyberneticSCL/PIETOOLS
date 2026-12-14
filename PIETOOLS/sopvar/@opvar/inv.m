@@ -20,7 +20,9 @@ function [Pinv,info] = inv(P,opts)
 % One spatial variable, separable P (equal lower and upper kernels in every
 % block, R1 = R2): the same Woodbury inverse as in several variables, the
 % formula of Peet, SIAM J. Control Optim. 2019 (multiple delays), Theorem 9,
-% for any number of R^k and L2[s] spaces (option inv1d, below).
+% for any number of R^k and L2[s] spaces. It is chosen automatically when
+% P is separable to septol and every diagonal block has a multiplier (an
+% invertible matrix on R^k, a nonzero R0 on L2); otherwise Gohberg-Krein.
 %
 % Constant multipliers M (any number of variables): M^{-1} [I, L] and
 % R M^{-1} are then polynomials of the degree of L and R, so they are fitted
@@ -50,10 +52,8 @@ function [Pinv,info] = inv(P,opts)
 %           cut of the kernel rank, 1e-13); in several, tol (1e-8),
 %           deg0 (4), degmax (14), deg (one fixed degree), nq (Gauss nodes
 %           per variable for K, 40) and septol (relative tolerance of the
-%           separability test, 1e-10). In one variable also inv1d:
-%           'auto' (default; the separable inverse if every block has R1 =
-%           R2 to septol, else Gohberg-Krein), 'sep' (the separable inverse,
-%           an error if P is not separable) or 'gk' (Gohberg-Krein).
+%           separability test, 1e-10; in one variable it also decides
+%           between the separable and the Gohberg-Krein inverse).
 % OUTPUTS
 % - Pinv:   'opvar' over the same spaces in the same order as P;
 % - info:   one variable: the 'struct' of the inverse of the L2 block,
@@ -105,6 +105,11 @@ function [Pinv,info] = inv(P,opts)
 % authorship, and a brief description of modifications
 %
 % Initial coding MMP, 10/09/2026.
+% DB 12/13/2026: Option inv1d removed: in one variable the separable
+%   inverse is always chosen when P is separable and every diagonal block
+%   has a multiplier (invertible on R^k, nonzero on L2), Gohberg-Krein
+%   otherwise (a zero or singular R^k -> R^k block now goes to
+%   Gohberg-Krein instead of stopping with opvar:inv:multiplier).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 % Default options; check that P is a square container
@@ -119,16 +124,12 @@ if numel(P.vars)>1
     [Pinv,info] = inv_sep(P,opts);
     return
 end
-% One variable, separable P (R1 = R2 in every block): the Woodbury inverse
-% of Peet 2019, Thm. 9, for any spaces
-mode1 = 'auto';
-if isfield(opts,'inv1d') && ~isempty(opts.inv1d),   mode1 = lower(opts.inv1d);  end
-if ~any(strcmp(mode1,{'auto','sep','gk'}))
-    error('opvar:inv:inv1d','opts.inv1d must be ''auto'', ''sep'' or ''gk''.');
-end
+% One variable, separable P (R1 = R2 in every block) with a multiplier on
+% every diagonal block: the Woodbury inverse of Peet 2019, Thm. 9, for any
+% spaces; otherwise Gohberg-Krein below
 septol = 1e-10;
 if isfield(opts,'septol') && ~isempty(opts.septol),  septol = opts.septol;  end
-if strcmp(mode1,'sep') || (strcmp(mode1,'auto') && is_sep1d(P,septol))
+if is_sep1d(P,septol)
     [Pinv,info] = inv_sep(P,opts);
     return
 end
@@ -500,10 +501,22 @@ end
 function tf = is_sep1d(P,septol)
 % TF = IS_SEP1D(P,SEPTOL) true if every block of the one-variable 'opvar' P
 % that integrates in its variable has equal lower and upper kernels,
-% params{2} = params{3} to SEPTOL relative to the block.
+% params{2} = params{3} to SEPTOL relative to the block, and every diagonal
+% block has the multiplier the Woodbury inverse needs: an invertible matrix
+% on R^k (rcond > 1e-12), a multiplier R0 not zero to SEPTOL on L2.
 % INPUT  P: 'opvar' in one variable; septol: 'double'.
 % OUTPUT tf: logical.
 tf = true;
+for i = 1:size(P.C,1)
+    B = P.C{i,i};
+    if isempty(B),  tf = false;  return,   end
+    if ~any(P.space_out(i,:))
+        if rcond(full(B.params{1}))<=1e-12,  tf = false;  return,   end
+    else
+        scale = max(cellfun(@(c) full(max([abs(c(:));0])),B.params(:)));
+        if full(max([abs(B.params{1}(:));0]))<=septol*scale,  tf = false;  return,   end
+    end
+end
 for n = 1:numel(P.C)
     B = P.C{n};
     if isempty(B) || numel(B.params)<3,  continue,   end
