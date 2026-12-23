@@ -479,3 +479,8 @@ First commit is the earliest commit of the original path, renames followed.
 | `PIETOOLS/.claude/agents/pietools-applications.md` (as above) | `definitely/PIETOOLS/.claude/agents/pietools-applications.md` | MATTHEW M PEET, 2026-10-28, 1cf111e5 |
 | `PIETOOLS/PIETOOLS_2025_User_Manual.pdf` (as above; older copy of `PIETOOLS_documentation/PIETOOLS_2025_User_Manual.pdf`) | `definitely/PIETOOLS/PIETOOLS_2025_User_Manual.pdf` | MATTHEW M PEET, 2026-04-29, 1373a475 |
 | `PIETOOLS/PIESOS/documentation/polyopvar.pdf` (as above) | `definitely/PIETOOLS/PIESOS/documentation/polyopvar.pdf` | MATTHEW M PEET, 2026-09-06, ebc302c3 |
+| `PIETOOLS/PIETOOLS_documentation/PIETOOLS_2025_User_Manual.pdf` (12/22/2026, maintainer: "Move the old release notes and manuals as well"; replaced by the 2027 manuals) | `definitely/PIETOOLS/PIETOOLS_documentation/PIETOOLS_2025_User_Manual.pdf` | MATTHEW M PEET, 2026-04-29, 1373a475 |
+| `PIETOOLS/PIETOOLS_documentation/PIETOOLS_How_to_get_started.pdf` (as above) | `definitely/PIETOOLS/PIETOOLS_documentation/PIETOOLS_How_to_get_started.pdf` | Declan, 2021-12-31, 1d9b0634 |
+| `PIETOOLS/Release_Notes_PIETOOLS_2022.txt` (as above) | `definitely/PIETOOLS/Release_Notes_PIETOOLS_2022.txt` | Declan, 2021-12-31, f4bf6032 |
+| `PIETOOLS/Release_Notes_PIETOOLS_2024.txt` (as above) | `definitely/PIETOOLS/Release_Notes_PIETOOLS_2024.txt` | MATTHEW M PEET, 2024-12-31, 67060e50 |
+| `PIETOOLS/Release_Notes_PIETOOLS_2025.txt` (as above) | `definitely/PIETOOLS/Release_Notes_PIETOOLS_2025.txt` | MATTHEW M PEET, 2026-04-29, 1373a475 |

@@ -1,0 +1,29 @@
+PIETOOLS 2027 Release Notes
+
+# Summary
+PIETOOLS 2027 is designed to be a significant overhaul of the previous PIETOOLS releases. Almost all the changes are made with the intention of supporting nonlinear PDEs and PDEs on higher spatial dimensions in the future. Consequently, the underlying data structures for systems and operators have been modified to allow such extensions.
+
+Since the data structures and workflows underpinning these extensions have been significantly modified, this version of the toolbox will be first released as a **beta** version (with, possibly, legacy code and code that may later be pruned) to allow room for feedback and improvements. A stable version, PIETOOLS 2027, will be released in the near future once this beta version has been thoroughly verified to be production ready, user friendly, and adequately documented.
+
+## Key changes
+
+### Existing Functionality
+1. The `opvar` and `dopvar` classes of PI operators have been re-coded and now allow for operators defined on multivariate spatial domains and mixtures of spatial domains. 
+2. Classes `opvar2d` and `dopvar2d` have been removed.
+3. Default mechanism for declaring a desired PI operator is now through the parser interface via `get_op`. Declaration in legacy format is allowed but will soon be deprecated.  
+4. Executive functions have been consolidated and various new executives have been introduced. All executives now permit additional notions of stability via the use of different parametric forms of Lyapunov functions.
+   - Dual versions of the executives have been removed and replaced with an option in the executive.
+   - Settings structure, settings tiers, and LPI programming options have changed substantially.
+5. PI operator inversion routine has been re-written to reduce numerical error and is now used for more reliable gain reconstruction in state-feedback controller and observer synthesis.
+
+
+### New Functionality
+1. Multivariate and mixed-domain PDEs can be defined using the parser.
+   - All parsers, executives, and LPI programming routines now support multivariate and mixed-domain PDEs.
+   - PIESIM only supports 1D or 2D PDEs.
+2. Additional examples of 3D and mixed domain PDE problems have been added to the example library.
+3. PDE/PIE state can now have constraints in stability tests. Periodic boundary conditions have rudimentary support.
+4. Nonlinear PDEs defined in terms of polynomials can be constructed using the parser and converted to multilinear PIEs. The included PIESOS toolbox can then be used for stability analysis. See PIESOS manual for details.
+
+## New Contributors
+* @CR-Richardson 
